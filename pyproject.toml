@@ -5,8 +5,11 @@ description = "FlipperDev AI: version-pinned RAG, verified synthetic data, PEFT 
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
+    "numpy>=1.26",
     "pydantic>=2.7",
     "pyyaml>=6.0",
+    "tree-sitter>=0.23,<0.26",
+    "tree-sitter-c>=0.23,<0.25",
 ]
 
 [project.optional-dependencies]
@@ -15,10 +18,17 @@ dependencies = [
 build = [
     "ufbt>=0.2.6",
 ]
+rag = [
+    "fastembed>=0.4.0",
+]
 
 [project.scripts]
 flipperdev-audit = "flipperdev.data_pipeline.audit_and_extract:main"
 flipperdev-ufbt-smoke = "flipperdev.verification.ufbt_env:main"
+flipperdev-chunk = "flipperdev.rag.structural_chunker:main"
+flipperdev-lexical-index = "flipperdev.rag.lexical_index:main"
+flipperdev-rag-bench = "flipperdev.rag.benchmark:main"
+flipperdev-hybrid-eval = "flipperdev.rag.hybrid_index:main"
 
 [dependency-groups]
 dev = [

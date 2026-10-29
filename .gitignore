@@ -12,6 +12,7 @@ flipperzero-firmware/
 # Python virtual environments & caches
 .venv/
 .uv-python/
+.fastembed_cache/
 venv/
 __pycache__/
 *.py[cod]
@@ -32,6 +33,7 @@ build/
 
 # Generated Datasets, SQLite Indexes & Model Checkpoints
 data/corpus/
+data/rag/
 data/raw_chunks/
 data/distilled/
 data/final_jsonl/

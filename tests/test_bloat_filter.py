@@ -14,6 +14,7 @@ from flipperdev.data_pipeline.corpus_filter import (
 )
 from flipperdev.verification.ufbt_env import (
     DEFAULT_UFBT_STATE_DIR,
+    compile_app,
     is_sdk_deployed,
     parse_gcc_diagnostics,
     run_reference_smoke_build,
@@ -119,4 +120,39 @@ def test_ufbt_reference_smoke_build_offline() -> None:
     assert "dist/example_view_dispatcher.fap" in res.fap_paths
     assert res.fap_sizes["dist/example_view_dispatcher.fap"] > 0
     assert len(res.errors) == 0
+
+
+@pytest.mark.ufbt
+def test_ufbt_negative_build_captures_real_gcc_diagnostics(tmp_path) -> None:
+    """Verify that a broken Flipper C source file fails compilation and yields structured GCC diagnostics."""
+    assert is_sdk_deployed(DEFAULT_UFBT_STATE_DIR)
+    app_dir = tmp_path / "broken_app"
+    app_dir.mkdir()
+    (app_dir / "application.fam").write_text(
+        'App(\n'
+        '    appid="broken_app",\n'
+        '    name="Broken App",\n'
+        '    apptype=FlipperAppType.EXTERNAL,\n'
+        '    entry_point="broken_app_main",\n'
+        '    requires=["gui"],\n'
+        ')\n',
+        encoding="utf-8",
+    )
+    (app_dir / "broken_app.c").write_text(
+        "#include <furi.h>\n"
+        "int32_t broken_app_main(void* p) {\n"
+        "    UNUSED(p);\n"
+        "    furi_nonexistent_hallucinated_api_call(123);\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    res = compile_app(app_dir, state_dir=DEFAULT_UFBT_STATE_DIR)
+    assert res.success is False
+    assert res.returncode != 0
+    assert res.fap_paths == []
+    assert len(res.errors) >= 1
+    assert any("furi_nonexistent_hallucinated_api_call" in d.message for d in res.errors)
+    assert any(d.line == 4 for d in res.errors)
+
 
