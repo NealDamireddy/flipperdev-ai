@@ -25,13 +25,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sqlite3
 import statistics
 import sys
 import time
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -510,7 +511,7 @@ BENCHMARK_QUERIES: tuple[BenchmarkQuery, ...] = (
             "applications/examples/example_adc/example_adc.c",
             "targets/furi_hal_include/furi_hal_adc.h",
         ],
-        relevant_symbols=["example_adc_app"],
+        relevant_symbols=["example_adc_main"],
     ),
     BenchmarkQuery(
         query_id="MC_05",
@@ -518,7 +519,7 @@ BENCHMARK_QUERIES: tuple[BenchmarkQuery, ...] = (
         category=QueryCategory.MULTI_CONCEPT_APP_DEV,
         query="how to transmit a Bluetooth Low Energy BLE beacon payload from a Flipper app",
         relevant_paths=[
-            "applications/examples/example_ble_beacon/example_ble_beacon.c",
+            "applications/examples/example_ble_beacon/ble_beacon_app.c",
             "targets/furi_hal_include/furi_hal_bt.h",
         ],
     ),
@@ -551,8 +552,8 @@ BENCHMARK_QUERIES: tuple[BenchmarkQuery, ...] = (
         category=QueryCategory.MULTI_CONCEPT_APP_DEV,
         query="JavaScript mjs SDK example showing how to control GPIO pins or Sub-GHz from a .js script",
         relevant_paths=[
-            "applications/system/js_app/examples/apps/Scripts/gpio.js",
-            "applications/system/js_app/examples/apps/Scripts/subghz.js",
+            "applications/system/js_app/examples/apps/Scripts/Examples/gpio.js",
+            "applications/system/js_app/examples/apps/Scripts/Examples/subghz.js",
             "documentation/js/js_builtin.md",
         ],
     ),
@@ -584,8 +585,8 @@ BENCHMARK_QUERIES: tuple[BenchmarkQuery, ...] = (
         category=QueryCategory.MULTI_CONCEPT_APP_DEV,
         query="FlipperFormat key-value file header specification and reading structured data from SD card",
         relevant_paths=[
-            "documentation/file_formats/FlipperFormat.md",
             "lib/flipper_format/flipper_format.h",
+            "lib/flipper_format/flipper_format.c",
             "applications/examples/example_apps_data/example_apps_data.c",
         ],
         allow_ofw_backfill_docs=True,
@@ -619,15 +620,80 @@ BENCHMARK_QUERIES: tuple[BenchmarkQuery, ...] = (
 # ---------------------------------------------------------------------------
 
 
+def validate_benchmark_queries_against_db(
+    con_or_path: sqlite3.Connection | Path | str | LexicalRetriever = DEFAULT_SQLITE_PATH,
+    queries: Iterable[BenchmarkQuery] = BENCHMARK_QUERIES,
+) -> None:
+    """Verify every ground-truth path and symbol across all benchmark queries exists in the indexed corpus."""
+    close_after = False
+    if isinstance(con_or_path, LexicalRetriever):
+        con = con_or_path._conn
+    elif isinstance(con_or_path, sqlite3.Connection):
+        con = con_or_path
+    else:
+        p = Path(con_or_path)
+        if not p.is_file():
+            raise FileNotFoundError(f"SQLite index not found at {p}")
+        con = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+        close_after = True
+
+    try:
+        all_paths = {str(r[0]) for r in con.execute("SELECT DISTINCT source_path FROM chunks")}
+        all_symbols = {str(r[0]) for r in con.execute("SELECT DISTINCT symbol FROM chunk_defined_symbols")}
+        for (ps,) in con.execute("SELECT DISTINCT primary_symbol FROM chunks WHERE primary_symbol IS NOT NULL"):
+            all_symbols.add(str(ps))
+        for (djson,) in con.execute("SELECT defined_symbols_json FROM chunks"):
+            all_symbols.update(json.loads(djson))
+
+        missing_paths: list[tuple[str, str]] = []
+        missing_symbols: list[tuple[str, str]] = []
+        for q in queries:
+            for rp in q.relevant_paths:
+                if rp not in all_paths:
+                    missing_paths.append((q.query_id, rp))
+            for rs in q.relevant_symbols:
+                if rs not in all_symbols:
+                    missing_symbols.append((q.query_id, rs))
+
+        if missing_paths or missing_symbols:
+            raise AssertionError(
+                f"Benchmark ground-truth validation failed: missing_paths={missing_paths}, missing_symbols={missing_symbols}"
+            )
+    finally:
+        if close_after:
+            con.close()
+
+
 def is_hit_relevant(hit: RetrievedHit, q: BenchmarkQuery) -> bool:
+    sym_matches = bool(
+        hit.primary_symbol in q.relevant_symbols
+        or any(s in q.relevant_symbols for s in hit.defined_symbols)
+    ) if q.relevant_symbols else True
+    path_matches = (hit.source_path in q.relevant_paths) if q.relevant_paths else True
+
+    if q.category is QueryCategory.EXACT_SYMBOL:
+        return sym_matches and path_matches
+
+    if q.category is QueryCategory.HEADER_IMPL_DISCOVERY:
+        if not (sym_matches and path_matches):
+            return False
+        if q.require_both_decl_and_impl and q.relevant_paths:
+            linked_paths = {hit.source_path}
+            for ref in hit.declaration_refs + hit.implementation_refs:
+                linked_paths.add(ref.split(":L")[0])
+            has_h = any(p.endswith((".h", ".hpp")) and p in q.relevant_paths for p in linked_paths)
+            has_c = any(p.endswith((".c", ".cpp")) and p in q.relevant_paths for p in linked_paths)
+            return has_h and has_c
+        return True
+
     if hit.source_path in q.relevant_paths:
         return True
-    if q.relevant_symbols:
-        if hit.primary_symbol in q.relevant_symbols:
-            return True
-        if any(s in q.relevant_symbols for s in hit.defined_symbols):
-            return True
+    if q.relevant_symbols and sym_matches:
+        return True
     return False
+
+
+_is_hit_relevant = is_hit_relevant
 
 
 @dataclass
@@ -743,23 +809,38 @@ def evaluate_retriever(
         hit_at_10 = 1.0 if (first_rel_rank is not None and first_rel_rank <= 10) else 0.0
         rr = (1.0 / first_rel_rank) if first_rel_rank is not None else 0.0
 
-        # Path coverage recall@5 (what fraction of q.relevant_paths were retrieved in top 5,
-        # OR resolved via Stage 2 declaration_refs / implementation_refs on the retrieved chunks)
+        # Path coverage recall@5 and recall@10 (fraction of q.relevant_paths retrieved in top-k
+        # OR resolved via Stage 2 declaration_refs / implementation_refs on relevant chunks)
         top5 = hits[:5]
-        covered_paths: set[str] = set()
+        covered_paths_5: set[str] = set()
         for h in top5:
-            covered_paths.add(h.source_path)
+            if q.category in (QueryCategory.EXACT_SYMBOL, QueryCategory.HEADER_IMPL_DISCOVERY) and q.relevant_symbols:
+                if not (h.primary_symbol in q.relevant_symbols or any(s in q.relevant_symbols for s in h.defined_symbols)):
+                    continue
+            covered_paths_5.add(h.source_path)
             for ref in h.declaration_refs + h.implementation_refs:
-                covered_paths.add(ref.split(":L")[0])
-        matched_paths = sum(1 for rp in q.relevant_paths if rp in covered_paths)
-        path_coverage_at_5 = matched_paths / len(q.relevant_paths)
+                covered_paths_5.add(ref.split(":L")[0])
+        matched_paths_5 = sum(1 for rp in q.relevant_paths if rp in covered_paths_5)
+        path_coverage_at_5 = matched_paths_5 / len(q.relevant_paths)
+
+        top10 = hits[:10]
+        covered_paths_10: set[str] = set()
+        for h in top10:
+            if q.category in (QueryCategory.EXACT_SYMBOL, QueryCategory.HEADER_IMPL_DISCOVERY) and q.relevant_symbols:
+                if not (h.primary_symbol in q.relevant_symbols or any(s in q.relevant_symbols for s in h.defined_symbols)):
+                    continue
+            covered_paths_10.add(h.source_path)
+            for ref in h.declaration_refs + h.implementation_refs:
+                covered_paths_10.add(ref.split(":L")[0])
+        matched_paths_10 = sum(1 for rp in q.relevant_paths if rp in covered_paths_10)
+        path_coverage_at_10 = matched_paths_10 / len(q.relevant_paths)
 
         # For header_impl_discovery queries, verify whether BOTH declaration (.h) and implementation (.c)
         # were surfaced in Top-5 (either directly as chunks or attached via Stage 2 resolution refs)
         both_decl_and_impl = True
         if q.require_both_decl_and_impl:
-            has_h = any(p.endswith(".h") and p in q.relevant_paths for p in covered_paths)
-            has_c = any(p.endswith(".c") and p in q.relevant_paths for p in covered_paths)
+            has_h = any(p.endswith((".h", ".hpp")) and p in q.relevant_paths for p in covered_paths_5)
+            has_c = any(p.endswith((".c", ".cpp")) and p in q.relevant_paths for p in covered_paths_5)
             both_decl_and_impl = has_h and has_c
 
         per_query_results.append(
@@ -774,6 +855,9 @@ def evaluate_retriever(
                 "hit_at_10": hit_at_10,
                 "mrr_at_10": rr,
                 "path_coverage_at_5": path_coverage_at_5,
+                "path_coverage_at_10": path_coverage_at_10,
+                "relevant_path_recall_at_5": path_coverage_at_5,
+                "relevant_path_recall_at_10": path_coverage_at_10,
                 "both_decl_and_impl_at_5": 1.0 if both_decl_and_impl else 0.0,
                 "latency_ms": round(elapsed_ms, 3),
                 "top3_locations": [h.location_ref for h in hits[:3]],
@@ -782,14 +866,26 @@ def evaluate_retriever(
 
     def _agg(rows: list[dict[str, Any]]) -> dict[str, float]:
         n = len(rows)
+        hr1 = round(sum(r["hit_at_1"] for r in rows) / n, 4)
+        hr3 = round(sum(r["hit_at_3"] for r in rows) / n, 4)
+        hr5 = round(sum(r["hit_at_5"] for r in rows) / n, 4)
+        hr10 = round(sum(r["hit_at_10"] for r in rows) / n, 4)
+        pr5 = round(sum(r["path_coverage_at_5"] for r in rows) / n, 4)
+        pr10 = round(sum(r["path_coverage_at_10"] for r in rows) / n, 4)
         return {
             "count": n,
-            "recall_at_1": round(sum(r["hit_at_1"] for r in rows) / n, 4),
-            "recall_at_3": round(sum(r["hit_at_3"] for r in rows) / n, 4),
-            "recall_at_5": round(sum(r["hit_at_5"] for r in rows) / n, 4),
-            "recall_at_10": round(sum(r["hit_at_10"] for r in rows) / n, 4),
+            "hit_rate_at_1": hr1,
+            "hit_rate_at_3": hr3,
+            "hit_rate_at_5": hr5,
+            "hit_rate_at_10": hr10,
+            "recall_at_1": hr1,
+            "recall_at_3": hr3,
+            "recall_at_5": hr5,
+            "recall_at_10": hr10,
             "mrr_at_10": round(sum(r["mrr_at_10"] for r in rows) / n, 4),
-            "path_coverage_at_5": round(sum(r["path_coverage_at_5"] for r in rows) / n, 4),
+            "relevant_path_recall_at_5": pr5,
+            "relevant_path_recall_at_10": pr10,
+            "path_coverage_at_5": pr5,
             "both_decl_and_impl_rate_at_5": round(sum(r["both_decl_and_impl_at_5"] for r in rows) / n, 4),
         }
 
@@ -838,12 +934,23 @@ def main(argv: list[str] | None = None) -> int:
 
     ret = LexicalRetriever(args.db_path)
     try:
+        validate_benchmark_queries_against_db(ret)
         report: dict[str, Any] = {}
         for mode in ("exact", "bm25", "lexical_plus_exact"):
-            res = evaluate_retriever(
-                lambda q, k, m=mode: ret.search(q, top_k=k, mode=m),
-                split=args.split,
-            )
+            holder: dict[str, LexicalRetriever | None] = {"ret": None}
+
+            def _cold_open(m: str = mode) -> None:
+                holder["ret"] = LexicalRetriever(args.db_path)
+
+            try:
+                res = evaluate_retriever(
+                    lambda q, k, m=mode: (holder["ret"] or ret).search(q, top_k=k, mode=m),
+                    split=args.split,
+                    cold_start_fn=_cold_open,
+                )
+            finally:
+                if holder["ret"] is not None:
+                    holder["ret"].close()
             report[mode] = {
                 "overall": res["overall"],
                 "by_category": res["by_category"],

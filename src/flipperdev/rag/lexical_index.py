@@ -21,6 +21,7 @@ Supports three deterministic retrieval modes for baseline comparison:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import posixpath
 import re
@@ -31,6 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from flipperdev.config import load_corpus_filter, load_firmware_pin
 from flipperdev.rag.schemas import (
     ExportStatus,
     KnowledgeChunk,
@@ -40,6 +42,30 @@ from flipperdev.rag.schemas import (
 from flipperdev.rag.structural_chunker import DEFAULT_RAG_DIR
 
 DEFAULT_SQLITE_PATH = DEFAULT_RAG_DIR / "lexical_index.sqlite"
+
+SDK_EXPORT_COMPATIBLE_SQL = (
+    "(c.export_status != 'private' AND ("
+    "c.export_status = 'exported' OR "
+    "(c.chunk_kind IN ('c_type_def', 'c_macro_group', 'c_header_overview') AND c.header_exported_in_sdk = 1)"
+    "))"
+)
+
+
+def is_sdk_compatible(
+    export_status: str,
+    chunk_kind: str,
+    header_exported_in_sdk: bool | int,
+) -> bool:
+    """Canonical SDK compatibility rule when ``require_exported=True``."""
+    if export_status == ExportStatus.EXPLICITLY_PRIVATE.value:
+        return False
+    if export_status == ExportStatus.EXPORTED.value:
+        return True
+    return bool(header_exported_in_sdk) and chunk_kind in (
+        "c_type_def",
+        "c_macro_group",
+        "c_header_overview",
+    )
 
 _TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|[0-9]+")
 _QUERY_STOPWORDS = frozenset(
@@ -108,6 +134,47 @@ def build_lexical_sqlite_index(
         for line in symbols_path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    if not chunks:
+        raise ValueError(f"No chunks found in {chunks_path}.")
+
+    pin = load_firmware_pin()
+    cfilter = load_corpus_filter()
+    ofw_pin = getattr(pin, "ofw", None) or getattr(pin, "official_firmware_docs", None)
+    if ofw_pin is None:
+        raise ValueError("Firmware pin is missing OFW configuration.")
+    allowed_backfill = set(getattr(ofw_pin, "backfill_files", None) or cfilter.ofw.expected_backfill or [])
+
+    digest_hasher = hashlib.sha256()
+    for ch in chunks:
+        if ch.repo_key == "momentum":
+            if ch.git_commit != pin.momentum.git_commit or ch.is_ofw_backfill:
+                raise ValueError(
+                    f"Chunk {ch.chunk_id!r} has unapproved momentum commit/flag ({ch.git_commit!r}, is_ofw={ch.is_ofw_backfill})."
+                )
+        elif ch.repo_key in ("ofw", "official_firmware_docs"):
+            if ch.git_commit != ofw_pin.git_commit or not ch.is_ofw_backfill or ch.source_path not in allowed_backfill:
+                raise ValueError(
+                    f"Chunk {ch.chunk_id!r} has unapproved OFW commit/path ({ch.git_commit!r}, path={ch.source_path!r})."
+                )
+        else:
+            raise ValueError(f"Chunk {ch.chunk_id!r} has unapproved repo_key={ch.repo_key!r}.")
+        digest_hasher.update(ch.chunk_id.encode("utf-8") + b":" + ch.git_blob_sha.encode("utf-8") + b"\n")
+
+    chunks_digest = digest_hasher.hexdigest()
+    sdk_api_version = str(pin.momentum.api_version or "87.1")
+    summary_path = rag_dir / "chunker_summary.json"
+    if summary_path.is_file():
+        summary_data = json.loads(summary_path.read_text(encoding="utf-8"))
+        if "chunks_digest" in summary_data and summary_data["chunks_digest"] != chunks_digest:
+            raise ValueError(
+                f"chunks.jsonl digest ({chunks_digest}) does not match chunker_summary.json ({summary_data['chunks_digest']})."
+            )
+        if "api_version" in summary_data:
+            if pin.momentum.api_version and str(summary_data["api_version"]) != str(pin.momentum.api_version):
+                raise ValueError(
+                    f"chunker_summary.json api_version ({summary_data['api_version']!r}) != pinned {pin.momentum.api_version!r}."
+                )
+            sdk_api_version = str(summary_data["api_version"])
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
     if db_path.exists():
@@ -120,6 +187,11 @@ def build_lexical_sqlite_index(
 
         con.executescript(
             """
+            CREATE TABLE meta (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            );
+
             CREATE TABLE chunks (
                 chunk_id TEXT PRIMARY KEY,
                 record_id TEXT NOT NULL,
@@ -328,6 +400,14 @@ def build_lexical_sqlite_index(
             for s in symbols
         ]
         con.executemany("INSERT INTO symbol_links VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", sym_rows)
+        meta_rows = [
+            ("pin_version", str(pin.pin_version)),
+            ("momentum_commit", pin.momentum.git_commit),
+            ("ofw_commit", ofw_pin.git_commit),
+            ("sdk_api_version", sdk_api_version),
+            ("chunks_digest", chunks_digest),
+        ]
+        con.executemany("INSERT INTO meta VALUES (?,?)", meta_rows)
         con.commit()
     finally:
         con.close()
@@ -335,12 +415,77 @@ def build_lexical_sqlite_index(
     elapsed_s = time.perf_counter() - t0
     return {
         "db_path": str(db_path),
+        "pin_version": pin.pin_version,
+        "momentum_commit": pin.momentum.git_commit,
+        "ofw_commit": ofw_pin.git_commit,
+        "sdk_api_version": sdk_api_version,
+        "chunks_digest": chunks_digest,
         "indexed_chunks": len(chunks),
         "indexed_symbol_defs": len(cds_rows),
         "indexed_symbol_links": len(symbols),
         "db_size_bytes": db_path.stat().st_size,
         "build_seconds": round(elapsed_s, 3),
     }
+
+
+build_lexical_index = build_lexical_sqlite_index
+
+
+def validate_sqlite_index_against_pin(con: sqlite3.Connection, db_path: Path | None = None) -> dict[str, str]:
+    """Verify that the opened SQLite index matches the active firmware pin and revision metadata."""
+    pin = load_firmware_pin()
+    ofw_pin = getattr(pin, "ofw", None) or getattr(pin, "official_firmware_docs", None)
+    if ofw_pin is None:
+        raise ValueError("Firmware pin is missing OFW configuration.")
+
+    try:
+        rows = con.execute("SELECT key, value FROM meta").fetchall()
+    except sqlite3.OperationalError as exc:
+        raise ValueError("SQLite lexical index is missing required 'meta' table (stale or unverified index).") from exc
+
+    meta = {str(r[0]): str(r[1]) for r in rows}
+    required_keys = {"pin_version", "momentum_commit", "ofw_commit", "sdk_api_version", "chunks_digest"}
+    missing = required_keys - set(meta)
+    if missing:
+        raise ValueError(f"SQLite lexical index 'meta' table is missing required keys: {sorted(missing)}")
+
+    if int(meta["pin_version"]) != pin.pin_version:
+        raise ValueError(
+            f"SQLite index pin_version={meta['pin_version']} does not match active pin_version={pin.pin_version}."
+        )
+    if meta["momentum_commit"] != pin.momentum.git_commit:
+        raise ValueError(
+            f"SQLite index momentum_commit={meta['momentum_commit']!r} does not match pinned {pin.momentum.git_commit!r}."
+        )
+    if meta["ofw_commit"] != ofw_pin.git_commit:
+        raise ValueError(
+            f"SQLite index ofw_commit={meta['ofw_commit']!r} does not match pinned {ofw_pin.git_commit!r}."
+        )
+    if pin.momentum.api_version and meta["sdk_api_version"] != str(pin.momentum.api_version):
+        raise ValueError(
+            f"SQLite index sdk_api_version={meta['sdk_api_version']!r} does not match pinned {pin.momentum.api_version!r}."
+        )
+
+    if db_path is not None:
+        summary_path = db_path.parent / "chunker_summary.json"
+        if summary_path.is_file():
+            summary_data = json.loads(summary_path.read_text(encoding="utf-8"))
+            if "chunks_digest" in summary_data and summary_data["chunks_digest"] != meta["chunks_digest"]:
+                raise ValueError(
+                    f"SQLite index chunks_digest={meta['chunks_digest']!r} does not match chunker_summary.json ({summary_data['chunks_digest']!r})."
+                )
+
+    approved_pairs = {
+        ("momentum", pin.momentum.git_commit),
+        ("ofw", ofw_pin.git_commit),
+        ("official_firmware_docs", ofw_pin.git_commit),
+    }
+    for r in con.execute("SELECT DISTINCT repo_key, git_commit FROM chunks"):
+        pair = (str(r[0]), str(r[1]))
+        if pair not in approved_pairs:
+            raise ValueError(f"SQLite index contains unapproved chunk revision: repo_key={pair[0]!r}, git_commit={pair[1]!r}")
+
+    return meta
 
 
 def _expand_identifier_tokens(ident: str) -> str:
@@ -392,6 +537,11 @@ class LexicalRetriever:
         self.db_path = db_path
         self._conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
+        try:
+            self.meta = validate_sqlite_index_against_pin(self._conn, self.db_path)
+        except Exception:
+            self._conn.close()
+            raise
 
     def close(self) -> None:
         self._conn.close()
@@ -483,7 +633,7 @@ class LexicalRetriever:
             sql += " AND c.bucket = ?"
             params.append(bucket_filter)
         if require_exported:
-            sql += " AND (c.export_status = 'exported' OR c.header_exported_in_sdk = 1)"
+            sql += f" AND {SDK_EXPORT_COMPATIBLE_SQL}"
 
         for row in self._conn.execute(sql, params):
             cid = row["chunk_id"]
@@ -499,6 +649,8 @@ class LexicalRetriever:
                 base_score += 3.5
             if row["export_status"] == ExportStatus.EXPORTED.value:
                 base_score += 4.0
+            elif row["export_status"] == ExportStatus.EXPLICITLY_PRIVATE.value:
+                base_score -= 2.0
             elif row["header_exported_in_sdk"]:
                 base_score += 2.0
 
@@ -509,15 +661,16 @@ class LexicalRetriever:
         # 2. Check exact header/source filename matches (e.g. `furi_hal_subghz.h`)
         file_terms = [t.lower() for t in probe_terms if "." in t or "_" in t]
         if file_terms:
-            f_placeholders = ",".join("?" for _ in file_terms)
             stem_terms = [f"{t}.h" for t in file_terms if "." not in t]
             all_f_terms = file_terms + stem_terms
             all_f_ph = ",".join("?" for _ in all_f_terms)
-            fsql = f"SELECT * FROM chunks WHERE LOWER(source_basename) IN ({all_f_ph})"
-            fparams: list[Any] = all_f_terms
+            fsql = f"SELECT c.* FROM chunks c WHERE LOWER(c.source_basename) IN ({all_f_ph})"
+            fparams: list[Any] = list(all_f_terms)
             if bucket_filter:
-                fsql += " AND bucket = ?"
+                fsql += " AND c.bucket = ?"
                 fparams.append(bucket_filter)
+            if require_exported:
+                fsql += f" AND {SDK_EXPORT_COMPATIBLE_SQL}"
             for row in self._conn.execute(fsql + f" LIMIT {limit}", fparams):
                 cid = row["chunk_id"]
                 fscore = 14.0 if row["source_basename"].lower() in file_terms else 9.0
@@ -529,6 +682,8 @@ class LexicalRetriever:
                     results[cid] = (row, fscore)
 
         return results
+
+    _search_exact = _exact_candidates
 
     def _bm25_candidates(
         self,
@@ -559,7 +714,7 @@ class LexicalRetriever:
             sql += " AND c.bucket = ?"
             params.append(bucket_filter)
         if require_exported:
-            sql += " AND (c.export_status = 'exported' OR c.header_exported_in_sdk = 1)"
+            sql += f" AND {SDK_EXPORT_COMPATIBLE_SQL}"
         sql += " ORDER BY bm25_score DESC LIMIT ?"
         params.append(limit)
 
@@ -567,6 +722,8 @@ class LexicalRetriever:
         for row in self._conn.execute(sql, params):
             out[row["chunk_id"]] = (row, float(row["bm25_score"]))
         return out
+
+    _search_bm25 = _bm25_candidates
 
     def search(
         self,
@@ -616,10 +773,10 @@ class LexicalRetriever:
             compat_boost = 0.0
             if row["export_status"] == ExportStatus.EXPORTED.value:
                 compat_boost += 3.0
-            elif row["header_exported_in_sdk"]:
-                compat_boost += 1.5
             elif row["export_status"] == ExportStatus.EXPLICITLY_PRIVATE.value:
                 compat_boost -= 2.0
+            elif row["header_exported_in_sdk"]:
+                compat_boost += 1.5
 
             total = ex_score + bm_score + compat_boost
             combined.append(

@@ -36,10 +36,12 @@ from typing import Iterable
 import tree_sitter
 import tree_sitter_c
 
-from flipperdev.config import PROJECT_ROOT, load_firmware_pin
+from flipperdev.config import PROJECT_ROOT, load_corpus_filter, load_firmware_pin
 from flipperdev.data_pipeline.audit_and_extract import (
     DEFAULT_OUT_DIR as CORPUS_DIR,
     CorpusRecord,
+    GitError,
+    list_tree,
     read_blobs,
 )
 from flipperdev.data_pipeline.fam_parser import parse_fam_source
@@ -80,6 +82,16 @@ _C_STOPWORDS = frozenset(
 # ---------------------------------------------------------------------------
 
 
+KNOWN_SDK_INCLUDE_ROOTS: tuple[str, ...] = (
+    "furi/",
+    "applications/services/",
+    "lib/",
+    "targets/f7/furi_hal/",
+    "targets/f7/inc/",
+    "targets/furi_hal_include/",
+)
+
+
 @dataclass
 class ApiCompatibilityTable:
     api_version: str
@@ -93,11 +105,20 @@ class ApiCompatibilityTable:
         return self.symbols[name].status
 
     def is_header_exported(self, path: str) -> bool:
-        if path in self.exported_headers:
+        norm = path.strip("/")
+        if norm in self.private_headers:
+            return False
+        if norm in self.exported_headers:
             return True
-        # Public headers in furi/ and targets/furi_hal_include/ are re-exported
-        base = posixpath.basename(path)
-        return any(posixpath.basename(h) == base for h in self.exported_headers)
+        for prefix in KNOWN_SDK_INCLUDE_ROOTS:
+            if norm.startswith(prefix):
+                rel = norm[len(prefix) :]
+                if rel in self.exported_headers and rel not in self.private_headers:
+                    return True
+        return False
+
+
+SdkCompatibilityTable = ApiCompatibilityTable
 
 
 def parse_api_symbols_csv(csv_text: str) -> ApiCompatibilityTable:
@@ -182,6 +203,19 @@ def _has_function_declarator(node: tree_sitter.Node) -> bool:
     return any(_has_function_declarator(c) for c in node.children)
 
 
+def _has_extern_storage(code: bytes, node: tree_sitter.Node) -> bool:
+    for c in node.children:
+        if c.type == "storage_class_specifier" and _node_text(code, c).strip() == "extern":
+            return True
+    return False
+
+
+def _has_init_declarator(node: tree_sitter.Node) -> bool:
+    if node.type == "init_declarator":
+        return True
+    return any(_has_init_declarator(c) for c in node.children)
+
+
 def _extract_enum_constants(code: bytes, node: tree_sitter.Node) -> list[str]:
     names: list[str] = []
     for child in node.children:
@@ -257,6 +291,9 @@ class _RawCItem:
     doxygen_comment: str | None
     signature: str | None
     guards: list[str]
+    branch_path: tuple[tuple[int, str], ...] = ()
+    symbol_kind: str | None = None
+    is_extern: bool = False
 
 
 def _collect_c_items(
@@ -264,6 +301,7 @@ def _collect_c_items(
     container: tree_sitter.Node,
     guards: list[str],
     out: list[_RawCItem],
+    branch_path: tuple[tuple[int, str], ...] = (),
 ) -> None:
     """Walk container children, descending into ``#ifdef`` / ``extern "C"`` blocks while tracking guards."""
     pending_comment: tree_sitter.Node | None = None
@@ -293,13 +331,19 @@ def _collect_c_items(
             else:
                 cond_text = "else"
 
-            next_guards = guards if cond_text == "__cplusplus" else [*guards, f"{ctype}:{cond_text}"]
-            _collect_c_items(code, child, next_guards, out)
+            if cond_text == "__cplusplus":
+                next_guards = guards
+                next_branch = branch_path
+            else:
+                guard_label = f"{ctype}:{cond_text}"
+                next_guards = [*guards, guard_label]
+                next_branch = (*branch_path, (child.id, guard_label))
+            _collect_c_items(code, child, next_guards, out, next_branch)
             pending_comment = None
             continue
 
         if ctype in ("linkage_specification", "declaration_list"):
-            _collect_c_items(code, child, guards, out)
+            _collect_c_items(code, child, guards, out, branch_path)
             pending_comment = None
             continue
 
@@ -333,6 +377,9 @@ def _collect_c_items(
                     doxygen_comment=doc_text,
                     signature=re.sub(r"\s+", " ", sig),
                     guards=list(guards),
+                    branch_path=branch_path,
+                    symbol_kind="function",
+                    is_extern=False,
                 )
             )
             pending_comment = None
@@ -342,6 +389,35 @@ def _collect_c_items(
             sym = _extract_declarator_identifier(code, decl)
             is_fn_proto = _has_function_declarator(child)
             full_decl = _node_text(code, child).strip()
+            if not is_fn_proto and sym is None:
+                type_spec = next(
+                    (c for c in child.children if c.type in ("struct_specifier", "union_specifier", "enum_specifier")),
+                    None,
+                )
+                if type_spec is not None:
+                    primary, defined = _extract_type_symbols(code, type_spec)
+                    if defined or (end_line - start_line >= 1):
+                        out.append(
+                            _RawCItem(
+                                kind=ChunkKind.C_TYPE_DEF,
+                                start_line=start_line,
+                                end_line=end_line,
+                                start_byte=start_byte,
+                                end_byte=end_byte,
+                                primary_symbol=primary,
+                                defined_symbols=defined,
+                                doxygen_comment=doc_text,
+                                signature=f"type {primary}" if primary else None,
+                                guards=list(guards),
+                                branch_path=branch_path,
+                                symbol_kind="type",
+                                is_extern=False,
+                            )
+                        )
+                    pending_comment = None
+                    continue
+
+            is_extern_var = (not is_fn_proto) and _has_extern_storage(code, child) and (not _has_init_declarator(child))
             out.append(
                 _RawCItem(
                     kind=ChunkKind.C_FUNCTION_DECL if is_fn_proto else ChunkKind.C_GLOBAL_VAR,
@@ -352,8 +428,11 @@ def _collect_c_items(
                     primary_symbol=sym,
                     defined_symbols=[sym] if sym else [],
                     doxygen_comment=doc_text,
-                    signature=re.sub(r"\s+", " ", full_decl.rstrip(";")) if is_fn_proto else None,
+                    signature=re.sub(r"\s+", " ", full_decl.rstrip(";")) if (is_fn_proto or is_extern_var) else None,
                     guards=list(guards),
+                    branch_path=branch_path,
+                    symbol_kind="function" if is_fn_proto else "variable",
+                    is_extern=is_extern_var,
                 )
             )
             pending_comment = None
@@ -373,6 +452,9 @@ def _collect_c_items(
                         doxygen_comment=doc_text,
                         signature=f"type {primary}" if primary else None,
                         guards=list(guards),
+                        branch_path=branch_path,
+                        symbol_kind="type",
+                        is_extern=False,
                     )
                 )
             pending_comment = None
@@ -393,13 +475,16 @@ def _collect_c_items(
                         doxygen_comment=doc_text,
                         signature=None,
                         guards=list(guards),
+                        branch_path=branch_path,
+                        symbol_kind="macro",
+                        is_extern=False,
                     )
                 )
             pending_comment = None
 
 
 def _coalesce_small_c_items(items: list[_RawCItem], code: bytes) -> list[_RawCItem]:
-    """Merge consecutive 1-line `#define` macros or adjacent forward declarations so chunks stay meaningful."""
+    """Merge consecutive 1-line `#define` macros in the exact same conditional branch."""
     if not items:
         return []
     merged: list[_RawCItem] = []
@@ -408,8 +493,11 @@ def _coalesce_small_c_items(items: list[_RawCItem], code: bytes) -> list[_RawCIt
             merged
             and item.kind is ChunkKind.C_MACRO_GROUP
             and merged[-1].kind is ChunkKind.C_MACRO_GROUP
+            and item.branch_path == merged[-1].branch_path
+            and item.guards == merged[-1].guards
             and (item.start_line - merged[-1].end_line) <= 3
             and (item.end_byte - merged[-1].start_byte) <= 2048
+            and not any(tok in code[merged[-1].end_byte : item.start_byte] for tok in (b"#if", b"#el", b"#endif"))
         ):
             prev = merged[-1]
             combined_syms = prev.defined_symbols + [s for s in item.defined_symbols if s not in prev.defined_symbols]
@@ -424,6 +512,9 @@ def _coalesce_small_c_items(items: list[_RawCItem], code: bytes) -> list[_RawCIt
                 doxygen_comment=prev.doxygen_comment,
                 signature=None,
                 guards=prev.guards,
+                branch_path=prev.branch_path,
+                symbol_kind="macro",
+                is_extern=False,
             )
         else:
             merged.append(item)
@@ -481,6 +572,8 @@ def extract_chunks_for_record(rec: CorpusRecord, raw_bytes: bytes) -> tuple[list
                     start_line=item.start_line,
                     end_line=item.end_line,
                     primary_symbol=item.primary_symbol,
+                    symbol_kind=item.symbol_kind,
+                    is_extern=item.is_extern,
                     defined_symbols=item.defined_symbols,
                     referenced_symbols=refs,
                     includes=includes,
@@ -559,71 +652,7 @@ def extract_chunks_for_record(rec: CorpusRecord, raw_bytes: bytes) -> tuple[list
 
     # 3. Markdown Documentation (split by H1/H2/H3 sections with exact line ranges)
     if rec.language == "markdown":
-        matches = list(_MD_HEADING_RE.finditer(text))
-        if not matches or total_lines <= 80:
-            title = matches[0].group(2).strip() if matches else posixpath.basename(rec.source_path)
-            return [
-                KnowledgeChunk(
-                    chunk_id=_make_chunk_id(rec, ChunkKind.MARKDOWN_SECTION, 1, total_lines, 0),
-                    record_id=rec.record_id,
-                    source_repo=rec.source_repo,
-                    repo_key=rec.repo_key,
-                    source_path=rec.source_path,
-                    source_url=rec.source_url,
-                    git_commit=rec.git_commit,
-                    git_blob_sha=rec.git_blob_sha,
-                    firmware_flavor=rec.firmware_flavor,
-                    is_ofw_backfill=is_ofw_backfill,
-                    bucket=rec.bucket,
-                    source_type=rec.source_type,
-                    language=rec.language,
-                    license=rec.license,
-                    chunk_kind=ChunkKind.MARKDOWN_SECTION,
-                    start_line=1,
-                    end_line=total_lines,
-                    primary_symbol=title,
-                    defined_symbols=[],
-                    referenced_symbols=_extract_referenced_identifiers(text, []),
-                    content=text,
-                )
-            ], stats
-
-        md_chunks: list[KnowledgeChunk] = []
-        for idx, m in enumerate(matches):
-            sec_start_byte = m.start() if idx > 0 else 0
-            sec_end_byte = matches[idx + 1].start() if (idx + 1) < len(matches) else len(text)
-            sec_text = text[sec_start_byte:sec_end_byte].strip()
-            if not sec_text:
-                continue
-            start_ln = text.count("\n", 0, sec_start_byte) + 1
-            end_ln = text.count("\n", 0, sec_end_byte) + 1
-            heading = m.group(2).strip()
-            md_chunks.append(
-                KnowledgeChunk(
-                    chunk_id=_make_chunk_id(rec, ChunkKind.MARKDOWN_SECTION, start_ln, end_ln, idx),
-                    record_id=rec.record_id,
-                    source_repo=rec.source_repo,
-                    repo_key=rec.repo_key,
-                    source_path=rec.source_path,
-                    source_url=rec.source_url,
-                    git_commit=rec.git_commit,
-                    git_blob_sha=rec.git_blob_sha,
-                    firmware_flavor=rec.firmware_flavor,
-                    is_ofw_backfill=is_ofw_backfill,
-                    bucket=rec.bucket,
-                    source_type=rec.source_type,
-                    language=rec.language,
-                    license=rec.license,
-                    chunk_kind=ChunkKind.MARKDOWN_SECTION,
-                    start_line=start_ln,
-                    end_line=end_ln,
-                    primary_symbol=heading,
-                    defined_symbols=[],
-                    referenced_symbols=_extract_referenced_identifiers(sec_text, []),
-                    content=sec_text,
-                )
-            )
-        return md_chunks, stats
+        return _chunk_markdown(rec, text, total_lines, is_ofw_backfill), stats
 
     # 4. JavaScript / TypeScript SDK Modules & Examples
     if rec.language in ("javascript", "typescript"):
@@ -682,6 +711,88 @@ def extract_chunks_for_record(rec: CorpusRecord, raw_bytes: bytes) -> tuple[list
     ], stats
 
 
+def _chunk_markdown(
+    rec: CorpusRecord,
+    text: str,
+    total_lines: int | None = None,
+    is_ofw_backfill: bool | None = None,
+) -> list[KnowledgeChunk]:
+    """Split Markdown documentation by H1/H2/H3 sections with strictly non-overlapping 1-based line ranges."""
+    if total_lines is None:
+        total_lines = max(len(text.splitlines()), 1)
+    if is_ofw_backfill is None:
+        is_ofw_backfill = rec.repo_key in ("ofw", "official_firmware_docs")
+
+    matches = list(_MD_HEADING_RE.finditer(text))
+    if not matches or total_lines <= 80:
+        title = matches[0].group(2).strip() if matches else posixpath.basename(rec.source_path)
+        return [
+            KnowledgeChunk(
+                chunk_id=_make_chunk_id(rec, ChunkKind.MARKDOWN_SECTION, 1, total_lines, 0),
+                record_id=rec.record_id,
+                source_repo=rec.source_repo,
+                repo_key=rec.repo_key,
+                source_path=rec.source_path,
+                source_url=rec.source_url,
+                git_commit=rec.git_commit,
+                git_blob_sha=rec.git_blob_sha,
+                firmware_flavor=rec.firmware_flavor,
+                is_ofw_backfill=is_ofw_backfill,
+                bucket=rec.bucket,
+                source_type=rec.source_type,
+                language=rec.language,
+                license=rec.license,
+                chunk_kind=ChunkKind.MARKDOWN_SECTION,
+                start_line=1,
+                end_line=total_lines,
+                primary_symbol=title,
+                defined_symbols=[],
+                referenced_symbols=_extract_referenced_identifiers(text, []),
+                content=text,
+            )
+        ]
+
+    md_chunks: list[KnowledgeChunk] = []
+    for idx, m in enumerate(matches):
+        sec_start_byte = m.start() if idx > 0 else 0
+        sec_end_byte = matches[idx + 1].start() if (idx + 1) < len(matches) else len(text)
+        raw_slice = text[sec_start_byte:sec_end_byte]
+        sec_text = raw_slice.strip()
+        if not sec_text:
+            continue
+        leading_ws = len(raw_slice) - len(raw_slice.lstrip())
+        actual_start_byte = sec_start_byte + leading_ws
+        start_ln = text.count("\n", 0, actual_start_byte) + 1
+        end_ln = start_ln + len(sec_text.splitlines()) - 1
+        heading = m.group(2).strip()
+        md_chunks.append(
+            KnowledgeChunk(
+                chunk_id=_make_chunk_id(rec, ChunkKind.MARKDOWN_SECTION, start_ln, end_ln, idx),
+                record_id=rec.record_id,
+                source_repo=rec.source_repo,
+                repo_key=rec.repo_key,
+                source_path=rec.source_path,
+                source_url=rec.source_url,
+                git_commit=rec.git_commit,
+                git_blob_sha=rec.git_blob_sha,
+                firmware_flavor=rec.firmware_flavor,
+                is_ofw_backfill=is_ofw_backfill,
+                bucket=rec.bucket,
+                source_type=rec.source_type,
+                language=rec.language,
+                license=rec.license,
+                chunk_kind=ChunkKind.MARKDOWN_SECTION,
+                start_line=start_ln,
+                end_line=end_ln,
+                primary_symbol=heading,
+                defined_symbols=[],
+                referenced_symbols=_extract_referenced_identifiers(sec_text, []),
+                content=sec_text,
+            )
+        )
+    return md_chunks
+
+
 # ---------------------------------------------------------------------------
 # Stage 2: Evidence-Backed Symbol Resolver
 # ---------------------------------------------------------------------------
@@ -709,7 +820,14 @@ def resolve_symbols_and_enrich_chunks(
                     decl_by_sym[s].append(ch)
                 else:
                     impl_by_sym[s].append(ch)
-        elif ch.chunk_kind in (ChunkKind.C_TYPE_DEF, ChunkKind.C_MACRO_GROUP, ChunkKind.C_GLOBAL_VAR):
+        elif ch.chunk_kind is ChunkKind.C_GLOBAL_VAR:
+            is_extern_decl = ch.is_extern or ch.content.lstrip().startswith("extern ")
+            for s in ch.defined_symbols:
+                if is_extern_decl or is_header:
+                    decl_by_sym[s].append(ch)
+                else:
+                    impl_by_sym[s].append(ch)
+        elif ch.chunk_kind in (ChunkKind.C_TYPE_DEF, ChunkKind.C_MACRO_GROUP):
             for s in ch.defined_symbols:
                 if is_header:
                     type_or_macro_by_sym[s].append(ch)
@@ -767,16 +885,29 @@ def resolve_symbols_and_enrich_chunks(
                 status = ResolutionStatus.RESOLVED_UNIQUE
             else:
                 status = ResolutionStatus.RESOLVED_AMBIGUOUS
-        elif types_macros and not impls:
-            evidence.append("header_defined_type_or_macro")
-            status = ResolutionStatus.HEADER_ONLY_INLINE
         elif decls and not impls:
-            if any("static" in (c.signature or "") and "inline" in (c.signature or "") for c in decls):
+            if any(
+                c.chunk_kind in (ChunkKind.C_FUNCTION_DECL, ChunkKind.C_FUNCTION_DEF)
+                and "static" in (c.signature or "")
+                and "inline" in (c.signature or "")
+                for c in decls
+            ):
                 evidence.append("static_inline_header_function")
+                status = ResolutionStatus.HEADER_ONLY_INLINE
+            elif any(
+                c.chunk_kind is ChunkKind.C_GLOBAL_VAR
+                and not c.is_extern
+                and "static" in (c.signature or c.content)
+                for c in decls
+            ):
+                evidence.append("static_header_variable")
                 status = ResolutionStatus.HEADER_ONLY_INLINE
             else:
                 evidence.append("declaration_without_corpus_implementation")
                 status = ResolutionStatus.UNRESOLVED
+        elif types_macros and not impls:
+            evidence.append("header_defined_type_or_macro")
+            status = ResolutionStatus.HEADER_ONLY_INLINE
         elif impls and not decls:
             if len(impls) == 1:
                 evidence.append("file_local_or_unexported_implementation")
@@ -788,13 +919,17 @@ def resolve_symbols_and_enrich_chunks(
             evidence.append("symbol_only_in_api_csv_table")
             status = ResolutionStatus.UNRESOLVED
 
-        if sym in compat_table.symbols and sym not in decl_by_sym and sym not in impl_by_sym and sym not in type_or_macro_by_sym:
-            kind = compat_table.symbols[sym].entry_kind.lower()
-        elif decls or impls:
+        all_sym_chunks = decls + impls + types_macros
+        if any(c.chunk_kind in (ChunkKind.C_FUNCTION_DECL, ChunkKind.C_FUNCTION_DEF) for c in (decls + impls)):
             kind = "function"
-        elif types_macros:
-            k0 = types_macros[0].chunk_kind
-            kind = "macro" if k0 is ChunkKind.C_MACRO_GROUP else ("variable" if k0 is ChunkKind.C_GLOBAL_VAR else "type")
+        elif any(c.chunk_kind is ChunkKind.C_GLOBAL_VAR for c in all_sym_chunks):
+            kind = "variable"
+        elif any(c.chunk_kind is ChunkKind.C_MACRO_GROUP for c in all_sym_chunks):
+            kind = "macro"
+        elif any(c.chunk_kind is ChunkKind.C_TYPE_DEF for c in all_sym_chunks):
+            kind = "type"
+        elif sym in compat_table.symbols:
+            kind = compat_table.symbols[sym].entry_kind.lower()
         else:
             kind = "unknown"
 
@@ -821,11 +956,15 @@ def resolve_symbols_and_enrich_chunks(
         link = symbol_links.get(primary) if primary else None
 
         if link is not None and ch.language in ("c", "cpp"):
+            chunk_export = link.export_status
+            if any(compat_table.get_symbol_status(s) is ExportStatus.EXPLICITLY_PRIVATE for s in ch.defined_symbols):
+                chunk_export = ExportStatus.EXPLICITLY_PRIVATE
             enriched_chunks.append(
                 ch.model_copy(
                     update={
-                        "export_status": link.export_status,
-                        "header_exported_in_sdk": header_exp or link.export_header_in_table,
+                        "symbol_kind": link.symbol_kind,
+                        "export_status": chunk_export,
+                        "header_exported_in_sdk": header_exp,
                         "resolution_status": link.resolution_status,
                         "declaration_refs": link.declaration_refs,
                         "implementation_refs": link.implementation_refs,
@@ -846,6 +985,9 @@ def resolve_symbols_and_enrich_chunks(
     return enriched_chunks, list(symbol_links.values()), dict(sorted(res_counter.items()))
 
 
+resolve_symbols_stage2 = resolve_symbols_and_enrich_chunks
+
+
 # ---------------------------------------------------------------------------
 # End-to-End Pipeline Runner
 # ---------------------------------------------------------------------------
@@ -856,6 +998,77 @@ class ChunkerRunResult:
     chunks: list[KnowledgeChunk]
     symbol_links: list[SymbolResolutionLink]
     summary: dict
+
+
+def validate_manifest_records_against_pin(records: list[CorpusRecord]) -> dict[tuple[str, str], bytes]:
+    """Validate every manifest record against ``firmware_pin.yaml``, ``corpus_filter.yaml``, and git commit trees."""
+    if not records:
+        raise ValueError("Corpus manifest contains 0 records.")
+
+    pin = load_firmware_pin()
+    cfilter = load_corpus_filter()
+    ofw_pin = getattr(pin, "ofw", None) or getattr(pin, "official_firmware_docs", None)
+    if ofw_pin is None:
+        raise ValueError("Firmware pin is missing OFW configuration.")
+    allowed_backfill = set(getattr(ofw_pin, "backfill_files", None) or cfilter.ofw.expected_backfill or [])
+
+    by_repo: dict[str, list[CorpusRecord]] = defaultdict(list)
+    for r in records:
+        if r.pin_version != pin.pin_version:
+            raise ValueError(
+                f"Manifest record {r.record_id!r} has pin_version={r.pin_version}, expected {pin.pin_version}."
+            )
+        if r.repo_key == "momentum":
+            if r.git_commit != pin.momentum.git_commit:
+                raise ValueError(
+                    f"Manifest record {r.record_id!r} has unapproved momentum commit {r.git_commit!r}, "
+                    f"expected {pin.momentum.git_commit!r}."
+                )
+        elif r.repo_key in ("ofw", "official_firmware_docs"):
+            if r.git_commit != ofw_pin.git_commit:
+                raise ValueError(
+                    f"Manifest record {r.record_id!r} has unapproved OFW commit {r.git_commit!r}, "
+                    f"expected {ofw_pin.git_commit!r}."
+                )
+            if r.source_path not in allowed_backfill or r.source_type != "documentation" or not r.source_path.endswith(".md"):
+                raise ValueError(
+                    f"Manifest record {r.record_id!r} path {r.source_path!r} is not an approved OFW documentation backfill file."
+                )
+        else:
+            raise ValueError(f"Manifest record {r.record_id!r} has unapproved repo_key={r.repo_key!r}.")
+        by_repo[r.repo_key].append(r)
+
+    blobs_by_key: dict[tuple[str, str], bytes] = {}
+    for repo_key, repo_recs in by_repo.items():
+        repo_pin = pin.momentum if repo_key == "momentum" else ofw_pin
+        repo_path = repo_pin.resolve_path(PROJECT_ROOT)
+        try:
+            tree_entries = list_tree(repo_path, repo_pin.git_commit)
+        except GitError as exc:
+            raise ValueError(f"Failed to verify git commit tree for {repo_key}@{repo_pin.git_commit}: {exc}") from exc
+
+        tree_sha_by_path = {e.path: e.sha for e in tree_entries if e.obj_type == "blob"}
+        for r in repo_recs:
+            expected_blob = tree_sha_by_path.get(r.source_path)
+            if expected_blob is None:
+                raise ValueError(
+                    f"Manifest record {r.record_id!r} path {r.source_path!r} does not exist in {repo_key}@{repo_pin.git_commit}."
+                )
+            if r.git_blob_sha != expected_blob:
+                raise ValueError(
+                    f"Manifest record {r.record_id!r} blob SHA mismatch for {r.source_path!r}: "
+                    f"manifest has {r.git_blob_sha!r}, commit tree has {expected_blob!r}."
+                )
+
+        shas = list({r.git_blob_sha for r in repo_recs})
+        try:
+            raw_map = read_blobs(repo_path, shas)
+        except GitError as exc:
+            raise ValueError(f"Failed to read git blobs for {repo_key}: {exc}") from exc
+        for sha, data in raw_map.items():
+            blobs_by_key[(repo_key, sha)] = data
+
+    return blobs_by_key
 
 
 def run_two_stage_chunker(
@@ -873,26 +1086,20 @@ def run_two_stage_chunker(
     ]
 
     pin = load_firmware_pin()
-    by_repo: dict[str, list[CorpusRecord]] = defaultdict(list)
-    for r in records:
-        by_repo[r.repo_key].append(r)
-
-    blobs_by_key: dict[tuple[str, str], bytes] = {}
-    for repo_key, repo_recs in by_repo.items():
-        repo_pin = pin.momentum if repo_key == "momentum" else pin.ofw
-        repo_path = repo_pin.resolve_path(PROJECT_ROOT)
-        shas = list({r.git_blob_sha for r in repo_recs})
-        raw_map = read_blobs(repo_path, shas)
-        for sha, data in raw_map.items():
-            blobs_by_key[(repo_key, sha)] = data
+    blobs_by_key = validate_manifest_records_against_pin(records)
 
     # Load api_symbols.csv first
     api_csv_rec = next((r for r in records if r.source_path == "targets/f7/api_symbols.csv"), None)
     if api_csv_rec is None:
-        raise RuntimeError("targets/f7/api_symbols.csv missing from corpus manifest")
+        raise ValueError("targets/f7/api_symbols.csv missing from corpus manifest")
     compat_table = parse_api_symbols_csv(
         blobs_by_key[(api_csv_rec.repo_key, api_csv_rec.git_blob_sha)].decode("utf-8")
     )
+    if pin.momentum.api_version and compat_table.api_version != pin.momentum.api_version:
+        raise ValueError(
+            f"SDK api_version mismatch in targets/f7/api_symbols.csv: "
+            f"found {compat_table.api_version!r}, expected {pin.momentum.api_version!r}."
+        )
 
     # Stage 1: Structural extraction across all 2,619 records
     stage1_chunks: list[KnowledgeChunk] = []
@@ -926,6 +1133,9 @@ def run_two_stage_chunker(
         digest_hasher.update(ch.chunk_id.encode("utf-8") + b":" + ch.git_blob_sha.encode("utf-8") + b"\n")
 
     summary = {
+        "pin_version": pin.pin_version,
+        "momentum_commit": pin.momentum.git_commit,
+        "ofw_commit": pin.ofw.git_commit,
         "eligible_corpus_records": len(records),
         "processed_corpus_records": processed_records,
         "unprocessed_corpus_records": len(records) - processed_records,
@@ -944,6 +1154,8 @@ def run_two_stage_chunker(
         "symbol_resolution_counts": resolution_counts,
         "tree_sitter_error_files_count": len(parse_error_files),
         "tree_sitter_error_files_sample": parse_error_files[:25],
+        "tree_sitter_error_files": parse_error_files,
+        "parse_error_files": parse_error_files,
         "chunks_digest": digest_hasher.hexdigest(),
     }
     (out_dir / "chunker_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

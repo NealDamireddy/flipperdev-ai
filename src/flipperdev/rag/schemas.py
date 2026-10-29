@@ -96,6 +96,8 @@ class KnowledgeChunk(BaseModel):
 
     # Structural extraction (Stage 1)
     primary_symbol: str | None = None
+    symbol_kind: str | None = None
+    is_extern: bool = False
     defined_symbols: list[str] = Field(default_factory=list)
     referenced_symbols: list[str] = Field(default_factory=list)
     includes: list[str] = Field(default_factory=list)
@@ -113,6 +115,10 @@ class KnowledgeChunk(BaseModel):
     implementation_refs: list[str] = Field(default_factory=list)
     usage_example_refs: list[str] = Field(default_factory=list)
     resolution_evidence: list[str] = Field(default_factory=list)
+
+    @property
+    def conditional_guard(self) -> str | None:
+        return " / ".join(self.conditional_guards) if self.conditional_guards else None
 
     @property
     def location_ref(self) -> str:

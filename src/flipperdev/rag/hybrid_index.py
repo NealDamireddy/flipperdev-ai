@@ -22,6 +22,7 @@ Implements:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sqlite3
 import sys
@@ -32,29 +33,38 @@ from typing import Any
 
 import numpy as np
 
-from flipperdev.config import PROJECT_ROOT
-from flipperdev.rag.benchmark import BENCHMARK_QUERIES, evaluate_retriever
+from flipperdev.config import PROJECT_ROOT, load_firmware_pin
+from flipperdev.rag.benchmark import (
+    BENCHMARK_QUERIES,
+    evaluate_retriever,
+    validate_benchmark_queries_against_db,
+)
 from flipperdev.rag.lexical_index import (
     DEFAULT_SQLITE_PATH,
     LexicalRetriever,
     RetrievedHit,
     _expand_identifier_tokens,
+    is_sdk_compatible,
+    validate_sqlite_index_against_pin,
 )
 from flipperdev.rag.schemas import ExportStatus
 from flipperdev.rag.structural_chunker import DEFAULT_RAG_DIR
 
 DEFAULT_FASTEMBED_CACHE = PROJECT_ROOT / ".fastembed_cache"
+EMBEDDING_FORMAT_VERSION = "v1"
 
-# SQL filter selecting the 5,040 authoritative developer-facing chunks:
-# - All Bucket B OS/HAL header declarations, types, macros, and overviews
-# - All SDK-exported headers and function/type declarations across services and libraries (`api_symbols.csv`)
+# SQL filter selecting the authoritative developer-facing chunks:
+# - All non-private Bucket B OS/HAL header declarations, types, macros, and overviews
+# - All SDK-exported symbols and non-private declarations in SDK-exported headers (`api_symbols.csv`)
 # - All `application.fam` manifests, Markdown documentation sections, and JS SDK modules/examples
 # - All official/Momentum reference example applications (`applications/examples/*`)
 DENSE_CORPUS_WHERE_SQL = """
 (
-    (bucket = 'B' AND chunk_kind IN ('c_function_decl', 'c_type_def', 'c_macro_group', 'c_header_overview'))
-    OR (chunk_kind IN ('c_function_decl', 'c_type_def', 'c_macro_group', 'c_header_overview')
-        AND (export_status = 'exported' OR header_exported_in_sdk = 1))
+    (bucket = 'B' AND chunk_kind IN ('c_function_decl', 'c_type_def', 'c_macro_group', 'c_header_overview', 'c_global_var')
+        AND export_status != 'private')
+    OR (chunk_kind IN ('c_function_decl', 'c_type_def', 'c_macro_group', 'c_header_overview', 'c_global_var')
+        AND export_status != 'private'
+        AND (export_status = 'exported' OR (chunk_kind IN ('c_type_def', 'c_macro_group', 'c_header_overview') AND header_exported_in_sdk = 1)))
     OR chunk_kind IN ('app_manifest', 'markdown_section', 'js_module')
     OR source_path LIKE 'applications/examples/%'
 )
@@ -102,6 +112,7 @@ class DenseVectorIndex:
         self._embedder: Any = None
         self.chunk_ids: list[str] = []
         self.matrix: np.ndarray | None = None
+        self.fingerprint: str | None = None
 
     @property
     def npz_path(self) -> Path:
@@ -115,32 +126,82 @@ class DenseVectorIndex:
             self._embedder = TextEmbedding(model_name=self.model_name, cache_dir=str(self.cache_dir), threads=8)
         return self._embedder
 
-    def build_or_load(self, force: bool = False) -> dict[str, Any]:
-        if not force and self.npz_path.is_file():
-            t0 = time.perf_counter()
-            data = np.load(self.npz_path, allow_pickle=False)
-            self.chunk_ids = data["chunk_ids"].tolist()
-            self.matrix = data["embeddings"].astype(np.float32)
-            return {
-                "model_name": self.model_name,
-                "loaded_from_cache": True,
-                "chunk_count": len(self.chunk_ids),
-                "dim": int(self.matrix.shape[1]),
-                "load_seconds": round(time.perf_counter() - t0, 3),
-            }
+    def _load_corpus_and_fingerprint(self) -> tuple[list[str], list[str], str]:
+        if not self.db_path.is_file():
+            raise FileNotFoundError(f"Backing SQLite lexical index not found at {self.db_path}")
 
-        t0 = time.perf_counter()
+        pin = load_firmware_pin()
+        ofw_pin = getattr(pin, "ofw", None) or getattr(pin, "official_firmware_docs", None)
+        if ofw_pin is None:
+            raise ValueError("Firmware pin is missing OFW configuration.")
+
         con = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True)
         con.row_factory = sqlite3.Row
         try:
+            validate_sqlite_index_against_pin(con, self.db_path)
             rows = con.execute(
                 f"SELECT * FROM chunks WHERE {DENSE_CORPUS_WHERE_SQL} ORDER BY chunk_id"
             ).fetchall()
         finally:
             con.close()
 
+        chunk_ids = [str(r["chunk_id"]) for r in rows]
         texts = [format_chunk_for_embedding(r) for r in rows]
-        self.chunk_ids = [r["chunk_id"] for r in rows]
+
+        corpus_hasher = hashlib.sha256()
+        for cid, txt in zip(chunk_ids, texts):
+            corpus_hasher.update(cid.encode("utf-8") + b"\x00" + txt.encode("utf-8") + b"\n")
+
+        fp_payload = json.dumps(
+            {
+                "model_name": self.model_name,
+                "embedding_format_version": EMBEDDING_FORMAT_VERSION,
+                "pin_version": pin.pin_version,
+                "momentum_commit": pin.momentum.git_commit,
+                "ofw_commit": ofw_pin.git_commit,
+                "corpus_sha256": corpus_hasher.hexdigest(),
+            },
+            sort_keys=True,
+        )
+        cache_fingerprint = hashlib.sha256(fp_payload.encode("utf-8")).hexdigest()
+        return chunk_ids, texts, cache_fingerprint
+
+    def build_or_load(self, force: bool = False, strict_cache: bool = False) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        chunk_ids, texts, cache_fingerprint = self._load_corpus_and_fingerprint()
+
+        if not force and self.npz_path.is_file():
+            data = np.load(self.npz_path, allow_pickle=False)
+            stored_fp: str | None = None
+            if "fingerprint" in data.files and len(data["fingerprint"]) > 0:
+                stored_fp = str(data["fingerprint"][0])
+            cached_ids = data["chunk_ids"].tolist() if "chunk_ids" in data.files else []
+            if (
+                stored_fp == cache_fingerprint
+                and cached_ids == chunk_ids
+                and "embeddings" in data.files
+                and int(data["embeddings"].shape[0]) == len(chunk_ids)
+            ):
+                self.chunk_ids = cached_ids
+                self.matrix = data["embeddings"].astype(np.float32)
+                self.fingerprint = cache_fingerprint
+                return {
+                    "model_name": self.model_name,
+                    "loaded_from_cache": True,
+                    "fingerprint": cache_fingerprint,
+                    "chunk_count": len(self.chunk_ids),
+                    "dim": int(self.matrix.shape[1]),
+                    "load_seconds": round(time.perf_counter() - t0, 3),
+                }
+            if strict_cache:
+                raise ValueError(
+                    f"Dense vector cache {self.npz_path} is stale or mismatched "
+                    f"(stored_fingerprint={stored_fp!r}, expected={cache_fingerprint!r})."
+                )
+
+        t_build = time.perf_counter()
+        self.chunk_ids = chunk_ids
+        self.fingerprint = cache_fingerprint
 
         embedder = self._get_embedder()
         vecs = list(embedder.embed(texts, batch_size=64))
@@ -154,11 +215,13 @@ class DenseVectorIndex:
             self.npz_path,
             chunk_ids=np.asarray(self.chunk_ids),
             embeddings=self.matrix,
+            fingerprint=np.asarray([cache_fingerprint]),
         )
-        elapsed = time.perf_counter() - t0
+        elapsed = time.perf_counter() - t_build
         return {
             "model_name": self.model_name,
             "loaded_from_cache": False,
+            "fingerprint": cache_fingerprint,
             "chunk_count": len(self.chunk_ids),
             "dim": int(self.matrix.shape[1]),
             "build_seconds": round(elapsed, 3),
@@ -219,7 +282,9 @@ class HybridRetriever:
                 continue
             if bucket_filter and row["bucket"] != bucket_filter:
                 continue
-            if require_exported and not (row["export_status"] == "exported" or row["header_exported_in_sdk"]):
+            if require_exported and not is_sdk_compatible(
+                row["export_status"], row["chunk_kind"], row["header_exported_in_sdk"]
+            ):
                 continue
             hits.append(
                 self.lexical._row_to_hit(
@@ -306,7 +371,12 @@ class HybridRetriever:
         deferred_ids: list[str] = []
         file_counts: dict[str, int] = {}
         for cid in sorted_ids:
-            sp = hit_lookup[cid].source_path
+            base_hit = hit_lookup[cid]
+            if require_exported and not is_sdk_compatible(
+                base_hit.export_status, base_hit.chunk_kind, base_hit.header_exported_in_sdk
+            ):
+                continue
+            sp = base_hit.source_path
             if file_counts.get(sp, 0) < per_file_cap:
                 ranked_ids.append(cid)
                 file_counts[sp] = file_counts.get(sp, 0) + 1
@@ -387,7 +457,34 @@ class ContextPackage:
 
 def estimate_tokens(text: str) -> int:
     """Conservative token estimator (~3.6 chars/token for C code and headers)."""
+    if not text:
+        return 0
     return max(1, (len(text) + 3) // 4)
+
+
+_TRUNCATION_SUFFIX = "\n// [TRUNCATED_TO_TOKEN_BUDGET]"
+
+
+def _truncate_block_to_token_budget(block: str, max_tokens: int) -> str:
+    """Truncate ``block`` so that ``estimate_tokens(result) <= max_tokens`` strictly holds."""
+    if max_tokens <= 0:
+        return ""
+    if estimate_tokens(block) <= max_tokens:
+        return block
+
+    # For estimate_tokens(s) = (len(s) + 3) // 4 <= max_tokens, we need len(s) <= max_tokens * 4.
+    max_chars = max_tokens * 4
+    if max_chars > len(_TRUNCATION_SUFFIX):
+        prefix_len = max_chars - len(_TRUNCATION_SUFFIX)
+        candidate = block[:prefix_len] + _TRUNCATION_SUFFIX
+        if estimate_tokens(candidate) <= max_tokens:
+            return candidate
+    # Fallback when max_tokens is too small to fit the truncation marker itself
+    raw_len = max(1, max_tokens * 4 - 3)
+    sliced = block[:raw_len]
+    while sliced and estimate_tokens(sliced) > max_tokens:
+        sliced = sliced[:-1]
+    return sliced
 
 
 def assemble_context(
@@ -397,6 +494,14 @@ def assemble_context(
     deduplicate_overlapping_lines: bool = True,
 ) -> ContextPackage:
     """Assemble retrieved chunks into a provenance-tagged, token-budgeted context package."""
+    if max_tokens <= 0 or not hits:
+        return ContextPackage(
+            query=query,
+            token_budget=max_tokens,
+            total_tokens_used=0,
+            items=[],
+        )
+
     items: list[AssembledContextItem] = []
     covered_spans: list[tuple[str, int, int]] = []
     tokens_used = 0
@@ -427,12 +532,17 @@ def assemble_context(
 
         block = f"{provenance_banner}\n{h.content}"
         toks = estimate_tokens(block)
-        if tokens_used + toks > max_tokens:
+        sep_tokens = 1 if items else 0
+        candidate_rendered = "\n\n".join([*(it.formatted_block for it in items), block])
+        candidate_total = max(tokens_used + sep_tokens + toks, estimate_tokens(candidate_rendered))
+
+        if candidate_total > max_tokens:
             if not items:
-                # Truncate first item to fit budget if single chunk exceeds max_tokens
-                char_limit = max_tokens * 3
-                block = block[:char_limit] + "\n// [TRUNCATED_TO_TOKEN_BUDGET]"
+                block = _truncate_block_to_token_budget(block, max_tokens)
+                if not block:
+                    break
                 toks = estimate_tokens(block)
+                candidate_total = toks
             else:
                 continue
 
@@ -453,14 +563,16 @@ def assemble_context(
             )
         )
         covered_spans.append((h.source_path, h.start_line, h.end_line))
-        tokens_used += toks
+        tokens_used = candidate_total
         if tokens_used >= max_tokens:
             break
 
+    rendered_all = "\n\n".join(it.formatted_block for it in items)
+    final_tokens = estimate_tokens(rendered_all) if items else 0
     return ContextPackage(
         query=query,
         token_budget=max_tokens,
-        total_tokens_used=tokens_used,
+        total_tokens_used=final_tokens,
         items=items,
     )
 
@@ -477,6 +589,8 @@ def run_complete_milestone2_benchmark(
 ) -> dict[str, Any]:
     lexical = LexicalRetriever(db_path)
     try:
+        validate_benchmark_queries_against_db(lexical)
+
         results: dict[str, Any] = {
             "lexical_baselines_dev": {},
             "embedding_candidates_dev": {},
@@ -485,12 +599,23 @@ def run_complete_milestone2_benchmark(
             "held_out_evaluation": {},
         }
 
-        # 1. Lexical Baselines on Dev (50 queries)
+        # 1. Lexical Baselines on Dev (50 queries) with genuine cold-start per mode
         for mode in ("exact", "bm25", "lexical_plus_exact"):
-            ev = evaluate_retriever(
-                lambda q, k, m=mode: lexical.search(q, top_k=k, mode=m),
-                split="dev",
-            )
+            lex_holder: dict[str, LexicalRetriever | None] = {"ret": None}
+
+            def _cold_lex() -> None:
+                lex_holder["ret"] = LexicalRetriever(db_path)
+
+            try:
+                ev = evaluate_retriever(
+                    lambda q, k, m=mode: (lex_holder["ret"] or lexical).search(q, top_k=k, mode=m),
+                    split="dev",
+                    cold_start_fn=_cold_lex,
+                )
+            finally:
+                if lex_holder["ret"] is not None:
+                    lex_holder["ret"].close()
+
             results["lexical_baselines_dev"][mode] = {
                 "overall": ev["overall"],
                 "by_category": ev["by_category"],
@@ -502,23 +627,52 @@ def run_complete_milestone2_benchmark(
         best_model_name = candidate_models[0]
         best_hybrid_r5 = -1.0
         best_hybrid_mrr = -1.0
-        dense_indices: dict[str, DenseVectorIndex] = {}
 
         # 2. Evaluate Each Candidate Embedding Model (Pure Dense + Hybrid RRF on Dev)
         for model_name in candidate_models:
-            dense_idx = DenseVectorIndex(model_name=model_name, db_path=db_path, rag_dir=rag_dir)
-            index_stats = dense_idx.build_or_load()
-            dense_indices[model_name] = dense_idx
-            hybrid = HybridRetriever(lexical, dense_idx)
+            # Ensure dense vector cache is built/verified on disk before measuring cold-start retrieval
+            builder_idx = DenseVectorIndex(model_name=model_name, db_path=db_path, rag_dir=rag_dir)
+            index_stats = builder_idx.build_or_load()
 
-            dense_ev = evaluate_retriever(
-                lambda q, k, h=hybrid: h.search_dense(q, top_k=k),
-                split="dev",
-            )
-            hybrid_ev = evaluate_retriever(
-                lambda q, k, h=hybrid: h.search_hybrid(q, top_k=k),
-                split="dev",
-            )
+            # 2a. Pure Dense evaluation with fresh cold-start retriever + fresh ONNX model init
+            dense_holder: dict[str, Any] = {"lex": None, "hyb": None}
+
+            def _cold_dense(mn: str = model_name) -> None:
+                c_lex = LexicalRetriever(db_path)
+                c_dense = DenseVectorIndex(model_name=mn, db_path=db_path, rag_dir=rag_dir)
+                c_dense.build_or_load(strict_cache=True)
+                dense_holder["lex"] = c_lex
+                dense_holder["hyb"] = HybridRetriever(c_lex, c_dense)
+
+            try:
+                dense_ev = evaluate_retriever(
+                    lambda q, k: dense_holder["hyb"].search_dense(q, top_k=k),
+                    split="dev",
+                    cold_start_fn=_cold_dense,
+                )
+            finally:
+                if dense_holder["lex"] is not None:
+                    dense_holder["lex"].close()
+
+            # 2b. Hybrid RRF evaluation with fresh cold-start retriever + fresh ONNX model init
+            hyb_holder: dict[str, Any] = {"lex": None, "hyb": None}
+
+            def _cold_hybrid(mn: str = model_name) -> None:
+                c_lex = LexicalRetriever(db_path)
+                c_dense = DenseVectorIndex(model_name=mn, db_path=db_path, rag_dir=rag_dir)
+                c_dense.build_or_load(strict_cache=True)
+                hyb_holder["lex"] = c_lex
+                hyb_holder["hyb"] = HybridRetriever(c_lex, c_dense)
+
+            try:
+                hybrid_ev = evaluate_retriever(
+                    lambda q, k: hyb_holder["hyb"].search_hybrid(q, top_k=k),
+                    split="dev",
+                    cold_start_fn=_cold_hybrid,
+                )
+            finally:
+                if hyb_holder["lex"] is not None:
+                    hyb_holder["lex"].close()
 
             results["embedding_candidates_dev"][model_name] = {
                 "index_stats": index_stats,
@@ -545,13 +699,34 @@ def run_complete_milestone2_benchmark(
         results["selected_model"] = best_model_name
 
         # 3. Evaluate Lexical Baseline vs. Winning Dense vs. Winning Hybrid on Held-Out Split (10 queries)
-        winning_hybrid = HybridRetriever(lexical, dense_indices[best_model_name])
-        for label, fn in (
-            ("lexical_plus_exact", lambda q, k: lexical.search(q, top_k=k, mode="lexical_plus_exact")),
-            (f"dense:{best_model_name}", lambda q, k: winning_hybrid.search_dense(q, top_k=k)),
-            (f"hybrid_rrf:{best_model_name}", lambda q, k: winning_hybrid.search_hybrid(q, top_k=k)),
+        for label, mode_kind in (
+            ("lexical_plus_exact", "lexical"),
+            (f"dense:{best_model_name}", "dense"),
+            (f"hybrid_rrf:{best_model_name}", "hybrid"),
         ):
-            ho_ev = evaluate_retriever(fn, split="held_out")
+            ho_holder: dict[str, Any] = {"lex": None, "hyb": None}
+
+            def _cold_ho(mk: str = mode_kind, mn: str = best_model_name) -> None:
+                c_lex = LexicalRetriever(db_path)
+                ho_holder["lex"] = c_lex
+                if mk in ("dense", "hybrid"):
+                    c_dense = DenseVectorIndex(model_name=mn, db_path=db_path, rag_dir=rag_dir)
+                    c_dense.build_or_load(strict_cache=True)
+                    ho_holder["hyb"] = HybridRetriever(c_lex, c_dense)
+
+            def _search_ho(q: str, k: int, mk: str = mode_kind) -> list[RetrievedHit]:
+                if mk == "lexical":
+                    return ho_holder["lex"].search(q, top_k=k, mode="lexical_plus_exact")
+                if mk == "dense":
+                    return ho_holder["hyb"].search_dense(q, top_k=k)
+                return ho_holder["hyb"].search_hybrid(q, top_k=k)
+
+            try:
+                ho_ev = evaluate_retriever(_search_ho, split="held_out", cold_start_fn=_cold_ho)
+            finally:
+                if ho_holder["lex"] is not None:
+                    ho_holder["lex"].close()
+
             results["held_out_evaluation"][label] = {
                 "overall": ho_ev["overall"],
                 "by_category": ho_ev["by_category"],
@@ -562,6 +737,18 @@ def run_complete_milestone2_benchmark(
 
         out_file = rag_dir / "milestone2_benchmark_results.json"
         out_file.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+        (rag_dir / "lexical_baseline_eval.json").write_text(
+            json.dumps(results["lexical_baselines_dev"], indent=2) + "\n",
+            encoding="utf-8",
+        )
+        (rag_dir / "lexical_held_out_eval.json").write_text(
+            json.dumps(
+                {"lexical_plus_exact": results["held_out_evaluation"]["lexical_plus_exact"]},
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         return results
     finally:
         lexical.close()
