@@ -12,8 +12,8 @@ After a gate run, add a short record to the relevant ticket or review: **date; G
 
 | Step | Do this | Save this evidence | Move on when… |
 | --- | --- | --- | --- |
-| **1. Make retrieval trustworthy — active** | Work through the [Milestone 2 findings](MILESTONE_2_REVIEW.md), starting with private APIs, stale revisions/caches, and benchmark scoring. | A small diff and regression test per defect; regenerated corpus/index fingerprints; corrected dev and held-out retrieval results. | Export-only searches exclude private APIs, only approved firmware data loads, ground truth exists, and all retrieval tests pass on rebuilt artifacts. |
-| **2. Freeze the coding harness** | Check the already implemented agent tools and traces on fresh workspaces. Keep demo apps separate from evaluation tasks. | Passing harness tests, fresh uFBT build logs, `.fap` hashes, and failure traces. | A new app and a broken app can be built/repaired with an auditable trace; premature success and repeated failure stop correctly. |
+| **1. Make retrieval trustworthy — complete (`0e01c93`)** | Work through the [Milestone 2 findings](MILESTONE_2_REVIEW.md), starting with private APIs, stale revisions/caches, and benchmark scoring. | A small diff and regression test per defect; regenerated corpus/index fingerprints; corrected dev and held-out retrieval results. | Export-only searches exclude private APIs, only approved firmware data loads, ground truth exists, and all retrieval tests pass on rebuilt artifacts. |
+| **2. Freeze the coding harness — active** | Check the already implemented agent tools and traces on fresh workspaces. Keep demo apps separate from evaluation tasks. | Passing harness tests, fresh uFBT build logs, `.fap` hashes, and failure traces. | A new app and a broken app can be built/repaired with an auditable trace; premature success and repeated failure stop correctly. |
 | **3. Measure the base model** | Create the master plan's held-out coding tasks. Run each with the same model and limits as **A: no RAG** and **B: corrected RAG**. | Task specs, frozen task-family split, prompt/model/pin versions, per-task traces, build and functional checks, A/B scorecard. | Every task has an independent verdict; the baseline identifies real failure patterns. |
 | **4. Build a verified pilot** | Generate a small dry run from failures and pinned source, inspect it, then grow toward **up to 300 accepted rows**. | Source links and hashes, exact prompt/answer, build and resource checks, rejection reasons, deduplication and family-split report. | Every accepted row passes independent checks and no evaluation family enters training. |
 | **5. Fine-tune once and compare** | Train one pilot adapter; rerun the same tasks as **C: SFT without RAG** and **D: SFT with RAG**. | Data/model/config hashes, training log, A/B/C/D scorecard, regressions, cost. | D beats B under the master plan's go/no-go gate without unacceptable regressions; otherwise diagnose failures before scaling. |
@@ -36,8 +36,8 @@ Give a verifier the same pass condition **without treating the implementer's tes
 
 ## What to do next
 
-1. Check the current working tree; retrieval fixes may already be in progress. Re-run the review reproductions against the new code before closing any finding.
-2. Close the three highest-impact retrieval gates: private API filtering, revision/cache validation, and correct benchmark scoring. Regenerate indexes after changes that affect the corpus or embeddings.
-3. Use the corrected retrieval results and stable harness to define the held-out coding tasks. Do not start dataset generation until the A/B coding scorecard exists.
+1. **Step 1 (Milestone 2 Gate 2) is verified at `0e01c93`:** All 11 findings in [`MILESTONE_2_REVIEW.md`](MILESTONE_2_REVIEW.md) have regression coverage in [`tests/test_rag_milestone2.py`](tests/test_rag_milestone2.py) (`16 passed`), rebuilt artifacts (`chunks_digest = 6841ae1f...`), and recorded scores in [`IMPLEMENTATION_PLAN.md` §5](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates).
+2. **Active — Step 2 & Step 3 (Freeze harness & measure the base model):** Freeze the task, tool, trace, and verification schemas for Milestone 3, then define the held-out coding task set for Milestone 4 (**Config A: no RAG** vs. **Config B: corrected RAG**).
+3. Do not start dataset generation (Milestone 5) until the A/B coding scorecard exists.
 
 If a check fails, stay on that step. Fix the cause or explicitly narrow the claim; do not advance because a summary table says “complete.”

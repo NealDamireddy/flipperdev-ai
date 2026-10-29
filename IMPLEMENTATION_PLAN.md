@@ -242,14 +242,28 @@ Milestone names and sequencing follow the [master plan's current execution map](
 - [x] Audit 2,619 records, AST-parse all 91 `application.fam` files, and run positive and negative uFBT builds.
 - **Gate:** `uv run flipperdev-audit`, `uv run flipperdev-ufbt-smoke`, and the Milestone 1 tests pass against the configured pins. Changing a pin invalidates downstream artifacts.
 
-### Milestone 2 — Firmware knowledge and RAG (implemented; corrections required)
+### Milestone 2 — Firmware knowledge and RAG (complete; Gate 2 verified)
 
 - [x] Build structural chunks, symbol links, lexical index, two dense candidates, hybrid RRF retrieval, and a 50-development/10-held-out retrieval benchmark.
-- [ ] Fix private-symbol leakage and false exported-header matches; enforce the same API-compatibility rule in exact, BM25, dense, and hybrid paths.
-- [ ] Reject stale or unapproved corpus manifests and invalidate dense caches when the corpus, pin, index, model, or embedding format changes.
-- [ ] Repair incorrect symbol kinds, extern-variable resolution, conditional macro grouping, Markdown ranges, and context budget enforcement.
-- [ ] Correct benchmark relevance scoring and nonexistent ground-truth paths; measure genuine cold-start latency and rerun both models.
+- [x] Fix private-symbol leakage and false exported-header matches; enforce the same API-compatibility rule in exact, BM25, dense, and hybrid paths.
+- [x] Reject stale or unapproved corpus manifests and invalidate dense caches when the corpus, pin, index, model, or embedding format changes.
+- [x] Repair incorrect symbol kinds, extern-variable resolution, conditional macro grouping, Markdown ranges, and context budget enforcement.
+- [x] Correct benchmark relevance scoring and nonexistent ground-truth paths; measure genuine cold-start latency and rerun both models.
 - **Gate:** Resolve the concrete findings in [`MILESTONE_2_REVIEW.md`](MILESTONE_2_REVIEW.md), add regression cases, regenerate all indexes, and publish corrected dev and held-out scores with provenance checks. Defer the broader 100-query benchmark and reranker from master plan §4.1 until this gate is trustworthy.
+- **Gate 2 Verification Record:**
+  - **Date:** 2026-10-29
+  - **Git revision:** `0e01c93` (`fix(m2): resolve all 11 Milestone 2 review findings and add 16-test regression suite`)
+  - **Firmware pin:** `pin_version=1`, Momentum `d3f89dfe2ef6b01839201598e9be1590cba80322` (SDK API `87.1`), OFW docs `66613d2b46e4aa533aeaf8181d2a1e6566616a4e`
+  - **Exact command:** `make gate-2` (followed by `make gate-3`)
+  - **Result:** Passed (`2,619` records audited; `27,504` chunks and `28,735` symbol links extracted; `16 passed in 1.31s` in `tests/test_rag_milestone2.py`; `8 passed in 3.93s` in `tests/test_harness_milestone3.py`)
+  - **Generated artifacts / digests:**
+    - `data/corpus/manifest.jsonl` (`content_digest = 47a5f7af0a575780a5d7f07aa9ee5e4bcf987b3c3dca1094642e55a1c8941dd5`)
+    - `data/rag/chunks.jsonl` & `data/rag/chunker_summary.json` (`chunks_digest = 6841ae1f7e1b791a012bcfb1faa4164e5eef6eb844b81d2ae8fa31590e795b44`; `5,604` exported, `333` private, `21,567` unlisted chunks; `18,441` `resolved_unique`, `8,354` `header_only_inline`, `381` `resolved_ambiguous`, `1,559` `unresolved`)
+    - `data/rag/dense_BAAI__bge_small_en_v1.5.npz` (`5,505` chunks, `fingerprint = 9f7c1f87f047c1d9bc0ccdeba6464e99df9c415f32604a3c300a5a57496ceb8f`)
+    - `data/rag/dense_sentence_transformers__all_MiniLM_L6_v2.npz` (`5,505` chunks, `fingerprint = 47746ead3c256d3a3f7ee81fdb2e95f5e8429c8aa64b352aacbfbd41a9f6cc96`)
+    - `data/rag/milestone2_benchmark_results.json` (Dev 50q: `lexical_plus_exact` Hit@5=`0.740`, Hit@10=`0.840`, PathRecall@5=`0.7133`, MRR@10=`0.6807`, Cold=`17.18 ms`, Warm P95=`15.54 ms`; `BAAI/bge-small-en-v1.5` Hybrid Hit@5=`0.880`, Hit@10=`0.940`, PathRecall@5=`0.8067`, MRR@10=`0.7439`, Cold=`187.51 ms`, Warm P95=`27.80 ms`; Held-out 10q: both `lexical_plus_exact` and `BAAI/bge-small-en-v1.5` Hybrid achieve Hit@5=`0.800`, Hit@10=`0.900`, PathRecall@5=`0.700`, MRR@10=`0.7625`, with Hybrid Cold=`168.38 ms`, Warm P95=`27.18 ms`)
+  - **Reviewer:** Independent verification subagents (`4a0a5e3e-c0af-4fd0-af38-e613de12eebd` and `fec90768-aae8-47ca-a6cc-ce4c8e3aa851`)
+  - **Open limitations:** (1) On the 10-query held-out split, Hybrid RRF and Lexical+Exact tie on Hit@5 (`0.800`), Hit@10 (`0.900`), and MRR@10 (`0.7625`), whereas on the 50-query dev split Hybrid RRF improves Hit@5 from `0.740` to `0.880` and PathRecall@5 from `0.7133` to `0.8067`; 10 held-out queries remain a small sample. (2) Token budgeting uses the deterministic conservative character estimator (`estimate_tokens`) rather than a model-specific BPE tokenizer. (3) `698` files with preprocessor X-macro or C++ syntax produce partial `tree-sitter-c` error nodes (all 698 paths are recorded in `chunker_summary.json`).
 
 ### Milestone 3 — Baseline coding harness (implemented; independent evaluation next)
 

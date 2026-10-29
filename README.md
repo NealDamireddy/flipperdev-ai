@@ -19,8 +19,8 @@ The plans formerly assigned different work to “Milestone 2.” The master plan
 | Milestone | Status |
 | --- | --- |
 | 1. Pinned corpus and uFBT foundation | Complete |
-| 2. RAG and retrieval benchmark | Implemented; review defects must be corrected |
-| 3. Baseline coding harness | Implemented; 8 harness tests pass |
+| 2. RAG and retrieval benchmark | Complete; `make gate-2` verified at `0e01c93` (16/16 tests pass) |
+| 3. Baseline coding harness | Implemented; 8 harness tests pass (`make gate-3`) |
 | 4. Held-out base-model coding benchmark | Next decision gate; no A/B coding scorecard yet |
 | 5–6. Verified pilot data and first QLoRA comparison | Planned |
 | 7–8. Scaling, optional ablation, optional inference-agent expansion | Deferred |
