@@ -1,0 +1,58 @@
+# macOS & OS artifacts
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Firmware reference clones (version-pinned locally; do not push 45MB+ source trees)
+Momentum-Firmware/
+flipperzero-firmware/
+.reference_cache/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & Environment variables
+.env
+.env.local
+*.key
+*.pem
+
+# Generated Datasets, SQLite Indexes & Model Checkpoints
+data/raw_chunks/
+data/distilled/
+data/final_jsonl/
+data/telemetry/
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.db
+workspaces/
+merged_flipper_fp16/
+checkpoints/
+adapters/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Flipper Build Tool (ufbt / fbt) artifacts
+.ufbt/
+build/
+dist/
+*.fap
+*.elf
+*.o
+*.d
