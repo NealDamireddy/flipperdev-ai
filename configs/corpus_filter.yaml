@@ -1,0 +1,80 @@
+# Corpus selection rules for the Momentum knowledge base (Milestone 1).
+# Files are enumerated from `git ls-files` at the pinned commit, never from a raw
+# directory walk, so untracked junk and empty submodule gitlinks never leak in.
+#
+# Evaluation order for a path:
+#   1. must match an `include` prefix (or be listed in `include_files`)
+#   2. must NOT match any `exclude_prefixes` entry
+#   3. extension must be in `allowed_extensions` (and not in `denied_extensions`)
+#   4. size must be <= max_file_bytes and content must not look binary
+
+momentum:
+  include_prefixes:
+    - applications/
+    - furi/
+    - targets/f7/furi_hal/
+    - targets/furi_hal_include/   # public cross-target HAL headers (furi_hal_spi.h, ...)
+    - documentation/
+    # Flipper-native libraries with high app-development value.
+    - lib/bit_lib/
+    - lib/datetime/
+    - lib/digital_signal/
+    - lib/drivers/
+    - lib/flipper_application/
+    - lib/flipper_format/
+    - lib/ibutton/
+    - lib/infrared/
+    - lib/lfrfid/
+    - lib/mjs/
+    - lib/momentum/
+    - lib/music_worker/
+    - lib/nfc/
+    - lib/one_wire/
+    - lib/print/
+    - lib/pulse_reader/
+    - lib/signal_reader/
+    - lib/subghz/
+    - lib/toolbox/
+  include_files:
+    - targets/f7/api_symbols.csv  # authoritative list of symbols exported to FAPs
+  exclude_prefixes:
+    - applications/external/      # Momentum-Apps submodule: out of scope by decision
+    - documentation/doxygen/      # doxygen theme/config, not developer content
+    - lib/u8g2/                   # ~30 MB of generated font tables
+    - lib/fatfs/
+    - lib/cmsis_core/
+    - assets/
+    - scripts/
+    - site_scons/
+
+ofw:
+  # Only docs that do not exist in Momentum are pulled from OFW. The audit
+  # computes this set dynamically and asserts it matches `expected_backfill`.
+  include_prefixes:
+    - documentation/
+  include_files: []
+  exclude_prefixes:
+    - documentation/doxygen/
+  backfill_only_missing_from: momentum
+  expected_backfill:
+    - documentation/app_dev/app_dev_debugging_faps.md
+    - documentation/app_dev/app_dev_furi_api.md
+    - documentation/app_dev/app_dev_gui.md
+    - documentation/app_dev/app_dev_your_first_app_in_c.md
+    - documentation/testing/badusb_test_cases.md
+    - documentation/testing/cli_test_cases.md
+    - documentation/testing/general_test_cases.md
+    - documentation/testing/goodfaps_test_cases.md
+    - documentation/testing/gpio_test_cases.md
+    - documentation/testing/ibutton_test_cases.md
+    - documentation/testing/infrared_test_cases.md
+    - documentation/testing/integration_tests.md
+    - documentation/testing/nfc_test_cases.md
+    - documentation/testing/rfid_test_cases.md
+    - documentation/testing/subghz_test_cases.md
+
+allowed_extensions: [".c", ".h", ".cpp", ".hpp", ".fam", ".js", ".ts", ".md", ".csv"]
+# Explicitly denied even if a future include rule would match them. `.kl` files
+# are Sub-GHz keystores and must never enter the corpus.
+denied_extensions: [".kl", ".sub", ".nfc", ".ir", ".irtest", ".rfid", ".lfrfid", ".png", ".jpg", ".bin", ".der", ".u2f"]
+max_file_bytes: 524288

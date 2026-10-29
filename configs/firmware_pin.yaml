@@ -1,0 +1,28 @@
+# Single source of truth for every firmware/SDK revision FlipperDev AI depends on.
+# Any change here invalidates the corpus manifest, RAG index, datasets, and eval
+# results built against the previous pin, so bump `pin_version` when editing.
+pin_version: 1
+
+momentum:
+  repo_key: momentum
+  local_path: Momentum-Firmware
+  remote: https://github.com/Next-Flip/Momentum-Firmware
+  git_commit: d3f89dfe2ef6b01839201598e9be1590cba80322
+  # Value of the `Version` row in targets/f7/api_symbols.csv at this commit.
+  api_version: "87.1"
+  license_default: GPL-3.0
+  sdk:
+    # Momentum publishes per-commit SDKs. The `development` channel at
+    # https://up.momentum-fw.dev/firmware/directory.json pointed at exactly this
+    # commit on 2026-10-28, but channels move, so we pin the artifact itself.
+    hw_target: f7
+    url: https://up.momentum-fw.dev/builds/firmware/dev/flipper-z-f7-sdk-mntm-dev-d3f89dfe.zip
+    sha256: 238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1
+
+ofw:
+  # Official firmware is used ONLY to backfill developer docs that Momentum removed.
+  repo_key: ofw
+  local_path: flipperzero-firmware
+  remote: https://github.com/flipperdevices/flipperzero-firmware
+  git_commit: 66613d2b46e4aa533aeaf8181d2a1e6566616a4e
+  license_default: GPL-3.0
