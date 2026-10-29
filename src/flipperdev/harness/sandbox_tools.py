@@ -19,6 +19,7 @@ Enforces two distinct security boundaries:
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import os
 import resource
@@ -407,13 +408,6 @@ def run_isolated_ufbt_build(
     # invoking `ufbt` to build.
     base_cmd = [str(ufbt_bin)]
 
-    # Ensure 100% hermetic SCons state: remove any stale build/ or .sconsign.dblite in UFBT_STATE_DIR
-    # and any stale dist/ in workspace_root so cached artifacts from prior workspaces or prior turns
-    # can never masquerade as a current successful build.
-    shutil.rmtree(state_dir / "build", ignore_errors=True)
-    (state_dir / ".sconsign.dblite").unlink(missing_ok=True)
-    shutil.rmtree(workspace_root / "dist", ignore_errors=True)
-
     # Use macOS sandbox-exec to deny network access if available and permitted by outer environment
     sandbox_exec = shutil.which("sandbox-exec")
     isolation_mode = "sanitized_env_rlimit"
@@ -430,27 +424,41 @@ def run_isolated_ufbt_build(
             cmd = [sandbox_exec, "-p", seatbelt_profile, *base_cmd]
             isolation_mode = "macos_seatbelt_no_network+sanitized_env+rlimit"
 
+    lock_path = state_dir / ".ufbt_build.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(workspace_root),
-            env=clean_env,
-            capture_output=True,
-            text=True,
-            timeout=timeout_sec,
-            preexec_fn=_apply_subprocess_rlimits,
-            check=False,
-        )
-        timed_out = False
-        returncode = proc.returncode
-        stdout = proc.stdout or ""
-        stderr = proc.stderr or ""
-    except subprocess.TimeoutExpired as exc:
-        timed_out = True
-        returncode = -9
-        stdout = (exc.stdout or b"").decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-        stderr = (exc.stderr or b"").decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+    with lock_path.open("w", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        try:
+            # Ensure 100% hermetic SCons state: remove any stale build/ or .sconsign.dblite in UFBT_STATE_DIR
+            # and any stale dist/ in workspace_root so cached artifacts from prior workspaces or prior turns
+            # can never masquerade as a current successful build.
+            shutil.rmtree(state_dir / "build", ignore_errors=True)
+            (state_dir / ".sconsign.dblite").unlink(missing_ok=True)
+            shutil.rmtree(workspace_root / "dist", ignore_errors=True)
+
+            try:
+                proc = subprocess.run(
+                    cmd,
+                    cwd=str(workspace_root),
+                    env=clean_env,
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout_sec,
+                    preexec_fn=_apply_subprocess_rlimits,
+                    check=False,
+                )
+                timed_out = False
+                returncode = proc.returncode
+                stdout = proc.stdout or ""
+                stderr = proc.stderr or ""
+            except subprocess.TimeoutExpired as exc:
+                timed_out = True
+                returncode = -9
+                stdout = (exc.stdout or b"").decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+                stderr = (exc.stderr or b"").decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+        finally:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     combined = f"{stdout}\n{stderr}"
@@ -521,11 +529,13 @@ class HarnessToolExecutor:
         db_path: Path = DEFAULT_SQLITE_PATH,
         ufbt_state_dir: Path = DEFAULT_UFBT_STATE_DIR,
         use_dense_rag: bool = True,
+        enable_rag: bool = True,
     ):
         self.sandbox = WorkspaceSandbox(workspace_root)
         self.db_path = db_path
         self.ufbt_state_dir = ufbt_state_dir
         self.use_dense_rag = use_dense_rag
+        self.enable_rag = enable_rag
         self._lexical: LexicalRetriever | None = None
         self._hybrid: HybridRetriever | None = None
         self.last_build_result: dict[str, Any] | None = None
@@ -551,9 +561,9 @@ class HarnessToolExecutor:
         return self._hybrid
 
     @staticmethod
-    def get_tool_specs() -> list[ToolSpec]:
-        """Return provider-neutral tool specifications for all 7 harness tools."""
-        schema_map: list[tuple[str, str, type[BaseModel]]] = [
+    def get_tool_specs(enable_rag: bool = True) -> list[ToolSpec]:
+        """Return provider-neutral tool specifications for enabled harness tools."""
+        rag_tools: list[tuple[str, str, type[BaseModel]]] = [
             (
                 "search_api_symbols",
                 "Search the Momentum Firmware SDK knowledge base for C API functions, structs, enums, macros, and header signatures with SDK export compatibility status.",
@@ -564,6 +574,8 @@ class HarnessToolExecutor:
                 "Search Flipper Zero developer documentation, application.fam manifests, and reference example applications with token-budgeted context assembly.",
                 SearchFirmwareDocsArgs,
             ),
+        ]
+        core_tools: list[tuple[str, str, type[BaseModel]]] = [
             (
                 "list_workspace",
                 "List files currently inside the isolated application workspace.",
@@ -590,6 +602,7 @@ class HarnessToolExecutor:
                 InspectDiagnosticsArgs,
             ),
         ]
+        schema_map = (rag_tools + core_tools) if enable_rag else core_tools
         return [
             ToolSpec(
                 name=name,
@@ -628,14 +641,15 @@ class HarnessToolExecutor:
             )
 
         schema_registry: dict[str, type[BaseModel]] = {
-            "search_api_symbols": SearchApiSymbolsArgs,
-            "search_firmware_docs": SearchFirmwareDocsArgs,
             "list_workspace": ListWorkspaceArgs,
             "read_file": ReadFileArgs,
             "write_file": WriteFileArgs,
             "compile_with_ufbt": CompileWithUfbtArgs,
             "inspect_resource_diagnostics": InspectDiagnosticsArgs,
         }
+        if self.enable_rag:
+            schema_registry["search_api_symbols"] = SearchApiSymbolsArgs
+            schema_registry["search_firmware_docs"] = SearchFirmwareDocsArgs
 
         schema_cls = schema_registry.get(call.tool_name)
         if schema_cls is None:
