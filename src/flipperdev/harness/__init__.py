@@ -1,0 +1,71 @@
+"""Subsystem D: Provider-Neutral Single-Agent Coding Harness, Sandbox, Resource Diagnostics, and Trace Logger."""
+
+from flipperdev.harness.agent_loop import (
+    AgentBudgetConfig,
+    AgentRunResult,
+    CodingTaskSpec,
+    FlipperCodingAgent,
+    StopReason,
+)
+from flipperdev.harness.model_contract import (
+    AdapterCapabilities,
+    ConversationMessage,
+    DeterministicReplayAdapter,
+    ModelAdapter,
+    ModelTurnRequest,
+    ModelTurnResponse,
+    NormalizedToolCall,
+    NormalizedToolResult,
+    OllamaNativeAdapter,
+    OpenAIResponsesAdapter,
+    Role,
+    TerminationReason,
+    TokenUsage,
+    ToolSpec,
+)
+from flipperdev.harness.resource_diagnostics import (
+    DiagnosticConfidence,
+    DiagnosticSeverity,
+    ResourceDiagnosticReport,
+    ResourceFinding,
+    analyze_workspace_resources,
+)
+from flipperdev.harness.sandbox_tools import (
+    HarnessToolExecutor,
+    PermissionStatus,
+    SandboxViolationError,
+    WorkspaceSandbox,
+    run_isolated_ufbt_build,
+)
+
+__all__ = [
+    "AdapterCapabilities",
+    "AgentBudgetConfig",
+    "AgentRunResult",
+    "CodingTaskSpec",
+    "ConversationMessage",
+    "DeterministicReplayAdapter",
+    "DiagnosticConfidence",
+    "DiagnosticSeverity",
+    "FlipperCodingAgent",
+    "HarnessToolExecutor",
+    "ModelAdapter",
+    "ModelTurnRequest",
+    "ModelTurnResponse",
+    "NormalizedToolCall",
+    "NormalizedToolResult",
+    "OllamaNativeAdapter",
+    "OpenAIResponsesAdapter",
+    "PermissionStatus",
+    "ResourceDiagnosticReport",
+    "ResourceFinding",
+    "Role",
+    "SandboxViolationError",
+    "StopReason",
+    "TerminationReason",
+    "TokenUsage",
+    "ToolSpec",
+    "WorkspaceSandbox",
+    "analyze_workspace_resources",
+    "run_isolated_ufbt_build",
+]
