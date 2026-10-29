@@ -1,0 +1,43 @@
+.PHONY: help setup quick gate-1 gate-2 gate-3 rag-rebuild rag-benchmark status
+
+UV := uv run --locked --extra build --extra rag
+
+help:
+	@echo 'make setup          Install pinned Python dependencies'
+	@echo 'make quick          Run lightweight parser/filter checks without firmware builds'
+	@echo 'make gate-1         Rebuild corpus, smoke-build an app, run foundation tests'
+	@echo 'make rag-rebuild    Rebuild corpus, chunks, and lexical index in order'
+	@echo 'make rag-benchmark  Rerun the retrieval benchmark on the current index'
+	@echo 'make gate-2         Rebuild RAG artifacts, rerun benchmark, run RAG tests'
+	@echo 'make gate-3         Run harness tests and demo builds'
+	@echo 'make status         Show current working-tree changes'
+
+setup:
+	uv sync --locked --python 3.12 --extra build --extra rag
+
+quick:
+	$(UV) pytest -q -m 'not corpus and not ufbt' tests/test_fam_parser.py tests/test_bloat_filter.py
+
+gate-1:
+	$(UV) flipperdev-audit
+	$(UV) flipperdev-ufbt-smoke
+	$(UV) pytest -q tests/test_bloat_filter.py tests/test_fam_parser.py
+
+rag-rebuild:
+	$(UV) flipperdev-audit
+	$(UV) flipperdev-chunk
+	$(UV) flipperdev-lexical-index
+
+rag-benchmark:
+	# Dense cache validity is under repair; rebuild generated vectors for a trustworthy gate.
+	rm -f data/rag/dense_*.npz
+	$(UV) flipperdev-hybrid-eval
+
+gate-2: rag-rebuild rag-benchmark
+	$(UV) pytest -q tests/test_rag_milestone2.py
+
+gate-3:
+	$(UV) pytest -q tests/test_harness_milestone3.py
+
+status:
+	git status --short

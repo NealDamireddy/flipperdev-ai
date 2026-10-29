@@ -1,8 +1,28 @@
 # FlipperDev AI: Master Engineering, Training & Fine-Tuning Execution Plan
 
+**Use this file for the “why” and the acceptance gates.** Start with the [current execution map](#current-execution-map-october-28-2026). Open [§4](#4-detailed-subsystem-specifications) for a subsystem's design, [§6](#6-minimum-viable-product-mvp-proposal) for the A/B/C/D experiment, and [§§7–9](#7-milestone-1-specification--verified-completion-report) for implementation records. Use the [short workflow](BUILD_WORKFLOW.md) for day-to-day work and the [implementation checklist](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) for tickets. Sections 5–6 include estimates and proposed thresholds; verify costs and outcomes before making commitments.
+
+## Current execution map (October 28, 2026)
+
+This document is the **source of truth for objectives, subsystem boundaries, and milestone names**. [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) is the ordered execution checklist; its earlier audit, architecture sketch, dataset estimates, and Scout proposal are background. [`MILESTONE_2_REVIEW.md`](MILESTONE_2_REVIEW.md) records the independently reproduced retrieval results and defects. A checked item in an implementation table means the feature exists; it does not override a failed acceptance gate.
+
+| Milestone | Deliverable | Current status | Gate to advance |
+| :--- | :--- | :--- | :--- |
+| **1 — Pinned foundation** | Momentum-first corpus, 15 OFW documentation backfills, `.fam` parser, pinned uFBT build | **Complete**; 2,619 records and reference build verified | Keep corpus and SDK pins consistent |
+| **2 — Firmware knowledge and RAG** | Structural chunks, symbol links, lexical/dense/hybrid retrieval, independent retrieval benchmark | **Implemented; corrections required**. Counts reproduce, but compatibility, revision/cache enforcement, context, and benchmark defects remain | Resolve the findings in `MILESTONE_2_REVIEW.md` and rerun the corrected benchmark |
+| **3 — Baseline coding harness** | Single-agent tool loop, isolated workspace/build, traces, diagnostic feedback | **Implemented; 8 harness tests pass**. The two demonstration apps compile; they are not the independent coding baseline | Freeze task/tool contracts and verify on held-out coding tasks |
+| **4 — Base-model coding baseline** | Held-out tasks evaluated with the same base model and harness, without RAG (A) and with RAG (B) | **Not yet demonstrated** | Record task-family split, compile/function checks, API errors, repair attempts, latency, and costs |
+| **5 — Verified pilot data** | Curriculum, feasibility gate, teacher output, independent build/static review, family split; small dry run followed by up to 300 accepted rows | **Not built** | Every accepted row has provenance and independent verification; no eval-family leakage |
+| **6 — Pilot QLoRA and comparison** | First SFT run, Config C (SFT) and D (SFT + RAG) on the exact Milestone 4 benchmark | **Not started** | Apply the go/no-go criteria in §6 against B, with uncertainty reported |
+| **7 — Scale and optional ablations** | Larger dataset, reranker, model/adapter ablations, optional Configuration E | **Deferred** | Proceed only after the pilot improves held-out coding outcomes |
+| **8 — Optional inference-agent expansion** | Multiple cooperating agents inside the finished product | **Deferred** | Add only if the single-agent evaluation reveals a specific bottleneck |
+
+Multiple **development** agents may implement and independently verify separate workstreams using isolated worktrees and a shared acceptance checklist. This does not change the initial **single-agent inference harness** in Milestone 3.
+
+For the immediate build, complete the Milestone 2 corrections, validate the Milestone 3 harness against tasks it did not use as demonstrations, and run Milestone 4 before generating training data. The detailed design and earlier estimates below remain proposals until their corresponding gates pass.
+
 > [!IMPORTANT]
-> **Specification Before Implementation (Milestone 1 Deliverable):**
-> In accordance with the Master Engineering Prompt, this document establishes the complete architectural specification, synthetic dataset verification pipeline, parameter-efficient fine-tuning (PEFT) methodology, evaluation/ablation framework, and Milestone 1 execution plan for **FlipperDev AI**.
+> **Scope of this document:** The sections below preserve the architectural specification, data verification design, fine-tuning method, and earlier milestone evidence. Use the execution map above for current status.
 > - **Firmware Target:** Non-official firmware ([`Momentum-Firmware/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/Momentum-Firmware) at commit `d3f89dfe2ef6b01839201598e9be1590cba80322`) serves as the primary authoritative source of truth, supplemented by 15 missing developer documentation/test files from [`flipperzero-firmware/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/flipperzero-firmware) (commit `66613d2b46e4aa533aeaf8181d2a1e6566616a4e`).
 > - **Cross-Reference Scope:** This plan references [`IMPLEMENTATION_PLAN.md`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/IMPLEMENTATION_PLAN.md) strictly where its repository audit findings (§1), data/training directory layout (§2), ground-truth dataset buckets (§4), and `ufbt` compiler/header verification interfaces (§3.1, §5.2) intersect with knowledge indexing, teacher data generation, model training, evaluation, and the single-agent harness.
 
@@ -154,8 +174,8 @@ We will implement and benchmark four progressive retrieval tiers within `src/har
 3. **Hybrid Retrieval (Reciprocal Rank Fusion - RRF):** Combines exact symbol match boost + BM25 lexical rank + dense vector cosine similarity, filtered by metadata (`firmware_flavor == "Momentum"`, `source_type`).
 4. **Cross-Encoder Reranking & Context Budgeting:** Top-25 hybrid candidates are reranked via `BAAI/bge-reranker-v2-m3` down to Top-$K$, then assembled by a **Context Assembler** that enforces a strict token budget (e.g., $\le 3,000$ tokens) while automatically pulling in referenced struct definitions if a retrieved function signature uses an opaque typedef.
 
-#### 4. Independent RAG Evaluation Benchmark (`tests/eval_rag_benchmark.py`)
-Before connecting the RAG pipeline to the student LLM, we will evaluate it independently on a **100-query Ground-Truth Retrieval Benchmark** constructed from known Momentum symbol-to-file mappings and developer questions:
+#### 4. Independent RAG Evaluation Benchmark (`src/flipperdev/rag/benchmark.py`)
+The current Milestone 2 benchmark has **50 development queries and 10 held-out queries**. A 100-query benchmark with nDCG and the reranker described above is a later expansion, not evidence already delivered by Milestone 2. Correct the present benchmark's labels and scorer before using either benchmark to choose a model. The expanded benchmark would track:
 - **Metrics Tracked:**
   - `Recall@K` ($K \in \{1, 3, 5, 10\}$)
   - `MRR@10` (Mean Reciprocal Rank) and `nDCG@10`
@@ -387,7 +407,9 @@ Every evaluation and production run writes a structured trace to `data/telemetry
 
 ---
 
-## 5. Engineering Deliberation: Zero-Cost Subscription Teacher Pipeline & Azure \$100 Budget Allocation
+## 5. Engineering Deliberation: Teacher Pipeline & Azure \$100 Budget Allocation (Estimates)
+
+The models, subscription access, cloud availability, prices, and throughput in this section are planning assumptions. Recheck them when Milestones 5–6 begin; do not treat the quoted costs or durations as verified build results.
 
 ### 5.1 Leveraging Your Gemini Pro & ChatGPT Plus Subscriptions Safely and Efficiently
 
@@ -457,7 +479,7 @@ By shifting 100% of Teacher data generation to your existing subscriptions (**\$
 
 ## 6. Minimum Viable Product (MVP) Proposal
 
-To validate the central technical hypothesis while spending **< \$10.00 of the \$100.00 budget**, the **MVP End-to-End System** consists of:
+To validate the central technical hypothesis before scaling the dataset or committing the full compute budget, the **MVP End-to-End System** consists of:
 
 1. **Pinned Momentum Corpus & Hybrid Retriever (Local Mac, \$0):** Indexes [`Momentum-Firmware/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/Momentum-Firmware) (`applications/`, `furi/`, `targets/f7/furi_hal/`, `lib/subghz/`, `lib/nfc/`, `lib/infrared/`, `lib/toolbox/`, `documentation/`) + the 15 OFW markdown docs with the strict bloat filter ([`IMPLEMENTATION_PLAN.md` §1.3](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/IMPLEMENTATION_PLAN.md#L45-L56)), evaluated on a **50-query MVP Retrieval Benchmark**.
 2. **Minimal Single-Agent Harness (`src/harness/`, Local Mac, \$0):** Connects an OpenAI-compatible inference endpoint (`vLLM` / `Ollama` / HF) to 6 essential tools (`read_project_file`, `write_workspace_file`, `search_api_symbols`, `search_firmware_docs`, `compile_with_ufbt`, `run_static_and_unit_tests`).
@@ -480,9 +502,9 @@ All architectural, budgetary, and executable verification criteria for **Milesto
 
 ---
 
-## 8. Milestone 2 Specification & Verified Completion Report (Subsystem A: Firmware Knowledge Base & Hybrid RAG)
+## 8. Milestone 2 Implementation Record (Subsystem A: Firmware Knowledge Base & Hybrid RAG)
 
-Implemented in [`src/flipperdev/rag/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/src/flipperdev/rag) and verified by [`tests/test_rag_milestone2.py`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/tests/test_rag_milestone2.py) across all 10 revised acceptance criteria:
+Implemented in [`src/flipperdev/rag/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/src/flipperdev/rag) with checks in [`tests/test_rag_milestone2.py`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/tests/test_rag_milestone2.py). The recorded counts and benchmark scores below are reproducible **under the current scorer**, but [`MILESTONE_2_REVIEW.md`](MILESTONE_2_REVIEW.md) identifies defects that must be fixed before final sign-off. The table records the original implementation claims, not a fresh pass of all ten guarantees.
 
 ### 8.1 Acceptance Criteria Verification Summary
 
@@ -514,9 +536,9 @@ Implemented in [`src/flipperdev/rag/`](file:///Users/nealdamireddy/Documents/Cha
 
 ---
 
-## 9. Milestone 3 Specification & Verified Completion Report (Subsystem D: Baseline Coding Agent Harness)
+## 9. Milestone 3 Implementation Record (Subsystem D: Baseline Coding Agent Harness)
 
-Implemented in [`src/flipperdev/harness/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/src/flipperdev/harness) and verified by [`tests/test_harness_milestone3.py`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/tests/test_harness_milestone3.py) across all 10 revised acceptance criteria:
+Implemented in [`src/flipperdev/harness/`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/src/flipperdev/harness) with **8 passing tests** in [`tests/test_harness_milestone3.py`](file:///Users/nealdamireddy/Documents/ChatGPT/flipper%20zero/tests/test_harness_milestone3.py). The demonstration synthesis and repair builds verify the harness path. Independent held-out coding results for Configs A/B belong to Milestone 4 and have not been recorded here.
 
 ### 9.1 Acceptance Criteria Verification Summary
 

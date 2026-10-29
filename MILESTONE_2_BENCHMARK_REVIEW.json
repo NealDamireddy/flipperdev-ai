@@ -1,0 +1,812 @@
+{
+  "lexical_baselines_dev": {
+    "exact": {
+      "overall": {
+        "count": 50,
+        "recall_at_1": 0.58,
+        "recall_at_3": 0.62,
+        "recall_at_5": 0.62,
+        "recall_at_10": 0.62,
+        "mrr_at_10": 0.5967,
+        "path_coverage_at_5": 0.5667,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.1538,
+          "recall_at_3": 0.1538,
+          "recall_at_5": 0.1538,
+          "recall_at_10": 0.1538,
+          "mrr_at_10": 0.1538,
+          "path_coverage_at_5": 0.0769,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.0909,
+          "recall_at_3": 0.2727,
+          "recall_at_5": 0.2727,
+          "recall_at_10": 0.2727,
+          "mrr_at_10": 0.1667,
+          "path_coverage_at_5": 0.1212,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "latency_ms": {
+        "cold_start_first_query_ms": 3.83,
+        "warm_mean_ms": 0.99,
+        "warm_median_ms": 0.61,
+        "warm_p95_ms": 2.96,
+        "warm_max_ms": 3.87
+      },
+      "firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 1,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_01",
+        "NL_02",
+        "NL_03",
+        "NL_04",
+        "NL_07",
+        "NL_08",
+        "NL_09",
+        "NL_10",
+        "NL_11",
+        "NL_12",
+        "NL_13",
+        "MC_01",
+        "MC_02",
+        "MC_04",
+        "MC_05",
+        "MC_06",
+        "MC_08",
+        "MC_09",
+        "MC_10"
+      ]
+    },
+    "bm25": {
+      "overall": {
+        "count": 50,
+        "recall_at_1": 0.58,
+        "recall_at_3": 0.72,
+        "recall_at_5": 0.72,
+        "recall_at_10": 0.8,
+        "mrr_at_10": 0.6496,
+        "path_coverage_at_5": 0.6767,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.1538,
+          "recall_at_3": 0.4615,
+          "recall_at_5": 0.4615,
+          "recall_at_10": 0.7692,
+          "mrr_at_10": 0.3061,
+          "path_coverage_at_5": 0.4231,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 0.9091,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.9545,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.1818,
+          "recall_at_3": 0.3636,
+          "recall_at_5": 0.3636,
+          "recall_at_10": 0.3636,
+          "mrr_at_10": 0.2727,
+          "path_coverage_at_5": 0.2121,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "latency_ms": {
+        "cold_start_first_query_ms": 107.2,
+        "warm_mean_ms": 12.02,
+        "warm_median_ms": 10.54,
+        "warm_p95_ms": 23.51,
+        "warm_max_ms": 47.09
+      },
+      "firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 9,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_03",
+        "NL_04",
+        "NL_07",
+        "NL_08",
+        "NL_11",
+        "NL_12",
+        "NL_13",
+        "MC_01",
+        "MC_02",
+        "MC_04",
+        "MC_05",
+        "MC_06",
+        "MC_08",
+        "MC_10"
+      ]
+    },
+    "lexical_plus_exact": {
+      "overall": {
+        "count": 50,
+        "recall_at_1": 0.62,
+        "recall_at_3": 0.72,
+        "recall_at_5": 0.72,
+        "recall_at_10": 0.82,
+        "mrr_at_10": 0.6773,
+        "path_coverage_at_5": 0.6767,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.2308,
+          "recall_at_3": 0.4615,
+          "recall_at_5": 0.4615,
+          "recall_at_10": 0.7692,
+          "mrr_at_10": 0.3657,
+          "path_coverage_at_5": 0.4231,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.1818,
+          "recall_at_3": 0.3636,
+          "recall_at_5": 0.3636,
+          "recall_at_10": 0.4545,
+          "mrr_at_10": 0.2828,
+          "path_coverage_at_5": 0.2121,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "latency_ms": {
+        "cold_start_first_query_ms": 10.92,
+        "warm_mean_ms": 8.66,
+        "warm_median_ms": 8.22,
+        "warm_p95_ms": 17.05,
+        "warm_max_ms": 17.74
+      },
+      "firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 7,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_03",
+        "NL_04",
+        "NL_07",
+        "NL_08",
+        "NL_11",
+        "NL_12",
+        "NL_13",
+        "MC_01",
+        "MC_02",
+        "MC_04",
+        "MC_05",
+        "MC_06",
+        "MC_08",
+        "MC_10"
+      ]
+    }
+  },
+  "embedding_candidates_dev": {
+    "BAAI/bge-small-en-v1.5": {
+      "index_stats": {
+        "model_name": "BAAI/bge-small-en-v1.5",
+        "loaded_from_cache": false,
+        "chunk_count": 5040,
+        "dim": 384,
+        "build_seconds": 124.656,
+        "npz_size_bytes": 7056898
+      },
+      "dense_only_overall": {
+        "count": 50,
+        "recall_at_1": 0.56,
+        "recall_at_3": 0.7,
+        "recall_at_5": 0.82,
+        "recall_at_10": 0.9,
+        "mrr_at_10": 0.6572,
+        "path_coverage_at_5": 0.76,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "dense_only_by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.0769,
+          "recall_at_3": 0.3846,
+          "recall_at_5": 0.6923,
+          "recall_at_10": 0.9231,
+          "mrr_at_10": 0.3024,
+          "path_coverage_at_5": 0.6923,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 0.9091,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.9545,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.1818,
+          "recall_at_3": 0.3636,
+          "recall_at_5": 0.5455,
+          "recall_at_10": 0.6364,
+          "mrr_at_10": 0.3115,
+          "path_coverage_at_5": 0.2727,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "dense_only_latency_ms": {
+        "cold_start_first_query_ms": 10.16,
+        "warm_mean_ms": 4.73,
+        "warm_median_ms": 4.7,
+        "warm_p95_ms": 7.04,
+        "warm_max_ms": 7.57
+      },
+      "dense_only_firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 17,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      }
+    },
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "index_stats": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "loaded_from_cache": false,
+        "chunk_count": 5040,
+        "dim": 384,
+        "build_seconds": 40.341,
+        "npz_size_bytes": 7243355
+      },
+      "dense_only_overall": {
+        "count": 50,
+        "recall_at_1": 0.6,
+        "recall_at_3": 0.82,
+        "recall_at_5": 0.84,
+        "recall_at_10": 0.9,
+        "mrr_at_10": 0.7063,
+        "path_coverage_at_5": 0.7733,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "dense_only_by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 0.8667,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.9333,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.3077,
+          "recall_at_3": 0.6154,
+          "recall_at_5": 0.6923,
+          "recall_at_10": 0.7692,
+          "mrr_at_10": 0.4789,
+          "path_coverage_at_5": 0.6154,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 0.9091,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.9545,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.2727,
+          "recall_at_3": 0.6364,
+          "recall_at_5": 0.6364,
+          "recall_at_10": 0.8182,
+          "mrr_at_10": 0.417,
+          "path_coverage_at_5": 0.4242,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "dense_only_latency_ms": {
+        "cold_start_first_query_ms": 3.71,
+        "warm_mean_ms": 4.07,
+        "warm_median_ms": 3.3,
+        "warm_p95_ms": 9.26,
+        "warm_max_ms": 15.28
+      },
+      "dense_only_firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 12,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      }
+    }
+  },
+  "hybrid_candidates_dev": {
+    "BAAI/bge-small-en-v1.5": {
+      "hybrid_overall": {
+        "count": 50,
+        "recall_at_1": 0.6,
+        "recall_at_3": 0.76,
+        "recall_at_5": 0.84,
+        "recall_at_10": 0.92,
+        "mrr_at_10": 0.6969,
+        "path_coverage_at_5": 0.7833,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "hybrid_by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.2308,
+          "recall_at_3": 0.6154,
+          "recall_at_5": 0.7692,
+          "recall_at_10": 0.9231,
+          "mrr_at_10": 0.4327,
+          "path_coverage_at_5": 0.7692,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.0909,
+          "recall_at_3": 0.3636,
+          "recall_at_5": 0.5455,
+          "recall_at_10": 0.7273,
+          "mrr_at_10": 0.2925,
+          "path_coverage_at_5": 0.2879,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "hybrid_latency_ms": {
+        "cold_start_first_query_ms": 25.15,
+        "warm_mean_ms": 17.9,
+        "warm_median_ms": 16.86,
+        "warm_p95_ms": 28.47,
+        "warm_max_ms": 30.11
+      },
+      "hybrid_firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 21,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_03",
+        "NL_08",
+        "NL_12",
+        "MC_01",
+        "MC_02",
+        "MC_05",
+        "MC_06",
+        "MC_08"
+      ]
+    },
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "hybrid_overall": {
+        "count": 50,
+        "recall_at_1": 0.6,
+        "recall_at_3": 0.72,
+        "recall_at_5": 0.84,
+        "recall_at_10": 0.88,
+        "mrr_at_10": 0.6904,
+        "path_coverage_at_5": 0.7633,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "hybrid_by_category": {
+        "exact_symbol": {
+          "count": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 13,
+          "recall_at_1": 0.2308,
+          "recall_at_3": 0.4615,
+          "recall_at_5": 0.6923,
+          "recall_at_10": 0.7692,
+          "mrr_at_10": 0.4006,
+          "path_coverage_at_5": 0.6538,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 11,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 11,
+          "recall_at_1": 0.0909,
+          "recall_at_3": 0.3636,
+          "recall_at_5": 0.6364,
+          "recall_at_10": 0.7273,
+          "mrr_at_10": 0.301,
+          "path_coverage_at_5": 0.3333,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "hybrid_latency_ms": {
+        "cold_start_first_query_ms": 25.74,
+        "warm_mean_ms": 15.09,
+        "warm_median_ms": 14.31,
+        "warm_p95_ms": 24.59,
+        "warm_max_ms": 25.61
+      },
+      "hybrid_firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 12,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_03",
+        "NL_04",
+        "NL_08",
+        "NL_13",
+        "MC_02",
+        "MC_05",
+        "MC_06",
+        "MC_08"
+      ]
+    }
+  },
+  "selected_model": "BAAI/bge-small-en-v1.5",
+  "held_out_evaluation": {
+    "lexical_plus_exact": {
+      "overall": {
+        "count": 10,
+        "recall_at_1": 0.7,
+        "recall_at_3": 0.8,
+        "recall_at_5": 0.8,
+        "recall_at_10": 0.9,
+        "mrr_at_10": 0.7625,
+        "path_coverage_at_5": 0.7,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "by_category": {
+        "exact_symbol": {
+          "count": 3,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 3,
+          "recall_at_1": 0.3333,
+          "recall_at_3": 0.3333,
+          "recall_at_5": 0.3333,
+          "recall_at_10": 0.6667,
+          "mrr_at_10": 0.375,
+          "path_coverage_at_5": 0.3333,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 2,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 2,
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.75,
+          "path_coverage_at_5": 0.5,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "latency_ms": {
+        "cold_start_first_query_ms": 14.51,
+        "warm_mean_ms": 13.46,
+        "warm_median_ms": 10.42,
+        "warm_p95_ms": 47.67,
+        "warm_max_ms": 47.67
+      },
+      "firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 1,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_HO_02",
+        "NL_HO_03"
+      ]
+    },
+    "dense:BAAI/bge-small-en-v1.5": {
+      "overall": {
+        "count": 10,
+        "recall_at_1": 0.6,
+        "recall_at_3": 0.8,
+        "recall_at_5": 0.8,
+        "recall_at_10": 0.8,
+        "mrr_at_10": 0.6833,
+        "path_coverage_at_5": 0.7,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "by_category": {
+        "exact_symbol": {
+          "count": 3,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 3,
+          "recall_at_1": 0.3333,
+          "recall_at_3": 0.3333,
+          "recall_at_5": 0.3333,
+          "recall_at_10": 0.3333,
+          "mrr_at_10": 0.3333,
+          "path_coverage_at_5": 0.3333,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 2,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 2,
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.4167,
+          "path_coverage_at_5": 0.5,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "latency_ms": {
+        "cold_start_first_query_ms": 25.73,
+        "warm_mean_ms": 4.26,
+        "warm_median_ms": 4.15,
+        "warm_p95_ms": 5.72,
+        "warm_max_ms": 5.72
+      },
+      "firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 13,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_HO_02",
+        "NL_HO_03"
+      ]
+    },
+    "hybrid_rrf:BAAI/bge-small-en-v1.5": {
+      "overall": {
+        "count": 10,
+        "recall_at_1": 0.5,
+        "recall_at_3": 0.8,
+        "recall_at_5": 0.8,
+        "recall_at_10": 0.9,
+        "mrr_at_10": 0.6625,
+        "path_coverage_at_5": 0.7,
+        "both_decl_and_impl_rate_at_5": 1.0
+      },
+      "by_category": {
+        "exact_symbol": {
+          "count": 3,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "nl_api_description": {
+          "count": 3,
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.3333,
+          "recall_at_5": 0.3333,
+          "recall_at_10": 0.6667,
+          "mrr_at_10": 0.2083,
+          "path_coverage_at_5": 0.3333,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "header_impl_discovery": {
+          "count": 2,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "path_coverage_at_5": 1.0,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "multi_concept_app_dev": {
+          "count": 2,
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5,
+          "path_coverage_at_5": 0.5,
+          "both_decl_and_impl_rate_at_5": 1.0
+        }
+      },
+      "latency_ms": {
+        "cold_start_first_query_ms": 22.92,
+        "warm_mean_ms": 21.28,
+        "warm_median_ms": 22.58,
+        "warm_p95_ms": 28.16,
+        "warm_max_ms": 28.16
+      },
+      "firmware_integrity": {
+        "passed_all_guarantees": true,
+        "provenance_complete_rate": 1.0,
+        "version_attribution_rate": 1.0,
+        "unapproved_revisions_count": 0,
+        "ofw_backfill_hits_count": 5,
+        "ofw_backfill_properly_flagged": true,
+        "cross_firmware_code_substitutions": 0
+      },
+      "misses_at_5_ids": [
+        "NL_HO_02",
+        "NL_HO_03"
+      ]
+    }
+  }
+}
