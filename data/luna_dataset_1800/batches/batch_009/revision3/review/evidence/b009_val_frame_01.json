@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b009_val_frame_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "6ba4fdb1fc321c207b1553286f2e74610fe4e5cd19a7d7566068de813f4780ce",
+  "verdict": "accepted",
+  "independent_findings": "Exact answer files are unchanged from revision2 and answer digest matches the independently reviewed revision2 code. Rechecked source math, resource teardown and callback non-reentry from the prior independent review.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split gates passed in revision3; source review remains separate from compilation.",
+  "source_binding": {
+    "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+    "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "limitations": [
+    "Compilation/source review only; no runtime or device behavior was exercised."
+  ]
+}

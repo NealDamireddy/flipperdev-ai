@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b047_test_heatshrink_short_sink_01",
+  "verdict": "accepted",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "195043912798718672ddc431962b7cb6852d37b948c19bcd901dcce4b20d2766",
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "sdk_verification_sha256": "914b857a8ecb370a06204be4210525a4648940dfed9c9485e87fb91b3d621f37",
+  "sdk_evidence_sha256": "169d895d47f9574c1877cb584d66c3dc90c8bfc19c3cdb7226768a382d56c6fc",
+  "review_findings": [
+    "Candidate verifies compressed wrapper selection, passes only the raw payload body to streamed decode, records the first nonempty writer request and its one-byte-short accepted count, and checks the API reports failure. It intentionally makes no rollback claim; output allocation bounds are adequate for the fixed decoded payload.",
+    "Pinned `lib/toolbox/compress.c` callback contract is source-reviewed: in `compress_decoder_poll`, `write_size != poll_size` returns false. The exact Heatshrink codec runtime could not be executed because the pinned `lib/heatshrink` and `lib/uzlib` submodule working directories are empty/uninitialized; this is documented as unavailable, not a host pass. The F7 SDK build and source/API review pass; no codec runtime result is claimed."
+  ],
+  "actual_pinned_source_host_status": "unavailable_submodule_sources",
+  "author_preflight_path": "../holdout_preflight_revision2.json",
+  "author_preflight_sha256": "d48f6b1f09bc54d1d416e31c8209d03f9c0eb0629418818182a12c4f0db7c1ca"
+}

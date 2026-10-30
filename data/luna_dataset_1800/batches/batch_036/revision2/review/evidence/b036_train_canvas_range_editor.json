@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "0749e43b32526c310129b49ac3d6314944749396007d3ff11915bfa54c719aa0",
+  "candidate_id": "b036_train_canvas_range_editor",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "3cf6f365642f0b00383b799c61f94da5acad45e3ee84e59bb0e3042ed43cd4ef"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_review": "Both endpoints stay in [0,100] with a five-point minimum gap. OK commits both together, short Back rolls back both while dirty, long Back exits. Rendering uses Canvas-derived coordinates and copied state.",
+  "limitations": "Fresh SDK and pinned-source review only; no device display/input runtime was executed. Three compiler-failing rows from revision1 were corrected in this immutable revision.",
+  "reviewed_prompt": "Build a direct Canvas range editor for low and high alert thresholds in [0,100], with a required five-point gap. Left and Right select the endpoint, Up and Down adjust in steps of five while respecting bounds, OK commits both values, and short Back rolls back uncommitted edits. Draw the interval and active handle; long Back exits. Preserve all values in synchronized state and use no viewport method from a GUI callback.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/canvas.c",
+    "applications/services/gui/canvas.h",
+    "applications/services/gui/view_port.c",
+    "applications/services/gui/view_port.h"
+  ],
+  "source_semantics": "Reviewed against pinned ViewPort and Canvas source; GUI callbacks do not update app state or invoke viewport methods, and cleanup removes viewport before freeing the app-state context.",
+  "verdict": "accepted"
+}

@@ -1,0 +1,6 @@
+App(
+    appid="b015_val_bit_04",
+    name="Bit Case 4",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b015_val_bit_04_main",
+)

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_mq_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_message_queue",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/message_queue.c",
+      "furi/core/message_queue.h",
+      "furi/core/mutex.c",
+      "furi/core/mutex.h",
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h",
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h"
+    ]
+  },
+  "answer_sha256": "a29fc0c5075e949918cf21fe7971e7540f24a91ae5bec43626163af30c3cc39f",
+  "answer_file_sha256": {
+    "application.fam": "3576b6ff991e8a21e10b730cbddc49861dce54e9f967b23f52d35b8fa162b75b",
+    "b005_train_mq_03.c": "065e20e5d7db0695f9f96bde7950118415ed20d030165fda1a8e990013344e17"
+  },
+  "reviewed_prompt": "Create a transactional command-ingest app that rejects an overflowing sequence field before acquiring the queue lock or enqueueing anything.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_mq_03\",\n    name=\"b005_train_mq_03 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_mq_03_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_mq_03.c": "#include <furi.h>\n#include <furi/core/message_queue.h>\n#include <furi/core/mutex.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/strint.h>\n\nint32_t b005_train_mq_03_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"EVENT 4294967296\");\n    FuriString* token = furi_string_alloc();\n    furi_check(args_read_string_and_trim(args, token));\n    furi_check(args_read_string_and_trim(args, token) && furi_string_empty(args));\n    FuriMessageQueue* queue = furi_message_queue_alloc(2U, sizeof(uint32_t));\n    FuriMutex* mutex = furi_mutex_alloc(FuriMutexTypeNormal);\n    uint32_t sequence = 0U; char* end = NULL;\n    furi_check(strint_to_uint32(furi_string_get_cstr(token), &end, &sequence, 10U) == StrintParseOverflowError);\n    furi_check(furi_message_queue_get_count(queue) == 0U);\n    furi_check(furi_mutex_get_owner(mutex) == NULL);\n    furi_mutex_free(mutex); furi_message_queue_free(queue);\n    furi_string_free(token); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Independent review passed: overflow parse is rejected before any commit; queue count remains zero and fresh mutex owner remains NULL. Resources are freed.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+      "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+      "furi/core/mutex.c": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+      "furi/core/mutex.h": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+    },
+    "manifest_records": {
+      "furi/core/message_queue.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.c",
+        "sha256": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/message_queue.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.h",
+        "sha256": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/mutex.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.c",
+        "sha256": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/mutex.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.h",
+        "sha256": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.c",
+        "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.h",
+        "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "25f3c883de50ca58685f66d76de1f09de15da63a707a7315a3b7ffcd1267c116",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/fresh_build.json",
+        "sha256": "e1d8e160a95a84594372a53d42a7a7605637207577e5c272de0e9b825ead2594"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/fresh_build.stdout.log",
+        "sha256": "aac597d0f2f55adccb66f95809ad8e6ad0adf229b1c8fefa7d826f00cb2cc243"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/verification_evidence.json",
+        "sha256": "6e320b3ef5269bb0adfaea93c606bb3dbc26e9daea1f3b55b7dfbeb5e6361ac6"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/workspace/.vscode/compile_commands.json",
+        "sha256": "34d1adfc1f6b9ae1df7536771b57874f8dfbcc88768efe87d16e82b55f53cf8a"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/workspace/application.fam",
+        "sha256": "3576b6ff991e8a21e10b730cbddc49861dce54e9f967b23f52d35b8fa162b75b"
+      },
+      "workspace/b005_train_mq_03.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/workspace/b005_train_mq_03.c",
+        "sha256": "065e20e5d7db0695f9f96bde7950118415ed20d030165fda1a8e990013344e17"
+      },
+      "workspace/dist/b005_train_mq_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/workspace/dist/b005_train_mq_03.fap",
+        "sha256": "1541717a3e6d24dfa9b3a50e0e5bc331fcefd65d7d668d3fe75716a9f6a678a5"
+      },
+      "workspace/dist/debug/b005_train_mq_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_mq_03/workspace/dist/debug/b005_train_mq_03_d.elf",
+        "sha256": "06594dcc5cd19e4625237a24df3187a4d5f741c3a48d45543200fa77b167b065"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent review passed: overflow parse is rejected before any commit; queue count remains zero and fresh mutex owner remains NULL. Resources are freed."
+}

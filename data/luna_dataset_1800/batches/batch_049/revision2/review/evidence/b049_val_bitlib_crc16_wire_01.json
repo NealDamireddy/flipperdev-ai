@@ -1,0 +1,18 @@
+{
+  "candidate_id": "b049_val_bitlib_crc16_wire_01",
+  "verdict": "accepted",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "8ec98ffb2d83f0096c213221100a169394a84aa6dad0ba8a6f5aa6cb16997ee1",
+  "source_binding": {
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a"
+  },
+  "sdk_verification_sha256": "a966602bbc5f4378c025706268c037106b0444461751b329a484cdcfb611525e",
+  "sdk_evidence_sha256": "48faa9055a3bf1030b9e7e8c8578281b5c7b7063c6e64a9c6682577adc581dc8",
+  "actual_pinned_source_host_report_path": "../../../host_oracle_trial/batch049/report.json",
+  "actual_pinned_source_host_report_sha256": "553c572d87141c69e47bb098634f387ab1700b52b9035b686bc5ca3598f96f6a",
+  "host_c_answer_sha256": "3889365f4376fa427b888246eea97f0e5adc50550d51025f674738d679e5b43c",
+  "findings": [
+    "Independent reflected 0xA001 CRC-16/ARC recurrence reproduces 0xBB3D on 123456789 and 0x81D1 on bytes 6C 21 D2 A5; frame stores D1 81 little-endian. Independent bit-position reversal maps D2A5 to A54B, decoding channel A, flags 5, reading 4B. Bad trailer retains prior record. Exact app passed actual pinned BitLib host run and fresh SDK build."
+  ]
+}

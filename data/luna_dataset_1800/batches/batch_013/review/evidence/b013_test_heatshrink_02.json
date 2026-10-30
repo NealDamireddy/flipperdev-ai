@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b013_test_heatshrink_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "c3e46058a420ce04fdf589ca9b641e24e365a8427c18259911bef58ed40d1ffb",
+  "verdict": "accepted",
+  "independent_findings": "Pinned stream-decoder seek is forward-only and implemented by reading/discarding in chunks no larger than the configured decode buffer. After reading 17 bytes, seek to 400 is valid and exercises multi-chunk skipping; tail read verifies bytes 400–415 and final tell 416. This differs from prior one-shot and callback-decoding tasks.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split verification passed; compiler success is not the semantic verdict.",
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "limitations": [
+    "Paper/source oracle and compilation only; no runtime or hardware behavior was exercised."
+  ]
+}

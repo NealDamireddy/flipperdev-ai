@@ -1,0 +1,96 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "c6ee604b3ee6474f3b3474c1b4c54122f07dcb6d87c6655cc61bf89473d445dd",
+    "main.c": "fee1d0f6db9b5104ac8a0e49cbeca3fd9399e236443b8c5acf91bd3fe34ad042"
+  },
+  "answer_sha256": "1930c4507afcfd6977285196e6988e080c6cf7ee90071c831e8fb78daeb32c68",
+  "assignment": {
+    "family": "v2_furi_event_flag_lifecycle",
+    "registry_split": "test",
+    "sources": [
+      "furi/core/event_flag.c",
+      "furi/core/event_flag.h"
+    ],
+    "split": "test"
+  },
+  "candidate_id": "b003_test_repair_b001_test_eventflag_02",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear)' replaces 'furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U)' in main.c; the rest of the app is unchanged.",
+  "limitations": "A successful build is compile evidence only; the FAP was not executed. Pinned manifest license attribution is evidence, not blanket legal clearance.",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_test_eventflag_02",
+  "parent_exact_answer_sha256": "1930c4507afcfd6977285196e6988e080c6cf7ee90071c831e8fb78daeb32c68",
+  "parent_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "check": "Compared the exact incorrect symbol/signature/type/header against the pinned public declaration and checked the corrected call against the accepted parent exact answer.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/event_flag.c",
+      "furi/core/event_flag.h"
+    ]
+  },
+  "reason": "Independent repair review passed: the parent-linked broken app fails the pinned build, the exact repaired app passes, and the fix corrects the named SDK API defect while preserving parent behavior and cleanup.",
+  "repair_gate_review": {
+    "automated_accepted": true,
+    "automated_rejection_reasons": [],
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_test_repair_b001_test_eventflag_02/fresh_build.json",
+        "sha256": "31b640161211780ff235daa9b7051ec046073b03729c6ec206b421d3e5dc8a5b"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_test_repair_b001_test_eventflag_02/fresh_build.stdout.log",
+        "sha256": "b59b269dab2935ef5544049c94cbeb920d4594f868e2a47c635f2be52c43e1b5"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_test_repair_b001_test_eventflag_02/verification_evidence.json",
+        "sha256": "bf388876c12cdee5cb5c73b8da1d034455249b6198ec61efb7d5e98ea162a3a1"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_includes_application_fam": true,
+    "initial_broken_state_verified": true,
+    "initial_gate_interpretation": "The broken-source test used an isolated temporary directory. Without an application manifest, UFBT returned success with zero compiler errors; this does not prove the broken app builds or fails.",
+    "verification_record_sha256": "4f780caf450c1f389d46b432765e9f731e31f4babce7ef084b5c6b3980bc7c52"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_02\",\n    name=\"Event Flag 2 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_02_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_02_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<3U,b=1U<<5U; furi_check(furi_event_flag_set(f,a)==a); uint32_t got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==a); furi_check(furi_event_flag_set(f,b)==(a|b)); got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U); furi_check(got==(a|b)); furi_check(furi_event_flag_get(f)==(a|b)); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_02\",\n    name=\"Event Flag 2 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_02_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_02_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<3U,b=1U<<5U; furi_check(furi_event_flag_set(f,a)==a); uint32_t got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==a); furi_check(furi_event_flag_set(f,b)==(a|b)); got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U); furi_check(got==(a|b)); furi_check(furi_event_flag_get(f)==(a|b)); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_02. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The event-flag wait call omits the required timeout argument. Restore the explicit zero timeout so the failed partial-mask check stays deterministic.",
+  "reviewed_repair_rationale": "The event-flag wait call omits the required timeout argument. Restore the explicit zero timeout so the failed partial-mask check stays deterministic.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/event_flag.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.c",
+        "sha256": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/event_flag.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.h",
+        "sha256": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+      "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f"
+    }
+  },
+  "transformation_description": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear)' replaces 'furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U)' in main.c; the rest of the app is unchanged.",
+  "verdict": "accepted"
+}

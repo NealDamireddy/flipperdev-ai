@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "2a1b87e62f8c10a1c7da33271ed4a6bb2c541f79e5ec59549d7d6f95b6f0fe72",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b005_train_str_04.json"
+  },
+  "candidate_id": "b005_train_str_04",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/crc32_calc.c",
+      "lib/toolbox/crc32_calc.h"
+    ]
+  },
+  "independent_semantic_review": "Reject under the recorded weak-CRC quarantine pattern. CRC is compared to the same computation over the same bytes and length, then only checked to differ with NUL included; there is no independently known expected checksum.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca"
+  },
+  "verdict": "rejected"
+}

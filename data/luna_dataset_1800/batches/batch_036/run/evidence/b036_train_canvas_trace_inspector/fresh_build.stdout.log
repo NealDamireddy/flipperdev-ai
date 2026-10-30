@@ -1,0 +1,10 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_trace_inspector/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_trace_inspector/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_trace_inspector/workspace/main.c: In function 'process_message':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_trace_inspector/workspace/main.c:35:109: error: operand of '?:' changes signedness from 'int' to 'unsigned int' due to unsignedness of other operand [-Werror=sign-compare]
+   35 |     else if(key==InputKeyLeft) { uint8_t step=app->span/4U; if(step==0U)step=1U; app->start=app->start>step?app->start-step:0U; }
+      |                                                                                                             ^~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_trace_inspector/main.o] Error 1

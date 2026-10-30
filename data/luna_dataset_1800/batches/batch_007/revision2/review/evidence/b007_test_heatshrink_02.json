@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "a8a85df2e228f0b93e9601ddf1d862166fd344ba8849f7361a385e0a3e719eaa",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_test_heatshrink_02/fresh_build.stdout.log",
+        "sha256": "ac9c47f16b17c4e1e5b751db693327cf087a016196cf8537e223e07f4ab25943"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_test_heatshrink_02.json"
+  },
+  "candidate_id": "b007_test_heatshrink_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/compress.h",
+      "lib/toolbox/compress.c"
+    ]
+  },
+  "independent_semantic_review": "Three literal bytes require a heatshrink tag plus 24 literal bits; this encoded stream is larger than raw+one-byte marker, so source wrapper selects marker 0 and input length+1. Capacity 32 is ample; compressor freed.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "verdict": "accepted"
+}

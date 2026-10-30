@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "aec441e252d873b7184f12eb9dc2a654e9f8f96f6d3f3c12fc98acc0a240731c",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_strint_01.json"
+  },
+  "candidate_id": "b006_train_strint_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h"
+    ]
+  },
+  "independent_semantic_review": "Signed end-pointer loop accepts only comma/NUL delimiters; min=-4, max=12, sum=16, count=3, integer mean=5 for the selected row. No pointer outlives its source; values are accumulated after successful conversion.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "verdict": "accepted"
+}

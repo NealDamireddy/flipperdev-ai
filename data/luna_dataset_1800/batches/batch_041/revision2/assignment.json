@@ -1,0 +1,35 @@
+{
+  "batch_id": "batch_041",
+  "families": [
+    {
+      "behavior": "Assemble a fixed record whose three-bit LSB-first marker is byte-aligned before its payload. Allocate a three-byte BitBuffer and reset it. Append marker bits true,false,true, then append the byte array {0xA6,0x3C} with bit_buffer_append_bytes. Verify capacity=3 bytes, logical size=19 bits, rounded size=3 bytes, and a partial-byte tail. The expected storage bytes are {0x05,0xA6,0x3C}: append_bytes begins at the next storage-byte boundary after the three-bit prefix, leaving the five padding bits zero from reset. Do not claim byte-array append bit-packs into the partial byte. Free the buffer.",
+      "candidate_id": "b041_val_bitbuffer_01",
+      "family": "scale_bit_buffer",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Implement a four-slot round-robin telemetry collector for one fixed MSB-first packet. Four five-bit channel readings are packed consecutively into {0x1C,0x4B,0xA0}; the logical field values by slot are {3,17,5,26}. Start the scan cursor at slot 3, decode the reading at cursor*5 with bit_lib_get_bits_16, store each result by its slot number, and advance using bit_lib_increment_index(cursor,4). Verify the visitation order is 3,0,1,2 and the stored channel map remains {3,17,5,26}. The packet includes four zero padding bits after the 20-bit payload; do not read them as a fifth channel.",
+      "candidate_id": "b041_val_bitlib_01",
+      "family": "scale_bit_lib_field_serialization",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Build a UTC next-weekday scheduler with strict-after semantics and checked uint32 timestamp arithmetic. For the ordinary case, start Friday 2027-01-29 at 09:30:00, request the next Monday, and verify the result is Monday 2027-02-01 at 09:30:00. Then use UINT32_MAX-1000 as a representable base timestamp, determine its current weekday with datetime_timestamp_to_datetime, request the following weekday (not the same day), and require the scheduler to report that the next occurrence cannot be represented without wrapping. On overflow, leave the caller's output timestamp unchanged. Weekdays use Monday=1 through Sunday=7; timestamps are UTC seconds.",
+      "candidate_id": "b041_val_datetime_01",
+      "family": "scale_datetime_calendar_conversion",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

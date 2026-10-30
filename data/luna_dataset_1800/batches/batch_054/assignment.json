@@ -1,0 +1,17 @@
+{
+  "batch_id": "batch_054",
+  "families": [
+    {
+      "behavior": "Extend the accepted owned telemetry-record snapshot app with a fixed-capacity, ordered membership transaction. Preserve the parent’s copied battery_mv=4020 and board_c=31 snapshot. Add operations that insert a unique key, delete an existing key with stable compaction, and let a later insert reuse the freed capacity. Validate the full ordered batch against staged plain values before changing any live FuriString or record. Reject duplicate insertion, unknown deletion, invalid labels, and capacity overflow without changing live membership, order, values, or owned labels. Demonstrate a successful batch that inserts radio_rssi=-54, deletes battery_mv, and inserts usb_mv=5000; verify final order board_c, radio_rssi, usb_mv. Then demonstrate duplicate, unknown-delete, capacity, and late-failure rollback. Finally mutate a live owned label and prove the earlier SimpleArray deep-copy snapshot still retains its original labels and values. Use only the public SimpleArray configuration/init/get/cget/copy/free API; do not invent append/remove/resize operations. Return the complete app files.",
+      "candidate_id": "b054_train_extend_array_membership_transaction",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

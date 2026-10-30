@@ -1,0 +1,19 @@
+{
+  "actual_pinned_library_host_run": {
+    "library_behavior_mocked": false,
+    "limitation": "Only Furi assertions and FURI_BIT are shimmed; device execution is not claimed.",
+    "report_path": "../../../../host_oracle_trial/scale_validation_043/report.json",
+    "report_sha256": "64e1777b055b4709602ccc0a91baf4f1580c1ca708285fc35f88355053f6b143",
+    "status": "passed"
+  },
+  "answer_sha256": "5de98825c524452e3510fb1e38de0b5cf0312a6a7459a9604286f4451ec30a12",
+  "candidate_id": "b043_val_datetime_01",
+  "fresh_sdk_build": "passed",
+  "independent_semantic_review": "The independent epoch oracle for UINT32_MAX and one day before is 2106-02-07/06 at 06:28:15 UTC, weekday Sunday/Saturday. The loop checks cursor==last before addition, guards uint32 addition, and stages output/count until the entire daily-aligned range succeeds. The one-second-short end is rejected with both output records and count unchanged. Exact pinned-library host run and fresh SDK build passed. No device runtime claim.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,8 @@
+App(
+    appid="b062_val_datetime_last_friday_01",
+    name="b062_val_datetime_last_friday_01",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b062_val_datetime_last_friday_01_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

@@ -1,0 +1,10 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision2/run/evidence/b032_train_property_variadic_types/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision2/run/evidence/b032_train_property_variadic_types/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision2/run/evidence/b032_train_property_variadic_types/workspace/main.c: In function 'b032_train_property_variadic_types_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision2/run/evidence/b032_train_property_variadic_types/workspace/main.c:14:87: error: implicit conversion from 'float' to 'double' when passing argument to function [-Werror=double-promotion]
+   14 |     property_value_out(&ctx,"%04X:%d:%.1f",3U,"sensor","temperature","reading",42U,-3,21.5);
+      |                                                                                       ^~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_property_variadic_types/main.o] Error 1

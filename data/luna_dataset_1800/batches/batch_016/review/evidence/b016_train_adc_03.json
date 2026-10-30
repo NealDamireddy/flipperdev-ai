@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b016_train_adc_03",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "6ea1a32533d3e423b35e482c5f2e5ae13ae189c6a4db17425f58c82571b605e9",
+  "verdict": "accepted",
+  "independent_findings": "The checked handle is released after use. VREFINT uses the documented specialized convert_vref path and output is labeled mV. No calibration constant or fixed reading is asserted.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_016.",
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_adc.h": "41788d45cb01cfbc560c095afd31fc8489ab7ed04b22e3abbb996c8767adf630",
+    "targets/f7/furi_hal/furi_hal_adc.c": "b0f5f5b8b03e4f422040cf8adaea664d676de99a75582e4af573eebebd7c42a7"
+  },
+  "corpus_novelty_check": "Compared assigned source paths and task behavior against prior frozen batch assignments/exports; no prior assignment uses these service-family source paths or duplicates these specific getter/conversion/diagnostic behaviors. These rows add HAL telemetry, ADC channel conversion, and non-time RTC diagnostic behavior rather than rephrasing prior toolkit/UI/format tasks.",
+  "runtime_limits": [
+    "No physical measurements or device values are asserted. No HAL hardware operation was executed or mocked; review covers source contracts, lifecycle, units, and compile/provenance only."
+  ]
+}

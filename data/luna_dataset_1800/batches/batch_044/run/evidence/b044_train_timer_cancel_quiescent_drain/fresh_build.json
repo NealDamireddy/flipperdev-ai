@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":682.54,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b044_train_timer_cancel_quiescent_drain.fap","sha256":"e74878936de4b7b498dc03d263665f8db42b7ab0f00c44a5744bcdb99b25e817","size_bytes":1604}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

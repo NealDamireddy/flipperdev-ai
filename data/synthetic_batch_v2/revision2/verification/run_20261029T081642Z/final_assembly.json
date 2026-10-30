@@ -1,0 +1,36 @@
+{
+  "accepted_ids": [
+    "v2_event_flag_lifecycle",
+    "v2_semaphore_capacity",
+    "v2_string_builder"
+  ],
+  "final_counts": {
+    "accepted": 3,
+    "instructions": 3,
+    "rejected": 0
+  },
+  "instruction_splits": {
+    "v2_event_flag_lifecycle": "test",
+    "v2_semaphore_capacity": "validation",
+    "v2_string_builder": "train"
+  },
+  "lineage": {
+    "changed_candidate_standard_and_fresh_review": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/revision2/verification/run_20261029T081642Z/event_flag_fresh_build.json",
+    "first_run_accepted_count": 2,
+    "first_run_rejected_count": 1,
+    "revision2_changed_candidate": "v2_event_flag_lifecycle",
+    "superseded_initial_rejection": [
+      {
+        "candidate_id": "v2_event_flag_lifecycle",
+        "rejection_reasons": [
+          "STATIC_BEHAVIOR_FAILURE: Momentum-Firmware/furi/core/event_flag.c returns event flags before clearing; after bits 0 and 1 are set, furi_event_flag_clear(flags, bit0) returns pre-clear 0x3, but the candidate requires 0x2 and furi_check aborts before the following getter verifies remaining state."
+        ]
+      }
+    ],
+    "unchanged_evidence_reused": [
+      "v2_string_builder",
+      "v2_semaphore_capacity"
+    ]
+  },
+  "rejected_ids": []
+}

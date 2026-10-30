@@ -1,0 +1,97 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "18ddfc61bb41f348376a01f99072f47ac6517901948ef6433bf7d9fab3c96284",
+    "b001_hex_05.c": "f771c366e7897cc616c75e888ce99b690e876f5c6d83155aa80a496b94687ff9"
+  },
+  "answer_sha256": "35108b8a711915759ff2df9324709ab591294d5bb06b1a49217c037315fed978",
+  "assignment": {
+    "family": "scale_hex_conversion",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_hex_05",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "missing output length argument",
+  "limitations": "A successful build is compile evidence only; the FAP was not executed. Pinned manifest license attribution is evidence, not blanket legal clearance.",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_hex_05",
+  "parent_exact_answer_sha256": "35108b8a711915759ff2df9324709ab591294d5bb06b1a49217c037315fed978",
+  "parent_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "check": "Compared the exact incorrect symbol/signature/type/header against the pinned public declaration and checked the corrected call against the accepted parent exact answer.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h"
+    ]
+  },
+  "reason": "Rejected by the required automated repair gate: initial_broken_files contains only the .c file and omits application.fam, so the isolated UFBT attempt succeeds with zero compiler errors instead of proving the broken app fails. The code-level defect is real, but acceptance requires the broken-input gate; no files were repaired.",
+  "repair_gate_review": {
+    "automated_accepted": false,
+    "automated_rejection_reasons": [
+      "REPAIR_INITIAL_STATE_NOT_BROKEN: initial_broken_files unexpectedly succeeded ufbt build"
+    ],
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_hex_05/fresh_build.json",
+        "sha256": "9718374fb2a5056bc08045000a5d63763a2c7f89c434b25130823fa311aa098c"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_hex_05/fresh_build.stdout.log",
+        "sha256": "5bf60f1838462a35e2265679670be9de0f1577544bac4d4c54507b0d0324cdae"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_hex_05/verification_evidence.json",
+        "sha256": "eb5864c02ae6caad9027c821c24a2ebae3f8f0724dd63abbdedbe97b00a3a77d"
+      }
+    },
+    "initial_broken_error_count": 0,
+    "initial_broken_includes_application_fam": false,
+    "initial_broken_state_verified": false,
+    "initial_gate_interpretation": "The broken-source test used an isolated temporary directory. Without an application manifest, UFBT returned success with zero compiler errors; this does not prove the broken app builds or fails.",
+    "verification_record_sha256": "5d5dd57a305558dc82b86fba4f817f563ebfac5ce1a90871ff13a97ca752c8a8"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_hex_05\",\n    name=\"b001_hex_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_hex_05.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_05_app(void* p) {\n    UNUSED(p);\n    const uint8_t bytes[2] = {0x03U, 0xE1U};\n    uint8_t text[4] = {0U, 0U, 0U, 0U};\n    uint8_to_hex_chars(bytes, text, 4);\n    furi_check(memcmp(text, \"03E1\", 4U) == 0);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "b001_hex_05.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_05_app(void* p) {\n    UNUSED(p);\n    const uint8_t bytes[2] = {0x03U, 0xE1U};\n    uint8_t text[4] = {0U, 0U, 0U, 0U};\n    uint8_to_hex_chars(bytes, text);\n    furi_check(memcmp(text, \"03E1\", 4U) == 0);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_hex_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewed_repair_rationale": "The broken source passes missing output length argument at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/hex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+    }
+  },
+  "transformation_description": "missing output length argument",
+  "verdict": "rejected"
+}

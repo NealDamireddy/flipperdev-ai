@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b013_val_float_equal_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "170cbf0cb53b6779c951a591405f2626c0963c6206d51dacc06e486e20a28c0d",
+  "verdict": "accepted",
+  "independent_findings": "Pinned formula is `fabsf(a-b) <= FLT_EPSILON * fmaxf(fabsf(a),fabsf(b))`. Signed zeros yield 0<=0; NaN and equal infinities yield false comparisons; FLT_MAX versus +infinity yields infinity<=infinity, true. NAN/INFINITY are constants and no math-library calls are made by the candidate. This is IEEE exceptional-value coverage, distinct from prior finite ULP/relative comparisons.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split verification passed; compiler success is not the semantic verdict.",
+  "source_binding": {
+    "lib/toolbox/float_tools.c": "96292975a02af8e75fdc77501a5ee71076b11ea5f721a5116006ec6c0651686c",
+    "lib/toolbox/float_tools.h": "3406f130a5d529824eab8ecf28d4650b9d46d3f4c164aa87ff9c57ff2833b4ba"
+  },
+  "limitations": [
+    "Paper/source oracle and compilation only; no runtime or hardware behavior was exercised."
+  ]
+}

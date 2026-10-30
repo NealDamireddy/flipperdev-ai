@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b015_val_bit_08",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "2be54941e471d8b5bd73ef51284b9321f6ed78c7299b316ce9718e0aeab68fef",
+  "verdict": "accepted",
+  "independent_findings": "The 10-bit subfield at offset 3 reverses to 0x38D. The revised code uses bit_lib_get_bits_16, whose width supports 10 bits, rather than the uint8_t bit_lib_get_bits. Prefix/suffix and frame-byte checks are consistent. This exact answer passed the actual pinned bit_lib host gate.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_015 revision3.",
+  "actual_host_gate": {
+    "report_path": "../../../../host_oracle_trial/batch_015_revision3/report.json",
+    "report_sha256": "cf5ad0309eef4f70091a9c2ee130eced7abf33e10713b89d8a79a452292f08f4",
+    "candidate_status": "passed",
+    "host_answer_files_sha256": "2be54941e471d8b5bd73ef51284b9321f6ed78c7299b316ce9718e0aeab68fef",
+    "host_c_answer_sha256": "c8b19b3bbd2d7180ebf9cfeed693032c2f13733bf5667e8beea115cd0b9ff722",
+    "runtime_library_sources": [
+      {
+        "source_path": "lib/bit_lib/bit_lib.c",
+        "source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+        "compile_returncode": 0,
+        "compile_stderr": ""
+      }
+    ]
+  },
+  "source_binding": {
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a",
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+  },
+  "limitations": [
+    "Actual host execution covers these pure bit_lib/DateTime memory operations using the pinned implementation, not device hardware, firmware services, concurrency, or physical behavior."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "6ba4fdb1fc321c207b1553286f2e74610fe4e5cd19a7d7566068de813f4780ce",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b009_val_frame_01/fresh_build.stdout.log",
+        "sha256": "202722365b351d72d960a3719a0561c09b70881d0356221e2af3a8c90243b483"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b009_val_frame_01.json"
+  },
+  "candidate_id": "b009_val_frame_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/semaphore.h",
+      "furi/core/semaphore.c",
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "independent_semantic_review": "Semaphore one-slot acquisition is checked before assembly and release follows reset. BitBuffer writes bit i at LSB-first offset i%8: sequence 1,0,1,0,1,1,0,1 sets bits 0,2,4,5,7 = 0xB5. Partial-size boundary is checked at 3 bits; buffer and semaphore freed.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+    "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "verdict": "accepted"
+}

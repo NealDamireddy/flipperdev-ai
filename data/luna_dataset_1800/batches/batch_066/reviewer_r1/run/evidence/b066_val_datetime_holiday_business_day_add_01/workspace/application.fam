@@ -1,0 +1,8 @@
+App(
+    appid="b066_val_datetime_holiday_business_day_add_01",
+    name="b066_val_datetime_holiday_business_day_add_01 Calendar Scheduler",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b066_val_datetime_holiday_business_day_add_01_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

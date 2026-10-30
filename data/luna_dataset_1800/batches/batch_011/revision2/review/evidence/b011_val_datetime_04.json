@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b011_val_datetime_04",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "81c578a42b20ac16f9e38adfb341a7767fb087f8dc03e64becd5492e625c1cd4",
+  "verdict": "accepted",
+  "independent_findings": "Timestamp conversion for 2099-12-31 23:59:59 plus one second yields 2100-01-01 00:00:00 with source weekday 5. The separate validator rejects because its maximum year is 2099; this distinguishes conversion from validation without invalid month/day assumptions.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split checks passed in the staged revision2 run. Compilation did not determine the independent semantic verdict.",
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "limitations": [
+    "Source review and compilation only; no runtime/device behavior was exercised. These are data/helper tests and do not claim Flipper UI behavior."
+  ]
+}

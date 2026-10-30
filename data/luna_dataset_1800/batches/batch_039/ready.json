@@ -1,0 +1,32 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_039/candidates.jsonl",
+  "sha256": "264344121bcff472e0bf67e67a5e2e8bc8dbde740fb5c8983a561075c87f4323",
+  "revision": 1,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 7,
+  "split": "validation",
+  "families": {
+    "scale_bit_buffer": 2,
+    "scale_bit_lib_field_serialization": 3,
+    "scale_datetime_calendar_conversion": 2
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "sdk_api": "87.1",
+    "target": "f7",
+    "license": "GPL-3.0"
+  },
+  "comparison_export": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/export_auto_80f0cb6fb7700dd4",
+  "comparison_export_manifest_sha256": "90717cd5791afd1f0f169c0457a2f3b0e4577dc850d6270e9af119c429ccbabe",
+  "validation": {
+    "RawCandidateSeed": "passed using project .venv",
+    "source_manifest_blob_and_sha256": "passed",
+    "SDK_exports": "all targeted public symbols present in pinned F7 api_symbols.csv",
+    "actual_pinned_source_host_apps": "7/7 compile and run passed with limited host assertion/macro shims",
+    "firmware_sdk_build": "not run",
+    "independent_review": "pending"
+  },
+  "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/bitbuffer_support/report.json",
+  "host_oracle_report_sha256": "c3e03d0737eb533ac4dc7907e941f6c03273448c26da6a5b49597bf3665778a0"
+}

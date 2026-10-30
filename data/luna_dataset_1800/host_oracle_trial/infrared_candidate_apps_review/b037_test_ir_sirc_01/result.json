@@ -1,0 +1,11 @@
+{
+  "candidate_id": "b037_test_ir_sirc_01",
+  "entry_point": "b037_test_ir_sirc_01_app",
+  "status": "passed",
+  "compile_returncode": 0,
+  "run_returncode": 0,
+  "candidate_c_sha256": "04e85f56c5ed0da4a5cef19d7153d4039c03b4fc09b211eb69802dda17b4a3b6",
+  "compiled_candidate_sha256": "fa6fe6c0981e2b2dc3e77d1d45aeecc01c1be2010730218e607812f36f7d5936",
+  "compile_stderr_tail": "",
+  "stderr": ""
+}

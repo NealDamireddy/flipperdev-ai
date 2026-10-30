@@ -1,0 +1,257 @@
+{
+  "batch_id": "batch_012",
+  "families": [
+    {
+      "candidate_id": "b012_train_repair_b008_train_submenu_01",
+      "family": "gui_submenu_selection",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports an incompatible callback type at the submenu item registration in `b008_train_submenu_01.c`. Repair the complete app files using the exported callback contract, preserving the ID-based menu behavior and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_submenu_02",
+      "family": "gui_submenu_selection",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports argument type mismatches at `submenu_add_lockable_item` in `b008_train_submenu_02.c`. Repair the complete app files using the exported parameter order while preserving the lock explanation, enabled row, and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_varitem_01",
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports that the value-change callback registered for the Rate item has an incompatible type. Repair the complete app files with the exported VariableItemChangeCallback signature; preserve the index-clamp behavior and teardown."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_varitem_02",
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports an incompatible pointer argument at the Baud context getter in `b008_train_varitem_02.c`. Repair the complete app files so the context lookup is made on the correct exported item type, preserving the two distinct row contexts."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_varitem_03",
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports argument type mismatches in the lock-state call in `b008_train_varitem_03.c`. Repair the complete app files using the exported `variable_item_set_locked` parameter types, retaining the lock-message lifecycle and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_textinput_01",
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports an incompatible result-callback type at `text_input_set_result_callback` in `b008_train_textinput_01.c`. Repair the complete app files with the exported callback signature, preserving the caller-owned buffer and its lifetime."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_textinput_02",
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports a return-type error for the configured validator in `b008_train_textinput_02.c`. Repair the complete app files using the exported validator contract while preserving its accepted/rejected code checks and error text."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_textinput_03",
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports incompatible argument types at the first TextInput result binding in `b008_train_textinput_03.c`. Repair the complete app files using the exported setter parameter order; preserve the detach/reset/rebind lifecycle and both caller-owned buffers."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_byteinput_01",
+      "family": "gui_byte_input_buffer_editing",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports an incompatible type for the changed callback passed to ByteInput in `b008_train_byteinput_01.c`. Repair the complete app files with the exported callback typedef, keeping save/change handlers distinct and retaining buffer/context lifetime."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_byteinput_02",
+      "family": "gui_byte_input_buffer_editing",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports an incompatible buffer pointer at `byte_input_set_result_callback` in `b008_train_byteinput_02.c`. Repair the complete app files so the caller-owned field array has the type required by ByteInput, preserving the capacity check and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_buttonmenu_01",
+      "family": "gui_button_menu_actions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports a pointer-versus-integer mismatch at `button_menu_set_selected_item` in `b008_train_buttonmenu_01.c`. Repair the complete app files so the setter receives the exported selection value while preserving unique callback IDs and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_buttonmenu_02",
+      "family": "gui_button_menu_actions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports incompatible argument types in the Apply item registration in `b008_train_buttonmenu_02.c`. Repair the complete app files using the exported `button_menu_add_item` parameter order, preserving the action ID, callback context, and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_widget_01",
+      "family": "gui_widget_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/widget.c",
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports that the callback registered by `widget_add_button_element` has an incompatible type in `b008_train_widget_01.c`. Repair the complete app files using the exported ButtonCallback order, preserving the acknowledgment state and cleanup."
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_widget_03",
+      "family": "gui_widget_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/widget.c",
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "The pinned SDK build reports an incompatible pointer assignment at the text-box element creation in `b008_train_widget_03.c`. Repair the complete app files using the exported return type while preserving the configured clipping/scroll elements and cleanup."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "fb964e4962ea5283d9fc4280feb5bdd9e84accc4531485868b47d461b0bb38c0",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_val_bit_05.json"
+  },
+  "candidate_id": "b006_val_bit_05",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "independent_semantic_review": "For 13-bit logical size, byte index 1 is inside rounded two-byte storage. set_byte changes second stored byte to E7 without changing logical size; write_bytes copies both stored bytes.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "verdict": "accepted"
+}

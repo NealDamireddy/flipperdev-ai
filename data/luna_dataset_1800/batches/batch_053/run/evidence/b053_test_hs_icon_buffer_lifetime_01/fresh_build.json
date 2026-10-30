@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":759.14,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b053_test_hs_icon_buffer_lifetime_01.fap","sha256":"daa5455e5f5cf7bd8f828ca3d2bbd74c494073e89dd155346f6f0bb77e6c8eea","size_bytes":1676}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

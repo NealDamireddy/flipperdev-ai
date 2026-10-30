@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b024_train_array_04",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create an external app that sorts a fixed calibration threshold table stored in SimpleArray and classifies a measurement by its insertion band. For thresholds 42, 10, 50, 20, and 32, place sample 37 between the correct adjacent values.",
+  "scenario": "sorted sensor threshold bands",
+  "answer_sha256": "d534f44cd53d86cd269c593fab1493955d048defcab0cb675c105e94a615a7b1",
+  "source_paths": [
+    "lib/toolbox/simple_array.h",
+    "lib/toolbox/simple_array.c",
+    "furi/core/string.h",
+    "furi/core/string.c"
+  ],
+  "source_binding": {
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned sources are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: insertion sort and lower-bound classification are correct for the fixed thresholds; the compound-literal config has block lifetime covering the allocated array and is freed before return. All five elements are written before reading. Host run against pinned SimpleArray passed.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "dad7ddc0442cd54f22dd62807c0f341e06ccb21cd3423cbc18954059131754b3"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/batches/batch_024/train_scratch/simple_array_host_allocator_contract_r2/report.json",
+    "report_sha256": "f6f4a9369a04a84e2cdfbf807aa743c9ff4fbe432613c53329a22a73c9ccbf38",
+    "answer_files_sha256": "d534f44cd53d86cd269c593fab1493955d048defcab0cb675c105e94a615a7b1",
+    "exit_code": 0,
+    "scope": "Host compile/run of exact candidate app C and actual pinned SimpleArray source. Zero-fill allocator wrapper matches observed Furi pvPortMalloc behavior; no SimpleArray API or algorithm semantics are mocked.",
+    "allocator_basis": "furi/core/memmgr.c malloc delegates to pvPortMalloc; furi/core/memmgr_heap.c zeroes the returned allocation before returning."
+  },
+  "limitations": "Host execution uses the exact candidate C and pinned library implementation; SimpleArray host memory allocation reproduces the pinned allocator zero-fill contract. No device UI or hardware behavior is claimed."
+}

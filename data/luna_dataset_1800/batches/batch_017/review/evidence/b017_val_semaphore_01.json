@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b017_val_semaphore_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "6484b09e99df27cc02c21a7139cfa96d9cec7cbe1e134e40c6556c05535df54f",
+  "verdict": "accepted",
+  "independent_findings": "The initially available slot token and empty item token enforce single-slot ownership. Producer writes before item release; consumer acquires before reading and returns the slot afterward, so the producer cannot overwrite unread data. Join precedes return-code/count checks and all frees. The fixed loop avoids timing assumptions.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_017.",
+  "source_binding": {
+    "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+    "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907"
+  },
+  "supporting_dependency_review": "FuriThread is reviewed as supporting lifecycle plumbing only; semaphore operations are the task target. Pinned thread source says join waits for Stopped and is the required precondition for free; return-code access requires Stopped.",
+  "limitations": [
+    "Source review and compilation only. No target RTOS execution, scheduling timing, fairness, or hardware behavior was tested or claimed. Thread/RTOS happens-before reasoning is limited to the public synchronization protocol and pinned wrapper call ordering."
+  ]
+}

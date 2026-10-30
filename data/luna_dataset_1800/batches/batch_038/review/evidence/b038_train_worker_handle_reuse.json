@@ -1,0 +1,17 @@
+{
+  "answer_sha256": "ed9d4aafba23bca8a72304d6863f9228f6b08d806c0537d11827f0f10d8609c3",
+  "candidate_id": "b038_train_worker_handle_reuse",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_contracts": "The pinned setters require Stopped; the app joins before checking state and changing name/callback/context/priority, then joins again before freeing. First checksum is 0x126; second popcount is 9. Both contexts survive their corresponding joins. Fresh SDK build passed. No RTOS runtime was run.",
+  "source_files": [
+    "furi/core/thread.c",
+    "furi/core/thread.h"
+  ],
+  "verdict": "accepted",
+  "verification": "Fresh pipeline SDK build passed. Independent source and lifecycle review completed. No RTOS host runtime, hardware run, or target device execution was performed."
+}

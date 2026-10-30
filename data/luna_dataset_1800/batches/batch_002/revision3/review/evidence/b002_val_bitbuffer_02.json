@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "6474b605759ffa66e66fe9b63d89c997504a4c09b4ba4fe22ee838e4ab263a0e",
+    "main.c": "3948be2a841b44985815ba418b5b8edf331b0664c1a7fc5b4098046f11159cae"
+  },
+  "answer_sha256": "360bf150842e08158e773bb100e6bc3a9d2d0416063ec764b6ff942d67260826",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ],
+    "split": "validation"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_val_bitbuffer_02/fresh_build.json",
+        "sha256": "11ef84a0ce1bf09fa5571f216723143c8811332622f82252eb72f240317e6885"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_val_bitbuffer_02/fresh_build.stdout.log",
+        "sha256": "3ce99b9eb4e354b5777a4708713e1e0f9aba874b2ee2db9e6987b97414b48137"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_val_bitbuffer_02/verification_evidence.json",
+        "sha256": "c150b20f3fb76d7f1bce32325ae91a75516c2896a5e38e584aecf79e2caee0dc"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "724f75aa1832b9d0d5daa18858499aa2206b3345a8cf9a541181b27c2603b170"
+  },
+  "candidate_id": "b002_val_bitbuffer_02",
+  "distinctness_review": "No same-family prior task appears in v1, v2, or batch001; this candidate has a distinct API behavior within its assigned batch family.",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Appending A5 then true yields 9 bits, bytes A5 and 01, with partial byte set; free balances allocation.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_val_bitbuffer_02.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_val_bitbuffer_02\",\n    name=\"Bit Buffer 2 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_val_bitbuffer_02_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b002_val_bitbuffer_02_main(void* context) {\n    UNUSED(context);\n    BitBuffer* b=bit_buffer_alloc(2U); furi_check(b); bit_buffer_reset(b); bit_buffer_append_byte(b,0xA5U); bit_buffer_append_bit(b,true); furi_check(bit_buffer_get_size(b)==9U); furi_check(bit_buffer_get_size_bytes(b)==2U); furi_check(bit_buffer_has_partial_byte(b)); furi_check(bit_buffer_get_byte(b,0U)==0xA5U); furi_check(bit_buffer_get_byte(b,1U)==0x01U); bit_buffer_free(b);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create a standalone external Flipper app with a proper int32_t entry point that uses BitBuffer to Allocate/reset two bytes, append byte 0xA5 then append true. Assert size is 9 bits, two bytes, partial-byte true, and data bytes are 0xA5 and 0x01. Free. Return complete main.c and application.fam.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+    }
+  },
+  "verdict": "accepted"
+}

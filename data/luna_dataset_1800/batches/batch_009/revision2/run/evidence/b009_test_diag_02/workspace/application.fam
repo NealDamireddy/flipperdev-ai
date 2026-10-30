@@ -1,0 +1,6 @@
+App(
+    appid="b009_test_diag_02",
+    name="Streamed Version Archive",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_test_diag_02_main",
+)

@@ -1,0 +1,6 @@
+App(
+    appid="b009_test_diag_01",
+    name="Compressed Version Record",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_test_diag_01_main",
+)

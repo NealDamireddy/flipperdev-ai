@@ -1,0 +1,6 @@
+App(
+    appid="b001_val_semaphore_04",
+    name="Semaphore 4 Holdout",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b001_val_semaphore_04_main",
+)

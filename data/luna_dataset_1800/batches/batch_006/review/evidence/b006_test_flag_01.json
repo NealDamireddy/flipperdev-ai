@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_test_flag_01",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "v2_furi_event_flag_lifecycle",
+    "split": "test",
+    "registry_split": "test",
+    "sources": [
+      "furi/core/event_flag.h",
+      "furi/core/event_flag.c"
+    ]
+  },
+  "answer_sha256": "cdb41faf1bed92814f5fbddbe99872d67a31766358b529b00d5b6cd479e5d646",
+  "answer_file_sha256": {
+    "application.fam": "1288dfea49ee0ea2d9fe50d45d4cd4695c772d43a32fa6a47e213a73277cb656",
+    "main.c": "3ff861c36716120ec6e9dc209516d7da5bd17b23e7218b2f780fd4b5d145d300"
+  },
+  "reviewed_prompt": "Allocate event flags and set requested bits A|B plus unrelated bit C. Perform a zero-time wait-any for A|B with default clear behavior. Verify the returned snapshot includes A|B|C and the current flags retain only C. Free the object. Return main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_test_flag_01\",\n    name=\"Event Flag 1\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_test_flag_01_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <furi/core/event_flag.h>\n\nint32_t b006_test_flag_01_main(void* context) {\n    UNUSED(context);\n    const uint32_t A = 1U, B = 2U, C = 4U; FuriEventFlag* f = furi_event_flag_alloc(); furi_check(f);\n    furi_check(furi_event_flag_set(f, A | B | C) == (A | B | C));\n    uint32_t got = furi_event_flag_wait(f, A | B, FuriFlagWaitAny, 0U);\n    furi_check(got == (A | B | C)); furi_check(furi_event_flag_get(f) == C); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Wait-any returns the pre-clear event-group snapshot including unrelated C; default clear removes matched A|B only, leaving C.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+      "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d"
+    },
+    "manifest_records": {
+      "furi/core/event_flag.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.h",
+        "sha256": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/event_flag.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.c",
+        "sha256": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "3b04c8ee2c43f287123aaf992a6890d1345647afafa998ae21a9eaf8e771b0f8",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/fresh_build.json",
+        "sha256": "d689f8e6665abe52d3a6a1c972b6157c2f81b3c6430cc05ce7edf44a1318c49d"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/fresh_build.stdout.log",
+        "sha256": "5db5a0d9a935b7b9b00475aeebc950ac70896a631c7ec215f0e319357c0d1b72"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/verification_evidence.json",
+        "sha256": "bef0a0821567dc9566bdc173fefe11b2ccc0963425a8b108904597f86fafb116"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/workspace/.vscode/compile_commands.json",
+        "sha256": "a887c7d4777f1d0eca7b83dccc60c7146a2146d635ca7d2fcd1b779d11630f52"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/workspace/application.fam",
+        "sha256": "1288dfea49ee0ea2d9fe50d45d4cd4695c772d43a32fa6a47e213a73277cb656"
+      },
+      "workspace/dist/b006_test_flag_01.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/workspace/dist/b006_test_flag_01.fap",
+        "sha256": "dba67380fe8be505d1bd828d2c09f0a98cc37c5d8db7a2eda1b6345b2480478e"
+      },
+      "workspace/dist/debug/b006_test_flag_01_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/workspace/dist/debug/b006_test_flag_01_d.elf",
+        "sha256": "f61e38f4d7ce55eb660c5e54a068c77b92d1db95826261c478b894f36ac86adc"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_flag_01/workspace/main.c",
+        "sha256": "3ff861c36716120ec6e9dc209516d7da5bd17b23e7218b2f780fd4b5d145d300"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "Wait-any returns the pre-clear event-group snapshot including unrelated C; default clear removes matched A|B only, leaving C."
+}

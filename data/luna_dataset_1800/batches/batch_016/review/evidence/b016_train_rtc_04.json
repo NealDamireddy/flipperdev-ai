@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b016_train_rtc_04",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "671db92b08104b2e8f346b1816fe6221944eb919c8e8c46db72ec49657c2ef39",
+  "verdict": "accepted",
+  "independent_findings": "Reads only the persisted heap tracking mode, maps all four declared values via switch, and safely handles unknown values. Does not change tracking state or invoke datetime functionality.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_016.",
+  "source_binding": {
+    "targets/f7/furi_hal/furi_hal_rtc.h": "d6220cbf39d25a72339a6094666512f950421ef39e41566fcde7339b8c6edae1",
+    "targets/f7/furi_hal/furi_hal_rtc.c": "70724795d28726d0ffdf5bb2b1a95999c332638abca5ed80f28f5f72b89c6965"
+  },
+  "corpus_novelty_check": "Compared assigned source paths and task behavior against prior frozen batch assignments/exports; no prior assignment uses these service-family source paths or duplicates these specific getter/conversion/diagnostic behaviors. These rows add HAL telemetry, ADC channel conversion, and non-time RTC diagnostic behavior rather than rephrasing prior toolkit/UI/format tasks.",
+  "runtime_limits": [
+    "No physical measurements or device values are asserted. No HAL hardware operation was executed or mocked; review covers source contracts, lifecycle, units, and compile/provenance only."
+  ]
+}

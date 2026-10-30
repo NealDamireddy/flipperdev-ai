@@ -1,0 +1,34 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/revision2/candidates.jsonl",
+  "sha256": "2bc82f8731b176ce91bdc521e325e3235da281b42bc733adc7bce2cf402bf613",
+  "revision": 2,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 13,
+  "changed_accepted_ids": [
+    "b018_train_buttonmenu_02",
+    "b018_train_varitem_02"
+  ],
+  "unchanged_rejected_ids": [
+    "b018_train_buttonmenu_01",
+    "b018_train_byteinput_01",
+    "b018_train_byteinput_02",
+    "b018_train_submenu_01",
+    "b018_train_submenu_02",
+    "b018_train_submenu_03",
+    "b018_train_textinput_01",
+    "b018_train_textinput_02",
+    "b018_train_varitem_01",
+    "b018_train_varitem_03",
+    "b018_train_widget_01"
+  ],
+  "current_release_source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/run/release/train.jsonl",
+  "validation": {
+    "two_accepted_rows_only": "passed",
+    "all_11_rejections_unchanged": "passed",
+    "source_answer_baseline_current_release": "passed",
+    "setup_order_only": "passed",
+    "sdk_build": "not run; independent fresh gate required"
+  },
+  "lineage": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/revision2/generation_lineage.json",
+  "hash_diff": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/revision2/answer_hash_diff.json"
+}

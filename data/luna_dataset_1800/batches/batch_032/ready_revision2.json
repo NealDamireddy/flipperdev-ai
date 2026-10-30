@@ -1,0 +1,22 @@
+{
+  "status": "ready_for_independent_review",
+  "revision": 2,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_032/train_candidates_revision2.jsonl",
+  "candidate_file_sha256": "b18fd7e815f9833ca3d98bddf707080295cf6647cea1280cd0101ced4e744f36",
+  "candidate_count": 8,
+  "candidate_ids": [
+    "b032_train_pretty_hex_layout",
+    "b032_train_pretty_partial_row_padding",
+    "b032_train_pretty_append_empty",
+    "b032_train_pretty_truncation_cap",
+    "b032_train_property_hierarchical_passthrough",
+    "b032_train_property_variadic_types",
+    "b032_train_property_copy_reusable_buffers",
+    "b032_train_property_single_key_string"
+  ],
+  "generator_session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "report": "train_generation_revision2.md",
+  "host_report": "data/luna_dataset_1800/host_oracle_trial/b032_r2_pass/report.json",
+  "host_report_sha256": "34cb3b6d76b092c9bbefe063065895493c8aa99de5da79509102c72f86a3d3fa",
+  "revision_scope": "Only truncation_cap main.c and rationale changed from revision1; all other rows preserved."
+}

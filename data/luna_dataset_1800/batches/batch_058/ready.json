@@ -1,0 +1,32 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_058/train_candidates.jsonl",
+  "sha256": "d321ea5b21df96c079f70414de22e4a61680c37767f76571f5ef5299be161895",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 4,
+  "split": "train",
+  "families": {"train_hal_speaker_owned_playback": 4},
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 4/4",
+    "unique_candidate_ids_and_train_family_split": "passed 4/4",
+    "FAM_entrypoint_and_source_bindings": "passed 4/4",
+    "pinned_source_hashes_and_license": "passed",
+    "speaker_bounds_and_lifecycle_contracts": "authored per registered review; independent source/SDK review pending",
+    "host_or_device_runtime": "not run; hardware-dependent behavior cannot be established by host simulation",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_6da0a8c2c0224976",
+    "accepted": 489,
+    "manifest_sha256": "32c534ca38c96264a775be70d42b44203f011128e02822233ad03aebf180a8b5",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

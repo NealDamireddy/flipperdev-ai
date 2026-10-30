@@ -1,0 +1,8 @@
+App(
+    appid="b077_scaled_measurement",
+    name="Scaled Measurement Calibration",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b077_scaled_measurement_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

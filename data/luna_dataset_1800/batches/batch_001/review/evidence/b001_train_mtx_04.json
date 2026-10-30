@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "579baddc1bac36f81bde93386b6871ac798568af523e132d20f2a1ebcfd8d2a4",
+    "b001_mtx_04.c": "d6ce08d4b9bf62aefd873ed0f49a403d4d4a65b3b3bb6752f4970fe8637460b1"
+  },
+  "answer_sha256": "6b5c96f42567645c0f704d0c00d5b4356e73bc0e50a5ea2a51a189d290431c3e",
+  "assignment": {
+    "family": "train_family_furi_mutex_synchronization",
+    "sources": [
+      "furi/core/mutex.h",
+      "furi/core/mutex.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_04/fresh_build.json",
+        "sha256": "b425375941108e65bd62a2a6847e4a83a1f5d9e0287441f60fac521dec5199d9"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_04/fresh_build.stdout.log",
+        "sha256": "b538c90eadec8ae043a3ac705e6f4e299b9cad6d9a099334596cebab0e846db1"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_04/verification_evidence.json",
+        "sha256": "1dd268cad84407121879e755112f14c8485864beae05862ec6140161bba061e3"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "7134d33e9cc23138cd3373b45af4c02bc798ca2061eb562c1fe0b807a405b8c4"
+  },
+  "candidate_id": "b001_train_mtx_04",
+  "distinctness_review": "Redundant with b001_train_mtx_02: both test a normal mutex held by this thread, a zero-timeout second acquire returning FuriStatusErrorResource, then release. Extra owner snapshots and reacquisition add assertions around the same core behavior, not a separate scenario.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Operations are semantically consistent but duplicate the normal-mutex zero-time self-reacquire failure in b001_train_mtx_02; owner snapshots/reacquisition are incremental assertions.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Redundant with b001_train_mtx_02: both test a normal mutex held by this thread, a zero-timeout second acquire returning FuriStatusErrorResource, then release. Extra owner snapshots and reacquisition add assertions around the same core behavior, not a separate scenario.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_mtx_04\",\n    name=\"b001_mtx_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_mtx_04.c": "#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_04_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeNormal);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_get_owner(m) == NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusErrorResource);\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_mutex_free(m);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Verify a fresh normal mutex cannot be acquired with zero timeout only when locked; ensure release returns it to unowned state.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/mutex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.c",
+        "sha256": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/mutex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.h",
+        "sha256": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/mutex.c": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+      "furi/core/mutex.h": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1"
+    }
+  },
+  "verdict": "rejected"
+}

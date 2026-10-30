@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "48d477c08d5e0ba13f14eac770e6770bd6608ec1d3215d7cbd6bc659d160f4c2",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b009_val_telemetry_02/fresh_build.stdout.log",
+        "sha256": "ee6d52835c68b20ecb062694701cf45bc889edc2bebeb5bbdbcb9ed90f5c0248"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b009_val_telemetry_02.json"
+  },
+  "candidate_id": "b009_val_telemetry_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/pubsub.h",
+      "furi/core/pubsub.c",
+      "lib/toolbox/value_index.h",
+      "lib/toolbox/value_index.c"
+    ]
+  },
+  "independent_semantic_review": "ID17 is absent from {3,8,12}; lookup returns ambiguous index0, but configured[0]=3 !=17 prevents treating it as valid, and receive count stays zero. The staged callback is a synchronous scalar copy and is unsubscribed before free.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/pubsub.c": "1579ebcf1d5dfb0cce7d5f21d155db45c0ee973c91c6b7d2dd882334cce34551",
+    "furi/core/pubsub.h": "329e2155d854043b79e699f7a6744a33c3b3713665d8d67ef5d12158df21435e",
+    "lib/toolbox/value_index.c": "e7aad3cb25e31c0043dbc1c5dd0087402b93f028059b32cbcd094e0df8046e7f",
+    "lib/toolbox/value_index.h": "87ae8481693a40bd0283c459c68ca443ac749e19ade0edd0394ff57d03a3e412"
+  },
+  "verdict": "accepted"
+}

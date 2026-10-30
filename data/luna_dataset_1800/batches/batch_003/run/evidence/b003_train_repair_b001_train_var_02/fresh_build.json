@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":502.09,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b001_var_02.fap","sha256":"19e13a83cc30973c64a9d9a2e3551a10320485c8488054b117e92a0399f75a01","size_bytes":1008}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

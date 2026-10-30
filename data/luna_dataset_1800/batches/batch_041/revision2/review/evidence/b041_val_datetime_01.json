@@ -1,0 +1,19 @@
+{
+  "actual_pinned_library_host_run": {
+    "library_behavior_mocked": false,
+    "limitation": "The host harness uses Furi assertion and FURI_BIT shims only; no device execution is claimed.",
+    "report_path": "../../../../host_oracle_trial/scale_validation_041/report.json",
+    "report_sha256": "73b61e5f8c49aaf44481e7bf3ddd66519526afd9c20586d6337e16a4d27b2f9d",
+    "status": "passed"
+  },
+  "answer_sha256": "d96a0a3ab0262958435683643688c206d01d0e68d0a6abcd70a1a2fd802c3152",
+  "candidate_id": "b041_val_datetime_01",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_contract_review": "The independent UTC oracle from Friday 2027-01-29 at 09:30 to strict-next Monday is 2027-02-01 at 09:30. Weekday difference is forced to seven days when already equal. The uint32_t overflow guard compares the bounded day delta before addition and only writes output on success; near UINT32_MAX any positive next-weekday delta is unrepresentable and sentinel output remains. Actual pinned-source host run and fresh SDK build passed; no device runtime claim.",
+  "verdict": "accepted"
+}

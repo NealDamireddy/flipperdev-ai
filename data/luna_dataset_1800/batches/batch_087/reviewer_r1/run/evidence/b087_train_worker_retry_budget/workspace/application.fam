@@ -1,0 +1,8 @@
+App(
+    appid="b087_train_worker_retry_budget",
+    name="b087_train_worker_retry_budget Worker Protocol",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b087_train_worker_retry_budget_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

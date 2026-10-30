@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "candidate_id": "b001_train_crc_04",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d",
+      "reason": "Low-information assertion: checks equality against the same CRC API call with identical bytes and length, then only checks inequality for a shorter length; lacks an independently known expected CRC output."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_04",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d",
+      "reason": "Repair answer inherits the weak CRC assertions of parent b001_train_crc_04; repair input is distinct, but does not improve the answer\u2019s information content."
+    },
+    {
+      "candidate_id": "b001_train_crc_05",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d",
+      "reason": "Low-information assertion: verifies only that two CRC values from different initial seeds differ, without asserting a known expected result or stronger seeded-update property."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_05",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d",
+      "reason": "Repair answer inherits the weak seed-inequality-only assertion of parent b001_train_crc_05; repair input is distinct, but does not improve the answer\u2019s information content."
+    },
+    {
+      "answer_sha256": "f8a1598d75fb65109823c6427e6aa63fb20bc0b828f19524b0ba34c43e39d19f",
+      "candidate_id": "b034_train_extend_strint_record_offsets",
+      "evidence_path": "record_struct_memcmp_audit_v1.json",
+      "evidence_sha256": "acbd5b26c43eae2c3f5b5d73360108b6865661f7d8cc5943f2654a588c620ec4",
+      "reason": "The accepted app uses memcmp over a ParsedRecord struct containing padding to assert failed-parse output preservation. This is not a portable logical equality check; preserve original evidence and exclude pending an immutable field-wise comparison correction."
+    }
+  ],
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision": 10,
+  "schema_version": 1
+}

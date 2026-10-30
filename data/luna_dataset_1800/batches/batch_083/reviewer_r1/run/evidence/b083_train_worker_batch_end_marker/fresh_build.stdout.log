@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_083/reviewer_r1/run/evidence/b083_train_worker_batch_end_marker/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_083/reviewer_r1/run/evidence/b083_train_worker_batch_end_marker/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b083_train_worker_batch_end_marker_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b083_train_worker_batch_end_marker.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_083/reviewer_r1/run/evidence/b083_train_worker_batch_end_marker/workspace/dist/debug/b083_train_worker_batch_end_marker_d.elf
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b083_train_worker_batch_end_marker.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b083_train_worker_batch_end_marker.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_083/reviewer_r1/run/evidence/b083_train_worker_batch_end_marker/workspace/dist/b083_train_worker_batch_end_marker.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b083_train_worker_batch_end_marker.fap
+		Target: 7, API: 87.1

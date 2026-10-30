@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "49ea0bd766079dc9cd3f51424fa2f584387418fda0a358b3b8bbdbd7784ce6a8",
+  "candidate_id": "b032_train_pretty_truncation_cap",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "d5adfc615a19128edd14e23f92a831be44de6939ff4b11e51c4daecec4e92b01"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "bound_source_sha256": {
+      "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+      "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+    },
+    "candidate_answer_files_sha256": "49ea0bd766079dc9cd3f51424fa2f584387418fda0a358b3b8bbdbd7784ce6a8",
+    "report": "../../../../host_oracle_trial/b032_r2_independent/report.json",
+    "report_sha256": "2bce5611870407a51d9cb7bbba7d1cc7707bfde8d1eac3bb7a277cd86663665e",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "scope": "Exact app C against the actual pinned library implementation; no platform APIs are mocked for these pure library families.",
+    "status": "passed"
+  },
+  "independent_review": "The revised case independently checks byte index 255 is emitted and exactly 16 rows/256 cells render at the limit; at 257 bytes it asserts 256 cells, the truncation notice, and absence of unique index-256 marker. This covers the actual size cap boundary. The exact pinned source API semantics and current-export overlap were checked independently. Fresh SDK compilation and the actual pinned-source host gate passed; the host gate does not replace semantic review.",
+  "limitations": "Host behavior is limited to pure helper-library semantics. No device UI behavior is claimed.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "scenario": "Format an input array of 257 bytes whose final byte is a unique `0xA7` marker. Confirm that exactly 256 bytes are shown, the truncation notice is appended, and the marker beyond the cap is absent. Repeat at exactly 256 bytes and verify no truncation notice appears.",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+    "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source entries are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/pretty_format.h",
+    "lib/toolbox/pretty_format.c"
+  ],
+  "verdict": "accepted"
+}

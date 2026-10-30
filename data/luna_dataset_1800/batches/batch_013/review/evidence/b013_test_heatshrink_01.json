@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b013_test_heatshrink_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "4888a7d654a09b7a3fdcb2b9424023658635f15b817168edd25c52c5643e38bb",
+  "verdict": "accepted",
+  "independent_findings": "The row uses the stateful raw-codec stream decoder, not the prior buffered decode helper. It removes the four-byte compressed wrapper, caps source reads at three bytes, performs output reads of 23/31/48 bytes, and checks exact bytes plus tell positions 23/54/102. Callback bounds and both decoder/compressor cleanup are sound.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split verification passed; compiler success is not the semantic verdict.",
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "limitations": [
+    "Paper/source oracle and compilation only; no runtime or hardware behavior was exercised."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "actual_pinned_library_host_run": {
+    "limitation": "The host harness uses only furi assertion/macro shims; it does not mock library behavior or represent device execution.",
+    "report": "../../../../host_oracle_trial/bitbuffer_support/report.json",
+    "sha256": "c3e03d0737eb533ac4dc7907e941f6c03273448c26da6a5b49597bf3665778a0",
+    "status": "passed"
+  },
+  "answer_sha256": "7ccc9eb008a23f0e0d64858c6f5618fac476b7c52124178c29bfce13c25e75d1",
+  "candidate_id": "b039_val_bitbuffer_02",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_review": "Independent review confirmed the fixed constants and boundary behavior from the task specification and pinned API semantics.",
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_contract": "Pinned bit getter reads a logical record of 27 bits with padded backing storage, allowing three unaligned byte fields at offsets 3, 11, and 19. The independently recalculated fields are type 5 and bytes 0x56, 0x6D, 0xB8; the fourth byte remains padding and storage is unchanged.",
+  "verdict": "accepted"
+}

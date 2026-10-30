@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "1cd2e9cc93985e47cc417913743b218079d2e4ab5d7b1fce3e75cee5e038e314",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_strint_02.json"
+  },
+  "candidate_id": "b006_train_strint_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h"
+    ]
+  },
+  "independent_semantic_review": "First base-10 parse stops at colon with 2048; second begins after colon, parses -17, and ends at NUL. The exact delimiters are checked.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "verdict": "accepted"
+}

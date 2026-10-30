@@ -1,0 +1,106 @@
+{
+  "runner": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/heatshrink_support_047/run_heatshrink_candidates.py",
+  "runner_sha256": "2b69175396cdb9a53fb63a2c1cde2049a578f2a03c8cd8ba721dba0e8edf1bfb",
+  "candidate_jsonl": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_068/candidates.jsonl",
+  "candidate_jsonl_sha256": "4979f41c8a210dff95c11ef8abbb5b3028c36e21ad262eeec6749af5f99f7fa7",
+  "selected_candidate_ids": [
+    "b068_test_heatshrink_framed_size_gate_01"
+  ],
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "dependencies": {
+    "heatshrink": {
+      "commit": "7398ccc91652a33483245200cfa1a83b073bc206",
+      "license_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/heatshrink/LICENSE",
+      "license_sha256": "719955e6b3498b00d36046f19f4b785b238c65501bd009373b5af573912a7037",
+      "license_text_sha256_bound": true
+    },
+    "uzlib": {
+      "commit": "6d60d651a4499a64f2e5b21b4cc08d98cb84b5c1",
+      "license_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/LICENSE",
+      "license_sha256": "ebc06b10f40a401aa8d06e57e1dbf8f7a901520f825272ad9bae8b7818f59c8a",
+      "license_text_sha256_bound": true
+    },
+    "mlib_host_header_support": {
+      "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+      "license_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/LICENSE",
+      "license_sha256": "a50f0b2377140f8444d0b430305556adbfdf5794b1887a4f087c66f2da1bfb65",
+      "headers_used_as_host_compile_support": [
+        "m-core.h",
+        "m-string.h"
+      ]
+    }
+  },
+  "source_hashes": {
+    "Momentum-Firmware/lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "data/luna_dataset_1800/host_oracle_trial/deps/heatshrink/heatshrink_encoder.c": "9b453582aef1e89c6177157cea93f825e15b3d8622e0a3d6bd77f71856b06848",
+    "data/luna_dataset_1800/host_oracle_trial/deps/heatshrink/heatshrink_decoder.c": "5ced6bb057741a5772edaf46f7c8466b5da1751d7e704ffdb79eedd5aadf7821",
+    "data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/tinfgzip.c": "8d9aaeb46cac3cd6e701c5f721404cf90d12322804d310db7d68080a52837339",
+    "data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/tinflate.c": "887a8edf2286d6024a02aa160a07614df4b1859d6d43986fe737237c93b58935",
+    "data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/tinfzlib.c": "eb951b5ef7d36973123aa22aeb9a8eb84dc7562e58607775a35d31498459af73",
+    "data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/crc32.c": "8283a70917f5fff84297076598b56f50ff8670b2547cd611c43e4aada33307b3",
+    "data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/adler32.c": "635a9425f674a9caf205de9742eb4e7bec9723ffb83a2b0e7d9bd67530d9904e",
+    "Momentum-Firmware/lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137",
+    "host_oracle_trial/deps/heatshrink/LICENSE": "719955e6b3498b00d36046f19f4b785b238c65501bd009373b5af573912a7037",
+    "host_oracle_trial/deps/uzlib/LICENSE": "ebc06b10f40a401aa8d06e57e1dbf8f7a901520f825272ad9bae8b7818f59c8a",
+    "host_oracle_trial/deps/mlib/LICENSE": "a50f0b2377140f8444d0b430305556adbfdf5794b1887a4f087c66f2da1bfb65"
+  },
+  "host_abi_adaptation": "-fpack-struct=4 is used to model the pinned firmware 32-bit structure alignment for compress.c's flexible-array layout assertion. It applies to the host candidate and every linked translation unit; this is not target-device evidence.",
+  "codec_is_mocked": false,
+  "sdk_used": false,
+  "outcomes": [
+    {
+      "candidate_id": "b068_test_heatshrink_framed_size_gate_01",
+      "entry_point": "b068_test_heatshrink_framed_size_gate_01_app",
+      "answer_files_sha256": {
+        "application.fam": "c0e994fc66dba5fe7ead5a6fdc7efbeb9704deeebcdce7c0267b442d88da243f",
+        "main.c": "a6080cd6b384532f3d0bbc042773dc8e905f1e1c5ca724848d09faaac869512d"
+      },
+      "canonical_answer_sha256": "7f6093f5dfc85158ff2601c929d3d333cb3e66a989c77fdb77205995b4228829",
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fpack-struct=4",
+        "-I",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/heatshrink_support_047/include",
+        "-I",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch068_heatshrink/run1/b068_test_heatshrink_framed_size_gate_01/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch068_heatshrink/run1/b068_test_heatshrink_framed_size_gate_01/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox/compress.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/heatshrink/heatshrink_encoder.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/heatshrink/heatshrink_decoder.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/tinfgzip.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/tinflate.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/tinfzlib.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/crc32.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/uzlib/src/adler32.c",
+        "-Wl,-dead_strip",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch068_heatshrink/run1/b068_test_heatshrink_framed_size_gate_01/candidate_host_app"
+      ],
+      "compile_exit_code": 0,
+      "compile_duration_seconds": 0.2026,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "timeout_seconds": 30.0,
+      "run_exit_code": 0,
+      "run_duration_seconds": 0.204,
+      "run_stdout": "",
+      "run_stderr": ""
+    }
+  ]
+}

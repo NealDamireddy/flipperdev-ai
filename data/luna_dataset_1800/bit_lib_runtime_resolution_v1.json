@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "candidate_id": "b015_val_bit_08",
+  "resolution": "removed_from_quarantine_after_corrected_answer_passed_SDK_independent_review_and_actual_host_gate",
+  "old_answer_sha256": "4d017da8a08a62450156ddaa1611fbeff0865e1d902a786ac4c294a638c8688e",
+  "new_answer_sha256": "2be54941e471d8b5bd73ef51284b9321f6ed78c7299b316ce9718e0aeab68fef",
+  "prior_failure": {
+    "host_report_path": "host_oracle_trial/accepted_apps/report.json",
+    "host_report_sha256": "9f2c18d2d5b6186156bfb5b2099399d837f4f281ea2ade432e732cc06cd475e4",
+    "candidate_run_path": "host_oracle_trial/accepted_apps/b015_val_bit_08/run.json",
+    "candidate_run_sha256": "cc0440179fc61131e3ce36e175665aba1d7df3d5c4dab13bea3dc6c02f14063c",
+    "status": "runtime_failed",
+    "stderr": "Assertion failed: (bit_lib_get_bits(frame, 3U, 10U) == 0x38DU), function b015_val_bit_08_main, file main.c, line 10.\n"
+  },
+  "corrected_pass": {
+    "release_path": "batches/batch_015/revision3/run/release",
+    "review_receipt_path": "batches/batch_015/revision3/reviews.jsonl",
+    "review_sha256": "92a633566af14d4c74295a9f68694295900c6c864369192c8696881dfb764140",
+    "source_review_evidence_path": "batches/batch_015/revision3/review/evidence/b015_val_bit_08.json",
+    "source_review_evidence_sha256": "cd2f96310861727e757434d0d3ef8c3df91affa10e1bd42be87aac9654e08016",
+    "host_report_path": "host_oracle_trial/batch_015_revision3/report.json",
+    "host_report_sha256": "cf5ad0309eef4f70091a9c2ee130eced7abf33e10713b89d8a79a452292f08f4",
+    "candidate_status": "passed",
+    "host_answer_files_sha256": "2be54941e471d8b5bd73ef51284b9321f6ed78c7299b316ce9718e0aeab68fef",
+    "host_c_answer_sha256": "c8b19b3bbd2d7180ebf9cfeed693032c2f13733bf5667e8beea115cd0b9ff722",
+    "runtime_library_sources": [
+      {
+        "source_path": "lib/bit_lib/bit_lib.c",
+        "source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+        "compile_returncode": 0,
+        "compile_stderr": ""
+      }
+    ]
+  }
+}

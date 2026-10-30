@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "purpose": "standalone host execution gate for explicitly supported pure-library and state-machine examples; results do not constitute semantic acceptance",
+  "host": "macOS arm64",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "input_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+  "input_sha256": "0b08d87662c626e7226978728e1736df8554f63ed0533e74b9f741aa76e31bdd",
+  "per_candidate_run_timeout_seconds": 5,
+  "supported_families": [
+    "gui_scene_manager_state_transitions",
+    "scale_argument_parsing",
+    "scale_bit_lib_field_serialization",
+    "scale_crc32_calculation",
+    "scale_datetime_calendar_conversion",
+    "scale_flipper_format_memory_records",
+    "scale_hex_conversion",
+    "scale_path_helpers",
+    "scale_string_integer",
+    "scale_varint_encoding",
+    "toolbox_pretty_hex_dump",
+    "toolbox_property_emission",
+    "v2_furi_string_builder"
+  ],
+  "results": [
+    {
+      "candidate_id": "b001_train_str_05",
+      "family": "v2_furi_string_builder",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 1,
+      "status": "passed",
+      "entry_point": "b001_str_05_app",
+      "answer_files_sha256": "89c4ac6bfa94ec26ce0753ac267b4c4c7e0fd8683798b35e0e494d7ac5f3e130",
+      "answer_c_sha256": {
+        "b001_str_05.c": "bd6a8466533dba190a46402a9c9c0e8e75802208ba66c6ed8ebd080817bc35c6"
+      },
+      "bound_source_sha256": {
+        "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/str_buffer.c",
+          "source_sha256": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/001_b001_train_str_05/b001_str_05.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/001_b001_train_str_05/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/v2_furi_string_builder/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/v2_furi_string_builder/lib__toolbox__str_buffer.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/001_b001_train_str_05/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "candidate_id": "b002_train_args_03",
+      "family": "scale_argument_parsing",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 2,
+      "status": "passed",
+      "entry_point": "b002_train_args_03_app",
+      "answer_files_sha256": "4f8c19e97baba276801a0aeda34c262493477a67658f94231dced6a5f3923fce",
+      "answer_c_sha256": {
+        "b002_train_args_03.c": "3640511feb22db9993fa5023b1cf00d445898bd33a8fc2427a03831543c7f721"
+      },
+      "bound_source_sha256": {
+        "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/hex.c",
+          "source_sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        },
+        {
+          "source_path": "lib/toolbox/strint.c",
+          "source_sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        },
+        {
+          "source_path": "lib/toolbox/args.c",
+          "source_sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/002_b002_train_args_03/b002_train_args_03.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/002_b002_train_args_03/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/lib__toolbox__hex.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/lib__toolbox__strint.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/lib__toolbox__args.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/002_b002_train_args_03/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "candidate_id": "b002_train_path_05",
+      "family": "scale_path_helpers",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 3,
+      "status": "passed",
+      "entry_point": "b002_train_path_05_app",
+      "answer_files_sha256": "5c68f0fbb4279e56a1f43634ac7bedacc583849f2bc25b96587c97b298b04cb7",
+      "answer_c_sha256": {
+        "b002_train_path_05.c": "e3899a427177c182690016bb9fb0ad6b748ddee810ef447c8fbc60ff33ee0bf9"
+      },
+      "bound_source_sha256": {
+        "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/path.c",
+          "source_sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/003_b002_train_path_05/b002_train_path_05.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/003_b002_train_path_05/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_path_helpers/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_path_helpers/lib__toolbox__path.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/003_b002_train_path_05/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "candidate_id": "b032_train_property_copy_reusable_buffers",
+      "family": "toolbox_property_emission",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 4,
+      "status": "passed",
+      "entry_point": "b032_train_property_copy_reusable_buffers_app",
+      "answer_files_sha256": "5dc1b22e4b0c12fc0cd1d8f8e168691dabe61443b38071ab2fd8ae122fd2d1df",
+      "answer_c_sha256": {
+        "main.c": "b7fbe8f18081c371e54af7219025c7c636ad52f2da54474631fb1c70353fe012"
+      },
+      "bound_source_sha256": {
+        "lib/toolbox/property.c": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+        "lib/toolbox/property.h": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/property.c",
+          "source_sha256": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/004_b032_train_property_copy_reusable_buffers/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/004_b032_train_property_copy_reusable_buffers/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/toolbox_property_emission/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/toolbox_property_emission/lib__toolbox__property.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/004_b032_train_property_copy_reusable_buffers/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "candidate_id": "b040_train_extend_path_guarded_join",
+      "family": "scale_path_helpers",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 5,
+      "status": "passed",
+      "entry_point": "b002_train_path_05_app",
+      "answer_files_sha256": "1d2c3e5883213eaeedbd552a989ebb825294561550af7a9783932be4a263ab41",
+      "answer_c_sha256": {
+        "b002_train_path_05.c": "172b5c4cdba2b1b8111b1b85b9b9054e3d12bddd135b3be9d538d58d8c256e38"
+      },
+      "bound_source_sha256": {
+        "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/path.c",
+          "source_sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/005_b040_train_extend_path_guarded_join/b002_train_path_05.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/005_b040_train_extend_path_guarded_join/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_path_helpers/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_path_helpers/lib__toolbox__path.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/005_b040_train_extend_path_guarded_join/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "candidate_id": "b040_train_extend_property_upsert_table",
+      "family": "toolbox_property_emission",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 6,
+      "status": "compile_failed",
+      "entry_point": "b032_train_property_copy_reusable_buffers_app",
+      "answer_files_sha256": "6ce0b7c515a001037313340ac6d4e98421a7a82c740fb2e986f648ba754e9e3a",
+      "answer_c_sha256": {
+        "main.c": "13c0fc6c0befae179bc9e7acdf5e7dd6ed311ed3fd1d6794165c51dc3d98b3e7"
+      },
+      "bound_source_sha256": {
+        "lib/toolbox/property.c": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+        "lib/toolbox/property.h": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/property.c",
+          "source_sha256": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/006_b040_train_extend_property_upsert_table/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/006_b040_train_extend_property_upsert_table/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/toolbox_property_emission/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/toolbox_property_emission/lib__toolbox__property.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/006_b040_train_extend_property_upsert_table/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/006_b040_train_extend_property_upsert_table/main.c:17:45: error: call to undeclared function 'COUNT_OF'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   17 |     if(index==t->count){furi_check(t->count<COUNT_OF(t->keys));furi_check(strlen(key)<sizeof(t->keys[index]));strcpy(t->keys[index],key);t->count++;}\n      |                                             ^\n1 error generated.\n"
+    },
+    {
+      "candidate_id": "b040_train_extend_args_profile_options",
+      "family": "scale_argument_parsing",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 7,
+      "status": "passed",
+      "entry_point": "b002_train_args_03_app",
+      "answer_files_sha256": "b0929491f4deaa670ff06ef9f3ef6046ab60658f63ffc2c5359424d0ecec9031",
+      "answer_c_sha256": {
+        "b002_train_args_03.c": "0140a433a88e7672508584aed509e659eef4687923397612479fab8568f5593a"
+      },
+      "bound_source_sha256": {
+        "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/hex.c",
+          "source_sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        },
+        {
+          "source_path": "lib/toolbox/strint.c",
+          "source_sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        },
+        {
+          "source_path": "lib/toolbox/args.c",
+          "source_sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/007_b040_train_extend_args_profile_options/b002_train_args_03.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/007_b040_train_extend_args_profile_options/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/lib__toolbox__hex.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/lib__toolbox__strint.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/scale_argument_parsing/lib__toolbox__args.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/007_b040_train_extend_args_profile_options/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/007_b040_train_extend_args_profile_options/b002_train_args_03.c:8:140: warning: passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'FuriString *' (aka 'struct FuriString *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]\n    8 |     FuriString* args=furi_string_alloc();FuriString* option=furi_string_alloc();FuriString* value=furi_string_alloc();furi_string_set(args,input);\n      |                                                                                                                                            ^~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.h:661:92: note: expanded from macro 'furi_string_set'\n  661 | #define furi_string_set(a, b) FURI_STRING_SELECT2(furi_string_set, furi_string_set_str, a, b)\n      |                                                                                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.h:638:12: note: expanded from macro 'FURI_STRING_SELECT2'\n  638 |         a, b)\n      |            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.h:197:54: note: passing argument to parameter 'source' here\n  197 | void furi_string_set(FuriString* string, FuriString* source);\n      |                                                      ^\n1 warning generated.\n",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "candidate_id": "b040_train_extend_string_token_redaction",
+      "family": "v2_furi_string_builder",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/train_scratch/memory_pairs.jsonl",
+      "input_row_index": 8,
+      "status": "passed",
+      "entry_point": "b001_str_05_app",
+      "answer_files_sha256": "7ad1e604ce3a5e39f41f04c5dadb1d8f4a5d23d18f511bd8d3a53117cd00d109",
+      "answer_c_sha256": {
+        "b001_str_05.c": "600cfe6354e5ac4059d18789d9d5d6967f30406f5f49c2bb8ae8c8a823fd1120"
+      },
+      "bound_source_sha256": {
+        "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "furi/core/string.c",
+          "source_sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "compile_returncode": 0,
+          "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:31: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:157:32: note: passing argument to parameter 'v' here\n  157 | string_get_cstr(const string_t v)\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:41:46: note: expanded from macro 'M_STR1NG_CONTRACT'\n   41 |     M_ASSERT (string_get_cstr(v)[string_size(v)] == 0);                       \\\n      |                                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:125:28: note: passing argument to parameter 's' here\n  125 | string_size(const string_t s)\n      |                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi/core/string.c:231:23: warning: incompatible pointer types passing 'const FuriString *' (aka 'const struct FuriString *') to parameter of type 'const struct string_s *' [-Wincompatible-pointer-types]\n  231 |     M_STR1NG_CONTRACT(v);\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-string.h:42:27: note: expanded from macro 'M_STR1NG_CONTRACT'\n   42 |     M_ASSERT (string_size(v) < string_capacity(v));                           \\\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib/m-core.h:296:31: note: expanded from macro 'M_ASSERT'\n  296 | #define M_ASSERT(expr) assert(expr)\n      |                               ^~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'\n   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle"
+        },
+        {
+          "source_path": "lib/toolbox/str_buffer.c",
+          "source_sha256": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {},
+        "mlib": {}
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/008_b040_train_extend_string_token_redaction/b001_str_05.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/008_b040_train_extend_string_token_redaction/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/v2_furi_string_builder/furi__core__string.c.o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/compiled_libraries/v2_furi_string_builder/lib__toolbox__str_buffer.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch040_memory_pairs/008_b040_train_extend_string_token_redaction/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "status_counts": {
+    "passed": 7,
+    "runtime_failed": 0,
+    "timeout": 0,
+    "compile_failed": 1,
+    "compile_timeout": 0,
+    "unsupported": 0,
+    "invalid_input": 0
+  }
+}

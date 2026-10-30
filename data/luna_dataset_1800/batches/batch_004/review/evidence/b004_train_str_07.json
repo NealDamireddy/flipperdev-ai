@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_str_07",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "v2_furi_string_builder",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.h",
+      "furi/core/string.c"
+    ]
+  },
+  "answer_sha256": "d4197aa5a190df40098d9576f4fac714a43add6faa441a48e31e94be63deefc0",
+  "answer_file_sha256": {
+    "application.fam": "1808dd33dfeee314089901cccac347a73fc93a881c4f0fab0ee809af9e4fc969",
+    "b004_train_str_07.c": "5f9f82bb09d2f4800c27e5cc2cd0405dbaa8eb2e2663b90ed8e742e83b012b94"
+  },
+  "reviewed_prompt": "Demonstrate that `furi_string_alloc_set` duplicates a source string and subsequent destination assignment leaves the original value intact.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_str_07\",\n    name=\"b004_train_str_07 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_str_07_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_str_07.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b004_train_str_07_app(void* p) {\n    UNUSED(p);\n    FuriString* original = furi_string_alloc_set_str(\"draft\");\n    FuriString* copy = furi_string_alloc_set(original);\n    furi_string_set_str(copy, \"final\");\n    furi_check(furi_string_equal_str(original, \"draft\"));\n    furi_check(furi_string_equal_str(copy, \"final\"));\n    furi_string_free(copy);\n    furi_string_free(original);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "`furi_string_alloc_set` creates a separate copy; assigning the copy does not mutate original; both objects are freed.",
+  "distinctness_review": "Distinct from batch 001/003 string examples: prefix predicate, case-insensitive whole-string comparison, offset search, fixed-span replacement, delimiter-set trim, middle slice, copy isolation, move ownership, and reset/push-back each exercise different exported operations or lifecycle behavior; none is a constant-only variant.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c"
+    },
+    "manifest_records": {
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "3651ce96319c8496c8445c532702747921518b971269e59760eeacb9a3cc0e1a",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/fresh_build.json",
+        "sha256": "31cad708ed1dae5614324c093bc2b40d223a36685f94d0c9520ede4b7e0f4c2c"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/fresh_build.stdout.log",
+        "sha256": "9e5b720c4d27efb6a4dc24c896ec575324766ea5a87fbed7176328ebf36b710b"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/verification_evidence.json",
+        "sha256": "05466f8993929f01448f251851e83962630930e82af0f1c111c737f1905b6ade"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/workspace/.vscode/compile_commands.json",
+        "sha256": "84fa26d19531fe93669b9466033bbc89fd8c4a174f5b29dba2c9539c783cd7dc"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/workspace/application.fam",
+        "sha256": "1808dd33dfeee314089901cccac347a73fc93a881c4f0fab0ee809af9e4fc969"
+      },
+      "workspace/b004_train_str_07.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/workspace/b004_train_str_07.c",
+        "sha256": "5f9f82bb09d2f4800c27e5cc2cd0405dbaa8eb2e2663b90ed8e742e83b012b94"
+      },
+      "workspace/dist/b004_train_str_07.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/workspace/dist/b004_train_str_07.fap",
+        "sha256": "5ec6be8853a005698fac59aa9c69cc7ff90ff9e55136c7a077c4fad689ee999e"
+      },
+      "workspace/dist/debug/b004_train_str_07_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_str_07/workspace/dist/debug/b004_train_str_07_d.elf",
+        "sha256": "2d50c17f957e45eb199686264746c38e7010c50dd97e3fa3611416ed7bd0788f"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

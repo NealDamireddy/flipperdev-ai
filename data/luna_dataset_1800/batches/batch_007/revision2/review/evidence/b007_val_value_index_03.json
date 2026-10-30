@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "15d185567b51ddc182d51ae62ce9a1ae939d79b51ef1f5c463434cd4dbb22468",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_value_index_03/fresh_build.stdout.log",
+        "sha256": "cb66e3c16fc0b30e53233be656e6203141fa2179b1fb7aa27752ab0ac5584e46"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_val_value_index_03.json"
+  },
+  "candidate_id": "b007_val_value_index_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/value_index.h",
+      "lib/toolbox/value_index.c"
+    ]
+  },
+  "independent_semantic_review": "Independent revision2 review passed: The pinned per-element tolerance is abs(value*0.01). For 100.9f vs 100.0f, distance is about 0.9000015 <= 1.0, so index 1 matches. For 101.01f, distance from 100 is about 1.010002 > 1.0 and from 30 about 71.010 > 0.3; zero is the no-match sentinel. Rewritten arithmetic uses ordinary comparisons and is within exported API scope.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/value_index.c": "e7aad3cb25e31c0043dbc1c5dd0087402b93f028059b32cbcd094e0df8046e7f",
+    "lib/toolbox/value_index.h": "87ae8481693a40bd0283c459c68ca443ac749e19ade0edd0394ff57d03a3e412"
+  },
+  "verdict": "accepted"
+}

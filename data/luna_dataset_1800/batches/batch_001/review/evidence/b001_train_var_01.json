@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "8f71843da23ed14f11b4440e2a236c4c8bb984a81fd4cb56cb209b8d0607c185",
+    "b001_var_01.c": "61d15b310cc32e4cd4d0d6f90dd7fd31af206ccf25f7188bad0da164dc673d25"
+  },
+  "answer_sha256": "58dd25228b387ce38f5bf9b85415cb46f941b906801e43fde2da06a0326fdbd6",
+  "assignment": {
+    "family": "scale_varint_encoding",
+    "sources": [
+      "lib/toolbox/varint.h",
+      "lib/toolbox/varint.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_var_01/fresh_build.json",
+        "sha256": "8e8c6fde3c53c5bbdb239c50425409696709c479d7ef5a19d19309f03c7ba6e7"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_var_01/fresh_build.stdout.log",
+        "sha256": "e1075f4267ef887a885aa2dde853c4e6cdb0b2b82c4fe4e2ee60103dd18d5fb7"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_var_01/verification_evidence.json",
+        "sha256": "92b6660302269731ce23e441f3cb043f03be64f7928dd2dae50075e8e7fb180d"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "a7200f2f94fecae11f7b40fc8507706c25b98a9954dc2a8782bf1c99d54c6320"
+  },
+  "candidate_id": "b001_train_var_01",
+  "distinctness_review": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "127 is encoded 7F in one byte; 128 is 80 01 in two bytes; unpack reports two consumed bytes and returns 128.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_var_01\",\n    name=\"b001_var_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_var_01.c": "#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_01_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0U};\n    furi_check(varint_uint32_length(127U) == 1U);\n    furi_check(varint_uint32_pack(127U, out) == 1U && out[0] == 0x7FU);\n    furi_check(varint_uint32_pack(128U, out) == 2U);\n    furi_check(out[0] == 0x80U && out[1] == 0x01U);\n    uint32_t value = 0U;\n    furi_check(varint_uint32_unpack(&value, out, 2U) == 2U && value == 128U);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create an app checking unsigned varint packing and length at the 127/128 boundary.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/varint.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.c",
+        "sha256": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/varint.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.h",
+        "sha256": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+      "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+    }
+  },
+  "verdict": "accepted"
+}

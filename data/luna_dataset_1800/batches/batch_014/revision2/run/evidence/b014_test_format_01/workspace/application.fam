@@ -1,0 +1,6 @@
+App(
+    appid="b014_test_format_01",
+    name="Format Header And Following Record Roundtrip",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b014_test_format_01_main",
+)

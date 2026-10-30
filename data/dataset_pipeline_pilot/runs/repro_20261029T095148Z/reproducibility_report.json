@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "method": "real pinned compiler, stop-after generated, stop-after verified, complete, no-op resume, separate full replay",
+  "completed_at_utc": "2026-10-29T09:51:55.433755+00:00",
+  "config_sha256": "db0ce13f2a596d32d89f05c3f25da36817f73cad22e5368447a9882f729cdeda",
+  "pipeline_sha256": "06311bea8db373f627df8aaa8d5c89ae5b5b02a3fcbdebd20bdb7e7f7ce5fb32",
+  "run_results": [
+    {
+      "status": "generated",
+      "generated": 3,
+      "verified": 0
+    },
+    {
+      "status": "verified",
+      "generated": 3,
+      "verified": 3
+    },
+    {
+      "status": "complete",
+      "generated": 3,
+      "verified": 3,
+      "reviewed": 3,
+      "accepted": 3,
+      "rejected": 0,
+      "release": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/resumed/release"
+    },
+    {
+      "status": "complete",
+      "generated": 3,
+      "verified": 3,
+      "reviewed": 3,
+      "accepted": 3,
+      "rejected": 0,
+      "release": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/resumed/release"
+    },
+    {
+      "status": "complete",
+      "generated": 3,
+      "verified": 3,
+      "reviewed": 3,
+      "accepted": 3,
+      "rejected": 0,
+      "release": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/fresh/release"
+    }
+  ],
+  "counts": {
+    "train": 1,
+    "validation": 1,
+    "test": 1
+  },
+  "release_hashes": {
+    "licenses/Momentum-Firmware-LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "manifest.json": "d81e3efb107f54db528e2a4bcb387c30ee834d51af2ac13e0e41a2970c7ff39b",
+    "rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources_licenses.json": "0a4afe711241abd091950aa5766766e79096bba962e63e95693c77f601bba7c6",
+    "test.jsonl": "09000b44426114fefccb8a3234f92de161ca347174df7d194f5b5fa15b6ac2f6",
+    "train.jsonl": "e4354733a2d8af36c746576d34a005dde9f1b44f4428c27a95ac6923b41459f3",
+    "validation.jsonl": "0d11197303595a8a30a78939293fbbe0adf26039e0c12886f0a28cc24a5a705e"
+  },
+  "release_byte_identical": true,
+  "completed_generation_and_verification_files_unchanged_on_resume": true,
+  "limitations": [
+    "Model generation is replay of preserved Luna outputs; no live model inference in this acceptance run.",
+    "Fresh compilation and saved independent source review do not prove on-device execution.",
+    "Splits are diagnostic, not untouched RAG evaluation."
+  ]
+}

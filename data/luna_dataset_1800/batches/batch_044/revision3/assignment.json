@@ -1,0 +1,55 @@
+{
+  "batch_id": "batch_044",
+  "families": [
+    {
+      "behavior": "Allocate a one-slot message queue and a single-shot FuriTimer. The nonblocking timer callback posts its timer id and generation to the queue. Start it with one tick, wait for the message rather than asserting elapsed time, verify both fields, and free the timer before its callback context and queue. Do not query `is_running` as proof of expiration.\n\nUse only the one-shot FuriTimer lifecycle. The callback must not block, call GUI APIs, or free/flush its own timer. Keep callback context valid through app-thread teardown. Use a positive tick value strictly below `portMAX_DELAY`; do not claim wall-clock timing or infer callback completion from stop.\n\n",
+      "candidate_id": "b044_train_timer_one_shot_completion_event",
+      "family": "train_timer_one_shot_lifecycle",
+      "sources": [
+        "furi/core/timer.c",
+        "furi/core/timer.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Arm a one-shot timer with a positive long delay, then request stop from the app thread and call the exported timer flush barrier. Stop is asynchronous and may race a callback already running, so accept zero or one completion record after the barrier; reject duplicates. Keep the callback context and queue alive until `furi_timer_free` returns. Do not assert that stop prevented an already-started callback.\n\nUse only the one-shot FuriTimer lifecycle. The callback must not block, call GUI APIs, or free/flush its own timer. Keep callback context valid through app-thread teardown. Use a positive tick value strictly below `portMAX_DELAY`; do not claim wall-clock timing or infer callback completion from stop.\n\n",
+      "candidate_id": "b044_train_timer_cancel_quiescent_drain",
+      "family": "train_timer_one_shot_lifecycle",
+      "sources": [
+        "furi/core/timer.c",
+        "furi/core/timer.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Use one stable callback context for two generations. Start the first long-delay arm, request stop, explicitly flush, and drain any old event before changing the context generation. Then start the same one-shot timer with a one-tick delay and wait for generation 2. Keep context and queue alive through `furi_timer_free`. Do not infer callback quiescence from stop alone or use stale `is_running`.\n\nUse only the one-shot FuriTimer lifecycle. The callback must not block, call GUI APIs, or free/flush its own timer. Keep callback context valid through app-thread teardown. Use a positive tick value strictly below `portMAX_DELAY`; do not claim wall-clock timing or infer callback completion from stop.\n\n",
+      "candidate_id": "b044_train_timer_rearm_new_generation",
+      "family": "train_timer_one_shot_lifecycle",
+      "sources": [
+        "furi/core/timer.c",
+        "furi/core/timer.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a one-shot timer that reports its id and context generation through a one-slot queue. Start it with a positive one-tick interval, wait for and verify generation 1, then call the app-thread timer flush barrier before changing the callback context to generation 2. Call `furi_timer_restart` on the completed timer with another positive one-tick interval, flush timer commands, and wait for a second record whose id is unchanged and generation is 2. This makes restart observable without asserting elapsed time. Keep the callback nonblocking and the queue and context alive until `furi_timer_free` returns.\n\nUse only the one-shot FuriTimer lifecycle. The callback must not block, call GUI APIs, or free/flush its own timer. Keep callback context valid through app-thread teardown. Use positive ticks strictly below `portMAX_DELAY`; do not claim wall-clock timing or use `is_running` as a completion test.\n\n",
+      "candidate_id": "b044_train_timer_restart_pending_arm",
+      "family": "train_timer_one_shot_lifecycle",
+      "sources": [
+        "furi/core/timer.c",
+        "furi/core/timer.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create two one-shot timers with separate stable callback contexts and distinct IDs. Start both with a positive one-tick timeout, then receive two tagged messages from a two-slot queue. Accept either delivery order but require each ID exactly once. Free both timers before either context or the queue leaves scope; make no claim about which timer expires first or any wall-clock interval.\n\nUse only the one-shot FuriTimer lifecycle. The callback must not block, call GUI APIs, or free/flush its own timer. Keep callback context valid through app-thread teardown. Use a positive tick value strictly below `portMAX_DELAY`; do not claim wall-clock timing or infer callback completion from stop.\n\n",
+      "candidate_id": "b044_train_timer_two_independent_expirations",
+      "family": "train_timer_one_shot_lifecycle",
+      "sources": [
+        "furi/core/timer.c",
+        "furi/core/timer.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

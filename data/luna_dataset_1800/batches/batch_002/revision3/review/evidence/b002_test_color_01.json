@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "ec0faa09912ec9dcb66426833dfbe439d9d4eb811240e67886e5832bf141b93c",
+    "main.c": "a2e1f30ec906f4b0ff46280e4ac94bb645f5496ad37b738cc0b94def388812ad"
+  },
+  "answer_sha256": "a54f1c894cfdc9a330c51241acc00820d6e0e9ba9aa0daab4a3209af738ce896",
+  "assignment": {
+    "family": "scale_color_conversion",
+    "registry_split": "test",
+    "sources": [
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ],
+    "split": "test"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_test_color_01/fresh_build.json",
+        "sha256": "8dcba8fbcca69eaff68ad68545a6abdc872a4d0c35439f6b3bf7339b9475e60f"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_test_color_01/fresh_build.stdout.log",
+        "sha256": "18836a4764064cd4792a60f8297af4866655afe374b555da0489cd491b9170fb"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_test_color_01/verification_evidence.json",
+        "sha256": "0ba3d197b38586106f811d4522a8642f8818e81cf9e947eeb90d7d7ffc1ae51b"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "d10ef55fef44f2740cc0c4e7f5140b2471ac4c9383f48d89823d7a0aba489f77"
+  },
+  "candidate_id": "b002_test_color_01",
+  "distinctness_review": "No same-family prior task appears in v1, v2, or batch001; this candidate has a distinct API behavior within its assigned batch family.",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Zero saturation bypasses hue sectors and copies value 73 to all RGB channels.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_test_color_01.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_test_color_01\",\n    name=\"Color Conversion 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_test_color_01_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/colors.h>\n\nint32_t b002_test_color_01_main(void* context) {\n    UNUSED(context);\n    const HsvColor hsv={.h=197U,.s=0U,.v=73U}; RgbColor rgb={0}; hsv2rgb(&hsv,&rgb); furi_check(rgb.r==73U && rgb.g==73U && rgb.b==73U);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create a standalone external Flipper app with a proper int32_t entry point that uses the pinned color conversion API to Convert HSV {h=197,s=0,v=73} to RGB and require all three channels equal 73. Return complete main.c and application.fam.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/colors.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/colors.c",
+        "sha256": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/colors.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/colors.h",
+        "sha256": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+      "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+    }
+  },
+  "verdict": "accepted"
+}

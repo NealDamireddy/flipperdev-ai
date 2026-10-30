@@ -1,0 +1,35 @@
+{
+  "answer_sha256": "1198de6378942ff7950f785e2a5f39710e9ba51722863c4b98d6a383f2bb3efa",
+  "automated_gate": {
+    "accepted": false,
+    "compiler_error_count": 2,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_pubsub_02/fresh_build.stdout.log",
+        "sha256": "23f74d7d9b930cdcb9dc6e27809dd3ac31cca5f90fec2d68f88cebca4dc0b9d2"
+      }
+    ],
+    "rejection_reasons": [
+      "UFBT_BUILD_FAILED: returncode=2, error_count=2",
+      "FRESH_RETAINED_BUILD_FAILED"
+    ],
+    "verified_file": "run/verified/b007_val_pubsub_02.json"
+  },
+  "candidate_id": "b007_val_pubsub_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/pubsub.h",
+      "furi/core/pubsub.c"
+    ]
+  },
+  "independent_semantic_review": "Fresh SDK compilation fails because unused static helpers `pub_add` and `pub_xor` are treated as errors (`run/evidence/b007_val_pubsub_02/fresh_build.stdout.log`). Subscribe/unsubscribe logic is otherwise plausible, but the automatic fresh-build gate is mandatory; no source repair was made.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/pubsub.c": "1579ebcf1d5dfb0cce7d5f21d155db45c0ee973c91c6b7d2dd882334cce34551",
+    "furi/core/pubsub.h": "329e2155d854043b79e699f7a6744a33c3b3713665d8d67ef5d12158df21435e"
+  },
+  "verdict": "rejected"
+}

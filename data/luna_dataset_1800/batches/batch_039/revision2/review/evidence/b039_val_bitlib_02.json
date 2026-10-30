@@ -1,0 +1,20 @@
+{
+  "actual_pinned_library_host_run": {
+    "limitation": "The host harness uses only furi assertion/macro shims; it does not mock library behavior or represent device execution.",
+    "report": "../../../../host_oracle_trial/bitbuffer_support/report.json",
+    "sha256": "c3e03d0737eb533ac4dc7907e941f6c03273448c26da6a5b49597bf3665778a0",
+    "status": "passed"
+  },
+  "answer_sha256": "7427b459b3eb3028e811143104ccb75e57b6467da634734710a4362d00ac77e8",
+  "candidate_id": "b039_val_bitlib_02",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_review": "Independent review confirmed the fixed constants and boundary behavior from the task specification and pinned API semantics.",
+  "source_binding": {
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a"
+  },
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_contract": "Both BCD inputs use separate validity flags; the output is committed only when both fields are valid. 0x123456 and 0x0078 decode to 123456 and 78; malformed quantity nibble 0xA is rejected while both caller sentinels remain intact.",
+  "verdict": "accepted"
+}

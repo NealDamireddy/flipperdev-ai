@@ -1,0 +1,6 @@
+App(
+    appid="b019_train_export_allocator_01",
+    name="Atomic in-memory export-name allocation with collision suffixes",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b019_train_export_allocator_01_main",
+)

@@ -1,0 +1,11 @@
+{
+  "candidate_id": "b037_test_ir_decode_01",
+  "entry_point": "b037_test_ir_decode_01_app",
+  "status": "passed",
+  "compile_returncode": 0,
+  "run_returncode": 0,
+  "candidate_c_sha256": "8c77a33ad74e38f2cd306421f6c5cbc33cd9f4161683c49a2da40894aa05e2bf",
+  "compiled_candidate_sha256": "7c7383f6efa6866a8f52cf670921f113e16065851451195d0982b5581d7ece56",
+  "compile_stderr_tail": "",
+  "stderr": ""
+}

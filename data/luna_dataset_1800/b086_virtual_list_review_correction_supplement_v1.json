@@ -1,0 +1,14 @@
+{
+  "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+  "lead_exact_c_fragment_report_path": "host_oracle_trial/gui_model_support/lead_b086_insert_order/report.json",
+  "lead_report_result": "Original descending insertion sequence and ID41 selection confirmed. Prior rejection was review error.",
+  "lead_report_sha256": "a8d297298bbd2827c47054668ea776540c52127f3c1566e8183ce4cc1ee7ee5e",
+  "original_candidate_main_sha256": "e61f30921fe8706bcc6ee181f49aa2784b29661804606d4e854cb2777e4e8485",
+  "original_r1_rejection_receipt_path": "batches/batch_086/reviewer_r1/review/evidence/b086_train_canvas_virtual_list_stable_mutations.json",
+  "original_r1_rejection_receipt_sha256": "3466f95036c472be040e834128da1c8450a77c08b0c4bdf9c54bd2ab1d5d4156",
+  "resolution": "Repeated insertions each shift previous inserted IDs to the right of the still-selected original item; final visible order is descending, as the prompt describes. The reviewer\u2019s initial contrary inference was wrong. The prior rejection remains preserved; selected reviewer_r2 receipt accepts the exact unchanged candidate.",
+  "review_correction_path": "batches/batch_086/reviewer_r2/review_correction_r1.json",
+  "schema_version": 1,
+  "selected_r2_receipt_path": "batches/batch_086/reviewer_r2/review/evidence/b086_train_canvas_virtual_list_stable_mutations.json",
+  "selected_r2_receipt_sha256": "02ecf88626e542406ded5c6909695b324df0193c18be457a93416b95ad5612cc"
+}

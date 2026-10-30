@@ -1,0 +1,20 @@
+{
+  "actual_pinned_library_host_run": {
+    "limitation": "The host harness uses only furi assertion/macro shims; it does not mock library behavior or represent device execution.",
+    "report": "../../../../host_oracle_trial/bitbuffer_support/report.json",
+    "sha256": "c3e03d0737eb533ac4dc7907e941f6c03273448c26da6a5b49597bf3665778a0",
+    "status": "passed"
+  },
+  "answer_sha256": "05fe676aec954d21bff4b9b8d51e8cffccafd7b3eba97745575d90e26325b6f9",
+  "candidate_id": "b039_val_datetime_02",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_review": "Independent review confirmed the fixed constants and boundary behavior from the task specification and pinned API semantics.",
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_contract": "2028 is a leap year; pinned month lengths yield 31/29/31/30/31 for January\u2013May. The app clamps each day-31 due date to actual month end, validates the constructed tuple, and checks timestamp round-trip date/time against those independent expected days. It does not rely on datetime_validate_datetime to validate calendar day/month consistency.",
+  "verdict": "accepted"
+}

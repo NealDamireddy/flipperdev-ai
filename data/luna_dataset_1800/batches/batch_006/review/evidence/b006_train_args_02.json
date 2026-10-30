@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_train_args_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h"
+    ]
+  },
+  "answer_sha256": "8526cb36e2537dfb4d36abce9c07c9dd36f0d1c0ad895d4bc4ba13fe4615646d",
+  "answer_file_sha256": {
+    "application.fam": "ff4fdb3ea7c2703d62096c8c01c82f0ee5286d961b78f1657fb933b3e7c3a6b3",
+    "b006_train_args_02.c": "80317d5a6f0583061e425e255241f3673d99307339fbcf481c632c051436fe67"
+  },
+  "reviewed_prompt": "Build a command dispatcher that parses a command and integer argument, accepting only READ or STATUS while proving ERASE is rejected before its value is acted on.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_train_args_02\",\n    name=\"b006_train_args_02 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_train_args_02_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b006_train_args_02.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n\nint32_t b006_train_args_02_app(void* context) {\n    UNUSED(context);\nFuriString* args=furi_string_alloc_set_str(\"ERASE 12\"); FuriString* op=furi_string_alloc();\n    furi_check(args_read_string_and_trim(args,op));\n    bool accepted=furi_string_equal_str(op,\"READ\") || furi_string_equal_str(op,\"STATUS\");\n    furi_check(!accepted && !furi_string_empty(args)); furi_string_free(op); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Dispatcher consumes only operation token first; ERASE matches neither allowed command, and the numeric remainder remains unconsumed/unacted upon. This is a deterministic unsupported-command branch.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "44715c46090734750c3b0e09d0e136d000bab9660c497eb7044cf354cbcd728f",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/fresh_build.json",
+        "sha256": "e59d5ce453608fea499819fd347b718f68a7445721e504df38422250bd962e12"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/fresh_build.stdout.log",
+        "sha256": "4839e35b0ee7e2f6bf81543f832076045d4e3903fd0beedb3e399b9751f639d6"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/verification_evidence.json",
+        "sha256": "15757ed83bae7c0f9e30d3809959cf424cc510d28841665ad48caf09012ff760"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/workspace/.vscode/compile_commands.json",
+        "sha256": "cccb24bc6ae9c343f92c50f52eef5615a0a98e23281ade4ee0926776ad34e27c"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/workspace/application.fam",
+        "sha256": "ff4fdb3ea7c2703d62096c8c01c82f0ee5286d961b78f1657fb933b3e7c3a6b3"
+      },
+      "workspace/b006_train_args_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/workspace/b006_train_args_02.c",
+        "sha256": "80317d5a6f0583061e425e255241f3673d99307339fbcf481c632c051436fe67"
+      },
+      "workspace/dist/b006_train_args_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/workspace/dist/b006_train_args_02.fap",
+        "sha256": "3702cd963c02a2983391d7e6ae279d82f5daa60b03e757b9fc94bf9fe09e1918"
+      },
+      "workspace/dist/debug/b006_train_args_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_args_02/workspace/dist/debug/b006_train_args_02_d.elf",
+        "sha256": "57e7503a2b74c7bb70b6a0016eebde68ad5709a23c816ee0ab07abd927dcff6d"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "Dispatcher consumes only operation token first; ERASE matches neither allowed command, and the numeric remainder remains unconsumed/unacted upon. This is a deterministic unsupported-command branch."
+}

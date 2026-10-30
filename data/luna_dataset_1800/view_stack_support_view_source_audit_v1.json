@@ -1,0 +1,39 @@
+{
+  "decision": "View.h/.c are necessary supporting bindings for ViewStack child lifecycles and should be admitted as supporting source paths for the existing registered ViewStack family; do not register them as an independent target family from this evidence.",
+  "exported_symbols": {
+    "view_alloc": "+",
+    "view_enter": null,
+    "view_exit": null,
+    "view_free": "+",
+    "view_get_context": null,
+    "view_set_context": "+",
+    "view_set_draw_callback": "+",
+    "view_set_input_callback": "+"
+  },
+  "family": "gui_view_stack_input_composition",
+  "pinned_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "purpose": "Supporting-source authorization evidence for existing ViewStack family registration",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "selected_current_export_source_hits": [],
+  "source_contracts": [
+    "View allocates a View object but child Views are not owned by ViewStack; the app keeps ownership and frees child resources explicitly.",
+    "A view may be attached to one view parent at a time; detach from ViewStack before attaching elsewhere or freeing.",
+    "view_enter/view_exit and model callbacks are lifecycle boundaries; child input/draw callbacks should not mutate the parent ViewStack while its own callback traversal is active.",
+    "Each app must initialize/keep its child context valid through detachment, and release NumberInput only after its view is removed from the stack."
+  ],
+  "sources": [
+    {
+      "git_blob_sha": "54dac47d59f394d24c1815a9590389755a2dbcc5",
+      "license": "GPL-3.0",
+      "path": "applications/services/gui/view.h",
+      "sha256": "04a7e9fcaa684963441a2323e58d930f51ffb5d43ae803b210af083ca0d3d5bc"
+    },
+    {
+      "git_blob_sha": "1f39a2961bf872102dd755d46a756d742d40e1de",
+      "license": "GPL-3.0",
+      "path": "applications/services/gui/view.c",
+      "sha256": "a79e58552c617a4b38b03f970dafd866692c75c5b5ad786fdc173888b91bc62d"
+    }
+  ]
+}

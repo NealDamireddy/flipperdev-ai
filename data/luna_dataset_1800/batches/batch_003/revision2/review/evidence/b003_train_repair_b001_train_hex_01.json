@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "fa5f783784c7859c4174725e7640300445ef0752e23266fe07258931006707d2",
+    "b001_hex_01.c": "1975c85ec445b344092fcc76a2310784e773d11b8dae7a3c3f199c6c68f13031"
+  },
+  "answer_sha256": "652bf2accc0213862363bcb7dfc8dabd2a77f3bacb86537b1d75c5d6e24fce8e",
+  "assignment": {
+    "family": "scale_hex_conversion",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_hex_01",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "non-exported hex conversion function name",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "652bf2accc0213862363bcb7dfc8dabd2a77f3bacb86537b1d75c5d6e24fce8e",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_hex_01",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_train_repair_b001_train_hex_01.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_hex_01/fresh_build.json",
+        "sha256": "100079ce93d6144bf40c3a5e2b3f15e4b1fc87405ec20c7ac3f3b5d360e15c56"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_hex_01/fresh_build.stdout.log",
+        "sha256": "b0bbaad269b20c87edff2323f890396f77a894a2a4908b2aeebec2b599edbdfe"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_hex_01/verification_evidence.json",
+        "sha256": "a4dfbd41f74ea83e9697b673a552d3de54053a0b5192fb0db3f0524bf9eacf08"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "38fe961d384c5df28f99815d1ec096f1ec8b3e140f169cec80f50a6210d49cb8"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "non-exported hex conversion function name",
+    "broken_input_has_manifest": true,
+    "changed_file": "b001_hex_01.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "64b0e70fcbb5bec9e554b3ada67803178ff87567b0e203b25909ed75a203615c",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "851b7c47b35e455073a2f7c76c3c5f9ae8949368f78c3a16c5de940dee64477e",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The broken source passes non-exported hex conversion function name at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+    "transformation_description": "non-exported hex conversion function name",
+    "unified_diff_broken_to_parent": "--- initial_broken/b001_hex_01.c\n+++ corrected/b001_hex_01.c\n@@ -5,5 +5,5 @@\n     UNUSED(p);\n     uint8_t value = 0U;\n-    furi_check(hex_ascii_to_uint8('a', 'F', &value));\n+    furi_check(hex_char_to_uint8('a', 'F', &value));\n     furi_check(value == 0xAFU);\n     return 0;\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_hex_01\",\n    name=\"b001_hex_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_hex_01.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_01_app(void* p) {\n    UNUSED(p);\n    uint8_t value = 0U;\n    furi_check(hex_char_to_uint8('a', 'F', &value));\n    furi_check(value == 0xAFU);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_hex_01\",\n    name=\"b001_hex_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_hex_01.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_01_app(void* p) {\n    UNUSED(p);\n    uint8_t value = 0U;\n    furi_check(hex_ascii_to_uint8('a', 'F', &value));\n    furi_check(value == 0xAFU);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_hex_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/hex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+    }
+  },
+  "verdict": "accepted"
+}

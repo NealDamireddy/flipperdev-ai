@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b071_semver_range_pair_r4/report.json",
+    "sha256": "25f314be683e80b336ccca4dba8423bc28e268bcfc721bbcf620e7633e2b3cd7",
+    "status": "passed"
+  },
+  "answer_sha256": "c569dd8fd56d0f4440c1085d9a76d5de5508e2c5cb7e8101161ffe5775064b3d",
+  "candidate_id": "b071_train_extend_semver_compatibility_window",
+  "device_runtime_claim": false,
+  "independent_review": "Strict lexical parsing permits only three ASCII-decimal components and rejects signs/whitespace/trailing data before using strint. Range parser requires exactly one lower and one upper constraint, rejects reversed or noninclusive equal bounds, and preserves match output on invalid input. Boundary vectors are coherent. Fresh SDK and exact parent/extension host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b071_train_extend_semver_compatibility_window/fresh_build.json",
+    "sha256": "20bfc4abde9f766fad9f8997e389bf18fbc0c3472e26fa163a08d7665d718b32",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "revision": 8,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "entries": [
+    {
+      "candidate_id": "b001_train_crc_04",
+      "reason": "Low-information assertion: checks equality against the same CRC API call with identical bytes and length, then only checks inequality for a shorter length; lacks an independently known expected CRC output.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_04",
+      "reason": "Repair answer inherits the weak CRC assertions of parent b001_train_crc_04; repair input is distinct, but does not improve the answer’s information content.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b001_train_crc_05",
+      "reason": "Low-information assertion: verifies only that two CRC values from different initial seeds differ, without asserting a known expected result or stronger seeded-update property.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_05",
+      "reason": "Repair answer inherits the weak seed-inequality-only assertion of parent b001_train_crc_05; repair input is distinct, but does not improve the answer’s information content.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b022_train_strint_03",
+      "reason": "Runtime audit found the accepted strict HH:MM:SS parser checks field byte-span length only; pinned strint accepts leading plus/space, so inputs such as +1:02:03 are accepted despite the strict two-digit contract. Temporary exact-source host assertion failed. See hash-bound audit.",
+      "evidence_path": "timecode_lexical_runtime_audit_v1.json",
+      "evidence_sha256": "418611683aa4a98024d22fca664bd1d6cca6cb895de6f2bea6f24a651514e411"
+    }
+  ]
+}

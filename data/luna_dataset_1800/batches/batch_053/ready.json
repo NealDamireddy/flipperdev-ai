@@ -1,0 +1,17 @@
+{
+  "batch": "batch_053",
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_053/test_candidates.jsonl",
+  "candidate_sha256": "79b8a126034ca89d67a0b87278ea50f8e1cd1cbc64645de1fd01fea184d0ba65",
+  "candidate_count": 3,
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "host_preflight_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_repro_053/report.json",
+  "host_preflight_report_sha256": "68701b3148a0a80cb22e1a48fb56cbe723f19c8e5326180da31bafd768fe90a8",
+  "runner_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/heatshrink_support_047/run_heatshrink_candidates.py",
+  "runner_sha256": "2b69175396cdb9a53fb63a2c1cde2049a578f2a03c8cd8ba721dba0e8edf1bfb",
+  "reproduction_047_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_repro_047/report.json",
+  "reproduction_047_report_sha256": "33d070fe2ca629120dc88a1a812c8b61f6900891dddaf013b4d4255fc35fd425",
+  "review_required": [
+    "fresh SDK build",
+    "independent source and behavior review"
+  ]
+}

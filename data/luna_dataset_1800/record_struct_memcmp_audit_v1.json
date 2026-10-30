@@ -1,0 +1,22 @@
+{
+  "answer_sha256": "f8a1598d75fb65109823c6427e6aa63fb20bc0b828f19524b0ba34c43e39d19f",
+  "candidate_id": "b034_train_extend_strint_record_offsets",
+  "file_sha256": "39c9d1bf3cd9c34aab26b3a601d520ba0d98cd7145a990613955cdf9bd751567",
+  "finding": {
+    "analysis": "The struct has padding around the int32_t member and at its tail on the pinned ARM ABI. C does not guarantee stable padding representations when structs are assigned or fields are rewritten. A bytewise equality assertion therefore does not reliably express preservation of logical record fields/order. The parent parser returns before writing output on errors, but this test assertion depends on padding bytes.",
+    "declaration": "typedef struct { char name[9]; int32_t reading; char status[9]; } ParsedRecord;",
+    "expression": "memcmp(&before,output,sizeof(before))",
+    "function": "expect_parse_failure",
+    "impact": "The app may fail a check despite semantically unchanged records, or pass/fail depending on compiler/optimization representation behavior. This is a test correctness/portability issue, not a parser mutation finding.",
+    "type": "ParsedRecord"
+  },
+  "purpose": "Read-only portability review of struct bytewise comparisons in selected exact answers.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "scope_scan": {
+    "method": "Scanned exact answer files in current selected train/validation/test export for memcmp calls involving addresses; inspected surrounding type declarations.",
+    "note": "Other memcmp uses found in selected export compare byte arrays/strings; B063 CidrPlan memcmp compares four uint32_t members only (no padding under pinned F7 ABI).",
+    "other_relevant_selected_rows": []
+  },
+  "selected_export": "export_auto_42b45b736d572fc5"
+}

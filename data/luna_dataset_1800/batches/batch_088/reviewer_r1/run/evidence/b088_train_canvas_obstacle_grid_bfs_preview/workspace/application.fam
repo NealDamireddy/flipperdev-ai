@@ -1,0 +1,8 @@
+App(
+    appid="b088_train_canvas_obstacle_grid_bfs_preview",
+    name="Obstacle Grid Route Preview",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b088_train_canvas_obstacle_path_preview_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

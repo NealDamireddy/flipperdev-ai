@@ -1,0 +1,125 @@
+{
+  "batch_id": "batch_016",
+  "families": [
+    {
+      "candidate_id": "b016_train_power_01",
+      "family": "service_power_readonly_telemetry",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_power.h",
+        "targets/f7/furi_hal/furi_hal_power.c"
+      ],
+      "behavior": "Write a read-only battery status report that keeps gauge health, predicted remaining-charge percent, battery-health percent, charging state, and charge-complete state as five separately labeled fields. Return a complete external app."
+    },
+    {
+      "candidate_id": "b016_train_power_02",
+      "family": "service_power_readonly_telemetry",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_power.h",
+        "targets/f7/furi_hal/furi_hal_power.c"
+      ],
+      "behavior": "Read remaining, full, and design capacity in mAh. Print the three original readings, then calculate an integer remaining/full percentage using a wide intermediate only when full capacity is nonzero. Make clear this ratio is separate from the gauge percentage."
+    },
+    {
+      "candidate_id": "b016_train_power_03",
+      "family": "service_power_readonly_telemetry",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_power.h",
+        "targets/f7/furi_hal/furi_hal_power.c"
+      ],
+      "behavior": "Read battery voltage, current, and temperature once from each declared power IC source. Print paired source-labeled measurements with V, A, and C units without requiring them to agree."
+    },
+    {
+      "candidate_id": "b016_train_power_04",
+      "family": "service_power_readonly_telemetry",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_power.h",
+        "targets/f7/furi_hal/furi_hal_power.c"
+      ],
+      "behavior": "Produce an input summary with USB voltage, battery voltage read from the fuel gauge IC, and configured battery charge-voltage limit. Keep each field separately labeled in volts and avoid applying a fixed threshold."
+    },
+    {
+      "candidate_id": "b016_train_adc_01",
+      "family": "service_adc_sampling_conversion",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_adc.h",
+        "targets/f7/furi_hal/furi_hal_adc.c"
+      ],
+      "behavior": "Acquire and configure the ADC with a sampling time satisfying the on-die temperature channel minimum, sample TEMPSENSOR, convert with the temperature converter, log Celsius, and release the handle."
+    },
+    {
+      "candidate_id": "b016_train_adc_02",
+      "family": "service_adc_sampling_conversion",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_adc.h",
+        "targets/f7/furi_hal/furi_hal_adc.c"
+      ],
+      "behavior": "Acquire/configure ADC using a sample interval satisfying the VBAT minimum, read VBAT, convert through furi_hal_adc_convert_vbat, label the result in mV, and release."
+    },
+    {
+      "candidate_id": "b016_train_adc_03",
+      "family": "service_adc_sampling_conversion",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_adc.h",
+        "targets/f7/furi_hal/furi_hal_adc.c"
+      ],
+      "behavior": "Acquire/configure ADC, sample VREFINT, pass that raw sample to furi_hal_adc_convert_vref, log the returned reference voltage in mV, and release the handle."
+    },
+    {
+      "candidate_id": "b016_train_adc_04",
+      "family": "service_adc_sampling_conversion",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_adc.h",
+        "targets/f7/furi_hal/furi_hal_adc.c"
+      ],
+      "behavior": "In one acquire/configure/release routine, sample temperature first and VBAT second, convert each raw sample with its matching converter, and log both values with units."
+    },
+    {
+      "candidate_id": "b016_train_rtc_01",
+      "family": "service_rtc_readonly_diagnostics",
+      "split": "train",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_rtc.h",
+        "targets/f7/furi_hal/furi_hal_rtc.c"
+      ],
+      "behavior": "Read boot mode, raw fault data, and PIN-failure count. Map recognized boot modes to labels with an unknown fallback; present fault data as raw hexadecimal and failure count as a separate diagnostic number. Never access PIN value or infer lock state."
+    },
+    {
+      "candidate_id": "b016_train_rtc_02",
+      "family": "service_rtc_readonly_diagnostics",
+      "split": "train",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_rtc.h",
+        "targets/f7/furi_hal/furi_hal_rtc.c"
+      ],
+      "behavior": "Read RTC logging device, baud enum, and raw log level. Render only recognized device/baud values as labels (including reserved and disabled device values); use unknown fallback for invalid values and keep log level separate."
+    },
+    {
+      "candidate_id": "b016_train_rtc_03",
+      "family": "service_rtc_readonly_diagnostics",
+      "split": "train",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_rtc.h",
+        "targets/f7/furi_hal/furi_hal_rtc.c"
+      ],
+      "behavior": "Query and print separate boolean states for Debug, StorageFormatInternal, C2Update, HandOrient, LegacySleep, StealthMode, and RandomFilename. Do not query Lock or make flags mutually exclusive."
+    },
+    {
+      "candidate_id": "b016_train_rtc_04",
+      "family": "service_rtc_readonly_diagnostics",
+      "split": "train",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_rtc.h",
+        "targets/f7/furi_hal/furi_hal_rtc.c"
+      ],
+      "behavior": "Read the persisted heap-tracking mode and render None, Main, Tree, or All, with a safe unknown fallback for any unrecognized value. Do not change the mode."
+    }
+  ]
+}

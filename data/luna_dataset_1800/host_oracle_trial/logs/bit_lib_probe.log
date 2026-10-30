@@ -1,0 +1,2 @@
+payload=0x56 framed=5600 decoded=0x15 bits=6
+PASS: corrupting Always0 marker bit 3 invalidates parity.

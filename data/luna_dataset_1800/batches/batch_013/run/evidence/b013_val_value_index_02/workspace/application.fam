@@ -1,0 +1,6 @@
+App(
+    appid="b013_val_value_index_02",
+    name="Value Index Case 2",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b013_val_value_index_02_main",
+)

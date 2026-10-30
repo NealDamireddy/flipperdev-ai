@@ -1,0 +1,6 @@
+App(
+    appid="b014_test_format_04",
+    name="Format Schema Evolution Skips Unknown Prefix In Default Mode",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b014_test_format_04_main",
+)

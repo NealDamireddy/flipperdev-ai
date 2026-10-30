@@ -1,0 +1,12 @@
+{
+  "api_version": "87.1",
+  "assignment_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/assignment.json",
+  "assignment_sha256": "7b63726b8ccafb55b95060b913d9c79a9a5281edefd9b370217b27aec9bfc70e",
+  "candidate_count": 3,
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "input_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/candidates.jsonl",
+  "input_sha256": "f681b6573b9590c45a6773411a55f439370b73ac919257570795c253c96bcaaa",
+  "pin_version": 1,
+  "run_started_utc": "2026-10-29T08:13:54.439972+00:00",
+  "sdk_zip_sha256_expected": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1"
+}

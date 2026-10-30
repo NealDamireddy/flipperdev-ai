@@ -1,0 +1,81 @@
+{
+  "collision_audit": {
+    "benchmark_and_registry": "No record lifecycle target family or record-specific benchmark reservation found in the current family registry/benchmark review artifacts. Keep system-service record names excluded.",
+    "legacy_exports": "The v1 legacy TRAIN export contains six incidental record API references; no validation/test references were found. v2 legacy export has none. These use is not task authorization or a reserved custom-record workflow.",
+    "registered_family": "No dedicated record API family is registered.",
+    "selected_export": "At selected export export_auto_163c596114fd9438, record.h/record.c appear as support bindings in 64 TRAIN rows; validation and test have zero such source bindings. Seventy-three TRAIN rows mention furi_record calls, which are incidental GUI/service record open/close setup. No selected row targets custom furi_record_create/destroy semantics. A TRAIN-only target would share its source group with TRAIN support and has no opposite-split source collision in the selected export."
+  },
+  "decision": "source_supported_narrow_train_candidate_scope; lead_registration_decision_required",
+  "host_and_review_limits": {
+    "actual_host_probe": "Not run. record.c depends on the real Furi mutex/event-flag and MLib dictionary runtime, and furi_record_init is normally supplied by Furi startup. Do not fake these with mocks or describe a source-only compile as behavioral verification.",
+    "device_claim": "No hardware or device execution is represented by this scout.",
+    "recommended_evidence": "At minimum require fresh F7 SDK build plus independent source/lifecycle review. If exact pinned Furi/RTOS host execution becomes available without mocked record/mutex/event behavior, bind its report per candidate; otherwise state clearly that blocking/holder semantics were source-reviewed and not runtime-tested."
+  },
+  "pin": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "repository": "Momentum-Firmware",
+    "sources": {
+      "furi/core/record.c": {
+        "git_blob_sha": "17c95aa9b42c8ee24268e69d52c749eb4567e6a1",
+        "license_basis": "repository_LICENSE",
+        "manifest_license": "GPL-3.0",
+        "sha256": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+        "source_type": "api_implementation",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/record.h": {
+        "git_blob_sha": "1fb20ed6f94a4bf675044b00dbfacf47f65d59b7",
+        "license_basis": "repository_LICENSE",
+        "manifest_license": "GPL-3.0",
+        "sha256": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+        "source_type": "api_header",
+        "validation_status": "authoritative_pinned"
+      }
+    }
+  },
+  "public_api": {
+    "header": "furi/core/record.h is included by public furi/furi.h; applications using <furi.h> can call the declared API.",
+    "implementation_build": "furi/SConscript builds the Furi library from its recursive *.c source set, including furi/core/record.c.",
+    "symbols": [
+      "furi_record_exists",
+      "furi_record_create",
+      "furi_record_destroy",
+      "furi_record_open",
+      "furi_record_close"
+    ]
+  },
+  "review_id": "train_app_owned_furi_record_api_eligibility_v1",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "scope": "Read-only source, license, export, registry, and selected/legacy split audit. No registry edits, candidate generation, or host mock.",
+  "scope_recommendation": {
+    "candidate_workflows": [
+      "Single-thread app-private publish/open/read/close/destroy cycle with static or caller-owned payload and existence checks before/after lifecycle.",
+      "Holder-count behavior: creator publishes, opens a same-thread lease, observes destroy refusal while the holder exists, closes exactly once, then successfully destroys and releases its payload.",
+      "Two uniquely prefixed app-owned records with independent payloads and close/destroy order, proving no cross-name state mix-up.",
+      "Destroy and recreate one app-private name after all holders close, then verify a fresh payload is returned and old caller-owned storage is released only after the successful destroy."
+    ],
+    "exclude": [
+      "system record names or replacing/rebinding system services",
+      "storage, GUI, notification, RPC, or other registered service behavior",
+      "open-before-create timeout or nonblocking claims",
+      "cross-thread synchronization/liveness claims unless source/API tasks explicitly include a separately registered thread family",
+      "unmatched close, duplicate create, absent destroy, or deliberate infinite-block examples",
+      "claims that record APIs own/free caller data"
+    ],
+    "target": "app-private record publication, lookup, open/close leases, and teardown only"
+  },
+  "source_contracts": [
+    "Record names identify process-global registry entries; reserve a unique app-prefixed name and never use system names such as RECORD_GUI, RECORD_STORAGE, or RECORD_NOTIFICATION as a custom target.",
+    "Create requires a non-NULL data pointer. Creating a name whose data is already populated triggers furi_check; duplicate-create behavior is not a recoverable error path.",
+    "The header requires create and destroy to run on the same thread. It separately requires each open/close lifecycle to run on the same thread.",
+    "Open creates an empty registry placeholder when the name is absent, increments holders, then waits forever for the ready flag. It is not a nonblocking lookup. Open only after the same app has published the record or after an explicitly modeled publisher is guaranteed to create it.",
+    "Exists reports whether a registry entry exists. Because open can create an unready placeholder, exists alone does not guarantee data readiness or that a subsequent open will return immediately.",
+    "Close must be paired exactly once with each returned open, on the same thread. It decrements holder count and does not free the data pointer.",
+    "Destroy requires the record to exist; absent-name use triggers furi_check. It returns false while holders remain and true after erasing the registry entry. The record subsystem frees its event flag, not the caller's data. The app that supplied data remains its owner and may free it only after destroy succeeds and no borrowed pointer is used.",
+    "The header documents create/destroy on one thread, but the implementation does not track or enforce a creator-thread identity; it checks that holder count is zero before destroy. Treat same-thread create/destroy as a required documented contract, not a runtime-enforced guarantee.",
+    "The implementation does not check holder count before decrement in close; unmatched close can underflow the unsigned count and prevent later destruction. Ensure exact one-to-one open/close pairing.",
+    "Open retains a pointer to the dictionary value after releasing the registry mutex while it waits for readiness. Do not claim arbitrary concurrent registry mutation or waiter-pointer stability without separately proving the MLib dictionary behavior; keep examples single-threaded or avoid concurrent registry changes while a waiter is pending."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "answer_sha256": "5bfeb2a4ba12bba3b0607e66af75282b72f2117192433e520e53ccee185cc6ef",
+  "candidate_id": "b084_train_canvas_histogram_bin_inspector",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build and independent source/model review pass. The fixed histogram derives 24 samples into width-4/8/16 half-open bins; selected boundary anchoring preserves the lower interval edge on resolution changes, and the fine-bin watch mask preserves annotations across coarse/fine views. The stated 13th sample and [0,16) count (15) / [0,4) count (4) follow the fixture. Draw uses a zero-timeout bounded snapshot, releases before Canvas calls, and skips drawing on lock failure; input uses a nonblocking copied queue. This is a frequency histogram and cross-resolution annotation workflow, distinct from prior trace-range statistics and sample-history plotting. No GUI runtime claim.",
+  "prior_callback_pattern_audit": "../../../../canvas_draw_callback_scan_v1.json",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b084_train_canvas_histogram_bin_inspector/fresh_build.json",
+    "sha256": "082356e861b2f426c219482cff95b3ed46cca007b65e7c42451e7c0fe00a62ef",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":660.16,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b089_train_worker_drain_close_accounting.fap","sha256":"e74d1f6e1a433cf758fb58944645328c4fc85042df631565e362bd46c3792563","size_bytes":2904}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

@@ -1,0 +1,6 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_event_flag_lifecycle/positive/dist/v2_event_flag_lifecycle.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_event_flag_lifecycle/positive/dist/debug/v2_event_flag_lifecycle_d.elf
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_event_flag_lifecycle/positive/.vscode/compile_commands.json
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_event_flag_lifecycle.fap
+		Target: 7, API: 87.1

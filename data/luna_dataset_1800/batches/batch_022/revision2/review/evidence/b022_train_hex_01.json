@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_hex_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create a color utility app that decodes exactly three RGB bytes from six hex digits, calculates the channel spread, and emits the canonical uppercase hex text. Verify `3A7FC2` yields channels 58/127/194 and spread 136.",
+  "scenario": "RGB color canonicalization and spread",
+  "answer_sha256": "66381ab3975b28463a73dec2269419be068cf0042e63548b7a255fb2902fc6c5",
+  "source_paths": [
+    "lib/toolbox/hex.c",
+    "lib/toolbox/hex.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: exact RGB input yields three channels and spread max-min, then emits a NUL-terminated canonical string. This tests a color-derived metric, not the held-out color-conversion API behavior. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "46eba7f4f32437e13593be41558cd2fa5d7c87fa3bc9f6aaaf4eb0ff6d7c2127"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision2_review/report.json",
+    "report_sha256": "4410b7b8f2e822e14556e24d605bd18cbcbbebdd76b578ef27f2a4d4987647c9",
+    "answer_files_sha256": "66381ab3975b28463a73dec2269419be068cf0042e63548b7a255fb2902fc6c5",
+    "exit_code": 0
+  },
+  "limitations": "Host execution validates the supplied memory fixture against pinned source only; no device behavior is claimed."
+}

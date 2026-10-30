@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision3/run/evidence/b032_train_pretty_partial_row_padding/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision3/run/evidence/b032_train_pretty_partial_row_padding/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_pretty_partial_row_padding_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_pretty_partial_row_padding.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision3/run/evidence/b032_train_pretty_partial_row_padding/workspace/dist/debug/b032_train_pretty_partial_row_padding_d.elf
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_pretty_partial_row_padding.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_pretty_partial_row_padding.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_032/revision3/run/evidence/b032_train_pretty_partial_row_padding/workspace/dist/b032_train_pretty_partial_row_padding.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_pretty_partial_row_padding.fap
+		Target: 7, API: 87.1

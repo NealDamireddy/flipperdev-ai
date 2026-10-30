@@ -1,0 +1,277 @@
+{
+  "proposal_version": 1,
+  "status": "scouted_not_registered_or_authored",
+  "scope": "Candidate TRAIN service/data API family expansion from pinned Momentum source. This is a proposal only: no dataset rows or registry changes.",
+  "pinned_source": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "sdk_api_version": "F7 API oracle",
+    "api_oracle": {
+      "path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+      "sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f"
+    },
+    "license": {
+      "path": "Momentum-Firmware/LICENSE",
+      "license_id": "GPL-3.0",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "registry_sha256_at_review": "ad1b82498d020f3db108455456a593007711d5d3f4ad3bc15001d65812d179b4",
+    "corpus_manifest": "data/corpus/manifest.jsonl"
+  },
+  "identity_and_method": {
+    "author_task": "/root/luna_production_train",
+    "actual_CODEX_THREAD_ID": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+    "inspection": "Read-only inspection of pinned headers, implementations, exported F7 API oracle, corpus manifest, frozen family registry and prior evaluation/reservation proposals. No firmware files were modified.",
+    "prior_exports_checked": [
+      "data/synthetic_pilot_v1/export",
+      "data/synthetic_batch_v2/revision2/export"
+    ],
+    "existing_registry_families_checked": 30,
+    "benchmark_reserved_families_checked": [
+      "eval_family_notification_vibro_led",
+      "eval_family_storage_file_io",
+      "eval_family_furi_stream_buffer",
+      "eval_family_gui_dialog_ex",
+      "eval_family_storage_dir_walk_repair",
+      "m1_smoke_example_view_dispatcher",
+      "m3_demo_periodic_tick_and_stopwatch"
+    ]
+  },
+  "proposed_family_groups": [
+    {
+      "family": "service_power_readonly_telemetry",
+      "proposed_split": "train",
+      "recommendation": "strong_candidate",
+      "source_files": [
+        {
+          "path": "targets/furi_hal_include/furi_hal_power.h",
+          "git_blob_sha": "f5b6ac71b9177379326b27b2c486c69ad1629cd1",
+          "sha256": "96f8a474ce3943acb1a64f923555b0fd630c2503269f86195d8559b64a0f5c6d",
+          "license": "GPL-3.0"
+        },
+        {
+          "path": "targets/f7/furi_hal/furi_hal_power.c",
+          "git_blob_sha": "fe5c0cf1731365c96623a975513402a687aa576b",
+          "sha256": "8d123e60bc91b48b0983c83918a836801b8c0ce9bf9bd5dc2741d42a7f5aaeaa",
+          "license": "GPL-3.0"
+        }
+      ],
+      "exported_header": "<furi_hal_power.h>",
+      "oracle_status": "+",
+      "relevant_exported_symbols": [
+        "furi_hal_power_gauge_is_ok",
+        "furi_hal_power_get_pct",
+        "furi_hal_power_get_bat_health_pct",
+        "furi_hal_power_is_charging",
+        "furi_hal_power_is_charging_done",
+        "furi_hal_power_get_battery_remaining_capacity",
+        "furi_hal_power_get_battery_full_capacity",
+        "furi_hal_power_get_battery_design_capacity",
+        "furi_hal_power_get_battery_voltage",
+        "furi_hal_power_get_battery_current",
+        "furi_hal_power_get_battery_temperature",
+        "furi_hal_power_get_usb_voltage",
+        "furi_hal_power_get_battery_charge_voltage_limit"
+      ],
+      "scope_guard": "Use read-only getters only. Exclude charge voltage setters, OTG, external 3.3V, sleep/shutdown/reset, insomnia, charge suppression and other state-changing functions.",
+      "distinct_task_behaviors": [
+        "Build one battery status record that reports gauge health, percentage, charging, and charging-done as separate fields; do not infer one boolean from another.",
+        "Compute a remaining/full-capacity percentage only after guarding full capacity against zero, and report remaining, full, and design mAh values distinctly.",
+        "Produce a two-IC diagnostic table for voltage/current/temperature using both FuriHalPowerICCharger and FuriHalPowerICFuelGauge, preserving documented V/A/C units and labeling readings as independent live samples.",
+        "Summarize USB input voltage, battery voltage, and configured charge voltage limit with explicit units; do not assert equality or thresholds from hardware-independent code.",
+        "Format battery-health percentage and gauge status separately from predicted remaining-charge percentage, retaining the source API distinction."
+      ],
+      "runtime_limits": [
+        "Telemetry is target/hardware dependent and can change between calls; the getter sequence is not an atomic snapshot.",
+        "No deterministic expected physical measurement or device behavior should be claimed."
+      ],
+      "split_and_leakage_check": "None of these exact source paths appear in the frozen registry. This API group is read-only device telemetry and is separate from the reserved notification/vibro/LED, storage, stream-buffer, dialog, dispatcher, and tick/stopwatch tasks."
+    },
+    {
+      "family": "service_adc_sampling_conversion",
+      "proposed_split": "train",
+      "recommendation": "strong_candidate",
+      "source_files": [
+        {
+          "path": "targets/furi_hal_include/furi_hal_adc.h",
+          "git_blob_sha": "ecbdad2ca32d47fdd0b01ff5ff552e190acc112a",
+          "sha256": "41788d45cb01cfbc560c095afd31fc8489ab7ed04b22e3abbb996c8767adf630",
+          "license": "GPL-3.0"
+        },
+        {
+          "path": "targets/f7/furi_hal/furi_hal_adc.c",
+          "git_blob_sha": "7a15f2e54b3d80d28de87c06b1dc31070f2a03a2",
+          "sha256": "b0f5f5b8b03e4f422040cf8adaea664d676de99a75582e4af573eebebd7c42a7",
+          "license": "GPL-3.0"
+        }
+      ],
+      "exported_header": "<furi_hal_adc.h>",
+      "oracle_status": "+",
+      "relevant_exported_symbols": [
+        "furi_hal_adc_acquire",
+        "furi_hal_adc_release",
+        "furi_hal_adc_configure",
+        "furi_hal_adc_configure_ex",
+        "furi_hal_adc_read",
+        "furi_hal_adc_convert_to_voltage",
+        "furi_hal_adc_convert_vref",
+        "furi_hal_adc_convert_temp",
+        "furi_hal_adc_convert_vbat"
+      ],
+      "source_contracts": [
+        "ADC read returns a 12-bit sample; header cautions practical effective resolution is about 10 bits at best and the analog supply is noisy.",
+        "FuriHalAdcChannelTEMPSENSOR requires at least 5 microseconds sampling; FuriHalAdcChannelVBAT requires at least 12 microseconds.",
+        "Use handle acquire/release lifecycle and pair samples with the correct conversion function/channel."
+      ],
+      "distinct_task_behaviors": [
+        "Acquire one handle, configure a long-enough sampling window, read the internal temperature sensor, convert with furi_hal_adc_convert_temp, and release on all exits.",
+        "Read the internal VBAT channel using a sampling setting meeting the documented minimum, convert with furi_hal_adc_convert_vbat, and label the returned millivolts.",
+        "Read VREFINT and use furi_hal_adc_convert_vref rather than the general voltage converter; report the result without asserting a fixed calibration value.",
+        "Sample an external channel configured by the caller and convert raw data with furi_hal_adc_convert_to_voltage; document the requirement to configure the GPIO analog path and keep the circuit within range.",
+        "Create a measurement routine that uses separate ADC handles or clearly sequenced configure/read operations for temperature and VBAT, with a cleanup path and channel-specific conversion functions."
+      ],
+      "runtime_limits": [
+        "No board measurement, accuracy, or calibration claim is supportable from source review alone.",
+        "A task involving an external GPIO must ground the exact pin and setup using exported source/header APIs; otherwise keep tasks on internal channels."
+      ],
+      "split_and_leakage_check": "The ADC HAL source paths are not registered. This is a sampling/conversion family, not a GUI, storage, stream, or clock/timer task. Treat numeric readings as dynamic hardware outputs."
+    },
+    {
+      "family": "service_rtc_readonly_diagnostics",
+      "proposed_split": "train",
+      "recommendation": "strong_candidate_with_scope_guard",
+      "source_files": [
+        {
+          "path": "targets/f7/furi_hal/furi_hal_rtc.h",
+          "git_blob_sha": "49d35eeb9ba19bf41b1cc30a23ed03558a01b167",
+          "sha256": "d6220cbf39d25a72339a6094666512f950421ef39e41566fcde7339b8c6edae1",
+          "license": "GPL-3.0"
+        },
+        {
+          "path": "targets/f7/furi_hal/furi_hal_rtc.c",
+          "git_blob_sha": "ab592fb7879ed7fdc1e333e3abe8db1ff5efb5ed",
+          "sha256": "70724795d28726d0ffdf5bb2b1a95999c332638abca5ed80f28f5f72b89c6965",
+          "license": "GPL-3.0"
+        }
+      ],
+      "exported_header": "<furi_hal_rtc.h>",
+      "oracle_status": "+",
+      "relevant_exported_symbols": [
+        "furi_hal_rtc_get_boot_mode",
+        "furi_hal_rtc_get_fault_data",
+        "furi_hal_rtc_get_heap_track_mode",
+        "furi_hal_rtc_get_log_device",
+        "furi_hal_rtc_get_log_baud_rate",
+        "furi_hal_rtc_get_log_level",
+        "furi_hal_rtc_get_pin_fails",
+        "furi_hal_rtc_is_flag_set",
+        "furi_hal_rtc_get_register"
+      ],
+      "scope_guard": "Only read-only diagnostic state. Do not use DateTime/timestamp/calendar or locale conversion behavior (held-out datetime family), setters/reset APIs, or FuriHalRtcRegisterPinValue. For enum fields, handle reserved/unknown values before mapping to display strings.",
+      "distinct_task_behaviors": [
+        "Assemble a boot/fault report from boot mode, fault data, and pin-failure count without exposing PIN value data.",
+        "Format current log device, baud rate, and level after validating device/baud enum values against the declared set, including the reserved device case.",
+        "Create a named status bitmap from selected public flags using furi_hal_rtc_is_flag_set, keeping each flag independent rather than assuming mutually exclusive states.",
+        "Report heap tracking mode as one of the declared modes and include a safe unknown-value fallback for unrecognized persistent data.",
+        "Inspect only approved diagnostic RTC registers with an explicit allowlist and avoid the deprecated register and PinValue register."
+      ],
+      "runtime_limits": [
+        "RTC state is persistent device state and may differ across devices/runs; tasks should test formatting/branch behavior on supplied values rather than claim a fixed target state.",
+        "DateTime is a declared dependency of the RTC header, but date/time APIs are expressly out of this family’s task scope to prevent overlap with validation family scale_datetime_calendar_conversion."
+      ],
+      "split_and_leakage_check": "Source paths are unregistered; the scope excludes date/time conversion held out in validation. Review each task for incidental use of any date/time API."
+    },
+    {
+      "family": "service_region_band_lookup",
+      "proposed_split": "train",
+      "recommendation": "conditional_candidate_reviewer_split_check_required",
+      "source_files": [
+        {
+          "path": "targets/furi_hal_include/furi_hal_region.h",
+          "git_blob_sha": "79a823ba456f9de5d9f64a2e687e8f2f8c84e3e9",
+          "sha256": "939b3777e31fbb6203ba4b56152981d09545546e0621383e744132c3714131a2",
+          "license": "GPL-3.0"
+        },
+        {
+          "path": "targets/f7/furi_hal/furi_hal_region.c",
+          "git_blob_sha": "5bf4048fa3d3b428770b9963dacf25e5abc7d917",
+          "sha256": "af12392e0ee1fd9a84b22a8aad7a4e69d71147f7a844b66fb9f74b7b573edcb9",
+          "license": "GPL-3.0"
+        }
+      ],
+      "exported_header": "<furi_hal_region.h>",
+      "oracle_status": "+",
+      "relevant_exported_symbols": [
+        "furi_hal_region_get",
+        "furi_hal_region_get_band",
+        "furi_hal_region_get_name",
+        "furi_hal_region_is_provisioned"
+      ],
+      "source_contracts": [
+        "Band containment is inclusive at both ends (start <= frequency <= end).",
+        "A lookup can return NULL for unprovisioned data or a gap between bands.",
+        "Region data may reside in flash or RAM; source documents that region replacement has ownership implications."
+      ],
+      "distinct_task_behaviors": [
+        "Check is_provisioned before obtaining/using region data and display the documented name including the unprovisioned marker.",
+        "Classify values exactly at both inclusive band boundaries and one value outside, handling NULL for the outside/gap result.",
+        "Classify a mixed list of frequencies into band/no-band buckets without invoking transmission permission checks.",
+        "Iterate the current region bands synchronously to produce a count and summary while avoiding retaining pointers across a region update.",
+        "Report band range, power limit, and duty-cycle metadata for a selected lookup result without transmitting or asserting regulatory authorization."
+      ],
+      "scope_guard": "Do not call furi_hal_region_is_frequency_allowed, Sub-GHz transmission APIs, or use this as regulatory authorization logic. Implementation delegates allowed-frequency checks to Sub-GHz and that path is adjacent to reserved/held-out radio behavior.",
+      "runtime_limits": [
+        "Region provisioning varies by device and may be updated; pointers must not outlive the current synchronous read/update lifetime.",
+        "This group is conditional because even read-only band metadata is adjacent to radio regulatory semantics. Require split/benchmark owner approval before registering it."
+      ],
+      "split_and_leakage_check": "Exact source paths are unregistered, but semantics are close to radio-frequency and Sub-GHz training. Conditional only; exclude if reviewer considers the behavior related to any held-out Sub-GHz task."
+    }
+  ],
+  "inspected_but_deferred": [
+    {
+      "area": "infrared encoder/decoder",
+      "paths": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c"
+      ],
+      "reason": "Generic dispatcher includes RC5/RC6 protocol paths that use Manchester coding; existing test family scale_manchester_codec makes a clean semantic split uncertain even if tasks nominally target NEC/SIRC. Defer rather than risk leaking protocol/Manchester behavior."
+    },
+    {
+      "area": "firmware version/device info",
+      "paths": [
+        "targets/furi_hal_include/furi_hal_version.h",
+        "targets/furi_hal_include/furi_hal_info.h"
+      ],
+      "reason": "Direct semantic overlap with held-out scale_firmware_version_metadata."
+    },
+    {
+      "area": "NFC CRC/parity helpers",
+      "paths": [
+        "lib/nfc/helpers/iso14443_crc.h",
+        "lib/nfc/helpers/felica_crc.h",
+        "lib/nfc/helpers/iso13239_crc.h",
+        "lib/nfc/helpers/nfc_util.h"
+      ],
+      "reason": "CRC/bit/parity overlaps existing train CRC32 and validation bit-buffer/bit serialization groups; stricter family grouping needed."
+    },
+    {
+      "area": "memory pool and random HAL",
+      "reason": "Memory exposes a narrow set of getters plus an allocation path with ownership constraints; random output is nondeterministic and narrow. Neither supported five materially distinct robust tasks in this pass."
+    },
+    {
+      "area": "storage, streams, notification, dialogs, dispatcher, periodic timer",
+      "reason": "Already reserved benchmark or held-out areas; no proposal made."
+    }
+  ],
+  "coverage_and_limitations": {
+    "strong_new_train_groups": 3,
+    "conditional_new_train_groups": 1,
+    "shortfall": "Only three service groups passed the strong screen. Region lookup remains conditional due Sub-GHz adjacency. No quota should be filled from weak variants; further source discovery or a split-policy decision is needed.",
+    "review_needed": [
+      "Confirm all source paths remain absent from any later registry/heldout additions before registration.",
+      "Confirm exported symbols using the pinned F7 oracle and inspect dependencies in any future candidate before assigning families.",
+      "For power/ADC/RTC, prompts and assertions must not state fixed values for hardware-dependent or persistent device state.",
+      "Do not interpret source inspection as target compile, runtime, visual, or hardware validation."
+    ]
+  }
+}

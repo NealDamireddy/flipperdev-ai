@@ -1,0 +1,9 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_03/workspace/b008_train_textinput_03.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_03/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_03/workspace/b008_train_textinput_03.c:29:13: error: 'validate_code' defined but not used [-Werror=unused-function]
+   29 | static bool validate_code(const char* text, FuriString* error, void* context) {
+      |             ^~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_textinput_03/b008_train_textinput_03.o] Error 1

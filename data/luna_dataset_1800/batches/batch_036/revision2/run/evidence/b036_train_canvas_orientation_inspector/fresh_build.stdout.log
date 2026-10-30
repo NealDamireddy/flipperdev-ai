@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/revision2/run/evidence/b036_train_canvas_orientation_inspector/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/revision2/run/evidence/b036_train_canvas_orientation_inspector/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_orientation_inspector_d.elf
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/revision2/run/evidence/b036_train_canvas_orientation_inspector/workspace/dist/debug/b036_train_canvas_orientation_inspector_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_orientation_inspector.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_orientation_inspector.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_orientation_inspector.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/revision2/run/evidence/b036_train_canvas_orientation_inspector/workspace/dist/b036_train_canvas_orientation_inspector.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_orientation_inspector.fap
+		Target: 7, API: 87.1

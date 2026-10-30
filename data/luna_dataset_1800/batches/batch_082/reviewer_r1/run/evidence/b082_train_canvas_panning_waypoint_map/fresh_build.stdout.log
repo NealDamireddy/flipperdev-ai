@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_082/reviewer_r1/run/evidence/b082_train_canvas_panning_waypoint_map/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_082/reviewer_r1/run/evidence/b082_train_canvas_panning_waypoint_map/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b082_train_canvas_panning_waypoint_map_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b082_train_canvas_panning_waypoint_map.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_082/reviewer_r1/run/evidence/b082_train_canvas_panning_waypoint_map/workspace/dist/debug/b082_train_canvas_panning_waypoint_map_d.elf
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b082_train_canvas_panning_waypoint_map.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b082_train_canvas_panning_waypoint_map.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_082/reviewer_r1/run/evidence/b082_train_canvas_panning_waypoint_map/workspace/dist/b082_train_canvas_panning_waypoint_map.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b082_train_canvas_panning_waypoint_map.fap
+		Target: 7, API: 87.1

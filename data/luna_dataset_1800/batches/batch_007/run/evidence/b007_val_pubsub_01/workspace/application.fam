@@ -1,0 +1,6 @@
+App(
+    appid="b007_val_pubsub_01",
+    name="PubSub Fanout",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b007_val_pubsub_01_main",
+)

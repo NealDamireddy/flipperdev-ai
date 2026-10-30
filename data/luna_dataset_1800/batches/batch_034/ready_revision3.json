@@ -1,0 +1,37 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_034/train_candidates_revision3.jsonl",
+  "sha256": "a701ca1339e82f8cf2f8353ae90ee638e2d21f65a6bfc4575821840ced29cbab",
+  "revision": 3,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 4,
+  "split": "train",
+  "families": {
+    "scale_simple_array": 1,
+    "scale_varint_encoding": 1,
+    "v2_furi_string_builder": 2
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed all rows",
+    "revision_delta": "only b034_train_extend_strint_record_offsets changed; inherited ParsedRecord padding-sensitive memcmp replaced by semantic field comparisons; removed bytewise promise from prompt/rationale",
+    "all_other_rows": "retained unchanged from prior B034 candidate set",
+    "actual_pinned_source_host_pairs": "passed 2/2; selected base and corrected app compiled and exited 0",
+    "host_pair_input_sha256": "4654cd9569fcf06fd5e013a5456ddb19e48a02a0e2573ab592177236ba9180f8",
+    "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b034_parser_padding_fix_r1/report.json",
+    "host_oracle_report_sha256": "31589ce9f509f8e958ae473049be5e24e73527df48a9bcac4fb2c0a576a8cf6a",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_42b45b736d572fc5",
+    "accepted": 502,
+    "manifest_sha256": "6b695f9f1e8e1fd6d1333f7d35b31360d907afb0449d0b418ed14a6c66435825",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

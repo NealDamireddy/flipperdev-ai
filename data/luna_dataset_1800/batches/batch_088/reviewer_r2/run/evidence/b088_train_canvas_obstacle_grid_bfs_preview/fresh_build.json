@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":735.68,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b088_train_canvas_obstacle_grid_bfs_preview.fap","sha256":"461520e747ac1e58940834b82ce0f13ee326dbbbf20dde1a93b91d425fda1cc0","size_bytes":4108}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

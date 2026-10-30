@@ -1,0 +1,36 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b067_overlay_pair_r3/report.json",
+    "sha256": "c61f4d1bee784386c0d9d7aa128f9055e02066523e3252491fa84121fdf5c426",
+    "status": "passed"
+  },
+  "answer_sha256": "e9d7eb243be62c2792e39efa0262da652258ba0232ecd6751c9f643de64b7cd8",
+  "candidate_id": "b067_train_extend_escaped_config_overlay_last_wins",
+  "device_runtime_claim": false,
+  "independent_review": "Escapes are limited to ;, =, and backslash; unknown keys/empty values/trailing separators and malformed escape fail transactionally. Duplicate keys update the first slot, preserving insertion order. Parent integer batch rollback behavior remains. Fresh SDK and exact pinned-source parent/extension host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b067_train_extend_escaped_config_overlay_last_wins/fresh_build.json",
+    "sha256": "8a089e3df74b9aaa35c486b1932b037efa6f63d3df0ba927cc7176944602557f",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/args.c": "f6a1cfda57fac49a1bc354ef2b3eec434682685d",
+    "lib/toolbox/args.h": "fecf335997b9e8a48c6de111dbce243070a62fa6",
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

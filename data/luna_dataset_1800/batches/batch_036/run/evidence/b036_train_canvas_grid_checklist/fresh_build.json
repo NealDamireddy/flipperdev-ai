@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":861.95,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b036_train_canvas_grid_checklist.fap","sha256":"bee86583b31da4af54ce3914e82ea095c29d91e7714fc55da1394dd22b243e53","size_bytes":3296}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

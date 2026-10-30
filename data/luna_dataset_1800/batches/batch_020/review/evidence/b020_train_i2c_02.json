@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b020_train_i2c_02",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a18a9f-798a-7460-b472-11947d2ade5a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write a complete external app for this explicit fixture: a reversible external sensor at right-justified 7-bit address 0x2A has one fully writable 8-bit operating-mode register at 0x10. Any byte can be read back, and writing the saved byte restores the previous mode. Read and retain the current mode, request mode 0x03, read it back, and treat mismatch or transfer failure as failure; best-effort restore and verify the saved byte if a write was attempted but apply was not verified. Use only the external I2C handle, finite timeouts, no bus scan, and release on every exit. Do not claim a fixed live initial mode. Return complete application.fam and main.c.",
+  "reviewed_architectural_explanation": "This is the pilot’s reversible write workflow, distinct from the read-only sample conversion in i2c_01. The prompt defines the full-byte register contract, 7-bit address convention, and restoration semantics. All API boolean returns gate output consumption; the observed mode is read only after a successful read, compared to the staged value without a fixed live-state assertion, and mismatch/failure routes through a best-effort write-plus-readback of the saved mode. One cleanup label owns the single acquired handle release, including failed initial reads and failed/mismatched writes.",
+  "answer_sha256": "0c44bf601356bf0ff6a4a12bb13d8864b1a15ae4bddb6f0997de53e24434c097",
+  "exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b020_train_i2c_02\",\n    name=\"b020_train_i2c_02 Peripheral Workflow\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b020_train_i2c_02_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <furi_hal_i2c.h>\n#include <furi_hal_i2c_config.h>\n#include <stdint.h>\n\n#define TAG \"I2cMode\"\n#define DEVICE_7BIT 0x2AU\n#define MODE_REGISTER 0x10U\n#define TIMEOUT_MS 100U\n\nstatic void restore_and_report(uint8_t saved_mode) {\n    if(!furi_hal_i2c_write_reg_8(\n           &furi_hal_i2c_handle_external, DEVICE_7BIT, MODE_REGISTER, saved_mode, TIMEOUT_MS)) {\n        FURI_LOG_E(TAG, \"Restore write transaction failed\");\n        return;\n    }\n\n    uint8_t restored = 0U;\n    if(!furi_hal_i2c_read_reg_8(\n           &furi_hal_i2c_handle_external, DEVICE_7BIT, MODE_REGISTER, &restored, TIMEOUT_MS)) {\n        FURI_LOG_E(TAG, \"Restore readback failed\");\n    } else if(restored == saved_mode) {\n        FURI_LOG_I(TAG, \"Previous mode restored and read back\");\n    } else {\n        FURI_LOG_E(TAG, \"Restore readback differs from saved mode\");\n    }\n}\n\nint32_t b020_train_i2c_02_app(void* context) {\n    UNUSED(context);\n    const uint8_t requested_mode = 0x03U;\n    uint8_t saved_mode = 0U;\n    uint8_t observed_mode = 0U;\n    int32_t result = 1;\n\n    furi_hal_i2c_acquire(&furi_hal_i2c_handle_external);\n    if(!furi_hal_i2c_read_reg_8(\n           &furi_hal_i2c_handle_external, DEVICE_7BIT, MODE_REGISTER, &saved_mode, TIMEOUT_MS)) {\n        FURI_LOG_E(TAG, \"Could not read existing mode\");\n        goto cleanup;\n    }\n\n    if(!furi_hal_i2c_write_reg_8(\n           &furi_hal_i2c_handle_external, DEVICE_7BIT, MODE_REGISTER, requested_mode, TIMEOUT_MS)) {\n        FURI_LOG_E(TAG, \"Mode write failed; attempting restore\");\n        restore_and_report(saved_mode);\n        goto cleanup;\n    }\n\n    if(!furi_hal_i2c_read_reg_8(\n           &furi_hal_i2c_handle_external, DEVICE_7BIT, MODE_REGISTER, &observed_mode, TIMEOUT_MS)) {\n        FURI_LOG_E(TAG, \"Mode readback failed; attempting restore\");\n        restore_and_report(saved_mode);\n        goto cleanup;\n    }\n\n    if(observed_mode != requested_mode) {\n        FURI_LOG_E(TAG, \"Mode readback mismatch; attempting restore\");\n        restore_and_report(saved_mode);\n        goto cleanup;\n    }\n\n    FURI_LOG_I(TAG, \"Requested mode transaction verified\");\n    result = 0;\n\ncleanup:\n    furi_hal_i2c_release(&furi_hal_i2c_handle_external);\n    return result;\n}\n"
+  },
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_i2c.h": "a8f11e1a2b1380e10b738eafdbcf1230c97aa857fadb9432cd321fa238efe695",
+    "targets/f7/furi_hal/furi_hal_i2c_config.h": "13a297f1f010973b98ea7c168ebb790b4bd35ea47013822df86bc7fdb2adffdd",
+    "targets/f7/furi_hal/furi_hal_i2c_types.h": "622e88490f0c7aa52b9360c09dc04daddad5301ec3fea0c9441eb0c023dac867",
+    "targets/f7/furi_hal/furi_hal_i2c.c": "3d6847956e7cdae6984615a0e6234488eddb64db88649b0cb4b7b48c9f9c133a",
+    "targets/f7/furi_hal/furi_hal_i2c_config.c": "8ce21ac18dea2df9edb47619611f77815fb401e0c46f1c23b15e7f21455e4123"
+  },
+  "source_provenance_basis": "All source paths are bound to the registered family and pinned Momentum-Firmware commit; GPL-3.0 authoritative_pinned manifest records and source hashes were checked.",
+  "independent_semantic_lifecycle_novelty_review": "Pinned `read_reg_8`/`write_reg_8` contracts match the exact argument types. The external bus is acquired once and released on every branch via one cleanup label. Every read gates use of the output; after any attempted write that is not verified, code performs a best-effort restore and then checks readback, logging restore failures distinctly. No fixed live mode is asserted; the explicitly reversible register fixture supports this training scope.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_sha256": "3f49b06900969a84f4292908778df0a83dd3c67134ac3257e9400356ca79fb3a",
+    "evidence_files": {}
+  },
+  "host_runtime_gate": {
+    "status": "not_applicable_hardware_dependent",
+    "reason": "External HAL I2C/SPI/UART behavior depends on attached physical peripherals. No mocks or hardware execution were used; prompts and code avoid asserting live sensor/peer effects."
+  },
+  "limitations": "Fresh SDK compilation and source review do not demonstrate electrical behavior, attached-device response, sensor interpretation against a real device, or UART peer acceptance."
+}

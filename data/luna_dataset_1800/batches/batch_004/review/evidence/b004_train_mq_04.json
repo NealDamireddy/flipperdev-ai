@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_mq_04",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_message_queue",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/message_queue.h",
+      "furi/core/message_queue.c"
+    ]
+  },
+  "answer_sha256": "31642f57baedfa211aee1d1dae5194ccee84f879e4bbecccddb1b48ad42d275b",
+  "answer_file_sha256": {
+    "application.fam": "aea0e12e735ba78830d4cfa23fc37ee5b39a8353c93aa42c1441e333f9f72748",
+    "b004_train_mq_04.c": "62e2b815796ba2a5785d189f8032b796fa7dca866c14ed7dd65b110e853d751d"
+  },
+  "reviewed_prompt": "Build an app that sends and receives a small typed record containing a tag and sequence number.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_mq_04\",\n    name=\"b004_train_mq_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_mq_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_mq_04.c": "#include <furi.h>\n#include <furi/core/message_queue.h>\n\nint32_t b004_train_mq_04_app(void* p) {\n    UNUSED(p);\n    typedef struct { uint8_t tag; uint16_t sequence; } Packet;\n    FuriMessageQueue* queue = furi_message_queue_alloc(1U, sizeof(Packet));\n    Packet sent = {.tag = 0xA5U, .sequence = 513U};\n    Packet received = {0};\n    furi_check(furi_message_queue_get_message_size(queue) == sizeof(Packet));\n    furi_check(furi_message_queue_put(queue, &sent, 0U) == FuriStatusOk);\n    furi_check(furi_message_queue_get(queue, &received, 0U) == FuriStatusOk);\n    furi_check(received.tag == sent.tag && received.sequence == sent.sequence);\n    furi_message_queue_free(queue);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Queue item size is `sizeof(Packet)` and put/get copy the whole record; both fields checked; queue freed.",
+  "distinctness_review": "Distinct scenarios test finite receive timeout, finite send timeout while preserving the queued item, NULL destination rejection without dequeue, and typed-structure item copying/introspection; these are different status, non-consumption, and payload-size behaviors.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+      "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39"
+    },
+    "manifest_records": {
+      "furi/core/message_queue.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.h",
+        "sha256": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/message_queue.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.c",
+        "sha256": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "80d0d3692dfa4b3887e6a350ae4fdca4c3687fdb8621b7b8bbbc17add200a0ab",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/fresh_build.json",
+        "sha256": "95d112ba023734a282ae9afd17e15775995be530e9822939b437e4d52a4cd61e"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/fresh_build.stdout.log",
+        "sha256": "dc36abc2c3089c1c139841ac52d8324ed5dee6e878e40ad65ad9935d6a6fed36"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/verification_evidence.json",
+        "sha256": "08efbc9626f34ccfe81690b376e28e0e1204195c698ca624d302c30cce4a312e"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/workspace/.vscode/compile_commands.json",
+        "sha256": "95dba46cb2aa54bef3f9eba73981d35ab24540c23cf8c4ac92df482c18e977d6"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/workspace/application.fam",
+        "sha256": "aea0e12e735ba78830d4cfa23fc37ee5b39a8353c93aa42c1441e333f9f72748"
+      },
+      "workspace/b004_train_mq_04.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/workspace/b004_train_mq_04.c",
+        "sha256": "62e2b815796ba2a5785d189f8032b796fa7dca866c14ed7dd65b110e853d751d"
+      },
+      "workspace/dist/b004_train_mq_04.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/workspace/dist/b004_train_mq_04.fap",
+        "sha256": "687c62aeb84b0038bd949835d95ab61a95b719c4488475d2e5988656991ddb64"
+      },
+      "workspace/dist/debug/b004_train_mq_04_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_04/workspace/dist/debug/b004_train_mq_04_d.elf",
+        "sha256": "b5ff1e155912023037fdfcac258236d11396c7ee1173894a2db8a8b5dfc42459"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

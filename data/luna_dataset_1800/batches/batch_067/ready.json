@@ -1,0 +1,48 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_067/train_candidates.jsonl",
+  "sha256": "99b93a9f8e2e9a2f80a448215ee21b05ff116964976b34c9e4e3fd541a553f29",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 3,
+  "split": "train",
+  "families": {
+    "scale_simple_array": 1,
+    "v2_furi_string_builder": 2
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 3/3",
+    "parent_acceptance_and_exact_base_files": "passed against selected export export_auto_2fa962470c086d4a",
+    "source_hashes_and_license": "copied from accepted TRAIN parents; pinned source bindings unchanged",
+    "actual_pinned_source_host_pairs": "passed 6/6 across three exact parent/extension pairs",
+    "host_oracle_reports": [
+      {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b067_interval_pair_r1/report.json",
+        "sha256": "0993b3b8a1e9d5004547eacc75f3366a0035a3988bf0f70c0d414fb261a7ffde"
+      },
+      {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b067_log_pair_r2/report.json",
+        "sha256": "13691819cf9dd76776e3a02df91180d6071320a2635501735519f77b034e2005"
+      },
+      {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b067_overlay_pair_r3/report.json",
+        "sha256": "c61f4d1bee784386c0d9d7aa128f9055e02066523e3252491fa84121fdf5c426"
+      }
+    ],
+    "simple_array_allocator_adaptation": "calloc zero-fill adapter matching pinned pvPortMalloc; actual SimpleArray source used",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_2fa962470c086d4a",
+    "accepted": 508,
+    "manifest_sha256": "8aedbf86cc506db9408803144171dc45283fd24b17a4ecc02b979f04739bede9",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

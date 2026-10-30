@@ -1,0 +1,19 @@
+{
+  "answer_sha256": "b0929491f4deaa670ff06ef9f3ef6046ab60658f63ffc2c5359424d0ecec9031",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b040_train_extend_args_profile_options",
+  "fresh_build_log_path": "../run/evidence/b040_train_extend_args_profile_options/fresh_build.stdout.log",
+  "fresh_build_log_sha256": "3ae49a3fb6d9bb5211e7c357a4f10d246ac48d8c82a73c58a7b25e627046a243",
+  "fresh_sdk_build": "failed",
+  "paired_actual_source_host_report_sha256": "0a331891d035c4864dec5406187a1cb8d16c2b268d99fd58770bc63783549c7d",
+  "parent_candidate_id": "b002_train_args_03",
+  "parent_selected_current_export": "export_auto_eb05c9c081a8ae35",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_disposition": "Rejected because fresh pinned SDK build failed with two Werror diagnostics: const FuriString* is passed as the source argument to furi_string_set, whose SDK signature requires FuriString*, and adjacent if statements trigger -Wmisleading-indentation. Actual-library host pass does not substitute for the firmware SDK gate. Author has been asked for an immutable correction.",
+  "source_binding": {
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "rejected"
+}

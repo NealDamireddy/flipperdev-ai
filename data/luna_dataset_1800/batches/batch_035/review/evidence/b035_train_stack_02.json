@@ -1,0 +1,51 @@
+{
+  "answer_sha256": "bd6c5a6aad2bc19a19ff3211392bd9098dd4af0b09776ae36acf4bb1f0f85dc7",
+  "candidate_id": "b035_train_stack_02",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "6ba5c9f58db0ca88844b50aff5651de5084f9f08bf3f56d6bf6533af20b00398"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_review": "The real NumberInput module is composed as a stack child under a pass-through help child. The help returns false except for Back; save callback/bounds are set before attachment. The app thread removes the overlay after callback return, then allows saving. Child contexts outlive stack detach and children are released after removal. This is distinct selective pass-through behavior. Fresh SDK passed; no UI/device runtime claim.",
+  "limitations": "Compile and source review only; no device UI execution.",
+  "reviewed_prompt": "Compose the real NumberInput module underneath a small help layer. The help layer handles only Back and returns false for arrow, OK, and other input so NumberInput continues to edit the retry count. Its Back callback posts a flag; the app thread removes the help child after the stack callback returns. Keep NumberInput as a ViewStack child, never attach it directly to ViewHolder, install its result callback and bounds (current 12, 0..31) before attachment, and keep callback context alive until the root is detached and children are released. After help closes, allow Save and log the committed value; Back then ends the app.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/number_input.c": "1aa767341ac76c281d268fec4d59e7a543c5f6abd992edf625f5ae3319af6cff",
+    "applications/services/gui/modules/number_input.h": "2ff0a4cdd4d242b962ce7ba4658a065aac361463b273b4a526e46eccb5e4e823",
+    "applications/services/gui/view.c": "a79e58552c617a4b38b03f970dafd866692c75c5b5ad786fdc173888b91bc62d",
+    "applications/services/gui/view.h": "04a7e9fcaa684963441a2323e58d930f51ffb5d43ae803b210af083ca0d3d5bc",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "applications/services/gui/view_stack.c": "ab5813112a11bd3d903633a705b2480642b3714dc7676c10255537e6415ba44e",
+    "applications/services/gui/view_stack.h": "5035fb05910995b09e176ae5cab0845b3776a09c3059cb242806e18a7450d8a3",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate bound source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/view_stack.h",
+    "applications/services/gui/view_stack.c",
+    "applications/services/gui/view.h",
+    "applications/services/gui/view.c",
+    "applications/services/gui/view_holder.h",
+    "applications/services/gui/view_holder.c",
+    "applications/services/gui/gui.h",
+    "applications/services/gui/gui.c",
+    "applications/services/gui/canvas.h",
+    "furi/core/record.h",
+    "furi/core/record.c",
+    "furi/core/thread.h",
+    "furi/core/thread.c",
+    "applications/services/gui/modules/number_input.h",
+    "applications/services/gui/modules/number_input.c"
+  ],
+  "source_semantics": "Pinned ViewStack source reviewed for top-down event dispatch, callback placement restrictions, child enter/exit, three-slot capacity, first-empty-slot insertion, stack ownership, and teardown behavior.",
+  "verdict": "accepted"
+}

@@ -1,0 +1,18 @@
+{
+  "batch_id": "batch_027",
+  "families": [
+    {
+      "behavior": "Write a complete external app for this explicit reversible I2C bench fixture at right-justified 7-bit address 0x36. Active lower and upper thresholds are readable at registers 0x30 and 0x31; their initial values are unknown but valid with lower <= upper. Shadow lower and upper bytes are written at 0x40 and 0x41. Those writes do not change the active thresholds. The fixture guarantees that no other writer changes the shadow registers or active pair for the duration of this app transaction; the active pair changes only when this app writes the commit latch. Writing 0xA5 to commit register 0x42 applies both shadow bytes together to the active pair. The app should request lower=25 and upper=90, read and save the original active pair, stage both target bytes, commit only after both staging writes succeed, then read back and verify the active pair. If any staging write, commit, or verification fails after the original pair was read, best-effort restage the saved pair, commit restoration, and verify both active bytes when possible. Use only the public external I2C handle, finite transfer timeouts, branch on every API result before consuming read buffers, and release the handle on every path. Report rollback uncertainty honestly and make no claim about physical hardware beyond the fixture contract. Return complete application.fam and main.c.",
+      "candidate_id": "b027_train_i2c_01",
+      "family": "train_hal_external_i2c_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

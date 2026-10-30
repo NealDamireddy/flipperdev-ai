@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "3c1a03a24fc795c1c3b70fbdf24a4bf7e40b971086a15b9fa537a2538d35a9ca",
+  "candidate_id": "b083_train_worker_batch_end_marker",
+  "host_runtime_claim": false,
+  "independent_review": "Fresh SDK build and direct source/lifecycle review pass. The producer\u2019s fixed four samples plus END marker fit the five-slot queue, so zero-timeout puts need no consumer scheduling assumption. Consumer checks sample kind and sequence and terminates on explicit END rather than an empty queue. It joins, checks worker result/stopped state and queue drain before freeing resources. No RTOS simulation or timing claim.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b083_train_worker_batch_end_marker/fresh_build.json",
+    "sha256": "a84a619b8192d9561f61b5979130b9320fdcb8875691f62696a9d66e3c3efc96",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_git_blobs": {
+    "furi/core/message_queue.c": "b0862e501270d767a2f96258d1afa472d77bcaa4",
+    "furi/core/message_queue.h": "4c5b5af3c9095b876c8be59f73731780c474d0de",
+    "furi/core/thread.c": "6a41489efb130633062d03d47b6d657901ac9c13",
+    "furi/core/thread.h": "c1f615d16481e331a11a88014fb48be041d78b17"
+  },
+  "verdict": "accepted"
+}

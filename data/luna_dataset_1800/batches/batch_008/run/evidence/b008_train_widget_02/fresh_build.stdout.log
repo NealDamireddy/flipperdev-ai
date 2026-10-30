@@ -1,0 +1,9 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_02/workspace/b008_train_widget_02.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_02/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_02/workspace/b008_train_widget_02.c:25:13: error: 'widget_action' defined but not used [-Werror=unused-function]
+   25 | static void widget_action(void* context, InputType input) { bool* acknowledged = context; UNUSED(input); *acknowledged = true; }
+      |             ^~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_widget_02/b008_train_widget_02.o] Error 1

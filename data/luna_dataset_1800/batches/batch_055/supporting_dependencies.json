@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "candidate_batch": "batch_055",
+  "target_family": "scale_flipper_format_memory_records",
+  "target_source_paths": [
+    "lib/flipper_format/flipper_format.h",
+    "lib/flipper_format/flipper_format.c",
+    "lib/flipper_format/flipper_format_i.h",
+    "lib/flipper_format/flipper_format_stream.h",
+    "lib/flipper_format/flipper_format_stream.c",
+    "lib/flipper_format/flipper_format_stream_i.h"
+  ],
+  "supporting_dependencies": [
+    {
+      "dependency": "FuriString",
+      "target_family_assignment": null,
+      "direct_candidate_role": "temporary read-output buffer only",
+      "source_files": {
+        "furi/core/string.h": {
+          "git_blob_sha": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+          "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+          "license": "GPL-3.0",
+          "role": "supporting FuriString output-buffer API only; not target family"
+        },
+        "furi/core/string.c": {
+          "git_blob_sha": "804445e22d9b856c92a09993b71aef42193fba42",
+          "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "license": "GPL-3.0",
+          "role": "supporting FuriString output-buffer API only; not target family"
+        }
+      },
+      "sdk_oracle": {
+        "path": "targets/f7/api_symbols.csv",
+        "git_blob_sha": "3ed0bea12e122edc4359ab4a72f6f838e1bfb101",
+        "sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f"
+      },
+      "sdk_symbols": [
+        {
+          "name": "furi_string_alloc",
+          "kind": "Function",
+          "status": "+",
+          "signature": "FuriString*()"
+        },
+        {
+          "name": "furi_string_free",
+          "kind": "Function",
+          "status": "+",
+          "signature": "void(FuriString*)"
+        },
+        {
+          "name": "furi_string_get_cstr",
+          "kind": "Function",
+          "status": "+",
+          "signature": "const char*(const FuriString*)"
+        }
+      ],
+      "no_FuriString_transform_apis_used": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "0d64ed76eedefa2c9a669dd6fe340f8e3a76930a924386e5f63a154544761b30",
+  "candidate_id": "b090_train_canvas_two_stage_unit_conversion",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build and independent exact-C model-fragment checks pass. Stage transitions preserve draft until explicit cancel; commit rejects equal units and zero input without changing the last committed result. Integer conversion uses factors {10,100,254} tenths-mm/unit and rounds to nearest target tenth; cm\u2192in 25 yields 98 tenths (9.8), and 1 cm\u2192mm yields 100 tenths (10.0). Maximum intermediate numerator is within uint32 for value\u2264999. Draw uses zero-timeout snapshot and releases before Canvas calls; no GUI/device runtime claim.",
+  "model_fragment_reproduction": {
+    "report_path": "../../../../host_oracle_trial/gui_model_support/run10/report.json",
+    "report_sha256": "a6ffd24a11abf1dbd52f09946d6655d82427e3adfd827acd63cde35824549b13"
+  },
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b090_train_canvas_two_stage_unit_conversion/fresh_build.json",
+    "sha256": "9a3970276840823be27db72eb4e56177d7069743bdd91b28c469cecdfe82139b",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

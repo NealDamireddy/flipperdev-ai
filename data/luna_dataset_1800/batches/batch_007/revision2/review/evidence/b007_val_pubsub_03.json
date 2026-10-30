@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "70d23475c7adebe93866c1437b7f10a9a1441b2e2bca4f110ea3a87dd440277c",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_pubsub_03/fresh_build.stdout.log",
+        "sha256": "02f964239500e191795f8120fd68bb561af11707820c8d559b87b0fb526214d7"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_val_pubsub_03.json"
+  },
+  "candidate_id": "b007_val_pubsub_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/pubsub.h",
+      "furi/core/pubsub.c"
+    ]
+  },
+  "independent_semantic_review": "Independent revision2 review passed: Publishing while the list is empty has no callback iteration; the later subscription receives only the second message 0x1B3 and records count=1/value. The same PubSub is freed only after unsubscribe.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/pubsub.c": "1579ebcf1d5dfb0cce7d5f21d155db45c0ee973c91c6b7d2dd882334cce34551",
+    "furi/core/pubsub.h": "329e2155d854043b79e699f7a6744a33c3b3713665d8d67ef5d12158df21435e"
+  },
+  "verdict": "accepted"
+}

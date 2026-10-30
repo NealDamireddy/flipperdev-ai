@@ -1,0 +1,8 @@
+App(
+    appid="b085_train_worker_error_atomic_drain",
+    name="b085_train_worker_error_atomic_drain Worker Protocol",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b085_train_worker_error_atomic_drain_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

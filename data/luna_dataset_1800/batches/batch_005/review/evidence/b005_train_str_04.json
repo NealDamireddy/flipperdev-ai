@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_str_04",
+  "verdict": "rejected",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "v2_furi_string_builder",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/crc32_calc.c",
+      "lib/toolbox/crc32_calc.h"
+    ]
+  },
+  "answer_sha256": "2a1b87e62f8c10a1c7da33271ed4a6bb2c541f79e5ec59549d7d6f95b6f0fe72",
+  "answer_file_sha256": {
+    "application.fam": "aea57a829ec8f4583db31bd409e0fbd4f90f1ce9335f0dc033854738a7716a96",
+    "b005_train_str_04.c": "4a856f1b4701ae3d198b47bf33b0c87e2ccc55d5991d414185fe1e4c955d2c32"
+  },
+  "reviewed_prompt": "Build a deterministic diagnostic summary from typed fields, then verify its CRC using exactly the FuriString byte length rather than the allocated capacity.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_str_04\",\n    name=\"b005_train_str_04 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_str_04_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_str_04.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b005_train_str_04_app(void* p) {\n    UNUSED(p);\n    FuriString* summary = furi_string_alloc_printf(\"ERR:%u:%s\", 7U, \"timeout\");\n    const char* bytes = furi_string_get_cstr(summary);\n    size_t length = furi_string_size(summary);\n    uint32_t crc = crc32_calc_buffer(0U, bytes, length);\n    furi_check(length == strlen(\"ERR:7:timeout\"));\n    furi_check(crc == crc32_calc_buffer(0U, bytes, strlen(bytes)));\n    furi_check(crc != crc32_calc_buffer(0U, bytes, length + 1U));\n    furi_string_free(summary);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Rejected: repeats the weak CRC pattern now quarantined in the audit—asserting equality against the same CRC call on the same bytes/length is tautological, then asserting only inequality when appending NUL. Despite useful string formatting, checksum behavior is not independently validated; do not reproduce the CRC04 pattern.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+      "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/crc32_calc.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/crc32_calc.c",
+        "sha256": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/crc32_calc.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/crc32_calc.h",
+        "sha256": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "50eb637ed52beca6127f3c15b9a1e07242b2c1076ae8472ae7c2c4e0f5a2a387",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/fresh_build.json",
+        "sha256": "afbb8f4b1dc7235843c7507df2ab61e17a5378a93fa2ed52b64b1e5386a72ab2"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/fresh_build.stdout.log",
+        "sha256": "11d82991cdeac1234b7442173d618ef436fab2318699f176164a1b6c7e0dc5df"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/verification_evidence.json",
+        "sha256": "326119d0cb205cdcb1f3b82a5b28dbdfa63316d9c843f05d4e3f8e2f4450938b"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/workspace/.vscode/compile_commands.json",
+        "sha256": "e5d96f8e4c9823d344de3acc01a6691eed34e85f776a2f0462fb71d330f184b0"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/workspace/application.fam",
+        "sha256": "aea57a829ec8f4583db31bd409e0fbd4f90f1ce9335f0dc033854738a7716a96"
+      },
+      "workspace/b005_train_str_04.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/workspace/b005_train_str_04.c",
+        "sha256": "4a856f1b4701ae3d198b47bf33b0c87e2ccc55d5991d414185fe1e4c955d2c32"
+      },
+      "workspace/dist/b005_train_str_04.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/workspace/dist/b005_train_str_04.fap",
+        "sha256": "4f1c7f75b6de00c9c1ca32b42311236b071ba560c27d086b48f2a3da468cad88"
+      },
+      "workspace/dist/debug/b005_train_str_04_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_04/workspace/dist/debug/b005_train_str_04_d.elf",
+        "sha256": "eee81fd62fefbb3ddf1e68a9d6e3428f826ce949fa4379e5eac2a24751fd6056"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Rejected: repeats the weak CRC pattern now quarantined in the audit—asserting equality against the same CRC call on the same bytes/length is tautological, then asserting only inequality when appending NUL. Despite useful string formatting, checksum behavior is not independently validated; do not reproduce the CRC04 pattern."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "assignment": "assignment.json",
+  "generation": {
+    "mode": "replay",
+    "candidates": "candidates.jsonl"
+  },
+  "reviews": "reviews.jsonl",
+  "prior_exports": [
+    "../../../../synthetic_pilot_v1/export",
+    "../../../../synthetic_batch_v2/revision2/export",
+    "../../batch_001/run/release",
+    "../../batch_002/revision3/run/release",
+    "../../batch_003/revision2/run/release",
+    "../../batch_004/run/release",
+    "../../batch_005/revision2/run/release"
+  ],
+  "firmware_pin": "../../../../../configs/firmware_pin.yaml"
+}

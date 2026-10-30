@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_strint_04",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_string_integer",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/strint.h",
+      "lib/toolbox/strint.c"
+    ]
+  },
+  "answer_sha256": "ec2894055acf6e5c93a0e3821eb44b3a60440e194ad3b89797409bb7beb8c537",
+  "answer_file_sha256": {
+    "application.fam": "b7b2a8c9feac3ff53885b32f3950f913d51a5612255585ea41184437ba485211",
+    "b004_train_strint_04.c": "0bf8916821d0cca0c7f1fa4950ed953bee055770c04227effd63a76a09994e0b"
+  },
+  "reviewed_prompt": "Show that a negative sign is rejected by an unsigned conversion and both output sentinels remain unchanged.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_strint_04\",\n    name=\"b004_train_strint_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_strint_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_strint_04.c": "#include <furi.h>\n#include <lib/toolbox/strint.h>\n\nint32_t b004_train_strint_04_app(void* p) {\n    UNUSED(p);\n    const char text[] = \"-8\";\n    uint32_t value = 123U; char* end = (char*)text;\n    furi_check(strint_to_uint32(text, &end, &value, 10U) == StrintParseSignError);\n    furi_check(value == 123U && end == text);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Unsigned parser rejects negative sign and leaves output/end sentinels unchanged.",
+  "distinctness_review": "Distinct boundaries cover UINT64 max, uint16 max and overflow preservation, base-zero octal, unsigned sign rejection, and signed int64 beyond int32.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224"
+    },
+    "manifest_records": {
+      "lib/toolbox/strint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.h",
+        "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.c",
+        "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "7c367b2d1d569b4d267441b25a9ee6d619590d215c4104c6902f8b4f1891645b",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/fresh_build.json",
+        "sha256": "6ac44e8965799727a7650d7f107cf96c3c3dcf75b72f3c6818c173fe1e19ec01"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/fresh_build.stdout.log",
+        "sha256": "e86772f666cb0c694d66991cc3bf0776d556920101be1f70be9c7df5eee2cdcc"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/verification_evidence.json",
+        "sha256": "058aee483f9c30b2312b6e9374014216c7c82d5b24a4ff97a96650e7db937d06"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/workspace/.vscode/compile_commands.json",
+        "sha256": "fc96816aeb341d499c291bec8bcb23edf6e1bbf87352aa8333786ce122605c10"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/workspace/application.fam",
+        "sha256": "b7b2a8c9feac3ff53885b32f3950f913d51a5612255585ea41184437ba485211"
+      },
+      "workspace/b004_train_strint_04.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/workspace/b004_train_strint_04.c",
+        "sha256": "0bf8916821d0cca0c7f1fa4950ed953bee055770c04227effd63a76a09994e0b"
+      },
+      "workspace/dist/b004_train_strint_04.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/workspace/dist/b004_train_strint_04.fap",
+        "sha256": "798d0b1eb110db770779621483ace6fae99bcb43fea7c0f37928de112c119508"
+      },
+      "workspace/dist/debug/b004_train_strint_04_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_04/workspace/dist/debug/b004_train_strint_04_d.elf",
+        "sha256": "68c1edbd8e0e29b8df9e888062f6b16d93f688c74cfd1b4e69216911e76c4c6a"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

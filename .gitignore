@@ -38,6 +38,8 @@ data/raw_chunks/
 data/distilled/
 data/final_jsonl/
 data/telemetry/
+data/evaluation/m4_ab_traces/
+codex-on-crack/
 data/*.sqlite
 data/*.sqlite-journal
 data/*.sqlite-wal
@@ -60,3 +62,40 @@ dist/
 *.elf
 *.o
 *.d
+
+# Local orchestration settings and transient control files
+.local/
+
+# Dataset evidence is text/source only; native probes and SDK caches stay local.
+data/luna_dataset_1800/**
+!data/luna_dataset_1800/**/
+!data/luna_dataset_1800/**/*.json
+!data/luna_dataset_1800/**/*.jsonl
+!data/luna_dataset_1800/**/*.py
+!data/luna_dataset_1800/**/*.c
+!data/luna_dataset_1800/**/*.h
+!data/luna_dataset_1800/**/*.md
+!data/luna_dataset_1800/**/*.log
+!data/luna_dataset_1800/**/*.txt
+!data/luna_dataset_1800/**/*.csv
+!data/luna_dataset_1800/**/*.fam
+!data/luna_dataset_1800/**/*.yaml
+!data/luna_dataset_1800/**/*.yml
+!data/luna_dataset_1800/**/*.toml
+!data/luna_dataset_1800/**/LICENSE*
+!data/luna_dataset_1800/**/licenses/*
+data/luna_dataset_1800/**/__pycache__/
+data/luna_dataset_1800/**/.git/
+data/luna_dataset_1800/**/.ufbt/
+data/luna_dataset_1800/**/build/
+data/luna_dataset_1800/**/*.dSYM/
+data/luna_dataset_1800/host_oracle_trial/deps/
+
+# Historical aggregate rows are reproducible from saved batch releases.
+# Force-add the three JSONL files of the selected export at each Git checkpoint.
+data/luna_dataset_1800/export_auto_*/train.jsonl
+data/luna_dataset_1800/export_auto_*/validation.jsonl
+data/luna_dataset_1800/export_auto_*/test.jsonl
+data/luna_dataset_1800/export_curated_*/train.jsonl
+data/luna_dataset_1800/export_curated_*/validation.jsonl
+data/luna_dataset_1800/export_curated_*/test.jsonl

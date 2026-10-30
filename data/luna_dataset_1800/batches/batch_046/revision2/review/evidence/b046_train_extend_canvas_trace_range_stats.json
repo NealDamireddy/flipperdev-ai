@@ -1,0 +1,21 @@
+{
+  "candidate_id": "b046_train_extend_canvas_trace_range_stats",
+  "parent_candidate_id": "b036_train_canvas_trace_inspector",
+  "verdict": "accepted",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "2b5803d03a5a7ce815e8841fcd94ce9263705bc1209d6b178e57efbe08108979",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "sdk_verification_sha256": "da03eab7b751f47693598b9ba8871c72f340a5e66c01c9a1f40338e456ad6202",
+  "sdk_evidence_sha256": "3b5e540d3d6ed0292c988fdda3141612e548d613c284f24e4cb6ebb72ba18466",
+  "review_findings": [
+    "The candidate is an explicit feature_extension with full base files equal to the currently selected accepted parent b036_train_canvas_trace_inspector. It adds a two-cursor inclusive range workflow absent from the parent, order-normalized min/max/integer-mean, and marker-only reset preserving pan/zoom.",
+    "The sample-window oracle is correct: indexes 8..12 are 6,7,3,0,-3, giving min=-3, max=7, sum=13, integer mean=2; reversed cursor order is normalized. Cursor positions from initial center 8 then right-pan center 12 are in-bounds.",
+    "Draw callback uses zero-timeout mutex acquisition and a draw-owned snapshot; input callback copies events to a bounded queue; app mutates shared state while locked and removes ViewPort before freeing callback context. No GUI device runtime is claimed.",
+    "Fresh F7 SDK build passed with zero compiler/resource findings."
+  ]
+}

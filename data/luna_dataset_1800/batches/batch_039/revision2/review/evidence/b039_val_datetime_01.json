@@ -1,0 +1,20 @@
+{
+  "actual_pinned_library_host_run": {
+    "limitation": "The host harness uses only furi assertion/macro shims; it does not mock library behavior or represent device execution.",
+    "report": "../../../../host_oracle_trial/bitbuffer_support/report.json",
+    "sha256": "c3e03d0737eb533ac4dc7907e941f6c03273448c26da6a5b49597bf3665778a0",
+    "status": "passed"
+  },
+  "answer_sha256": "af9f307156bc222cc23c46886c3ea4e821f176f0c7b82f4b3a6f60e74faa8d00",
+  "candidate_id": "b039_val_datetime_01",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_review": "Independent review confirmed the fixed constants and boundary behavior from the task specification and pinned API semantics.",
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_contract": "The pinned conversion maps the independently known UTC date sequence Fri 2027-01-29 through Fri 2027-02-05. Adding exact 86400-second days skips Saturday and Sunday and checks source weekday numbering Monday=1; time remains 09:30:00 with no timezone/DST assertion.",
+  "verdict": "accepted"
+}

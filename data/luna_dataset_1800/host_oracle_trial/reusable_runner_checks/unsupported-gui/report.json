@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "standalone host execution gate for pure-memory examples; results do not constitute semantic acceptance",
+  "host": "macOS arm64",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "input_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_010/train_candidates_revision2.jsonl",
+  "input_sha256": "b722a79cf3b3ad321100683b8ff1227495471aed30b082d10b789ee8bd37cc97",
+  "per_candidate_run_timeout_seconds": 5,
+  "supported_families": [
+    "scale_bit_lib_field_serialization",
+    "scale_datetime_calendar_conversion",
+    "scale_flipper_format_memory_records"
+  ],
+  "results": [
+    {
+      "candidate_id": "b010_train_widget_01",
+      "family": "gui_widget_composition",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_010/train_candidates_revision2.jsonl",
+      "input_row_index": 1,
+      "status": "unsupported",
+      "reason": "Host runtime oracle supports only ['scale_bit_lib_field_serialization', 'scale_datetime_calendar_conversion', 'scale_flipper_format_memory_records']"
+    }
+  ],
+  "status_counts": {
+    "passed": 0,
+    "runtime_failed": 0,
+    "timeout": 0,
+    "compile_failed": 0,
+    "compile_timeout": 0,
+    "unsupported": 1,
+    "invalid_input": 0
+  }
+}

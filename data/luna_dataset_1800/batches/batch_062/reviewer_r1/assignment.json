@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_062",
+  "families": [
+    {
+      "behavior": "Create a UTC monthly schedule for the last Friday of each month from January through April 2028, at 09:30:00. For each month, get its actual number of days using the pinned DateTime helpers, convert that month-end date to a timestamp, then move backward by whole days until its weekday is Friday (Monday=1 through Sunday=7). Verify the fixed resulting dates are 2028-01-28, 2028-02-25, 2028-03-31, and 2028-04-28, each still at 09:30:00. Use no local timezone or daylight-saving assumptions. Return the complete application.fam and C entry point.",
+      "candidate_id": "b062_val_datetime_last_friday_01",
+      "family": "scale_datetime_calendar_conversion",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

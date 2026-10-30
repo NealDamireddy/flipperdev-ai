@@ -1,0 +1,8 @@
+App(
+    appid="b081_train_record_balanced_nested_leases",
+    name="b081_train_record_balanced_nested_leases API Lifecycle",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b081_train_record_balanced_nested_leases_app",
+    stack_size=1024,
+    fap_category="Examples",
+)

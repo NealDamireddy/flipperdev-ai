@@ -1,0 +1,6 @@
+App(
+    appid="b004_val_bitbuffer_01",
+    name="Bit Buffer 1 Holdout",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b004_val_bitbuffer_01_main",
+)

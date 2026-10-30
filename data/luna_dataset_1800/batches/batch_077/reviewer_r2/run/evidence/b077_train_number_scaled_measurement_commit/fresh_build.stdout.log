@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_077/reviewer_r2/run/evidence/b077_train_number_scaled_measurement_commit/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_077/reviewer_r2/run/evidence/b077_train_number_scaled_measurement_commit/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b077_scaled_measurement_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b077_scaled_measurement.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b077_scaled_measurement.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_077/reviewer_r2/run/evidence/b077_train_number_scaled_measurement_commit/workspace/dist/debug/b077_scaled_measurement_d.elf
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b077_scaled_measurement.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_077/reviewer_r2/run/evidence/b077_train_number_scaled_measurement_commit/workspace/dist/b077_scaled_measurement.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b077_scaled_measurement.fap
+		Target: 7, API: 87.1

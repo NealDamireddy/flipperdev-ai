@@ -1,0 +1,48 @@
+{
+  "author_task": "/root/luna_production_train",
+  "candidate_count": 6,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_038/train_candidates.jsonl",
+  "candidate_file_sha256": "5b100c99400a069dd60061a06946eb273a38fc28f9d7d452410c1498029c04c0",
+  "candidate_ids": [
+    "b038_train_worker_window_stats",
+    "b038_train_worker_dual_audit",
+    "b038_train_worker_handle_reuse",
+    "b038_train_worker_state_trace",
+    "b038_train_worker_priority_probe",
+    "b038_train_worker_atomic_validate"
+  ],
+  "current_selected_export": "export_auto_c2d9afb60aacde7f",
+  "current_selected_export_manifest_sha256": "b0517c3a6f1c2385de30f8f740b87af24e04c6824bae38443b6018caa3a0f756",
+  "family_registry_sha256": "6d8108df496f5b1e21d6b85810f609779c1374d0b8b0d3f830b13acacf9520e4",
+  "generator": {
+    "effort": "medium",
+    "method": "native_agent_authored",
+    "model": "gpt-6-luna",
+    "session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a"
+  },
+  "license": "GPL-3.0",
+  "novelty_cards": "novelty_cards.md",
+  "report": "train_generation.md",
+  "revision": 1,
+  "session_identity_evidence": "Lead-confirmed native session metadata: session_meta.id matches generator session_id; source.subagent.thread_spawn.agent_path identifies this author task; parent_thread_id is separate.",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_files": {
+    "furi/core/thread.c": {
+      "git_blob_sha": "6a41489efb130633062d03d47b6d657901ac9c13",
+      "sha256": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714"
+    },
+    "furi/core/thread.h": {
+      "git_blob_sha": "c1f615d16481e331a11a88014fb48be041d78b17",
+      "sha256": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+    }
+  },
+  "status": "ready_for_independent_review",
+  "validation": {
+    "exported_api_symbol_preflight": "passed",
+    "host_rtos_runtime": "not_run_unavailable_no_mock",
+    "pinned_source_hashes": "passed",
+    "schema_and_family_binding_preflight": "passed",
+    "sdk_build": "not_run_reviewer",
+    "thread_lifecycle_static_preflight": "passed"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "79015d19a7a42070fe1c0dd2c32855168477d0cef846902958179435d7c45d6d",
+  "candidate_id": "b032_train_pretty_hex_layout",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "5a2fa0e205bac8931fa8a4c0369914becb6d467a797131759540d91145262d8a"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "answer_files_sha256": "79015d19a7a42070fe1c0dd2c32855168477d0cef846902958179435d7c45d6d",
+    "bound_source_sha256": {
+      "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+      "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+    },
+    "report": "../../../../host_oracle_trial/b032_r3_independent/report.json",
+    "report_sha256": "f6809d30b734ec21d156ed74add29b76b908fa3f78ce64724ccb6fa2e309b96d",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "scope": "Exact candidate against actual pinned PrettyFormat/Property/FuriString implementation; no platform GUI simulation.",
+    "status": "passed"
+  },
+  "independent_review": "The exact canonical dump checks a prefixed two-column layout, NUL and DEL substitution, printable characters, and final newline placement. It covers prefix/full-row formatting in the pinned PrettyFormat API. Independently compared against selected export export_auto_c6725c8af73a6d07 and inspected pinned source branches. Fresh SDK build and actual pinned-library host run passed; compiler/runtime evidence alone does not establish novelty.",
+  "limitations": "Host run covers helper library behavior only, with no device UI or time behavior.",
+  "reviewed_prompt": "Build an external app that formats a four-byte diagnostic record as two canonical hex-dump lines, two bytes per line, with prefix `R:`. Check the exact appended output for ASCII `A`, NUL, tilde, and DEL so the hex columns, ASCII substitutions, separators, and final newline behavior are verified.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+    "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound sources are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/pretty_format.h",
+    "lib/toolbox/pretty_format.c"
+  ],
+  "verdict": "accepted"
+}

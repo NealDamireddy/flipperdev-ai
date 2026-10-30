@@ -1,0 +1,39 @@
+{
+  "batch_id": "batch_050",
+  "families": [
+    {
+      "behavior": "Extend the accepted bounded frame validator with an incremental feed state machine. Preserve every complete-frame check and fixed A1B2C3/CRC oracle. The feed function accepts arbitrary byte chunks and returns NeedMore, Invalid, or Complete plus the exact number of consumed bytes. Keep a bounded persistent decoder, validate the canonical varint and CRC before publishing any payload or output length, leave output untouched on incomplete/error input, and require reset after terminal state. Verify the 130-byte two-byte-length frame split across the length prefix and payload; a chunk containing a trailing byte must stop at the frame boundary and leave that byte unconsumed. Verify truncated prefix/frame finish as Invalid, corrupted CRC and over-capacity length preserve sentinel output, then reset and decode a valid frame again. Keep app ID, family, source bindings, and all parent checks.",
+      "candidate_id": "b050_train_extend_varint_stream_feed",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Extend the accepted UTF-8 label app with a codepoint-bounded wrapped-line iterator. Preserve the six-codepoint truncation, existing fixed three-codepoint pages, lossless page reconstruction, and malformed/boundary rollback checks. The new iterator returns one line, next byte offset, and more flag; it prefers the last ASCII space before the codepoint limit, consumes that one wrap separator, and treats an explicit newline as a forced break. It must reject a continuation-byte offset, zero codepoint limit, or malformed UTF-8 without changing the output string or offsets. State clearly that layout is based on Unicode codepoints and ASCII separators, not grapheme clusters or pixel width. For `one two\nécole-wide`, max 6 produces `one` at next offset 4, then `two` at offset 8; max 5 produces `école` at offset 14 and `-wide` at offset 19. Keep app ID, family, and source bindings.",
+      "candidate_id": "b050_train_extend_utf8_wrapped_line_page",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Extend the accepted copied-property collector with stable prefix-filtered snapshot emission. Preserve the original two callback-copy snapshots and the three-entry insertion-order upsert table. Add a key filter that matches a complete component prefix: `node` matches `node/status` and `node/rssi`, but not `nodeish/status`; a prefix may match a whole key or a following slash component. Emit matching copied rows in insertion order and recompute `last` so only the final emitted row is marked, independent of stored source-batch flags. Verify a two-row `node` snapshot, a one-row `nodeish` snapshot, a valid no-match prefix, and rejection of an empty prefix without callback invocation. Confirm output copies remain valid and the source table is unchanged. Keep app ID, family, and bindings.",
+      "candidate_id": "b050_train_extend_property_prefix_snapshot",
+      "family": "toolbox_property_emission",
+      "sources": [
+        "lib/toolbox/property.c",
+        "lib/toolbox/property.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b069_array_pairs_r2/report.json",
+    "sha256": "5ccc96605394620c26e79db73b518326b10f1d4a40213e29740ecf295018bb66",
+    "status": "passed"
+  },
+  "answer_sha256": "1c2b1fbf4cd37e0b7f652843683a88149c4fe96134bfb99dc3d7c7b2a2aa2f6b",
+  "candidate_id": "b069_train_extend_calibration_decimal_q8_input",
+  "device_runtime_claim": false,
+  "independent_review": "The parser enforces ASCII decimal syntax, one-to-three fractional digits, no signs/whitespace/exponent, the 255.996 domain cap, and round-half-up conversion to uint16 Q8.8. It writes output only on success; vectors map 1.25\u2192320 and 255.996\u2192UINT16_MAX. Parent calibration full-range and rollback checks remain. Fresh SDK and exact parent/extension host pair passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b069_train_extend_calibration_decimal_q8_input/fresh_build.json",
+    "sha256": "653621056c7cf9cae38d2224684399cf20dcf3b264f416c04b13e05aee9658c3",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+    "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+  },
+  "verdict": "accepted"
+}

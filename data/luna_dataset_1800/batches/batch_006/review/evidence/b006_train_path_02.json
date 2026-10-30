@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_train_path_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_path_helpers",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/path.c",
+      "lib/toolbox/path.h"
+    ]
+  },
+  "answer_sha256": "0f7b800f8c2ccfde653929ddbd0e0d118758116a0f12c95356c70d10f6449e0b",
+  "answer_file_sha256": {
+    "application.fam": "22d692a4e52b3447bcec7a9f1ae758324ba30d9938ccfa14931cfa9b1ef3c22e",
+    "b006_train_path_02.c": "8f5bdfdbc0d86a9b23041f9c5d23813ff38dd6307c31a9f707559fc33faf62b8"
+  },
+  "reviewed_prompt": "Write an app that checks ASCII path policy and accepts a file with an allowed extension, while rejecting a path ending at a directory separator as a file candidate.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_train_path_02\",\n    name=\"b006_train_path_02 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_train_path_02_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b006_train_path_02.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/path.h>\n\nint32_t b006_train_path_02_app(void* context) {\n    UNUSED(context);\nFuriString* file=furi_string_alloc_set_str(\"/ext/archive/data.bin\"); FuriString* dir=furi_string_alloc_set_str(\"/ext/archive/\"); FuriString* ext=furi_string_alloc();\n    bool file_ok=path_contains_only_ascii(furi_string_get_cstr(file)); path_extract_ext_str(file,ext); file_ok=file_ok && furi_string_equal_str(ext,\".bin\");\n    path_extract_ext_str(dir,ext); bool dir_ok=!furi_string_empty(ext); furi_check(file_ok && !dir_ok);\n    furi_string_free(ext); furi_string_free(dir); furi_string_free(file);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Pinned ASCII-path predicate checks printable basename and forbidden characters; `.bin` file qualifies while directory-ending path has no extension and is rejected. Outputs/strings are properly managed.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+      "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.c",
+        "sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.h",
+        "sha256": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "87592cc03c427edd21cc88cfa4c28d73b1bf738abf2e7c9381e0ab36b13e1f83",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/fresh_build.json",
+        "sha256": "e88b4a03ca40ee67ca349c3d78575d1e2bb920bd87746a91dc2029e7c57c6253"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/fresh_build.stdout.log",
+        "sha256": "ecd344f94f6e48de17db924d09b0aa291dbe65ab64e3e6584dc68aeb8e04e069"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/verification_evidence.json",
+        "sha256": "0dce50723b7be4f38d84f9b7e3b44f0c034af2bf835d2f6a62ab1e008edffc99"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/workspace/.vscode/compile_commands.json",
+        "sha256": "933bd873a54851098d09bec499a83da7066cc61e8f6c7857348e7cbb88370ebd"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/workspace/application.fam",
+        "sha256": "22d692a4e52b3447bcec7a9f1ae758324ba30d9938ccfa14931cfa9b1ef3c22e"
+      },
+      "workspace/b006_train_path_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/workspace/b006_train_path_02.c",
+        "sha256": "8f5bdfdbc0d86a9b23041f9c5d23813ff38dd6307c31a9f707559fc33faf62b8"
+      },
+      "workspace/dist/b006_train_path_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/workspace/dist/b006_train_path_02.fap",
+        "sha256": "9294d30426ef801dc7bf2dbf5cfb4084eeb26bbfaf0369d8f8461d22a3a34b41"
+      },
+      "workspace/dist/debug/b006_train_path_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_02/workspace/dist/debug/b006_train_path_02_d.elf",
+        "sha256": "41fd2dfe0c7a0dc3e2c6ff52157868a9c14fb7ecb153d891a21cc89da85bd1ac"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "Pinned ASCII-path predicate checks printable basename and forbidden characters; `.bin` file qualifies while directory-ending path has no extension and is rejected. Outputs/strings are properly managed."
+}

@@ -1,0 +1,12 @@
+{
+  "batch": "084",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates.jsonl",
+  "candidate_sha256": "d950f40402657e29bca9d1c22ca3554a7fdf35e15a645532ac1498f44dcd4188",
+  "candidate_count": 2,
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "split": "train",
+  "task_family": "gui_canvas_viewport_interaction",
+  "schema_validation": "RawCandidateSeed.model_validate passed using repository .venv/bin/python (2 rows)",
+  "fresh_sdk_source_review": "pending independent review",
+  "scope_note": "Two distinct workflows; the exact range-select plot-statistics proposal is omitted as a duplicate of b046_train_extend_canvas_trace_range_stats."
+}

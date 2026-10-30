@@ -1,0 +1,485 @@
+{
+  "title": "Exact extracted Canvas/ViewPort pure-model checks",
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "limitations": "Compiles and executes exact extracted pure state/model declarations and helpers from candidate main.c. Uses exact InputKey enum from pinned F7 furi_hal_resources.h and exact InputType/InputEvent typedefs from pinned applications/services/input/input.h. FuriMessageQueue/FuriMutex are opaque forward declarations only. No GUI, mutex, queue, RTOS or device behavior is simulated; fresh SDK and independent lifecycle review remain required.",
+  "input_definitions": {
+    "input_key": {
+      "path": "targets/f7/furi_hal/furi_hal_resources.h",
+      "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+      "line_range": [
+        15,
+        23
+      ],
+      "exact_source_fragment_sha256": "2ca8e49ab04be77bb20a0f1524c69b7215621aadf4275e0b592adb8a3709887d"
+    },
+    "input_type": {
+      "path": "applications/services/input/input.h",
+      "sha256": "e936004b63e1b21918ee8e583b787b68c805cf4fd2c38eba9ce83a3bc564d361",
+      "line_range": [
+        23,
+        30
+      ],
+      "exact_source_fragment_sha256": "1a94ccf616b6cca34b5780058ccf48da71376b58d1a1475d18e0303467d405ec"
+    },
+    "input_event": {
+      "path": "applications/services/input/input.h",
+      "sha256": "e936004b63e1b21918ee8e583b787b68c805cf4fd2c38eba9ce83a3bc564d361",
+      "line_range": [
+        33,
+        43
+      ],
+      "exact_source_fragment_sha256": "ea934023d0f0516ecd477ba8e955033305aff700c092ea47b553903995196592"
+    }
+  },
+  "runs": [
+    {
+      "candidate_id": "b084_train_canvas_histogram_bin_inspector",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl",
+      "candidate_main_sha256": "e35d240a69ff9c6d86637cc65be40d34bb0718445e99582c36df2f73470f3933",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b084_histogram.c",
+      "model_source_sha256": "abb4392758d4ca534a3bd7abdc86783d2eaad4bfb66b43236b6a936e33c022f6",
+      "binary_sha256": "b43483a180ea18bbcdbfbf36f53b2c305f0af704f971d54f35d1a1d38b24adbd",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b084_histogram.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b084_histogram"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define VALUE_COUNT": [
+          11,
+          11
+        ],
+        "define FINE_BINS": [
+          12,
+          12
+        ],
+        "define MIN_VALUE": [
+          13,
+          13
+        ],
+        "typedef HistogramApp": [
+          15,
+          21
+        ],
+        "array values": [
+          23,
+          26
+        ],
+        "array widths": [
+          27,
+          27
+        ],
+        "function bin_count": [
+          29,
+          31
+        ],
+        "function count_values": [
+          32,
+          40
+        ],
+        "function fine_mask_for_bin": [
+          41,
+          47
+        ],
+        "function process_input": [
+          53,
+          94
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b084_train_canvas_byte_window_transactional_editor",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl",
+      "candidate_main_sha256": "ce7eeebaaac3f3cb29cc1490070fc2577201d29d4dca90da98b19a12c439f402",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b084_byte_editor.c",
+      "model_source_sha256": "809e1d05998ebc1483aaf75af36581ce69bbc2f7c72d19ba10531199027ca470",
+      "binary_sha256": "4bbfeff7bbd2f759d1ac06cf493c1e756ad15ee07b4d4661fb5f7877f41c0f29",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b084_byte_editor.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b084_byte_editor"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define RECORD_BYTES": [
+          11,
+          11
+        ],
+        "define VISIBLE_BYTES": [
+          12,
+          12
+        ],
+        "typedef EditStatus": [
+          14,
+          14
+        ],
+        "typedef ByteEditorApp": [
+          15,
+          23
+        ],
+        "function update_window": [
+          26,
+          32
+        ],
+        "function edit_nibble": [
+          33,
+          40
+        ],
+        "function commit_draft": [
+          46,
+          55
+        ],
+        "function process_input": [
+          56,
+          88
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_multichannel_threshold_dashboard",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "a805913a10e7db72339775fca4a1df170f0b5f3e172f935540cff7675941e7a9",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_dashboard.c",
+      "model_source_sha256": "3223e39064340f1aa0ed66300d181609bd1d63f6513f4ec1b73a0c16284653c4",
+      "binary_sha256": "ea28869cff8de74e9e97e8ad85400ddd3f41b4aabe0ec7157d47de8388ee0144",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_dashboard.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_dashboard"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define CHANNEL_COUNT": [
+          11,
+          11
+        ],
+        "typedef DashboardApp": [
+          13,
+          20
+        ],
+        "array default_low": [
+          24,
+          24
+        ],
+        "array default_high": [
+          25,
+          25
+        ],
+        "function adjust_endpoint": [
+          32,
+          49
+        ],
+        "function process_input": [
+          50,
+          80
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_bounded_polygon_editor",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "98b279d29b8bb4e45bf76423ceaa30e7eedf95b6646cc1fe5cf715872d36c43d",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_polygon.c",
+      "model_source_sha256": "d27452c3be68d8bed80fb84c5886d75ae2e04d525f706423e662f97dce024049",
+      "binary_sha256": "7d91f781dee9a9e818488289945e5c4d233bf12a89e8008defd03c8509dbb523",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_polygon.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_polygon"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define POINT_CAPACITY": [
+          11,
+          11
+        ],
+        "define POINT_MINIMUM": [
+          12,
+          12
+        ],
+        "typedef Point": [
+          14,
+          14
+        ],
+        "typedef PolygonApp": [
+          15,
+          21
+        ],
+        "function insert_midpoint": [
+          29,
+          41
+        ],
+        "function delete_selected": [
+          42,
+          47
+        ],
+        "function process_input": [
+          48,
+          81
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "e61f30921fe8706bcc6ee181f49aa2784b29661804606d4e854cb2777e4e8485",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_virtual_list.c",
+      "model_source_sha256": "19491b6cd9fe967ccd3b737e6e943e4794f68748bd0febcb45e49c60329cb1aa",
+      "binary_sha256": "a37d02b83a9f7ffaf5936ec844c98012c95806ce1969d454d7a9d8dc9a5dc249",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_virtual_list.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b086_virtual_list"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define ITEM_CAPACITY": [
+          11,
+          11
+        ],
+        "define VISIBLE_ROWS": [
+          12,
+          12
+        ],
+        "typedef VirtualListApp": [
+          14,
+          22
+        ],
+        "function keep_selection_visible": [
+          25,
+          32
+        ],
+        "function insert_after_selection": [
+          33,
+          40
+        ],
+        "function delete_selection": [
+          41,
+          47
+        ],
+        "function process_input": [
+          53,
+          77
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_obstacle_grid_bfs_preview",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "18d79fdd8e359c8771c72ff7bfb775fcdd97ae8de3f0c11bf2abd644c78434db",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_path_preview.c",
+      "model_source_sha256": "c8d5698697c24285b1a72a417151e2b9e9decac95c919d662f8a46b47247289b",
+      "binary_sha256": "cf111e7a716107f88fcf118d9bd95cc9f2c12a9c826df0d1fe8081f85b945f04",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_path_preview.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_path_preview"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define MAP_WIDTH": [
+          11,
+          11
+        ],
+        "define MAP_HEIGHT": [
+          12,
+          12
+        ],
+        "define CELL_COUNT": [
+          13,
+          13
+        ],
+        "typedef PathApp": [
+          15,
+          23
+        ],
+        "array walls": [
+          25,
+          27
+        ],
+        "function is_wall": [
+          28,
+          30
+        ],
+        "function shortest_path": [
+          31,
+          79
+        ],
+        "function process_input": [
+          85,
+          121
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_ordered_calibration_curve",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "fa3c1bc898b3e1dbda85dc8fee48d09dd8578800c55ef696eb13d29bba44fdb5",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_calibration_curve.c",
+      "model_source_sha256": "91b56eb3ac56830e5b3d577502912642cb9825977241ab3eb5ef6ca53a03eb54",
+      "binary_sha256": "220978033bbea1997ed7622d452c87107ff5bcfb21e513661eed2442f6f282a2",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_calibration_curve.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_calibration_curve"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define CURVE_POINTS": [
+          11,
+          11
+        ],
+        "typedef CurvePoint": [
+          12,
+          12
+        ],
+        "typedef CurveApp": [
+          13,
+          18
+        ],
+        "function interpolate": [
+          21,
+          34
+        ],
+        "function process_input": [
+          40,
+          77
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_bitmap_transform_undo",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "0d743b44b310d508e7f4ae53062134883df6fb2bb325646dc52882d1d4a72a65",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_bitmap.c",
+      "model_source_sha256": "cd6a6876f5d0dfa56dad5b27a80126a3bb39621175b0651676dbdcdba61fade0",
+      "binary_sha256": "d7f66c92bc9d5941691fd02b1cc6fc32f3ee947ab3de0b1d7fb790e036321c2b",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_bitmap.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run2/b088_bitmap"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define BITMAP_SIDE": [
+          11,
+          11
+        ],
+        "typedef BitmapApp": [
+          12,
+          20
+        ],
+        "function save_undo": [
+          22,
+          25
+        ],
+        "function transform_bitmap": [
+          26,
+          36
+        ],
+        "function process_input": [
+          42,
+          79
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    }
+  ]
+}

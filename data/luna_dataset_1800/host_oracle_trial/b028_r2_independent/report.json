@@ -1,0 +1,8 @@
+{
+  "answer_files_sha256": "4d04ec84ecfaa1f3ba5a959aee2150e71928f16df5eaf069071250f27c3fdd76",
+  "result": "result.json",
+  "schema_version": 1,
+  "scope": "Independent host compile/run of exact B028 revision2 app and actual pinned simple_array.c, using the pinned pvPortMalloc zero-fill behavior reproduced with calloc.",
+  "source_sha256": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+  "status": "passed"
+}

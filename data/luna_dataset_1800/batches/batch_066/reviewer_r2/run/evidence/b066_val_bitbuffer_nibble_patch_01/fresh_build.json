@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":582.85,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b066_val_bitbuffer_nibble_patch_01.fap","sha256":"d75b5d4c8c8270fff23dce7c43077261a972a6237db8bffa778cafe4c9546cdd","size_bytes":1532}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

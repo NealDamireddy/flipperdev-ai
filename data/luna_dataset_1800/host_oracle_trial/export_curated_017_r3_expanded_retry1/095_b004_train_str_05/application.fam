@@ -1,0 +1,8 @@
+App(
+    appid="b004_train_str_05",
+    name="b004_train_str_05 API Check",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b004_train_str_05_app",
+    stack_size=1024,
+    fap_category="Examples",
+)

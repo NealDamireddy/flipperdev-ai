@@ -1,0 +1,8 @@
+App(
+    appid="b010_train_textinput_01",
+    name="b010_train_textinput_01 GUI Workflow",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b010_train_textinput_01_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

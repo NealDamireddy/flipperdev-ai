@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_strint_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_string_integer",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h"
+    ]
+  },
+  "answer_sha256": "657ee879776dfd04c8b4ef839ea3f201566bc3b497a940d73425cbcaffa3cec3",
+  "answer_file_sha256": {
+    "application.fam": "50cb26c56a20ebcd0429ef9b83860fb0dd38fdc16ef26c34898c47d3d2340676",
+    "b005_train_strint_02.c": "6f5e7c7d1554ca4fe6d01fe036700d0f636d806870a1acb124688f3ee94b64f7"
+  },
+  "reviewed_prompt": "Create an app that parses a comma-separated list containing hexadecimal, octal, and binary base-zero integers, then verifies the aggregate.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_strint_02\",\n    name=\"b005_train_strint_02 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_strint_02_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_strint_02.c": "#include <furi.h>\n#include <lib/toolbox/strint.h>\n\nint32_t b005_train_strint_02_app(void* p) {\n    UNUSED(p);\n    const char record[] = \"0x2A,0755,0b11\";\n    const char* cursor = record; uint32_t total = 0U; size_t fields = 0U;\n    while(*cursor) {\n        char* end = NULL; uint32_t value = 0U;\n        furi_check(strint_to_uint32(cursor, &end, &value, 0U) == StrintParseNoError);\n        furi_check(end > cursor && (*end == ',' || *end == '\\0'));\n        total += value; fields++;\n        cursor = (*end == ',') ? end + 1 : end;\n    }\n    furi_check(fields == 3U && total == 538U);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Independent review passed: each base-zero token parses independently as hex 42, octal 493, and binary 3; delimiter/end checks and sum 538 agree.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+    },
+    "manifest_records": {
+      "lib/toolbox/strint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.c",
+        "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.h",
+        "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "e9df4ff661804c480f128b521d5f14c107b3117380ea8755fa9dc784a0102354",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/fresh_build.json",
+        "sha256": "a7de9fcf731492615a0dddc6d4149a15cb88796a363e36e5c213ca088681d765"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/fresh_build.stdout.log",
+        "sha256": "5971ee3bfff35d9884346a8b6545a507efdd644253aef28454528dca7fbb7d55"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/verification_evidence.json",
+        "sha256": "987860ef81796747ad4b40dd1862437b036a5d84979ac94e11c4723be8949c6d"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/workspace/.vscode/compile_commands.json",
+        "sha256": "01eb6787425c52775e2c2a742bd0a599d9c59e9eb8f4dc2df6e3d05064101263"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/workspace/application.fam",
+        "sha256": "50cb26c56a20ebcd0429ef9b83860fb0dd38fdc16ef26c34898c47d3d2340676"
+      },
+      "workspace/b005_train_strint_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/workspace/b005_train_strint_02.c",
+        "sha256": "6f5e7c7d1554ca4fe6d01fe036700d0f636d806870a1acb124688f3ee94b64f7"
+      },
+      "workspace/dist/b005_train_strint_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/workspace/dist/b005_train_strint_02.fap",
+        "sha256": "b1377524674eec26774aa1ffc7d37b309c8aec6fa03ab18f2fd69d10d2a66895"
+      },
+      "workspace/dist/debug/b005_train_strint_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_strint_02/workspace/dist/debug/b005_train_strint_02_d.elf",
+        "sha256": "5705f564ef2bba9fb8b26757997b200532f6969211fc569b20101e221a10cbed"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent review passed: each base-zero token parses independently as hex 42, octal 493, and binary 3; delimiter/end checks and sum 538 agree."
+}

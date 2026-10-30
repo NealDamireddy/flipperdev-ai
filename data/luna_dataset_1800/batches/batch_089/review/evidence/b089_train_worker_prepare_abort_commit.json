@@ -1,0 +1,17 @@
+{
+  "candidate_id": "b089_train_worker_prepare_abort_commit",
+  "answer_sha256": "6ca5055feaad31bdea8730ce1eafcccbdaa019ac7a73b8d2c14d87aa6d5103c0",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK build/provenance/API/resource checks pass. Independently verified staged versus committed value handling: prepare does not mutate committed state, abort reports unchanged value, only matching commit publishes the proposal, and reducer rejects mismatched transaction IDs. App processes each event before sending the next decision, keeps context/queues alive through join, then checks final value and drains before teardown. No RTOS runtime is claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b089_train_worker_prepare_abort_commit.json",
+  "verification_sha256": "47980ba43349cd4ff453b7e73a73efac2ac55da2f11fb050838c09666b4ad031",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "runtime_limit": "No RTOS/thread/message-queue execution was performed; host tests cover exact extracted protocol reducers only."
+}

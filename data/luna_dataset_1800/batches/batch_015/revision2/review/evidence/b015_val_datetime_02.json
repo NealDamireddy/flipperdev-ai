@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b015_val_datetime_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "9bb9c78fdbde223c30dbe5f4fb733d920cfdd7fd0b38f0e08592cdf41121ee05",
+  "verdict": "accepted",
+  "independent_findings": "Answer files are byte-identical to the prior independently reviewed row. Prior semantic finding: 2027-01-28 is Thursday (weekday 4 when Monday=1). Eight successive UTC day timestamps advance weekday 4,5,6,7,1,2,3,4; the fifth entry is 2027-02-01. The timestamp arithmetic stays in range and preserves 08:15:00.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_015 revision2. Compilation does not exercise assertions.",
+  "source_binding": {
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752",
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+  },
+  "limitations": [
+    "Source review and SDK compilation only; no firmware device or hardware execution was performed."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "batch_id": "synthetic_batch_v2",
+  "scope": "Three new source-grounded C programs, one instruction each; no scaling or training",
+  "families": [
+    {"candidate_id":"v2_string_builder","family":"v2_furi_string_builder","split":"train","sources":["furi/core/string.h","furi/core/string.c"],"behavior":"Allocate a FuriString, form and assert a deterministic short status string using supported APIs, reset and assert empty, free it."},
+    {"candidate_id":"v2_semaphore_capacity","family":"v2_furi_semaphore_capacity","split":"validation","sources":["furi/core/semaphore.h","furi/core/semaphore.c"],"behavior":"Allocate semaphore max 2 initial 1; nonblocking acquire succeeds then empty acquire fails; release twice reaches capacity and third release fails; confirm counts; free."},
+    {"candidate_id":"v2_event_flag_lifecycle","family":"v2_furi_event_flag_lifecycle","split":"test","sources":["furi/core/event_flag.h","furi/core/event_flag.c"],"behavior":"Allocate flags, set two low bits, nonblocking wait-all with no-clear preserves bits, explicitly clear one bit, assert remaining state, free."}
+  ],
+  "acceptance": ["Distinct candidate source code, not prompt variants of v1", "Independent pinned uFBT compilation and saved logs/artifact hashes", "Independent source-level behavior and resource review", "Cross-batch family/source/normalized-answer split checks", "No original held-out family identifiers or paths", "No runtime/hardware behavior claim without execution"],
+  "evaluation_limit": "This is a diagnostic dataset split; sources may exist in RAG, so it is not untouched confirmatory evaluation."
+}

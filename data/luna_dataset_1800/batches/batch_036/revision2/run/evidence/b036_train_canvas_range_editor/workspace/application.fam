@@ -1,0 +1,8 @@
+App(
+    appid="b036_train_canvas_range_editor",
+    name="b036_train_canvas_range_editor",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b036_train_canvas_range_editor_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

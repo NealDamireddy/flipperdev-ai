@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "post_acceptance_runtime_evidence_supplement",
+  "supersedes_observation": "batch_047/holdout_preflight_revision2.json unavailable-runtime note for b047_test_heatshrink_short_sink_01 only; historical report is preserved unchanged",
+  "candidate_id": "b047_test_heatshrink_short_sink_01",
+  "split": "test",
+  "task_family": "scale_heatshrink_compression",
+  "candidate_jsonl": "data/luna_dataset_1800/batches/batch_047/holdout_candidates_revision2.jsonl",
+  "candidate_jsonl_sha256": "f477ecd37ab2dd782d76980beb0536af9e30ecf15088e593b767bf54ecbd868a",
+  "canonical_answer_file_map_sha256": "195043912798718672ddc431962b7cb6852d37b948c19bcd901dcce4b20d2766",
+  "canonicalization": "UTF-8 JSON object with sorted keys, compact separators (comma/colon), ensure_ascii=false",
+  "answer_c_sha256": "8bc3a0aa272561775b6a7f7b194c8e30ad3fd5ad15c8a13db2d977fd76322f1a",
+  "candidate_source_copy_sha256": "8bc3a0aa272561775b6a7f7b194c8e30ad3fd5ad15c8a13db2d977fd76322f1a",
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "firmware_source_hashes": {
+    "Momentum-Firmware/lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "Momentum-Firmware/lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "dependencies": {
+    "heatshrink": {
+      "commit": "7398ccc91652a33483245200cfa1a83b073bc206",
+      "license": "BSD-2-Clause-like permissive license; preserve upstream notice",
+      "license_sha256": "719955e6b3498b00d36046f19f4b785b238c65501bd009373b5af573912a7037"
+    },
+    "uzlib": {
+      "commit": "6d60d651a4499a64f2e5b21b4cc08d98cb84b5c1",
+      "license": "zlib license with historical notices",
+      "license_sha256": "ebc06b10f40a401aa8d06e57e1dbf8f7a901520f825272ad9bae8b7818f59c8a"
+    }
+  },
+  "author_runtime_report": {
+    "path": "data/luna_dataset_1800/host_oracle_trial/heatshrink_support_047/heatshrink_preflight_report.json",
+    "sha256": "1b541bf03db1b33c2a4bcc7c04c199678bb6d387e6d12439ca6e5947961bc791",
+    "candidate_compile_run_exit": [
+      0,
+      0
+    ],
+    "reference_compile_run_exit": [
+      0,
+      0
+    ]
+  },
+  "independent_runtime_report": {
+    "path": "data/luna_dataset_1800/host_oracle_trial/heatshrink_support_047_independent_review/independent_review.json",
+    "sha256": "fc8ff9b28fca628c4cf31ac780371529e9b1bca51d40c3f9e113fa690ae2c6cd",
+    "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+    "candidate_compile_run_exit": [
+      0,
+      0
+    ],
+    "reference_compile_run_exit": [
+      0,
+      0
+    ]
+  },
+  "abi_limitation": "Host builds used -fpack-struct=4 consistently across translation units to model the firmware 32-bit flexible-array layout assertion. This is pinned-source host execution, not target hardware execution.",
+  "review_conclusion": "The exact frozen B047 app reproduces compress_decode_streamed returning false when the writer accepts one fewer byte than requested. The independent full-stream probe also decodes a fixed 320-byte fixture byte-for-byte."
+}

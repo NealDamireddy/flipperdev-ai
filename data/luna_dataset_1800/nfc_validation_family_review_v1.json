@@ -1,0 +1,73 @@
+{
+  "review_type": "independent_read_only_nfc_scope_review",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "proposal_path": "data/luna_dataset_1800/nfc_validation_family_proposal.json",
+  "proposal_sha256": "3d67b1411bf2a34f15659f7d8e4af874f5a94f0b2f079e70d257008ee192abcb",
+  "review_date": "2026-10-29",
+  "pinned_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_hash_blob_checks": {
+    "lib/nfc/protocols/iso14443_3a/iso14443_3a.h": {
+      "sha256_matches": true,
+      "git_blob_matches": true
+    },
+    "lib/nfc/protocols/iso14443_3a/iso14443_3a.c": {
+      "sha256_matches": true,
+      "git_blob_matches": true
+    },
+    "lib/nfc/protocols/iso14443_3b/iso14443_3b.h": {
+      "sha256_matches": true,
+      "git_blob_matches": true
+    },
+    "lib/nfc/protocols/iso14443_3b/iso14443_3b.c": {
+      "sha256_matches": true,
+      "git_blob_matches": true
+    },
+    "lib/nfc/protocols/iso15693_3/iso15693_3.h": {
+      "sha256_matches": true,
+      "git_blob_matches": true
+    },
+    "lib/nfc/protocols/iso15693_3/iso15693_3.c": {
+      "sha256_matches": true,
+      "git_blob_matches": true
+    }
+  },
+  "all_proposed_target_hashes_and_blobs_match": true,
+  "canonical_source_license": {
+    "license": "GPL-3.0",
+    "path": "LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "current_selected_export": {
+    "name": "export_auto_9d0f024a11688ce4",
+    "manifest_sha256": "870046dd302f4135e8d8f8e3a632d165951665602acd9a69f32a70e222a1d341",
+    "accepted": 486,
+    "splits": {
+      "test": 85,
+      "train": 314,
+      "validation": 87
+    }
+  },
+  "selected_split_collisions": {
+    "train": [],
+    "validation": [],
+    "test": []
+  },
+  "registry_path_collisions": [],
+  "technical_review": {
+    "assessment": "The proposed strict offline synthetic-data boundary is implementable using public exported API and pinned code. No candidate should introduce RF, poller/listener, NfcDevice persistence, real/captured identifiers, credential/key/authentication, or block data/access APIs.",
+    "verified_contracts": [
+      "3A allocation requires reset before data reads; UID accepts only 4/7/10 bytes and invalid lengths preserve old UID; 7-byte CUID uses bytes 3..6; ISO14443-4 capability tests SAK ATS bit.",
+      "3B data type is opaque; public setter only accepts fixed 4-byte UID; reset/copy/equality are available, but protocol-info setters are not public, so avoid claims based on uninitialized protocol_info.",
+      "15693 UID accepts 8 bytes then forces byte 0 to 0xE0; invalid length does not mutate UID; reset/copy use owned SimpleArray members and free releases them."
+    ],
+    "api_and_runtime_gate": [
+      "Only three exported protocol headers should appear in candidate includes. Transitive internal headers are supporting implementation evidence, not exported candidate APIs.",
+      "A future acceptance requires fresh SDK compile and actual pinned-source execution for every exact app; no actual-source runner exists at this review. For 15693, host runner must use actual SimpleArray plus justified Furi allocation/check shims.",
+      "Expected values should use fixed synthetic byte arrays and independent protocol constants/source behavior; no device or credential claims."
+    ],
+    "novelty_concern": "The 3B copy/reset lifecycle card and 15693 deep-copy/reset card substantially repeat each other. Prefer remove one or redesign it around a distinct public contract; 3B exposes little public behavior beyond fixed-length UID, copy, equality, reset. 3A invalid-length preservation and CUID/SAK summaries are distinct; 15693 UID canonicalization is distinct.",
+    "policy_conflict": "Root has said it approves considering narrowly offline synthetic protocol data records; retain the explicit boundary and do not expand to RF, card writes, captured/private data, storage, or private helpers.",
+    "recommendation": "Conditionally technically eligible under root direction; keep validation-only and exact non-goals. Before registration, address the repeated 3B/15693 copy-reset card and require per-row actual-source runtime evidence."
+  },
+  "no_registry_or_candidate_changes": true
+}

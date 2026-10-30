@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "53bc578edd27f4fd57e831fb75e8f103f58c70ed98b5c55f19ee93c5e49472b0",
+  "candidate_id": "b088_train_canvas_ordered_calibration_curve",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build fails under -Werror=format-truncation: the calibration readout uses `char text[32]` for a format with five `%u` values; the compiler estimates 28\u201338 output bytes. The exact-C interpolation/input fragment compiles and its independent interpolation and five-unit gap assertions pass, but that does not cure the SDK build failure. No source repair made; no GUI runtime claim.",
+  "model_fragment_reproduction": {
+    "report_path": "../../../../host_oracle_trial/gui_model_support/run4/report.json",
+    "report_sha256": "247d6118a0314000db0f2066d681b2ccae2246518dcebadb26f2979c10985f70"
+  },
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b088_train_canvas_ordered_calibration_curve/fresh_build.json",
+    "sha256": "96bdfd1dc43aa1228d01da3d8d6aa3bf9a6b6a8bc96654d75ba40a9cf7ca9647",
+    "status": "failed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "rejected"
+}

@@ -1,0 +1,6 @@
+App(
+    appid="b009_val_frame_01",
+    name="Packet Fragment Assembler",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_val_frame_01_main",
+)

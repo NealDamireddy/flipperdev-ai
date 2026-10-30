@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "audit_id": "luna_dataset_1800_diversity_audit_v1",
+  "audited_at": "2026-10-29",
+  "scope": {
+    "input_export": "data/luna_dataset_1800/export",
+    "export_manifest_sha256": "e70b8800103061efc654121cf4f3ec5ae78b31299c07bd28c9935b804c9d90fb",
+    "reviewed_accepted_rows": 150,
+    "reviewed_full_prompts_and_exact_answer_files": 150,
+    "included_repair_inputs_and_prompt_context": true,
+    "mutated_source_releases": false
+  },
+  "aggregate": {
+    "accepted_rows": 150,
+    "split_counts": {
+      "train": 108,
+      "validation": 21,
+      "test": 21
+    },
+    "unique_exact_answer_hashes": 115,
+    "duplicate_answer_groups": 35,
+    "rows_in_duplicate_groups": 70,
+    "repair_rows": 35,
+    "repair_rows_same_split_as_parent": 35,
+    "cross_split_duplicate_answer_groups": 0,
+    "repair_initial_build_diagnostics": {
+      "1": 32,
+      "2": 2,
+      "8": 1
+    }
+  },
+  "batch_counts": {
+    "b001": {
+      "accepted_rows": 35,
+      "splits": {
+        "train": 25,
+        "validation": 5,
+        "test": 5
+      }
+    },
+    "b002": {
+      "accepted_rows": 36,
+      "splits": {
+        "train": 24,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    "b003": {
+      "accepted_rows": 35,
+      "splits": {
+        "train": 25,
+        "validation": 5,
+        "test": 5
+      }
+    },
+    "b004": {
+      "accepted_rows": 44,
+      "splits": {
+        "train": 34,
+        "validation": 5,
+        "test": 5
+      }
+    }
+  },
+  "family_inventory": [
+    {
+      "family": "scale_argument_parsing",
+      "accepted_rows": 12,
+      "splits": {
+        "train": 12
+      },
+      "unique_exact_answers": 12,
+      "coverage_note": "token parse/trim, integer errors, quotes/fallback, hex, float, duration units/failures, partial output preservation"
+    },
+    {
+      "family": "scale_bit_buffer",
+      "accepted_rows": 11,
+      "splits": {
+        "validation": 11
+      },
+      "unique_exact_answers": 11,
+      "coverage_note": "bit order, partial sizes, unaligned read, slice/prefix, parity, size setting, left/right copies, append"
+    },
+    {
+      "family": "scale_color_conversion",
+      "accepted_rows": 11,
+      "splits": {
+        "test": 11
+      },
+      "unique_exact_answers": 11,
+      "coverage_note": "gray/sector/range/dominant-channel conversions, equality comparators, hue quantization, maxima tie, low-value truncation"
+    },
+    {
+      "family": "scale_crc32_calculation",
+      "accepted_rows": 10,
+      "splits": {
+        "train": 10
+      },
+      "unique_exact_answers": 5,
+      "coverage_note": "standard check vector, empty update, chunk chaining, binary input/length, initial-state effect, plus corresponding repair tasks"
+    },
+    {
+      "family": "scale_hex_conversion",
+      "accepted_rows": 17,
+      "splits": {
+        "train": 17
+      },
+      "unique_exact_answers": 11,
+      "coverage_note": "nibble and pair parsing, invalid-write behavior, array/integer parsing, encoding bounds, odd nibble, partial writes, plus repairs"
+    },
+    {
+      "family": "scale_message_queue",
+      "accepted_rows": 10,
+      "splits": {
+        "train": 10
+      },
+      "unique_exact_answers": 10,
+      "coverage_note": "capacity/introspection, FIFO, empty/full status, reset, pointer errors, nonzero-timeout results, struct payload"
+    },
+    {
+      "family": "scale_path_helpers",
+      "accepted_rows": 11,
+      "splits": {
+        "train": 11
+      },
+      "unique_exact_answers": 11,
+      "coverage_note": "filename/ext extraction, cleanup/append/concat, bounded ext, absent ext, ASCII validation, root dirname"
+    },
+    {
+      "family": "scale_string_integer",
+      "accepted_rows": 11,
+      "splits": {
+        "train": 11
+      },
+      "unique_exact_answers": 11,
+      "coverage_note": "base detection, prefixes/end pointer, whitespace/sign, absent digits, overflow/sentinels, UINT64/UINT16 edges, octal, signed width"
+    },
+    {
+      "family": "scale_varint_encoding",
+      "accepted_rows": 12,
+      "splits": {
+        "train": 12
+      },
+      "unique_exact_answers": 6,
+      "coverage_note": "unsigned boundary, signed mapping, zero/minimum range, consumed-length behavior, plus repairs"
+    },
+    {
+      "family": "train_family_furi_mutex_synchronization",
+      "accepted_rows": 6,
+      "splits": {
+        "train": 6
+      },
+      "unique_exact_answers": 3,
+      "coverage_note": "recursive depth/owner behavior and non-recursive zero-time failure, plus repairs"
+    },
+    {
+      "family": "v2_furi_event_flag_lifecycle",
+      "accepted_rows": 10,
+      "splits": {
+        "test": 10
+      },
+      "unique_exact_answers": 5,
+      "coverage_note": "wait-any/wait-all, clear/no-clear, error/retention, set/clear snapshots, plus repairs"
+    },
+    {
+      "family": "v2_furi_semaphore_capacity",
+      "accepted_rows": 10,
+      "splits": {
+        "validation": 10
+      },
+      "unique_exact_answers": 5,
+      "coverage_note": "initial/intermediate/full/empty states, count/space, state-preserving failure and overflow, plus repairs"
+    },
+    {
+      "family": "v2_furi_string_builder",
+      "accepted_rows": 19,
+      "splits": {
+        "train": 19
+      },
+      "unique_exact_answers": 14,
+      "coverage_note": "formatting, case-insensitive suffix, offset search, replacement, swap, prefix/compare/search/trim/slice/copy/move/reset operations, plus repairs"
+    }
+  ],
+  "repair_defect_taxonomy": {
+    "counts": {
+      "undefined expected-value macro": 1,
+      "non-exported function name": 11,
+      "extra argument": 9,
+      "missing output argument": 1,
+      "missing length argument": 1,
+      "non-exported enum identifier": 1,
+      "non-exported failure constant": 1,
+      "missing replacement argument": 1,
+      "missing input-length argument": 1,
+      "missing semaphore-handle argument": 1,
+      "missing timeout argument": 3,
+      "nonexistent header path": 1,
+      "non-exported status constant": 1,
+      "non-exported wait-option constant": 1,
+      "wrong opaque handle type": 1
+    },
+    "total": 35,
+    "interpretation": "The repair set covers public symbol/arity/type/header mistakes, but 35 repair answers exactly reuse parent answers. It is repair-task diversity, not 35 additional unique completed programs."
+  },
+  "repair_row_checks": [
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "undefined expected-value macro"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_02",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_04",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_05",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_02",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing output argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_04",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_05",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing length argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_06",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_mtx_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported enum identifier"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_mtx_02",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_mtx_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 2,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 2,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_04",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported failure constant"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_05",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing replacement argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_06",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_02",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_04",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_05",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported function name"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_06",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing input-length argument"
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing semaphore-handle argument"
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_02",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing timeout argument"
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_04",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "nonexistent header path"
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_05",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported status constant"
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_01",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "non-exported wait-option constant"
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_02",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing timeout argument"
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_03",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 8,
+      "initial_broken_state_verified": true,
+      "defect_class": "wrong opaque handle type"
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_05",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "missing timeout argument"
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_06",
+      "broken_source_present_in_user_prompt": true,
+      "initial_broken_error_count": 1,
+      "initial_broken_state_verified": true,
+      "defect_class": "extra argument"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D1",
+      "severity": "material_accounting",
+      "finding": "35 of 150 accepted rows are exact-answer duplicates of accepted parents; these are all batch 003 repair tasks. The 35 duplicate groups remain within their original family split; no duplicate answer crosses train/validation/test. The 35 broken inputs are embedded in the user prompt, and all have an independently verified failing initial build (32 with one diagnostic error, two with two, one with eight cascading diagnostics).",
+      "recommendation": "Retain as repair tasks if counted as task rows, but report both accepted task count and unique exact-answer/program count. Do not present 150 as 150 distinct programs. Track repair defects separately and cap repair-only share as the dataset grows."
+    },
+    {
+      "id": "D2",
+      "severity": "moderate_quality",
+      "finding": "The CRC family has useful vector, empty-input, and streaming cases, but b001_train_crc_04 compares a result against the same API call with the same bytes/length (a tautological equality) and only checks inequality for a shorter length; b001_train_crc_05 checks only that two seeds produce different values. Both repair children repeat those same weak assertions.",
+      "candidate_ids": [
+        "b001_train_crc_04",
+        "b003_train_repair_b001_train_crc_04",
+        "b001_train_crc_05",
+        "b003_train_repair_b001_train_crc_05"
+      ],
+      "recommendation": "Consider excluding these four rows from the high-quality accepted aggregate or quarantine pending replacement with exact known CRC outputs and a non-tautological expected result. They are not compile defects; concern is weak information content."
+    },
+    {
+      "id": "D3",
+      "severity": "moderate_contract_assumption",
+      "finding": "b004_train_hex_02 intentionally feeds odd-length A5F to a byte parser and asserts success with A5, based on the pinned implementation processing complete pairs and ignoring the leftover nibble. The result is reproducible for this pinned source but the behavior is a malformed-input policy and should not be generalized as a portable API contract unless the header documents it.",
+      "candidate_ids": [
+        "b004_train_hex_02"
+      ],
+      "recommendation": "Keep only with explicit wording that it characterizes this pinned implementation’s unmatched-trailing-nibble behavior; otherwise quarantine/replace with an even-length valid input or a malformed-input rejection case."
+    },
+    {
+      "id": "D4",
+      "severity": "low_contract_assumption",
+      "finding": "b004_train_path_05 expects root-level `/readme.txt` to produce an empty dirname, matching the implementation’s left-substring-before-slash behavior. That is a surprising edge result rather than a portable path convention.",
+      "candidate_ids": [
+        "b004_train_path_05"
+      ],
+      "recommendation": "Keep the pinned-source qualification in the prompt/explanation or replace with a less ambiguous path case."
+    },
+    {
+      "id": "D5",
+      "severity": "low_signal",
+      "finding": "Several examples are deliberately single-function characterizations, including positive-only ASCII path validation and RGB/HSV equality comparators. These add API coverage but provide less integration/diagnostic depth than state-transition and multi-API examples. No numeric-only duplicate was found among batch 004’s color cases: hue86 canonicalization, red/green tie precedence, and low-value truncation target distinct algorithm behavior.",
+      "candidate_ids": [
+        "b004_train_path_04",
+        "b004_test_color_01",
+        "b004_test_color_02"
+      ],
+      "recommendation": "Use these as baseline API smoke examples sparingly; require remaining quota batches to prioritize stateful/integrated scenarios or error-path contrasts."
+    },
+    {
+      "id": "D6",
+      "severity": "evaluation_limit",
+      "finding": "All evidence establishes source semantics, automated gates, and fresh compilation; no release indicates FAP execution or physical-device behavior. Because source families are also represented in RAG, the test split remains diagnostic rather than untouched confirmatory evaluation.",
+      "recommendation": "Preserve these limits in aggregate reporting and do not describe compile checks as runtime validation."
+    }
+  ],
+  "future_novelty_rubric": {
+    "compare_unit": "Compare normalized behavior signatures against every accepted and rejected candidate, not only answer hashes or family labels.",
+    "signature_fields": [
+      "primary target API operation(s) and overloads",
+      "initial state/resource configuration",
+      "input class and boundary relation (not raw numeric literal)",
+      "expected return/value/state transition",
+      "error or partial-write behavior",
+      "lifecycle/concurrency context",
+      "repair parent, exact defect class, and broken-source location for repair tasks",
+      "composition graph and data flow between APIs"
+    ],
+    "normalization": "Ignore paraphrase, identifiers, formatting, app IDs, and ordinary literal changes; preserve semantically relevant boundary relations (zero/nonzero, below/equal/above capacity, tied/strict maximum, valid/invalid first vs later element, timeout zero vs finite), API overloads, state transitions, and defect class.",
+    "novelty_pass": "Pass if a candidate contributes at least one material new source-level behavior contract/branch or a coherent composition with observable cross-API data flow. A new literal, string, bit number, or paraphrase alone fails. For a small function-level test, assert a discriminating expected value/state or paired success/failure where feasible.",
+    "repair_pass": "Require distinct broken input included in prompt, a verified initial failure, one identified meaningful defect (or clearly scoped multi-diagnostic cascade from one root cause), a corrected build, source-level explanation, and frozen same-split parent binding. Count as a repair task, not an additional unique correct program. Repeated one-token API-name/signature substitutions should have a quota cap and be balanced with higher-level repair defects.",
+    "composition_policy": "Encourage complete apps composing two or three APIs in a realistic flow, with output assertions that demonstrate data moving between them. Assign a primary target family/split; require any explicitly trained/evaluated secondary family to share that split. Common OS plumbing, umbrella headers, memory allocation, logging, and standard FuriString use as incidental setup do not constitute split leakage unless their API semantics are themselves the learning target.",
+    "review_outcome_fields": [
+      "accepted task rows",
+      "unique exact-answer hashes",
+      "unique normalized behavior signatures",
+      "repair rows and defect taxonomy",
+      "per-family semantic clusters",
+      "cross-split normalized-answer/behavior overlap",
+      "compile vs execution evidence"
+    ]
+  },
+  "overall_assessment": {
+    "high_confidence_invalid_rows_identified": 0,
+    "rows_recommended_for_quality_quarantine": 4,
+    "quarantine_candidates": [
+      "b001_train_crc_04",
+      "b003_train_repair_b001_train_crc_04",
+      "b001_train_crc_05",
+      "b003_train_repair_b001_train_crc_05"
+    ],
+    "additional_rows_requiring_contract_qualification": [
+      "b004_train_hex_02",
+      "b004_train_path_05"
+    ],
+    "summary": "The accepted set has broad API-operation coverage and no observed exact-answer duplication across splits. Batch 003 contributes 35 repair tasks with real broken-input context and failing initial builds, but those tasks reuse 35 parent answers. The most actionable quality issue is weak CRC assertions and the most important scaling risk is counting narrow single-call tasks/near-identical API-signature repairs as equivalent to new program behaviors."
+  }
+}

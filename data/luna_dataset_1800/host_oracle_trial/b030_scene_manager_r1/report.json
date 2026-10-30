@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "purpose": "standalone host execution gate for explicitly supported pure-library and state-machine examples; results do not constitute semantic acceptance",
+  "host": "macOS arm64",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "input_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+  "input_sha256": "48d16a910406b6be44505714e858e05b5859724fbaa51d9bd301a5c80963b3f0",
+  "per_candidate_run_timeout_seconds": 5,
+  "supported_families": [
+    "gui_scene_manager_state_transitions",
+    "scale_argument_parsing",
+    "scale_bit_lib_field_serialization",
+    "scale_crc32_calculation",
+    "scale_datetime_calendar_conversion",
+    "scale_flipper_format_memory_records",
+    "scale_hex_conversion",
+    "scale_path_helpers",
+    "scale_string_integer",
+    "scale_varint_encoding",
+    "v2_furi_string_builder"
+  ],
+  "results": [
+    {
+      "candidate_id": "b030_train_scene_dirty_back_guard",
+      "family": "gui_scene_manager_state_transitions",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+      "input_row_index": 1,
+      "status": "compile_failed",
+      "entry_point": "b030_train_scene_dirty_back_guard_app",
+      "answer_files_sha256": "baea574be284792859dc26b2b1a91f78139459eb90f3184c63784588426e28aa",
+      "answer_c_sha256": {
+        "main.c": "04f75739e74dec77cf5aab87a6bfc76488ddffb1ebdf9d0c51011d801feab90e"
+      },
+      "bound_source_sha256": {
+        "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+        "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "applications/services/gui/scene_manager.c",
+          "source_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {
+          "applications/services/gui/scene_manager_i.h": {
+            "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+          }
+        },
+        "mlib": {
+          "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+          "headers": {
+            "m-array.h": {
+              "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+            },
+            "m-core.h": {
+              "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+            }
+          }
+        }
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/compiled_libraries/gui_scene_manager_state_transitions/applications__services__gui__scene_manager.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c:20:50: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   20 | static const AppSceneOnEnterCallback enters[] = {on_enter, on_enter, on_enter};\n      |                                                  ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c:20:60: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   20 | static const AppSceneOnEnterCallback enters[] = {on_enter, on_enter, on_enter};\n      |                                                            ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c:20:70: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   20 | static const AppSceneOnEnterCallback enters[] = {on_enter, on_enter, on_enter};\n      |                                                                      ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c:22:48: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnExitCallback exits[] = {on_exit, on_exit, on_exit};\n      |                                                ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c:22:57: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnExitCallback exits[] = {on_exit, on_exit, on_exit};\n      |                                                         ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/001_b030_train_scene_dirty_back_guard/main.c:22:66: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnExitCallback exits[] = {on_exit, on_exit, on_exit};\n      |                                                                  ^~~~~~~\n6 errors generated.\n"
+    },
+    {
+      "candidate_id": "b030_train_scene_capture_draft_restore",
+      "family": "gui_scene_manager_state_transitions",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+      "input_row_index": 2,
+      "status": "compile_failed",
+      "entry_point": "b030_train_scene_capture_draft_restore_app",
+      "answer_files_sha256": "a72595de72a43d44e359e5172fa01f660acbcc749f2e2782e383552dcf45fc01",
+      "answer_c_sha256": {
+        "main.c": "d40eda26e87cce71dc255ab19098576bcf45abea5d17e614903ae78acc339aa5"
+      },
+      "bound_source_sha256": {
+        "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+        "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "applications/services/gui/scene_manager.c",
+          "source_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {
+          "applications/services/gui/scene_manager_i.h": {
+            "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+          }
+        },
+        "mlib": {
+          "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+          "headers": {
+            "m-array.h": {
+              "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+            },
+            "m-core.h": {
+              "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+            }
+          }
+        }
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/compiled_libraries/gui_scene_manager_state_transitions/applications__services__gui__scene_manager.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:17:99: warning: cast to 'SceneManager *' (aka 'struct SceneManager *') from smaller integer type 'uint32_t' (aka 'unsigned int') [-Wint-to-pointer-cast]\n   17 |     if(e.type == SceneManagerEventTypeCustom && e.event == 41U && scene_manager_get_current_scene((SceneManager*)a->state[4]) == 1U) {\n      |                                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:18:34: warning: cast to 'SceneManager *' (aka 'struct SceneManager *') from smaller integer type 'uint32_t' (aka 'unsigned int') [-Wint-to-pointer-cast]\n   18 |         scene_manager_next_scene((SceneManager*)a->state[4], 3U); return true;\n      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:22:50: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnEnterCallback enters[] = {on_enter,on_enter,on_enter,on_enter};\n      |                                                  ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:22:59: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnEnterCallback enters[] = {on_enter,on_enter,on_enter,on_enter};\n      |                                                           ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:22:68: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnEnterCallback enters[] = {on_enter,on_enter,on_enter,on_enter};\n      |                                                                    ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:22:77: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   22 | static const AppSceneOnEnterCallback enters[] = {on_enter,on_enter,on_enter,on_enter};\n      |                                                                             ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:24:48: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   24 | static const AppSceneOnExitCallback exits[] = {on_exit,on_exit,on_exit,on_exit};\n      |                                                ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:24:56: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   24 | static const AppSceneOnExitCallback exits[] = {on_exit,on_exit,on_exit,on_exit};\n      |                                                        ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/002_b030_train_scene_capture_draft_restore/main.c:24:64: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-"
+    },
+    {
+      "candidate_id": "b030_train_scene_event_route",
+      "family": "gui_scene_manager_state_transitions",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+      "input_row_index": 3,
+      "status": "compile_failed",
+      "entry_point": "b030_train_scene_event_route_app",
+      "answer_files_sha256": "d93e56a220a59677a2cb8c83950c5e12cd641e9eb3091a1a3f1921834f7f4d9d",
+      "answer_c_sha256": {
+        "main.c": "25e9624eb43e534376905260029ab111d2bb05c4b918c93e4aa72f628644c2fa"
+      },
+      "bound_source_sha256": {
+        "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+        "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "applications/services/gui/scene_manager.c",
+          "source_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {
+          "applications/services/gui/scene_manager_i.h": {
+            "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+          }
+        },
+        "mlib": {
+          "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+          "headers": {
+            "m-array.h": {
+              "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+            },
+            "m-core.h": {
+              "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+            }
+          }
+        }
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/compiled_libraries/gui_scene_manager_state_transitions/applications__services__gui__scene_manager.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c:17:48: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter};\n      |                                                ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c:17:57: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter};\n      |                                                         ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c:17:66: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter};\n      |                                                                  ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c:19:46: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   19 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit};\n      |                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c:19:54: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   19 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit};\n      |                                                      ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/003_b030_train_scene_event_route/main.c:19:62: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   19 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit};\n      |                                                              ^~~~~~~\n6 errors generated.\n"
+    },
+    {
+      "candidate_id": "b030_train_scene_recovery_priority",
+      "family": "gui_scene_manager_state_transitions",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+      "input_row_index": 4,
+      "status": "compile_failed",
+      "entry_point": "b030_train_scene_recovery_priority_app",
+      "answer_files_sha256": "27820471f9b0c357c5182fb15cf6704c1e467162802c1220cc6fa142c6f62bfc",
+      "answer_c_sha256": {
+        "main.c": "e9eff73b488aeea619e753a95675e45aa79f04bc195d0440ae052af5cc4dee7f"
+      },
+      "bound_source_sha256": {
+        "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+        "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "applications/services/gui/scene_manager.c",
+          "source_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {
+          "applications/services/gui/scene_manager_i.h": {
+            "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+          }
+        },
+        "mlib": {
+          "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+          "headers": {
+            "m-array.h": {
+              "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+            },
+            "m-core.h": {
+              "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+            }
+          }
+        }
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/compiled_libraries/gui_scene_manager_state_transitions/applications__services__gui__scene_manager.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:15:48: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:15:57: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                         ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:15:66: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                                  ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:15:75: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                                           ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:17:46: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:17:54: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                      ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:17:62: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/004_b030_train_scene_recovery_priority/main.c:17:70: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                                      ^~~~~~~\n8 errors generated.\n"
+    },
+    {
+      "candidate_id": "b030_train_scene_dashboard_return",
+      "family": "gui_scene_manager_state_transitions",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+      "input_row_index": 5,
+      "status": "compile_failed",
+      "entry_point": "b030_train_scene_dashboard_return_app",
+      "answer_files_sha256": "1607f6580dd2bce5c68608cba0f33137f34348a425365ebbc8f1e57c35d80569",
+      "answer_c_sha256": {
+        "main.c": "f0b2453b4c6be4b3b1b6bc073c8951128c671efa734fd513f29cdf325af0e48a"
+      },
+      "bound_source_sha256": {
+        "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+        "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "applications/services/gui/scene_manager.c",
+          "source_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {
+          "applications/services/gui/scene_manager_i.h": {
+            "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+          }
+        },
+        "mlib": {
+          "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+          "headers": {
+            "m-array.h": {
+              "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+            },
+            "m-core.h": {
+              "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+            }
+          }
+        }
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/compiled_libraries/gui_scene_manager_state_transitions/applications__services__gui__scene_manager.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:15:48: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:15:57: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                         ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:15:66: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                                  ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:15:75: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                                           ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:17:46: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:17:54: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                      ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:17:62: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/005_b030_train_scene_dashboard_return/main.c:17:70: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                                      ^~~~~~~\n8 errors generated.\n"
+    },
+    {
+      "candidate_id": "b030_train_scene_cancel_stage_fallback",
+      "family": "gui_scene_manager_state_transitions",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_030/train_candidates.jsonl",
+      "input_row_index": 6,
+      "status": "compile_failed",
+      "entry_point": "b030_train_scene_cancel_stage_fallback_app",
+      "answer_files_sha256": "ff908c58be032889f67cae025b3a6f0e5bf325b263aa1218a0dd8cb2bd1ce12d",
+      "answer_c_sha256": {
+        "main.c": "783f202d1c350a49fcccbb9b448df932c1819708e034ff53487165a58da47904"
+      },
+      "bound_source_sha256": {
+        "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+        "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "applications/services/gui/scene_manager.c",
+          "source_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "runtime_support_headers": {
+        "firmware_headers": {
+          "applications/services/gui/scene_manager_i.h": {
+            "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+          }
+        },
+        "mlib": {
+          "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+          "headers": {
+            "m-array.h": {
+              "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+            },
+            "m-core.h": {
+              "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+            }
+          }
+        }
+      },
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/compiled_libraries/gui_scene_manager_state_transitions/applications__services__gui__scene_manager.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/candidate"
+      ],
+      "compile_returncode": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:15:48: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:15:57: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                         ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:15:66: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                                  ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:15:75: error: incompatible function pointer types initializing 'const AppSceneOnEnterCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   15 | static const AppSceneOnEnterCallback enters[]={on_enter,on_enter,on_enter,on_enter};\n      |                                                                           ^~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:17:46: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:17:54: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                      ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:17:62: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                              ^~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_r1/006_b030_train_scene_cancel_stage_fallback/main.c:17:70: error: incompatible function pointer types initializing 'const AppSceneOnExitCallback' (aka 'void (*const)(void *)') with an expression of type 'void (void *, uint32_t)' (aka 'void (void *, unsigned int)') [-Wincompatible-function-pointer-types]\n   17 | static const AppSceneOnExitCallback exits[]={on_exit,on_exit,on_exit,on_exit};\n      |                                                                      ^~~~~~~\n8 errors generated.\n"
+    }
+  ],
+  "status_counts": {
+    "passed": 0,
+    "runtime_failed": 0,
+    "timeout": 0,
+    "compile_failed": 6,
+    "compile_timeout": 0,
+    "unsupported": 0,
+    "invalid_input": 0
+  }
+}

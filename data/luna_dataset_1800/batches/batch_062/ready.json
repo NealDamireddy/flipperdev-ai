@@ -1,0 +1,16 @@
+{
+  "batch": "062",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_062/candidates.jsonl",
+  "candidate_sha256": "cf0e447870d4fc4a64f6ceafbcf166d06639489b6668c28219cad73bc9f1e1d6",
+  "candidate_count": 1,
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "split": "validation",
+  "task_family": "scale_datetime_calendar_conversion",
+  "schema_validation": "RawCandidateSeed.model_validate passed in repository .venv",
+  "actual_source_host_preflight": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch062_datetime/report.json",
+    "report_sha256": "370d957451e68abd606dcf3ebd6b353548c62fb4e2bcc5dfe9ab027d0d8ddf84"
+  },
+  "independent_sdk_source_review": "pending"
+}

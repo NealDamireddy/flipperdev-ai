@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_val_bit_06",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "split": "validation",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "answer_sha256": "34dc64f84b389d61211a6032960770a8d12e13b7ddda4291c54571f497418f70",
+  "answer_file_sha256": {
+    "application.fam": "3d9464585306fab8bfc7d86dee6b122bc1cb750c20041a492d0989e8bdf84bef",
+    "main.c": "b31a0ce4021f2d84a6264d6554537bf36ce86f7e4dfa62afe7e90730575bb2ad"
+  },
+  "reviewed_prompt": "Create a BitBuffer, write a payload byte with parity one, and verify both arrays contain data. Reset it and verify size zero, payload storage zero, and parity storage zero. Reuse the buffer by appending a fresh byte and verify the new size and byte. Free it. Return main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_val_bit_06\",\n    name=\"Bit Buffer 6\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_val_bit_06_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b006_val_bit_06_main(void* context) {\n    UNUSED(context);\n    BitBuffer* b = bit_buffer_alloc(2U); furi_check(b); bit_buffer_reset(b);\n    bit_buffer_set_size_bytes(b, 1U); bit_buffer_set_byte_with_parity(b, 0U, 0xD2U, true);\n    furi_check(bit_buffer_get_data(b)[0] == 0xD2U && (bit_buffer_get_parity(b)[0] & 1U));\n    bit_buffer_reset(b); furi_check(bit_buffer_get_size(b) == 0U && bit_buffer_get_data(b)[0] == 0U && bit_buffer_get_parity(b)[0] == 0U);\n    bit_buffer_append_byte(b, 0x4BU); furi_check(bit_buffer_get_size(b) == 8U && bit_buffer_get_byte(b, 0U) == 0x4BU); bit_buffer_free(b);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "set_size_bytes creates a full logical byte for set_byte_with_parity; reset zeros payload, parity, and size; same buffer can then append a fresh byte.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "36fc7433b2e1832dc307493fc7c15aad0a19e6c4d0be95235031c0ea5bb2fc26",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/fresh_build.json",
+        "sha256": "982af026032bd44902228b8a2862a86da98b2c3d81065744f231ddd03a2ca8af"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/fresh_build.stdout.log",
+        "sha256": "6345ca032d84d582d1fdd212b6054f8ed46e7ba442d6713ed3cef8a5eae49554"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/verification_evidence.json",
+        "sha256": "832a45639795ab70b035e0ac050d1adf471b807e5f369d53ea8afbdb68207964"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/workspace/.vscode/compile_commands.json",
+        "sha256": "7ec54cd9013b2f09bf74ea779bfdee89fe2f82f6af83013972600dec536ac234"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/workspace/application.fam",
+        "sha256": "3d9464585306fab8bfc7d86dee6b122bc1cb750c20041a492d0989e8bdf84bef"
+      },
+      "workspace/dist/b006_val_bit_06.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/workspace/dist/b006_val_bit_06.fap",
+        "sha256": "569882fc2128daf0ba3f4ae845e3d1d318622d8d5072be2782e479a49da16873"
+      },
+      "workspace/dist/debug/b006_val_bit_06_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/workspace/dist/debug/b006_val_bit_06_d.elf",
+        "sha256": "6c0fcf11aca8933031c853b7f0ca637d2df560f473f0b440d3d7ef7d6d68c574"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_06/workspace/main.c",
+        "sha256": "b31a0ce4021f2d84a6264d6554537bf36ce86f7e4dfa62afe7e90730575bb2ad"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "set_size_bytes creates a full logical byte for set_byte_with_parity; reset zeros payload, parity, and size; same buffer can then append a fresh byte."
+}

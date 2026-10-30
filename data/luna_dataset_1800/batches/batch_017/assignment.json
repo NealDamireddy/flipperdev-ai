@@ -1,0 +1,55 @@
+{
+  "batch_id": "batch_017",
+  "families": [
+    {
+      "candidate_id": "b017_val_semaphore_01",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "behavior": "Build a standalone external app with one worker producing three ordered values into a single-slot handoff. Use two semaphores: one free-slot token initially available and one item token initially empty. The worker must acquire a free slot before writing the next value and then publish one item token; the entry point consumes each item, validates the sequence, and returns the slot. Join the worker before freeing either semaphore, then verify the slot is available and no item remains. Do not rely on timing or scheduling order."
+    },
+    {
+      "candidate_id": "b017_val_semaphore_02",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "behavior": "Build a standalone external app where a worker posts a ready/request token and then waits for an acknowledgement token before returning. The entry point must wait for the request, publish exactly one acknowledgement, join the worker, check its return code, and free both semaphores only after the worker has stopped. Use zero-initialized binary semaphores and no timing assumptions."
+    },
+    {
+      "candidate_id": "b017_val_semaphore_03",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "behavior": "Build a standalone external app that starts three finite worker threads. Each worker writes its own result slot and then releases exactly one token to a counting completion semaphore initialized empty with capacity three. The entry point acquires three completion tokens, joins every worker, checks all callback return codes and result slots, then frees threads and the semaphore. Do not require a particular worker completion order."
+    },
+    {
+      "candidate_id": "b017_val_semaphore_04",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "behavior": "Build a standalone external app that initializes a binary semaphore as an available lock and starts two workers sharing one counter. Each worker must acquire the semaphore before incrementing the shared counter for a fixed finite loop, and release it before continuing. Join both workers before checking the final total; check callback status and free both thread objects and the semaphore. Do not infer or assert fairness or execution order."
+    },
+    {
+      "candidate_id": "b017_val_semaphore_05",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "behavior": "Build a standalone external app modeling two identical resource slots with a counting semaphore initialized to two. The entry point first acquires both permits and confirms none are available. Then start one worker that posts a ready token and waits indefinitely for a pool permit; after receiving ready, the entry point returns exactly one permit. The worker must acquire and return that permit, then signal completion. Wait for completion and join before returning the entry point\u2019s other permit, verify the pool is full again, and free threads and semaphores. Avoid timing-based claims."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":492.46,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b060_train_gpio_polarity_mask.fap","sha256":"12d993fc3dafca42cedc28ead120549680a9337793fad5598d6f407bc86be004","size_bytes":948}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

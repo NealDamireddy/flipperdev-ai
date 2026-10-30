@@ -1,0 +1,19 @@
+{
+  "answer_sha256": "6a3bb91ad7ccc4df53af4326bb3d14c7a06af22239da2d690f7fc781ef58048a",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b040_train_extend_array_hysteresis",
+  "fresh_sdk_build": "passed",
+  "paired_actual_source_host_report_sha256": "dde65a6e8641256f3530d22ab52d6bbbc42da75036a5f3ed41d6af3b93f75078",
+  "parent_candidate_id": "b024_train_array_04",
+  "parent_selected_current_export": "export_auto_eb05c9c081a8ae35",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_disposition": "Exact parent answer and identity are preserved. Independently checked the sorted thresholds 10,20,32,42,50 and hysteresis inequalities: prior band 3 retains 31, drops at 29, band 2 retains 33 and rises at 34; 0 and UINT16_MAX clamp to 0/5. Threshold-plus-deadband is widened to uint32_t. Parent checks and cleanup remain. Fresh SDK build and paired actual SimpleArray/FuriString host run passed with the documented allocator zero-fill wrapper; no device runtime claim.",
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "accepted"
+}

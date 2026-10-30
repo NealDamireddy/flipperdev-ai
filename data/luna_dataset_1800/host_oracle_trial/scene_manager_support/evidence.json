@@ -1,0 +1,104 @@
+{
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "host_probe": {
+    "answer_files_sha256": "805d892e18d0c7a18405f6a59e1f354a400de2b549c604e0ab65ea38ff549474",
+    "behaviors_proved": [
+      "initialized per-scene state read/write",
+      "empty-stack previous/search/another operations safely return false",
+      "enter/exit order on push",
+      "custom and tick event routing",
+      "consumed back keeps current scene",
+      "unconsumed back exits current and enters prior",
+      "priority-ordered previous-scene search selects first available ID",
+      "search-and-switch-to-another retains root and requested scene while dropping intermediates",
+      "stop calls current on_exit but leaves stack/current/event routing intact",
+      "repeated stop calls current on_exit again"
+    ],
+    "input": "scene_manager_support/probe_candidate.jsonl",
+    "input_sha256": "730f2d64231a2d3997680df9ff97987cf501d88ee001345c41f91f7277268d13",
+    "platform_adaptation": "No SceneManager, Mlib, or allocator implementation was mocked. Assertion/common defines are existing host shims only. GUI rendering/ViewDispatcher/RTOS/hardware remain unsupported.",
+    "report": "scene_manager_support/probe_run/report.json",
+    "report_sha256": "e835624c432be32a7ff31702c545d9cde177be04b9db821ac888d0d3c83e40aa",
+    "status_counts": {
+      "compile_failed": 0,
+      "compile_timeout": 0,
+      "invalid_input": 0,
+      "passed": 1,
+      "runtime_failed": 0,
+      "timeout": 0,
+      "unsupported": 0
+    }
+  },
+  "mlib_commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+  "mlib_runtime_headers": {
+    "m-array.h": {
+      "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+    },
+    "m-core.h": {
+      "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+    }
+  },
+  "regression_runs": {
+    "regression_batch022r2": {
+      "input_sha256": "904a30f52cd91d525d8699e61f674514b268198a857f08f15900825390dfb433",
+      "report": "scene_manager_support/regression_batch022r2/report.json",
+      "report_sha256": "2cb5ff8258172025b4362359b82061ff8c476d441c9b38293064f6424415c08e",
+      "status_counts": {
+        "compile_failed": 0,
+        "compile_timeout": 0,
+        "invalid_input": 0,
+        "passed": 8,
+        "runtime_failed": 0,
+        "timeout": 0,
+        "unsupported": 0
+      }
+    },
+    "regression_batch024_arrays": {
+      "candidate_input_sha256": "7d1c40a1de7d32d83ff8eef72a0b6aa760f9f2385447a90c2dc2c6a9d2f436e5",
+      "report": "scene_manager_support/regression_batch024_arrays/report.json",
+      "report_sha256": "65ea2ecc3ad60b4db3e3a6f4a33d14645a163ae423cc17ef92ab51ee639ab9ec",
+      "status_counts": {
+        "passed": 4
+      }
+    },
+    "regression_batch024_string": {
+      "input_sha256": "7d1c40a1de7d32d83ff8eef72a0b6aa760f9f2385447a90c2dc2c6a9d2f436e5",
+      "report": "scene_manager_support/regression_batch024_string/report.json",
+      "report_sha256": "acaacbec58d89f5dd8fcb4478003512ef89c8b4e9da00532c683060ed3a67dd1",
+      "status_counts": {
+        "compile_failed": 0,
+        "compile_timeout": 0,
+        "invalid_input": 0,
+        "passed": 1,
+        "runtime_failed": 0,
+        "timeout": 0,
+        "unsupported": 0
+      }
+    },
+    "unsupported_gui_probe_run": {
+      "input_sha256": "f45af57862099e7501c82978098362a07d429f71fb2ce07f789978c6c6725510",
+      "report": "scene_manager_support/unsupported_gui_probe_run/report.json",
+      "report_sha256": "429d8b3fff3e3b4ad027380583b37678a6be8788a5edc0338c71fe11472c7765",
+      "status_counts": {
+        "compile_failed": 0,
+        "compile_timeout": 0,
+        "invalid_input": 0,
+        "passed": 0,
+        "runtime_failed": 0,
+        "timeout": 0,
+        "unsupported": 1
+      }
+    }
+  },
+  "result_note": "The reusable host runner preserves prior family behavior and adds support only for the registered SceneManager state-machine family. The unsupported GUI probe remains explicitly unsupported.",
+  "runner_path": "data/luna_dataset_1800/host_oracle_trial/run_memory_candidates.py",
+  "runner_sha256": "5ee76f5c8be2b5c46771f1ca1b04552c433c4467216ad9b7f7166a46460f56a2",
+  "scene_manager_pinned_paths": {
+    "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+    "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58",
+    "applications/services/gui/scene_manager_i.h": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+  },
+  "scene_manager_private_header_git_blob": "8bfe469938c148f951f8d8dfb136dbe09a59e4bf",
+  "schema_version": 1,
+  "status": "ready_for_reviewer_and_new_family_use"
+}

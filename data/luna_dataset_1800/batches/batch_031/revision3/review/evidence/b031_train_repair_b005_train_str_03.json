@@ -1,0 +1,23 @@
+{
+  "candidate_id": "b031_train_repair_b005_train_str_03",
+  "parent_candidate_id": "b005_train_str_03",
+  "verdict": "accepted",
+  "answer_sha256": "f8e0571ae7a41e229b03946d372f73c58b83224e9272858d3e69b70ae42ada3e",
+  "automated_verification_sha256": "ced650c9c8e02065e9b5f9c95b93363c3bce842d702d4cd5940e25768c3333ce",
+  "initial_broken_files_sha256": "7a0e1155df961a862bfec23f54a75749cf4a653a5ba08039fc96f5028d879488",
+  "fresh_build_evidence_sha256": "3658326a505455946cf2ce8d4ed7602ab22f6ed2148a833ec0c0b2df6b5f4f05",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "findings": [
+    "The full initial broken app is present in the prompt and initial_broken_files; the verifier independently confirms it fails with 8 compiler error(s).",
+    "Corrected app freshly builds with zero compiler errors and zero resource-lifecycle findings.",
+    "Corrected FAM/C answer is byte-identical to the currently selected accepted parent b005_train_str_03.",
+    "The fix addresses the named compile defect only: public API declaration/source binding; behavior and cleanup remain parent code. This is a distinct broken input, not a new-program duplicate.",
+    "Code/source review: StrBuffer app owns cloned ALPHA/BETA tokens across scratch resets, clears clones before freeing scratch; Args/hex app binds public Args API while preserving parsing, CRC comparison, and cleanup; Submenu app binds the exported ordinary callback required by its existing extended-item use. No device/UI runtime behavior is claimed."
+  ],
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/str_buffer.c": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+    "lib/toolbox/str_buffer.h": "7ef9e89631616eb067173f527f52cebb60b149f8b2d214d521558366f304b8b8"
+  }
+}

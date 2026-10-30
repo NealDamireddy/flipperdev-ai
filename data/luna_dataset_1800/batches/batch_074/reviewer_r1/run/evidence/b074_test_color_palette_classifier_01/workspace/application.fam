@@ -1,0 +1,8 @@
+App(
+    appid="b074_test_color_palette_classifier_01",
+    name="b074_test_color_palette_classifier_01 Synthetic Palette Classifier",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b074_test_color_palette_classifier_01_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

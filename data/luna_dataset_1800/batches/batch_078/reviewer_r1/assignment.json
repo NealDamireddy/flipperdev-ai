@@ -1,0 +1,17 @@
+{
+  "batch_id": "batch_078",
+  "families": [
+    {
+      "behavior": "Create a complete standalone validation app that parses a synthetic CRC-protected packet whose first bit is offset by a three-bit LSB-first preamble. The packet bytes are marker 0xA5, payload length 0x02, sensor id 0x2C, value 0x64, and CRC-8/ATM 0x0E. Use BitBuffer to copy and extract the 43 logical bits from packed bytes {0x2D,0x15,0x60,0x21,0x73,0x00} plus a zero lookahead byte. Require the three-bit preamble 101, marker, and length; compute BitLib CRC8 over the first four packet bytes using polynomial 0x07, init 0, non-reflected input/output, xor-out 0. Update a caller record only after the CRC matches. Verify the valid packet commits id 0x2C/value 0x64. Then flip the CRC low bit at wire bit offset 35, reparse, require rejection, and verify the previously committed record is unchanged. Include correct capacity/bounds checks, free BitBuffer, and return full application.fam and int32_t entry point.",
+      "candidate_id": "b078_val_bitlib_unaligned_crc_packet_atomic_01",
+      "family": "scale_bit_lib_field_serialization",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c",
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

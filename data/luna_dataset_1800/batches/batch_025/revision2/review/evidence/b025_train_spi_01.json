@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b025_train_spi_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write a complete external app for this explicit SPI fixture: a mode-0, MSB-first peripheral is connected to `furi_hal_spi_bus_handle_external_extra` at the pinned 2 MHz preset, using its API-owned CS on PC3. A six-byte frame begins with command 0xB2 and five zero dummy bytes. The full-duplex RX byte 0 overlaps the command and is ignored; response bytes RX[1..3] are version plus a signed big-endian 16-bit calibration offset; RX[4..5] hold a big-endian CRC-16/CCITT-FALSE over RX[1..3] (poly 0x1021, init 0xFFFF, no reflection, xorout 0). Initialize/deinitialize the handle symmetrically, acquire/release around one fixed frame, and check transfer status before examining RX. Validate the CRC before decoding/logging the record fields. Use a finite API timeout argument but do not claim it recovers a stuck transfer or assert any fixed live record value. Return complete application.fam and main.c.",
+  "scenario": "CRC-gated signed calibration record from a fixed SPI frame",
+  "answer_sha256": "a2fe06372980277748e431c1bcea4c53a6776eb15503abec1f7d638d192b52b2",
+  "source_paths": [
+    "targets/furi_hal_include/furi_hal_spi.h",
+    "targets/f7/furi_hal/furi_hal_spi_config.h",
+    "targets/f7/furi_hal/furi_hal_spi_types.h",
+    "targets/f7/furi_hal/furi_hal_spi.c",
+    "targets/f7/furi_hal/furi_hal_spi_config.c",
+    "targets/f7/furi_hal/furi_hal_gpio.h",
+    "targets/f7/furi_hal/furi_hal_resources.h",
+    "targets/f7/furi_hal/furi_hal_resources.c"
+  ],
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_spi.h": "d4eb8bf6129adef4bf107aa8efd5146182a09875a4deb83392f766e5c9e51a87",
+    "targets/f7/furi_hal/furi_hal_spi_config.h": "8aaf9d2ce3f6207ce6f142c22c5016381b3c565174d33b2c0da15eb2efa7631c",
+    "targets/f7/furi_hal/furi_hal_spi_types.h": "d368e5cd8b32a33358d7d78093236604bfbd33d684dbdb98cee8f200ae74cb6e",
+    "targets/f7/furi_hal/furi_hal_spi.c": "5f4f1c8630cc1fb2ac7e9dc121d3a057a81d517c6ebcd22d5dc4afefb1a9c7db",
+    "targets/f7/furi_hal/furi_hal_spi_config.c": "6a2c38853c69baae7783c402eb5bb7abf629a8ef883e9e6cd22cdb84ac33cf27",
+    "targets/f7/furi_hal/furi_hal_gpio.h": "ec3a79fb7f13dca7a296d20ff492134cba322a42f11c1bed360ded197864578c",
+    "targets/f7/furi_hal/furi_hal_resources.h": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+    "targets/f7/furi_hal/furi_hal_resources.c": "71dfd2f6b9ee75fd12968b8cfe8184c99b70253fea9e42e05cff29c4c05a6200"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: the task specifies an explicit external SPI fixture and response format; the code selects the pinned 2 MHz mode-0 external-extra handle/PC3 CS, performs one six-byte full-duplex transaction, checks the transfer result, computes CRC-16/CCITT-FALSE over RX[1..3], and only decodes the big-endian signed offset after CRC success. Handle init/acquire/release/deinit are balanced. It avoids fixed live-value assertions and correctly states that the HAL timeout parameter is not a hard stuck-transfer guarantee. This is distinct from prior direct sensor decode and two-phase counter read. SDK gate passes; no device response is claimed.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "bb8dcb8fe378174d75cc14750598c359f1bab681d5c54c11415476c61d30004f"
+  },
+  "runtime_evidence": {
+    "status": "not_run",
+    "reason": "Queue is RTOS-backed and SPI is hardware-dependent; no runtime mock or physical-device claim."
+  },
+  "limitations": "Source and SDK compilation review only. SPI operation remains bounded by the explicit fixture and pinned HAL behavior; actual hardware was not executed."
+}

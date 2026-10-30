@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b047_test_heatshrink_short_sink_01",
+  "candidate_jsonl_sha256": "f477ecd37ab2dd782d76980beb0536af9e30ecf15088e593b767bf54ecbd868a",
+  "answer_c_sha256": "8bc3a0aa272561775b6a7f7b194c8e30ad3fd5ad15c8a13db2d977fd76322f1a",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "dependency_commits": {
+    "heatshrink": "7398ccc91652a33483245200cfa1a83b073bc206",
+    "uzlib": "6d60d651a4499a64f2e5b21b4cc08d98cb84b5c1"
+  },
+  "runtime_reproduction": {
+    "candidate_compile_exit": 0,
+    "candidate_run_exit": 0,
+    "reference_compile_exit": 0,
+    "reference_run_exit": 0
+  },
+  "qualification": "Exact candidate app and separate full-stream reference probe independently recompiled and ran against pinned Momentum compress.c, Heatshrink and uzlib. Host ABI adaptation is not device execution."
+}

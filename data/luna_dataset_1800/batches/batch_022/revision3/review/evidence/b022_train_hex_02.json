@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_hex_02",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Build an app decoding a three-byte big-endian two’s-complement sensor sample from six hex digits and sign-extending it to int32. Confirm `FFFC18` represents -1000, and malformed input leaves the published sample unchanged.",
+  "scenario": "signed 24-bit sensor conversion",
+  "answer_sha256": "fa242b149018d8825104d855b78ae1b6245f2e4eadb1d40220f5b0baf75198a5",
+  "source_paths": [
+    "lib/toolbox/hex.c",
+    "lib/toolbox/hex.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: three-byte big-endian two’s-complement conversion correctly sign-extends bit 23; malformed input returns before publishing. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "2381ebbfaea94fd7cda10bde58aa95748ba7521f3d85fc4505456cc9e1337b91"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision3_review/report.json",
+    "report_sha256": "d3eea1098dfc30d6dd39e652898b399ed0a55a08863e3afc9fd3089c209b7c0a",
+    "answer_files_sha256": "fa242b149018d8825104d855b78ae1b6245f2e4eadb1d40220f5b0baf75198a5",
+    "exit_code": 0
+  },
+  "additional_lexical_boundary_audit": null,
+  "limitations": "Host execution validates fixed memory fixtures against pinned library source only; no device behavior is claimed."
+}

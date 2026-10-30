@@ -1,0 +1,25 @@
+{
+  "status": "ready_for_independent_review",
+  "revision": 1,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_032/train_candidates.jsonl",
+  "candidate_file_sha256": "1f27d8d21a7759cc679ff4bfa8e62f6d8d2b9b9447a0b9f11ea5102f9d4bd292",
+  "candidate_count": 8,
+  "candidate_ids": [
+    "b032_train_pretty_hex_layout",
+    "b032_train_pretty_partial_row_padding",
+    "b032_train_pretty_append_empty",
+    "b032_train_pretty_truncation_cap",
+    "b032_train_property_hierarchical_passthrough",
+    "b032_train_property_variadic_types",
+    "b032_train_property_copy_reusable_buffers",
+    "b032_train_property_single_key_string"
+  ],
+  "generator_session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "report": "train_generation.md",
+  "novelty_cards": "novelty_cards.md",
+  "host_report": "data/luna_dataset_1800/host_oracle_trial/b032_r3/report.json",
+  "host_report_sha256": "4d708d3b2227334d2074f7dd1bebd8a72ddcdf1097017a85d43b7de98c2dca56",
+  "host_runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+}

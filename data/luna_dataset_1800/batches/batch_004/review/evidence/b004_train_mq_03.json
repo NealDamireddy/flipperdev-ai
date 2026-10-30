@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_mq_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_message_queue",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/message_queue.h",
+      "furi/core/message_queue.c"
+    ]
+  },
+  "answer_sha256": "36b15edb6b8feb32818509fd37644d937cb7f8ef219defa013c4b8109ebd2596",
+  "answer_file_sha256": {
+    "application.fam": "93c4c319b13b0cf2a8992de37c3e05c4bcfc8ae63247f3d4ebac976a532b6d90",
+    "b004_train_mq_03.c": "9777ec3707f038f8d74bf8a3898da8bbf43cc64ac6c41e4365d0cb9c9f19ad6b"
+  },
+  "reviewed_prompt": "Create an app verifying that a null destination pointer is rejected by queue get without consuming a queued item.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_mq_03\",\n    name=\"b004_train_mq_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_mq_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_mq_03.c": "#include <furi.h>\n#include <furi/core/message_queue.h>\n\nint32_t b004_train_mq_03_app(void* p) {\n    UNUSED(p);\n    FuriMessageQueue* queue = furi_message_queue_alloc(1U, sizeof(uint8_t));\n    uint8_t value = 8U;\n    furi_check(furi_message_queue_put(queue, &value, 0U) == FuriStatusOk);\n    furi_check(furi_message_queue_get(queue, NULL, 0U) == FuriStatusErrorParameter);\n    furi_check(furi_message_queue_get_count(queue) == 1U);\n    furi_message_queue_free(queue);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Pinned get validates destination pointer before dequeue; NULL returns parameter error and leaves queued count one; queue freed.",
+  "distinctness_review": "Distinct scenarios test finite receive timeout, finite send timeout while preserving the queued item, NULL destination rejection without dequeue, and typed-structure item copying/introspection; these are different status, non-consumption, and payload-size behaviors.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+      "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39"
+    },
+    "manifest_records": {
+      "furi/core/message_queue.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.h",
+        "sha256": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/message_queue.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.c",
+        "sha256": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "f75c67ef51be4606bf604d061d422ed98a0996114749fa30c6234a29368b9b54",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/fresh_build.json",
+        "sha256": "91fc03e36792f76dd721a052de3ddeec1a6529257b35348eafdea162a260b0a4"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/fresh_build.stdout.log",
+        "sha256": "eb5088653ef6687c3382ec2131f191893bc8f10df4aae348fb783c4b661ef3d8"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/verification_evidence.json",
+        "sha256": "097804c8040bf9e5c3e037787c8500b871a06d9ead242522862fa15e7eadabad"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/workspace/.vscode/compile_commands.json",
+        "sha256": "86f64ba4cec8047cdfd8de126b93f10dda4175078937c4b4132f95f1624c3a11"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/workspace/application.fam",
+        "sha256": "93c4c319b13b0cf2a8992de37c3e05c4bcfc8ae63247f3d4ebac976a532b6d90"
+      },
+      "workspace/b004_train_mq_03.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/workspace/b004_train_mq_03.c",
+        "sha256": "9777ec3707f038f8d74bf8a3898da8bbf43cc64ac6c41e4365d0cb9c9f19ad6b"
+      },
+      "workspace/dist/b004_train_mq_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/workspace/dist/b004_train_mq_03.fap",
+        "sha256": "d0b1d9e031056b9a4795af765824bd77e0938cea809184dee92da4bf9b997f80"
+      },
+      "workspace/dist/debug/b004_train_mq_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_03/workspace/dist/debug/b004_train_mq_03_d.elf",
+        "sha256": "c4469953c6fdc755c5b7456fa3e6d6c72331b585ff54e49879c6b36f4dc6860e"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

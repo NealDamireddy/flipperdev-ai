@@ -1,0 +1,32 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/reviewer_batch064/independent_run.json",
+    "sha256": "69dd70296af310d8cdc9b93dae122f324e1aacb61d485fa1f12d7c6b2c9a6b38",
+    "status": "passed"
+  },
+  "answer_sha256": "311662d9df78933478b02c23e37de98d90601efac44800d9a30b13189c2ec654",
+  "candidate_id": "b064_test_manchester_invalid_transition_recovery_01",
+  "device_runtime_claim": false,
+  "independent_review": "Independently traced pinned transition table: candidate 1 emits true,false,true,false from five events; candidate 2 checks same-state reset and untouched output sentinel. Fresh exact-source compile/run and SDK build passed. Events are synthetic; no RF/timing claim.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b064_test_manchester_invalid_transition_recovery_01/fresh_build.json",
+    "sha256": "9f9da6dc4a553e7ae103be4203deb16a7f7ea117d08a1bbad2bf5f89ddfd5222",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/manchester_decoder.c": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb",
+    "lib/toolbox/manchester_decoder.h": "1e2b90b61c3d715a7a624947f5a4368b2b4261f321c09b5dab144863b44e8f83",
+    "lib/toolbox/manchester_encoder.c": "6eb9e9898aa37ac1ecc1d35f9c9481c5a4d9494204fa35521a20c6b470424f6b",
+    "lib/toolbox/manchester_encoder.h": "975b455e98a04e4dc190c845ab8d06c484c8fdbfe3a4128d74019bd2fd564eb9"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/manchester_decoder.c": "853c8bc1510857f4cb1945db9f9fda5cd9e102f2",
+    "lib/toolbox/manchester_decoder.h": "4fb6dbc6402a9c3d38dd1d25c9d8a8d15f979c59",
+    "lib/toolbox/manchester_encoder.c": "239e5325012231b79dd8ae1090381a3a740ea4d0",
+    "lib/toolbox/manchester_encoder.h": "57ea8fb455d4f9332f85986fba8e5778d6460336"
+  },
+  "verdict": "accepted"
+}

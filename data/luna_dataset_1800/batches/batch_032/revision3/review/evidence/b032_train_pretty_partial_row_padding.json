@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "9e0918b9aa0509acc57f65ef8aaecb16a0d03089de94a1f9466ebb531b99f703",
+  "candidate_id": "b032_train_pretty_partial_row_padding",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "0b4d65b9533292bd207963a87229b58b8e1a39086de07829c8389b0257fbfcd6"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "answer_files_sha256": "9e0918b9aa0509acc57f65ef8aaecb16a0d03089de94a1f9466ebb531b99f703",
+    "bound_source_sha256": {
+      "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+      "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+    },
+    "report": "../../../../host_oracle_trial/b032_r3_independent/report.json",
+    "report_sha256": "f6809d30b734ec21d156ed74add29b76b908fa3f78ce64724ccb6fa2e309b96d",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "scope": "Exact candidate against actual pinned PrettyFormat/Property/FuriString implementation; no platform GUI simulation.",
+    "status": "passed"
+  },
+  "independent_review": "The short capture tests the partial-final-row branch, exact hex-column padding, and ASCII space/tab behavior, a distinct incomplete-read presentation contract from the prefixed full rows. Independently compared against selected export export_auto_c6725c8af73a6d07 and inspected pinned source branches. Fresh SDK build and actual pinned-library host run passed; compiler/runtime evidence alone does not establish novelty.",
+  "limitations": "Host run covers helper library behavior only, with no device UI or time behavior.",
+  "reviewed_prompt": "Format a three-byte partial capture with four bytes per line and no line prefix. Verify the final row pads the missing hex byte columns while rendering a space as printable and a tab as `.` in the ASCII column.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+    "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound sources are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/pretty_format.h",
+    "lib/toolbox/pretty_format.c"
+  ],
+  "verdict": "accepted"
+}

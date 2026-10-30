@@ -1,0 +1,54 @@
+{
+  "answer_sha256": "fe3817b2e7bb83aa444dbfd34ed70155fb51472519bf6fcb3d2eb586456e3d1d",
+  "candidate_id": "b030_train_scene_capture_draft_restore",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "e8504a01a2d53e6d389c4a8c85885b0e3a9862685688e66b52a783158e4a882c"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "host_runtime": {
+    "candidate_answer_files_sha256": "fe3817b2e7bb83aa444dbfd34ed70155fb51472519bf6fcb3d2eb586456e3d1d",
+    "report": "../../../../host_oracle_trial/b030_r2_review/report.json",
+    "report_sha256": "d7f5d553cb2218ec303e3e65acc1980aa07a9db9820799ff0edd03a990cfad50",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "runtime_source_sha256": {
+      "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+      "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+    },
+    "runtime_support_headers": {
+      "firmware_headers": {
+        "applications/services/gui/scene_manager_i.h": {
+          "sha256": "bc530f4b11c475a166e4ea5f3b95a48e0bf68093c0460b830b90f3f27e191d3e"
+        }
+      },
+      "mlib": {
+        "commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+        "headers": {
+          "m-array.h": {
+            "sha256": "a9b66032c7b5cc8edccab1bb9f19b60984a22c9367a731c1da6cfc62a6419be7"
+          },
+          "m-core.h": {
+            "sha256": "b6a1d50631dacca0e04630b921002162b46e494688b8802110896e82ea2d72fb"
+          }
+        }
+      }
+    },
+    "scope": "Standalone execution of exact candidate and pinned SceneManager implementation with the pinned Mlib support; no display/input hardware simulation.",
+    "status": "passed"
+  },
+  "independent_review": "Accepted: The app sets scene state explicitly, pushes capture then review, returns via Back, confirms capture state retained, then routes a custom submit event to receipt. This covers state persistence across stack pop and resumed workflow routing. Current selected export export_auto_96ec07c7c78ce223 contains no direct SceneManager state-transition family candidate; these rows address separate navigation-stack and scene-event control flows rather than numeric or wording variations. The pinned SceneManager source specifies the transition semantics; exact-source host execution passed. Fresh SDK verification passed. The runner exercised SceneManager and Mlib state only, without simulating the GUI display or input hardware.",
+  "limitations": "No physical GUI behavior is claimed. The host gate verifies SceneManager state transitions and callback ordering only.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "scenario": "Create a capture and review flow for a multi-field inventory record. The capture scene stores the number of fields completed as its scene state, then opens review. Back from review must return to capture without resetting that count; after resuming, a custom \u201csubmit\u201d event should move to the receipt scene. Verify the exact current scene and state at each point.",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+    "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source entries are GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/scene_manager.h",
+    "applications/services/gui/scene_manager.c"
+  ],
+  "verdict": "accepted"
+}

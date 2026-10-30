@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b013_val_value_index_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "d9109f211f2667d24c7af6b0876fd7c27830c568a7268803e264d434b3669226",
+  "verdict": "accepted",
+  "independent_findings": "The source scales tolerance by absolute candidate value. Candidate 0 has epsilon zero and cannot match nonzero 0.000499; candidate 0.0005 has epsilon 0.000005 and difference about 0.000001, so index 1 is the first match. This tests zero-candidate behavior, distinct from the prior finite relative-tolerance rows.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split verification passed; compiler success is not the semantic verdict.",
+  "source_binding": {
+    "lib/toolbox/value_index.c": "e7aad3cb25e31c0043dbc1c5dd0087402b93f028059b32cbcd094e0df8046e7f",
+    "lib/toolbox/value_index.h": "87ae8481693a40bd0283c459c68ca443ac749e19ade0edd0394ff57d03a3e412"
+  },
+  "limitations": [
+    "Paper/source oracle and compilation only; no runtime or hardware behavior was exercised."
+  ]
+}

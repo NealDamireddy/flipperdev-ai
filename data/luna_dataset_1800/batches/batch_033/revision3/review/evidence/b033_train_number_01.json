@@ -1,0 +1,41 @@
+{
+  "answer_sha256": "0f1bc64afa7921ba7b87d9be7af29253d7e739d7502cd0b05f005e14a977e280",
+  "candidate_id": "b033_train_number_01",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "a20a1d23077d227b386e5478a49480bee9f133be444c491a3d83a68904146ba0"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_review": "Two-screen threshold editing is materially distinct from existing single-value NumberInput tasks: it stages both endpoints, derives a dependent bound, and commits only after both saves. The lower range is 0..80; upper initial value is clamped to the new lower bound. Back cancels the whole pair. Callback registration precedes view exposure; context survives until holder unset/free. Fresh SDK verifier passed. GUI behavior was source-reviewed, not device-executed.",
+  "limitations": "Source review and SDK compilation only; no physical device or interactive GUI execution.",
+  "reviewed_prompt": "Create a complete external app using the real NumberInput view to edit a bounded low/high threshold pair. Begin with committed endpoints 20 and 80 and an overall allowed range 0..100. Show a lower endpoint screen with current 20 and bounds 0..80; after Save, show an upper endpoint screen with bounds new_lower..100 and an initial value clamped into that range. The app must keep the original pair until both values have been saved, and Back before either stage is saved cancels the whole update. Set a non-null NumberInput result callback before exposing each view, retain its context until Back and detachment, and release each view/module in safe order. The result callback fires on Enter, so the user presses Back afterward to finish the screen. Do not use date/time behavior or claim a hardware setting.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/number_input.c": "1aa767341ac76c281d268fec4d59e7a543c5f6abd992edf625f5ae3319af6cff",
+    "applications/services/gui/modules/number_input.h": "2ff0a4cdd4d242b962ce7ba4658a065aac361463b273b4a526e46eccb5e4e823",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate bound source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/modules/number_input.h",
+    "applications/services/gui/modules/number_input.c",
+    "applications/services/gui/gui.h",
+    "applications/services/gui/gui.c",
+    "applications/services/gui/view_holder.h",
+    "applications/services/gui/view_holder.c",
+    "furi/core/record.h",
+    "furi/core/record.c",
+    "furi/core/thread.h",
+    "furi/core/thread.c"
+  ],
+  "source_semantics": "NumberInput bounds/current-value and result callback contract checked against pinned number_input source; ViewHolder back callback installation precedes attachment/exposure.",
+  "verdict": "accepted"
+}

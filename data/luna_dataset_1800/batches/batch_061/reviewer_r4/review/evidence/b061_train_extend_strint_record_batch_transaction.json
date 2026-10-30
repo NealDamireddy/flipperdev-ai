@@ -1,0 +1,37 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/reviewer_b061_r4/report.json",
+    "sha256": "037c582fe01a525817e8f18d5350b39bf07d4a059f640f9ba4d52f429237d0f5",
+    "status": "passed"
+  },
+  "answer_sha256": "5a1de8c53722532060ccf52e13702e34308c773196f1a53b2b81a63d89f35527",
+  "author_parent_extension_host": {
+    "evidence_path": "host_oracle_trial/b061_record_batch_pair_r5/report.json",
+    "sha256": "23a5d2884884a864e5904dc89797f3fffe68ae7b865fd070ae5faff79ba2773d",
+    "status": "passed"
+  },
+  "candidate_id": "b061_train_extend_strint_record_batch_transaction",
+  "device_runtime_claim": false,
+  "independent_review": "Both rollback assertions now compare logical fields, not struct object representations. The parser writes output only after complete validation; batch import builds a bounded local table and commits once all records pass. Checks cover late malformed row, empty line, duplicate name and excess record while preserving prior count, order and fields. The parent parser behavior remains intact. Fresh SDK, independent exact pinned-source host run, and exact parent/extension host pair passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b061_train_extend_strint_record_batch_transaction/fresh_build.json",
+    "sha256": "85c3ddf39daece90f3a2daccaf860933367c1fa8d913aa2bb372b9a78e29a228",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

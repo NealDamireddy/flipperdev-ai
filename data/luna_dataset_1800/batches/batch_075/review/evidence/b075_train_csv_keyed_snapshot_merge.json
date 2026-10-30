@@ -1,0 +1,30 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b075_simple_array_apps_r2/report.json",
+    "sha256": "81b7a64e15c75c7f1cbbf795114df53320c9e940114eb4a56a42f926a12e484c",
+    "status": "passed"
+  },
+  "answer_sha256": "f9996f060bde47bd61948d3d3017c61d8a2a830f44dd5bb6acc50eac9b8f1929",
+  "candidate_id": "b075_train_csv_keyed_snapshot_merge",
+  "device_runtime_claim": false,
+  "independent_review": "The importer preserves first-seen order, rightmost duplicate values, strict signed-int32 parsing, bounded key validation, and all-or-nothing publication after both sources are parsed. Compared with selected quoted three-field CSV import, it has a different result/workflow: stable keyed overlay merge, not quote-aware field extraction. Deep copied snapshot remains intact after malformed/overflow/capacity failures. Fresh SDK build and exact pinned-source host execution passed with the documented calloc wrapper for the pinned zero-fill allocator contract; no device execution claim.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b075_train_csv_keyed_snapshot_merge/fresh_build.json",
+    "sha256": "56707cb7a131842559f5bf075837fc9d1077db5c2d7a4fa2ba7d2d3b57b6a796",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+    "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+  },
+  "verdict": "accepted"
+}

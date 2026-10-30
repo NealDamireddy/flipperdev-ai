@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b024_train_array_02",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write a complete app that snapshots two named telemetry records in a SimpleArray with custom init, deep-copy, and reset callbacks. Updating one live label and value must leave the copied snapshot unchanged, and all owned strings must be released.",
+  "scenario": "owned record table snapshot",
+  "answer_sha256": "3f6d6f2b60814cd3af4f0a7e4bf4dd126b93682fd2400dc499de1da2c97ec701",
+  "source_paths": [
+    "lib/toolbox/simple_array.h",
+    "lib/toolbox/simple_array.c",
+    "furi/core/string.h",
+    "furi/core/string.c"
+  ],
+  "source_binding": {
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned sources are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: both arrays share the same static config pointer; init allocates an owned FuriString per element, the copy callback clones string contents, and reset frees each owned string. The source record is changed after copying and the snapshot is checked before both arrays are freed. This tests custom ownership/copy callbacks rather than the prior StrBuffer token clone task. Host run against pinned SimpleArray and FuriString sources passed.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "20adf16d287eaa011603d6125575a0e87aa57ee7585db15e18a3b7d3ad08ce2b"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/batches/batch_024/train_scratch/simple_array_host_allocator_contract_r2/report.json",
+    "report_sha256": "f6f4a9369a04a84e2cdfbf807aa743c9ff4fbe432613c53329a22a73c9ccbf38",
+    "answer_files_sha256": "3f6d6f2b60814cd3af4f0a7e4bf4dd126b93682fd2400dc499de1da2c97ec701",
+    "exit_code": 0,
+    "scope": "Host compile/run of exact candidate app C and actual pinned SimpleArray source. Zero-fill allocator wrapper matches observed Furi pvPortMalloc behavior; no SimpleArray API or algorithm semantics are mocked.",
+    "allocator_basis": "furi/core/memmgr.c malloc delegates to pvPortMalloc; furi/core/memmgr_heap.c zeroes the returned allocation before returning."
+  },
+  "limitations": "Host execution uses the exact candidate C and pinned library implementation; SimpleArray host memory allocation reproduces the pinned allocator zero-fill contract. No device UI or hardware behavior is claimed."
+}

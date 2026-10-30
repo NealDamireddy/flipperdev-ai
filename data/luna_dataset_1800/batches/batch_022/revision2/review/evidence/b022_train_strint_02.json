@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_strint_02",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Build an external app parsing a three-component numeric version and comparing it component by component. Reject missing or trailing components; demonstrate that 2.10.3 sorts after 2.9.9.",
+  "scenario": "semantic version tuple parser",
+  "answer_sha256": "8072682f28a41548de9c09f1fec7f2d39f57fe5b32a50d1f91ef34c3d5c4996a",
+  "source_paths": [
+    "lib/toolbox/strint.c",
+    "lib/toolbox/strint.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: parses exactly three numeric components with required dots/final NUL and compares component-wise numerically; 2.10.3 is greater than 2.9.9. The prompt asks for a numeric tuple comparator, not full SemVer handling. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "b7cbe63c094b5105d9a18308deeafc4fb7aeaa48ea4d086a87c77cc9913ddae5"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision2_review/report.json",
+    "report_sha256": "4410b7b8f2e822e14556e24d605bd18cbcbbebdd76b578ef27f2a4d4987647c9",
+    "answer_files_sha256": "8072682f28a41548de9c09f1fec7f2d39f57fe5b32a50d1f91ef34c3d5c4996a",
+    "exit_code": 0
+  },
+  "limitations": "Host execution validates the supplied memory fixture against pinned source only; no device behavior is claimed."
+}

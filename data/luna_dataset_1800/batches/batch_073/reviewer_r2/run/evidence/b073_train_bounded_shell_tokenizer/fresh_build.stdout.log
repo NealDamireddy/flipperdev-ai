@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_073/reviewer_r2/run/evidence/b073_train_bounded_shell_tokenizer/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_073/reviewer_r2/run/evidence/b073_train_bounded_shell_tokenizer/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b073_shell_tokenizer_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b073_shell_tokenizer.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b073_shell_tokenizer.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_073/reviewer_r2/run/evidence/b073_train_bounded_shell_tokenizer/workspace/dist/debug/b073_shell_tokenizer_d.elf
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b073_shell_tokenizer.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_073/reviewer_r2/run/evidence/b073_train_bounded_shell_tokenizer/workspace/dist/b073_shell_tokenizer.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b073_shell_tokenizer.fap
+		Target: 7, API: 87.1

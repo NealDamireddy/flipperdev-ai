@@ -1,0 +1,14 @@
+{
+  "accepted_count": 2,
+  "candidate_count": 3,
+  "cross_batch_checks_passed": true,
+  "exporter_validation_passed": true,
+  "instruction_count": 2,
+  "negative_control_passed": true,
+  "positive_builds_succeeded": 3,
+  "raw_candidates_unchanged": true,
+  "rejected_count": 1,
+  "run_finished_utc": "2026-10-29T08:15:51+00:00",
+  "run_started_utc": "2026-10-29T08:13:54.439972+00:00",
+  "status": "COMPLETE"
+}

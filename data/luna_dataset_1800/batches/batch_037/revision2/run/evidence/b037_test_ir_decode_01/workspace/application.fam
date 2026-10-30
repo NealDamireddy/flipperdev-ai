@@ -1,0 +1,8 @@
+App(
+    appid="b037_test_ir_decode_01",
+    name="b037_test_ir_decode_01 Offline IR Tool",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b037_test_ir_decode_01_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

@@ -1,0 +1,34 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_060/train_candidates.jsonl",
+  "sha256": "67bd54f8e62455e6b513ac31523d1c4d220b47d9d58b94c7842bc68a70e57f34",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 5,
+  "split": "train",
+  "families": {"train_hal_external_gpio_polling": 5},
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 5/5",
+    "unique_candidate_ids_and_train_family_split": "passed 5/5",
+    "FAM_entrypoint_and_source_bindings": "passed 5/5",
+    "pinned_source_hashes_and_license": "passed",
+    "allowed_pin_and_API_whitelist": "passed 5/5; only PA6/PB2/PB3/PC0/PC1/PC3 and init/read APIs",
+    "analog_pullno_lowspeed_restore": "passed 5/5",
+    "synthetic_logic_checks": "embedded for pure app-level reducers only; no hardware equivalence claimed",
+    "host_or_device_runtime": "not run; GPIO reads are hardware-dependent",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_9e55a7062276f38f",
+    "accepted": 493,
+    "manifest_sha256": "1b0e65d03f00ca284822649a9c7277b121ef37da0a39b0742a02c89574648976",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "candidate_id": "v2_string_builder",
+  "reviewer_session": "01a186c8-53e5-7d91-ab80-6174cf0e9ccb",
+  "reviewer_role": "independent source/behavior reviewer; distinct from generator session 01a186b5-f309-7cd1-a7f6-b7d26939edf3",
+  "verdict": "accepted",
+  "answer_sha256": "b1ff70179055e24ca65f48a1ac62e4f622ea7a813c32f30bb31ecc56f124c3df",
+  "semantic_review": "MODE:READY is ten bytes; appends form exact content, size/C-string assertions match, reset checks both zero size and NUL, and allocation is freed on the successful path.",
+  "source_review": {
+    "repo": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "pin_version": 1,
+    "source_paths": [
+      "furi/core/string.h",
+      "furi/core/string.c"
+    ],
+    "source_sha256": {
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c"
+    },
+    "license_claim": "GPL-3.0 from pin and intake manifest; pinned checkout LICENSE SHA-256 verified against intake manifest; no answer file copies source header/implementation text or carries upstream copyright header."
+  },
+  "prior_verifier_evidence": [
+    "data/synthetic_batch_v2/verification/run_20261029T081254Z/candidate_reviews.json (independent static review/build results for unchanged two; prior event-flag rejection superseded)",
+    "data/synthetic_batch_v2/revision2/verification/run_20261029T081642Z/verification_report.md (revision-2 acceptance, cross-batch checks, SDK pin and no runtime claim)",
+    "data/synthetic_batch_v2/revision2/verification/run_20261029T081642Z/event_flag_fresh_build.json (changed answer source hashes and fresh FAP hash)"
+  ],
+  "limitations": "This review is independent evidence, not official approval, a legal conclusion, or runtime/device validation. Compilation is not execution."
+}

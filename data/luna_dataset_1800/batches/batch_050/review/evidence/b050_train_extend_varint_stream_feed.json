@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b050_train_extend_varint_stream_feed",
+  "parent_candidate_id": "b034_train_extend_varint_frame_validate",
+  "answer_sha256": "789fa31abc17a89838ba1444e5ad9d01c12029427ce6eacac76841e721dd4375",
+  "parent_answer_sha256": "c6bdb75eab2a70aa3fb5ee48cebc7f593badb6a6c807e11a356de1e9d2d4970a",
+  "author_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+    "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+    "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+  },
+  "host_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b050_pairs_r1/report.json",
+    "report_sha256": "87826a52efaca1db8057e766787e7f92b09b214bae5c9c69e44d6b8243de9095",
+    "candidate_status": "passed",
+    "parent_status": "passed",
+    "candidate_answer_sha256": "789fa31abc17a89838ba1444e5ad9d01c12029427ce6eacac76841e721dd4375"
+  },
+  "fresh_sdk": {
+    "path": "batches/batch_050/run/evidence/b050_train_extend_varint_stream_feed/fresh_build.json",
+    "sha256": "6da92b93f83c10ac84807ed58a3210893adf82ca5526c290cb47e08210f283b2",
+    "success": true,
+    "returncode": 0
+  },
+  "verdict": "accepted",
+  "reasons": [
+    "Compared with the selected contiguous-frame parent, the extension adds bounded incremental state across chunks, partial/error/complete results, exact consumption accounting, CRC-before-commit, and terminal-state reset. Cases cover split 130-byte frames, trailer boundary, truncation, over-capacity, CRC failure and recovery.",
+    "Exact selected parent and extension maps are bound by hashes; both passed the actual pinned-source host pair. Fresh SDK build succeeded. No device runtime is claimed."
+  ]
+}

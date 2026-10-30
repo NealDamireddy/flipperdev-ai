@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":563.63,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b030_train_scene_event_route.fap","sha256":"3cc83aa466a7bf7b4fd40f9f54742680e7f6454e4794a2fcb606a1d55c096309","size_bytes":2264}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

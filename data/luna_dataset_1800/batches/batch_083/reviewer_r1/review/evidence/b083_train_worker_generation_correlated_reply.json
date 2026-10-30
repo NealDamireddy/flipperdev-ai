@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "38d2b692a466887cdf8454edf17e2810177fa7e31602eeccf3877abc526fa0d6",
+  "candidate_id": "b083_train_worker_generation_correlated_reply",
+  "host_runtime_claim": false,
+  "independent_review": "Fresh SDK build and direct source/lifecycle review pass. Requests are enqueued before starting the finite worker; request and reply capacities equal the complete three-message workload. FIFO replies preserve generation/key pairs, and the reducer rejects stale-generation and wrong-key replies without mutating selected value before accepting the matching value. Worker context and both queues remain live through join; return code, stopped state, and drained queue counts are checked before frees. No RTOS host simulation or scheduling-order claim.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b083_train_worker_generation_correlated_reply/fresh_build.json",
+    "sha256": "e9057de71d95e99c51b1c5ab5938dec6a859c5d0d02de477bac0f5bc347563e3",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_git_blobs": {
+    "furi/core/message_queue.c": "b0862e501270d767a2f96258d1afa472d77bcaa4",
+    "furi/core/message_queue.h": "4c5b5af3c9095b876c8be59f73731780c474d0de",
+    "furi/core/thread.c": "6a41489efb130633062d03d47b6d657901ac9c13",
+    "furi/core/thread.h": "c1f615d16481e331a11a88014fb48be041d78b17"
+  },
+  "verdict": "accepted"
+}

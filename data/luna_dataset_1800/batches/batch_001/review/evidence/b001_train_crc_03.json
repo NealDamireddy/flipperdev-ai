@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "842436a5dfad6535515379323ad34de510faa2f41f7982f2a2b5dd60645e9deb",
+    "b001_crc_03.c": "33e86c326d6dc756d9b04672af67916e2378c5ae9fbc76c41a07b1392ac59222"
+  },
+  "answer_sha256": "7db01d90092cb79cd6c26e28123d0597b551f59e434221a1c988f92a3ff300d6",
+  "assignment": {
+    "family": "scale_crc32_calculation",
+    "sources": [
+      "lib/toolbox/crc32_calc.h",
+      "lib/toolbox/crc32_calc.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_crc_03/fresh_build.json",
+        "sha256": "2b22eb93adee474a1a641a16f3fe019adf9ffa6770a13b8fb4c3723cea71a0cd"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_crc_03/fresh_build.stdout.log",
+        "sha256": "4486abe6b9738af7461e78af2c668d34bf0eefbb9cc2f52835cffd23462fb4e9"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_crc_03/verification_evidence.json",
+        "sha256": "b39cb7ac8f020a4839871d1c299b612b8b2e797625d6058b79ea43bded7dad8f"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "e0918a391abb6b3cf09e5318c3003154613e368b6926c6fe2c415d8bbb2655b8"
+  },
+  "candidate_id": "b001_train_crc_03",
+  "distinctness_review": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Returned CRC seeds the second chunk; chunk sizes cover the full payload excluding NUL and equal one-shot calculation.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_crc_03\",\n    name=\"b001_crc_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_crc_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_crc_03.c": "#include <furi.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b001_crc_03_app(void* p) {\n    UNUSED(p);\n    const char all[] = \"packet:42\";\n    uint32_t chained = crc32_calc_buffer(0U, all, 4U);\n    chained = crc32_calc_buffer(chained, all + 4U, sizeof(all) - 1U - 4U);\n    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U));\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Demonstrate that CRC buffer calls can be chained across two data chunks to match one-shot calculation.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/crc32_calc.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/crc32_calc.c",
+        "sha256": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/crc32_calc.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/crc32_calc.h",
+        "sha256": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+      "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca"
+    }
+  },
+  "verdict": "accepted"
+}

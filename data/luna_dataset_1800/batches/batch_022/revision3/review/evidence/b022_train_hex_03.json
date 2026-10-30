@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_hex_03",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "rejected",
+  "reviewed_prompt": "Create a utility converting exactly twelve hexadecimal digits into a canonical uppercase MAC address with colon separators. Preserve byte order and verify `021A2B3C4D5E` becomes `02:1A:2B:3C:4D:5E`.",
+  "scenario": "MAC address canonical formatter",
+  "answer_sha256": "60e16f83afc44bceec6aa7df293c7635d9ec2c097eca6bad9c850b15f57b900d",
+  "source_paths": [
+    "lib/toolbox/hex.c",
+    "lib/toolbox/hex.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Rejected: substantive behavior remains too close to selected b005_train_hex_01, which decodes byte pairs and writes canonical uppercase hex. Fixed six-byte MAC context and separators add only a specialized label and delimiter formatting, not a distinct operation/API branch. Host and SDK passes do not resolve novelty.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "b1cdc612aaeec2fd9d35fbf215df5524975176e5492b31eb14937d157b09c7f6"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision3_review/report.json",
+    "report_sha256": "d3eea1098dfc30d6dd39e652898b399ed0a55a08863e3afc9fd3089c209b7c0a",
+    "answer_files_sha256": "60e16f83afc44bceec6aa7df293c7635d9ec2c097eca6bad9c850b15f57b900d",
+    "exit_code": 0
+  },
+  "additional_lexical_boundary_audit": null,
+  "limitations": "Host execution validates fixed memory fixtures against pinned library source only; no device behavior is claimed."
+}

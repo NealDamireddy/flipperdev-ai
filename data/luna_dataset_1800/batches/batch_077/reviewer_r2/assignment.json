@@ -1,0 +1,23 @@
+{
+  "batch_id": "batch_077",
+  "families": [
+    {
+      "behavior": "Create a complete external app using the real NumberInput view to edit a calibration scale in micrometers per sensor tick, bounded to 1..5000. Convert the raw tick readings {0, 100, 1250, 300000} to tenths of a millimeter using nearest-integer rounding. Keep the current scale and all four committed converted readings unchanged until Save. On Save, calculate every proposed reading with a wide unsigned intermediate; if any result exceeds 1,000,000 tenths of a millimeter, reject the entire change and preserve the prior scale and all prior readings. Back also cancels without changing committed state. Verify scale 250 produces {0, 250, 3125, 750000}, scale 1 produces {0, 1, 13, 3000}, and scale 5000 is rejected because the last reading exceeds the limit. Use a real NumberInput view, install its result callback before attachment, keep callback state alive until view detachment, and release the holder before freeing the module.",
+      "candidate_id": "b077_train_number_scaled_measurement_commit",
+      "family": "gui_number_input_bounded_commit",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/number_input.c",
+        "applications/services/gui/modules/number_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

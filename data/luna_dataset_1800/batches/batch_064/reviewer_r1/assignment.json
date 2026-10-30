@@ -1,0 +1,29 @@
+{
+  "batch_id": "batch_064",
+  "families": [
+    {
+      "behavior": "Write a complete offline Manchester decoder app that feeds the fixed synthetic event trace ShortHigh, ShortLow, LongHigh, LongLow, LongHigh from the reset state Mid1. Collect only events for which manchester_advance returns true; verify the first prefix event emits no bit, the four decoded bits are true, false, true, false, and the final state is Mid0. Do not claim RF capture or hardware timing. Return application.fam and the complete C entry point.",
+      "candidate_id": "b064_test_manchester_decode_trace_01",
+      "family": "scale_manchester_codec",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Write a complete offline Manchester decoder app that demonstrates decoder recovery after an invalid same-state pulse. From Mid1, feed LongHigh to decode false and reach Mid0. Feed LongHigh again; verify it emits no bit, resets to Mid1, and leaves a sentinel data output unchanged. Feed LongHigh once more and verify it decodes false from the recovered state. Keep all events synthetic and make no RF or timing claim. Return application.fam and the complete C entry point.",
+      "candidate_id": "b064_test_manchester_invalid_transition_recovery_01",
+      "family": "scale_manchester_codec",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "split": "test"
+    }
+  ]
+}

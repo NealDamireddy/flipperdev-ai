@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "counts": {
+    "train": 1,
+    "validation": 1,
+    "test": 0
+  },
+  "family_assignments": {
+    "v2_furi_semaphore_capacity": [
+      "validation"
+    ],
+    "v2_furi_string_builder": [
+      "train"
+    ]
+  },
+  "limitations": [
+    "Verification is inherited from the accepted parent; exported instructions and messages were not freshly compiled.",
+    "Duplicate detection covers normalized identical instructions and answer text with C comments/whitespace removed; semantic or AST near-duplicates are not detected.",
+    "Held-out checks use the repository blocklist and identifier scan, which cannot establish full semantic non-contamination."
+  ]
+}

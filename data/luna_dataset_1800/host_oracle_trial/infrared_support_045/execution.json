@@ -1,0 +1,8 @@
+{
+  "compile_returncode": 0,
+  "compile_stderr": "",
+  "run_returncode": 0,
+  "stdout": "interrupted encoder replacement passed\ncontinuous mixed-protocol decoder stream passed\n",
+  "stderr": "",
+  "candidate_sha256": "4a9c05350e18862dca46927b4239cba3ffc74c6f623057586e9b72176109bdfc"
+}

@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_072",
+  "families": [
+    {
+      "behavior": "Create one complete standalone external Flipper app that adds three business days to the UTC calendar date 2026-12-24, at 09:00:00, using the pinned DateTime API. Saturday and Sunday are nonbusiness days; the fixed local holiday list is 2026-12-25 and 2026-12-29. Advance by whole days using timestamps, obtain each candidate weekday with datetime_timestamp_to_datetime, and skip weekends and listed holidays. Bound the search to at most 14 day steps. Verify the accepted sequence is 2026-12-28, 2026-12-30, 2026-12-31 and the final DateTime is 2026-12-31 09:00:00, weekday Thursday (4). Use UTC only, no daylight-saving assumptions, and return complete application.fam and C entry point.",
+      "candidate_id": "b072_val_datetime_business_day_holiday_walk_01",
+      "family": "scale_datetime_calendar_conversion",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b034_array_pair/report.json",
+    "sha256": "4ad3f0f723c8d7402e6e27e42184406e7d45a5b7d2cbd771cf079469ea9f7912",
+    "status": "passed"
+  },
+  "answer_sha256": "96d076dc68b72c53378c6e8068725f4e12f6d2f8597082cf49230301f1467025",
+  "candidate_id": "b034_train_extend_array_batch_atomic",
+  "device_runtime_claim": false,
+  "independent_review": "Fresh SDK verification passed. Independent review confirms this row is substantively distinct and its pinned source/API behavior remains valid.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b034_train_extend_array_batch_atomic/fresh_build.json",
+    "sha256": "36d63e0195dcf456bf94e1d692968f75c88f95e0cca7071b898c984c95068eae",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+    "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+  },
+  "verdict": "accepted"
+}

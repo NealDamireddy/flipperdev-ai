@@ -1,0 +1,47 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b079_filter_model/report.json",
+    "scope": "extracted pure filter/model only; GUI not executed",
+    "sha256": "62180b6ef26e3e3075df1df57a41738e3e8a99739b38b0fe795aeeacf184ad11",
+    "status": "passed"
+  },
+  "answer_sha256": "d73fd1fb622265ef00a8bd861bae4c8042fe2d8acfcb09d9164f67b0d5994c08",
+  "candidate_id": "b079_train_submenu_catalog_query_filter",
+  "gui_runtime_claim": false,
+  "independent_review": "The ASCII case-fold filter preserves catalog order, writes caller outputs only after its capacity checks, and stable IDs are used for Submenu callback values rather than compacted row offsets. No-match sentinel routes through a rebuilt TextInput after Submenu detachment; Back exits from either view. Callback contexts and query buffer remain live through ViewHolder detachment, modules are freed only after detaching. The actual GUI cannot be host-executed here; the author\u2019s extracted filter helper checks passed and fresh SDK build passed. No GUI/device behavior claim.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b079_train_submenu_catalog_query_filter/fresh_build.json",
+    "sha256": "d92672e109db07a3bb1e3b284436b9191304031084882f4829e1ef99320ceb16",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/submenu.c": "cb8d82dbd802782ac3a2d864d03b4b14abcb8e474b159dba0520bb0872ee02e4",
+    "applications/services/gui/modules/submenu.h": "b1fbd439d50ed49d36ece4fcb0e4ba24dab655cc9d9d41b322df52f950c30032",
+    "applications/services/gui/modules/text_input.c": "04a9cf0c78cbb5152d4d68bb05ad524bec7102ebe0a50fbdaed08146cda1b30f",
+    "applications/services/gui/modules/text_input.h": "e4bf636cfa1f3d12b49b1797d8cc8b9b60a9a1f8d1abef4634f90b4c0f0a97df",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/gui.c": "c4e15c35676facab7c2e3b16da5a02a69fac89b0",
+    "applications/services/gui/gui.h": "644336556cf63790fb30ef2f0b503bce3abd3e81",
+    "applications/services/gui/modules/submenu.c": "0668db53151354ac7bddfce2447a20cf4a9f186a",
+    "applications/services/gui/modules/submenu.h": "64ba650eefc5b1673561bee81c02eaa70b43b522",
+    "applications/services/gui/modules/text_input.c": "2884c125785638dc54a5142bea2cf184f1c172be",
+    "applications/services/gui/modules/text_input.h": "6353d97327b985d2497ab08dca6002a1eb8d72b6",
+    "applications/services/gui/view_holder.c": "6de5528a3315c145c053bf66bb72072238ab4881",
+    "applications/services/gui/view_holder.h": "78dbfda0ecb3e9cd5364325f29cead497d1903e5",
+    "furi/core/record.c": "17c95aa9b42c8ee24268e69d52c749eb4567e6a1",
+    "furi/core/record.h": "1fb20ed6f94a4bf675044b00dbfacf47f65d59b7",
+    "furi/core/thread.c": "6a41489efb130633062d03d47b6d657901ac9c13",
+    "furi/core/thread.h": "c1f615d16481e331a11a88014fb48be041d78b17"
+  },
+  "verdict": "accepted"
+}

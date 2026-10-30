@@ -1,0 +1,79 @@
+{
+  "batch_id": "batch_013",
+  "families": [
+    {
+      "candidate_id": "b013_val_value_index_01",
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "behavior": "For a float lookup table containing 100.0f and 101.0f, query 100.5f. Establish that the query lies within the source\u2019s 1% tolerance for both entries, then verify value_index_float returns the first matching index. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b013_val_value_index_02",
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "behavior": "Use a float lookup table with a zero entry followed by a small positive calibration value. Query a nearby value that is nonzero but lies within 1% of the second candidate; verify the zero candidate is not treated as an absolute-tolerance bucket and index 1 is selected. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b013_val_float_equal_01",
+      "family": "scale_float_equality",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/float_tools.h",
+        "lib/toolbox/float_tools.c"
+      ],
+      "behavior": "Use the standard NAN and INFINITY macros as values (make no math-library calls) to characterize float_is_equal for signed zero, NaN, equal infinities, and FLT_MAX versus positive infinity. Check the outcomes implied by the pinned implementation\u2019s exact formula. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b013_test_manchester_01",
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "behavior": "Set a decoder to a non-reset state and a sentinel data value. Send ManchesterEventReset and verify it returns no decoded bit, sets the next state to ManchesterStateMid1, and leaves the data output unchanged. Then feed ManchesterEventLongHigh and verify it emits a decoded zero from the reset state. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b013_test_manchester_02",
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "behavior": "Encode the input bits `{true,true,false}` with a cursor that advances only when manchester_encoder_advance returns true. Verify the emitted pulse results, including retrying the same input bit after a false return, and verify finish resets the state. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b013_test_heatshrink_01",
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "behavior": "Build a repeated 400-byte record payload, encode it with Heatshrink, then feed only the raw compressed bytes to CompressStreamDecoder through a callback capped at three input bytes per call. Read decoded output in three differently sized chunks, verify each chunk and tell position, and free both objects. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b013_test_heatshrink_02",
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "behavior": "Encode a repeated 512-byte payload and create a Heatshrink stream decoder over the raw codec bytes. Read and verify the first 17 output bytes, seek forward to offset 400 (past one decoder output buffer), then read and verify the 16-byte tail slice and final tell position. Return main.c and application.fam."
+    }
+  ]
+}

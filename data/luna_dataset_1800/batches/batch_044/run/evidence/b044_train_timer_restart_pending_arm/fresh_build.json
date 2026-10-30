@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":664.36,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b044_train_timer_restart_pending_arm.fap","sha256":"4c37d7a2e48418d3922c8ca6dd1a89810db647a77aee20add26fc68f01946cce","size_bytes":1596}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

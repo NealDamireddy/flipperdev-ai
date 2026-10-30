@@ -1,0 +1,13 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_04/workspace/b002_train_path_04.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_04/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_04/workspace/b002_train_path_04.c:2:10: error: #include expects "FILENAME" or <FILENAME>
+    2 | #include #include <lib/toolbox/path.h>
+      |          ^
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_04/workspace/b002_train_path_04.c: In function 'b002_train_path_04_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_04/workspace/b002_train_path_04.c:7:5: error: implicit declaration of function 'path_extract_dirname' [-Werror=implicit-function-declaration]
+    7 |     path_extract_dirname("/data/logs/session///", dir);
+      |     ^~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_train_path_04/b002_train_path_04.o] Error 1

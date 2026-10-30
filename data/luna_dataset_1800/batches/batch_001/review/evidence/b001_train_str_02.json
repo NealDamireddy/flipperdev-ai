@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "077930d4da103bda18cebbe67d606454951a705aee7decc45cf93e4ac1a208f7",
+    "b001_str_02.c": "f363b22d34a3c5e66f67f3e7cef2914b9ced51c8c181bf6809478de9a895b668"
+  },
+  "answer_sha256": "5d9fdd007d6221b140efeb52660f03b2e12e76664569a171a45133bb0eef44f7",
+  "assignment": {
+    "family": "v2_furi_string_builder",
+    "sources": [
+      "furi/core/string.h",
+      "furi/core/string.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": false,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_str_02/fresh_build.json",
+        "sha256": "14fc751ca74b34b8a5959eb456847134c73632590a90ede1e6519af9dbc513d3"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_str_02/fresh_build.stdout.log",
+        "sha256": "bb1f4b0bc583c01fb63a32324ce76113173bc8b3e28ceca66fc7e6507f79d1aa"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_str_02/verification_evidence.json",
+        "sha256": "78a45eefa9d3d31b0a749a3d3ecaecee22924bd27e0063d7d22dc17e8d1c91f6"
+      }
+    },
+    "rejection_reasons": [
+      "UFBT_BUILD_FAILED: returncode=2, error_count=7",
+      "FRESH_RETAINED_BUILD_FAILED"
+    ],
+    "verification_record_sha256": "b9176004a28287355f87786c465f70cb026d73317e2b03b0bf2c63c7b1068076"
+  },
+  "candidate_id": "b001_train_str_02",
+  "distinctness_review": "The exact C source contains literal CR and LF bytes inside the quoted packet string, making the translation unit invalid. The fresh-build log confirms compiler failure. Reject without repairing.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "set_strn prefix behavior is appropriate in principle, but exact source has literal CR/LF bytes inside the quoted packet literal. Fresh compile fails. No repair applied.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "The exact C source contains literal CR and LF bytes inside the quoted packet string, making the translation unit invalid. The fresh-build log confirms compiler failure. Reject without repairing.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_str_02\",\n    name=\"b001_str_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_str_02.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_02_app(void* p) {\n    UNUSED(p);\n    const char packet[] = \"OK\r\nTAIL\";\n    FuriString* s = furi_string_alloc();\n    furi_string_set_strn(s, packet, 4U);\n    furi_check(furi_string_equal_str(s, \"OK\\r\\n\"));\n    furi_check(furi_string_size(s) == 4U);\n    furi_string_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create an external app showing furi_string_set_strn copies only the requested prefix from a longer buffer.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/string.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+    }
+  },
+  "verdict": "rejected"
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_019/train_candidates_revision3.jsonl",
+  "sha256": "27aefab149051d791dc26190a89595a977984242cc5e28320ab6f8417434088a",
+  "revision": 3,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "host_run_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/batch_019_train_revision3_final/report.json",
+  "host_report_sha256": "62017275b316aeb774609cb5722af54ccfdba5ff369285a50881b52b83592c18",
+  "host_status_counts": {
+    "passed": 3,
+    "runtime_failed": 0,
+    "timeout": 0,
+    "compile_failed": 0,
+    "compile_timeout": 0,
+    "unsupported": 0,
+    "invalid_input": 0
+  }
+}

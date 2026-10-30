@@ -1,0 +1,33 @@
+{
+  "answer_sha256": "670d1d14f9150c6ae38db0c7b2d70c4968e2515bc1e97421dc420fea89f3b909",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b005_train_var_01.json"
+  },
+  "candidate_id": "b005_train_var_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/crc32_calc.c",
+      "lib/toolbox/crc32_calc.h",
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h",
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ]
+  },
+  "independent_semantic_review": "Independent review passed: exact hex payload gives A1 B2 C3; one-byte varint prefix stores byte length 3; combined CRC equals incremental prefix-then-payload CRC; decode consumes prefix exactly and recovers length.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+    "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+    "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+  },
+  "verdict": "accepted"
+}

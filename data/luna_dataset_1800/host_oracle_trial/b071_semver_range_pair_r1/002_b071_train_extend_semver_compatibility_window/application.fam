@@ -1,0 +1,8 @@
+App(
+    appid="b022_train_strint_02",
+    name="b022_train_strint_02 API Workflow",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b022_train_strint_02_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

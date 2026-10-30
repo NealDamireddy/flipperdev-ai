@@ -1,0 +1,7 @@
+# Batch 052 novelty card
+
+The current selected TRAIN export is `export_auto_16276e314086af86` (470 accepted; manifest SHA-256 `e12ec4f62f144b8adcd79fca86387fbc072cc483d210355d31669759d4f23ebf`). Pending B050 cards cover incremental varint frame parsing, UTF-8 word wrapping, and Property prefix snapshots; this candidate targets a different pure-memory family.
+
+- **`b052_train_extend_pretty_dump_large_buffer_pages`**, parent **`b032_train_pretty_hex_layout`** (accepted parent answer SHA-256 `79015d19a7a42070fe1c0dd2c32855168477d0cef846902958179435d7c45d6d`). The parent checks one canonical two-byte-per-row dump. B032's truncation-cap case verifies that a single API call stops at 256 bytes. This extension uses the existing canonical formatter one row at a time, labels every row with its absolute input offset, and produces a complete indexed dump across the 256-byte API cap. A 300-byte fixture checks 19 rows, the first and last offsets, final partial-row padding/ASCII, retained output prefix, and invalid/empty call behavior. Unlike the parent's one-shot layout and the truncation test, it adds bounded row paging that permits larger complete inputs without changing the formatter's cap.
+
+No additional candidate was added to this batch. SimpleArray keyed insertion/deletion was considered but deferred to a separate scope; a dedicated pinned-source host runner is available for that family.

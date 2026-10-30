@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "e02f5215c3a1dd7407159b9f06846f23480b8179364ab8c3bf3baa84d0bf691a",
+  "candidate_id": "b032_train_property_single_key_string",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "ab6a03922d7e1c5bfbdd36444e36489f64d691ee2764e7e3de5566af58b6d4b1"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "answer_files_sha256": "e02f5215c3a1dd7407159b9f06846f23480b8179364ab8c3bf3baa84d0bf691a",
+    "bound_source_sha256": {
+      "lib/toolbox/property.c": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+      "lib/toolbox/property.h": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f"
+    },
+    "report": "../../../../host_oracle_trial/b032_r3_independent/report.json",
+    "report_sha256": "f6809d30b734ec21d156ed74add29b76b908fa3f78ce64724ccb6fa2e309b96d",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "scope": "Exact candidate against actual pinned PrettyFormat/Property/FuriString implementation; no platform GUI simulation.",
+    "status": "passed"
+  },
+  "independent_review": "This is only the one-key cardinality case of the same batch\u2019s hierarchical `fmt == NULL` Property passthrough, with separator changed. It adds no distinct operational requirement or new Property behavior, so the cardinality-only variation does not meet the substantive novelty bar. Independently compared against selected export export_auto_c6725c8af73a6d07 and inspected pinned source branches. Fresh SDK build and actual pinned-library host run passed; compiler/runtime evidence alone does not establish novelty.",
+  "limitations": "Host run covers helper library behavior only, with no device UI or time behavior.",
+  "reviewed_prompt": "Emit a one-part `serial` key with `fmt == NULL` and value `FZ-1042`. Use a non-default separator to prove that a single key part has no separator, and verify that the callback receives the exact string and the final-item flag.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/property.c": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+    "lib/toolbox/property.h": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound sources are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/property.h",
+    "lib/toolbox/property.c"
+  ],
+  "verdict": "rejected"
+}

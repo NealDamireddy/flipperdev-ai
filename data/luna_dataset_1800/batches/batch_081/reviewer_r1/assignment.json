@@ -1,0 +1,35 @@
+{
+  "batch_id": "batch_081",
+  "families": [
+    {
+      "behavior": "Create a complete external app that publishes one caller-owned configuration payload under the unique app-private name \"luna.b081.basic.snapshot\". Under the exclusive namespace precondition, first check whether the name already exists; if it does, exit without opening or changing it. Otherwise allocate and initialize the payload, create the record, verify existence, open it only after publication, verify the borrowed pointer and fields, then close exactly once, destroy successfully, verify the name is absent, and only then free the payload. Keep create/destroy and open/close on the same app thread. Do not call internal initialization or touch system records.",
+      "candidate_id": "b081_train_record_single_lease_lifecycle",
+      "family": "train_app_owned_record_lifecycle",
+      "sources": [
+        "furi/core/record.c",
+        "furi/core/record.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that publishes an app-private counter snapshot under the unique name \"luna.b081.lease.snapshot\". If that name already exists, leave it untouched and exit. After publishing, open the same record twice on the app thread and verify both returned pointers identify the same payload. A destroy attempt while both leases are open must return false. Close one lease and verify destroy still returns false; close the second lease exactly once, then destroy successfully and free the caller-owned payload. Do not use a recoverable allocation-null branch, unmatched close, cross-thread access, internal initialization, or system record names.",
+      "candidate_id": "b081_train_record_balanced_nested_leases",
+      "family": "train_app_owned_record_lifecycle",
+      "sources": [
+        "furi/core/record.c",
+        "furi/core/record.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that refreshes a caller-owned app-private settings snapshot named \"luna.b081.refresh.snapshot\". If the name exists initially, do not open or overwrite it; exit untouched. Otherwise publish generation 1, open and verify its fields, close it, destroy the record successfully, then free generation 1. Allocate and publish generation 2 under the same name, open it only after publication, verify the new fields, close exactly once, destroy successfully, verify the name is absent, and free generation 2. The two payloads must not be live under the same record name at once. Keep all lifecycle calls on the same thread and do not touch system records.",
+      "candidate_id": "b081_train_record_destroy_recreate_generation",
+      "family": "train_app_owned_record_lifecycle",
+      "sources": [
+        "furi/core/record.c",
+        "furi/core/record.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

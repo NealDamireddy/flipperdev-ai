@@ -1,0 +1,8 @@
+App(
+    appid="b044_train_timer_two_independent_expirations",
+    name="b044_train_timer_two_independent_expirations",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b044_train_timer_two_independent_expirations_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

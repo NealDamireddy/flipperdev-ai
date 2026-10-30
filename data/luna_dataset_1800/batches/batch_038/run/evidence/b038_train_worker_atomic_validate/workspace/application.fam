@@ -1,0 +1,8 @@
+App(
+    appid="b038_train_worker_atomic_validate",
+    name="b038_train_worker_atomic_validate",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b038_train_worker_atomic_validate_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

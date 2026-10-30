@@ -1,0 +1,14 @@
+{
+  "batch": "080",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_080/train_candidates_revision2.jsonl",
+  "candidate_sha256": "049f87e13d6885ac5f8f2a2dbc11a60fc722cd3f028e7c9420b34a3c965cff37",
+  "candidate_count": 1,
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "split": "train",
+  "task_family": "gui_canvas_viewport_interaction",
+  "revision": 2,
+  "supersedes": "train_candidates.jsonl",
+  "schema_validation": "RawCandidateSeed.model_validate passed using repository .venv/bin/python (1 row)",
+  "fresh_sdk_source_review": "pending independent review",
+  "scope_note": "Immutable revision: ViewPort draw uses nonblocking mutex snapshot; returns without drawing if app lock is busy. No shared render cache."
+}

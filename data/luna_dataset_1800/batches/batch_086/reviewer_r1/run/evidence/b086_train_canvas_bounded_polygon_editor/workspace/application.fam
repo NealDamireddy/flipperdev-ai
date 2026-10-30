@@ -1,0 +1,8 @@
+App(
+    appid="b086_train_canvas_bounded_polygon_editor",
+    name="Bounded Polygon Editor",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b086_train_canvas_bounded_polygon_editor_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

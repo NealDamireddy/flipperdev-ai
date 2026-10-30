@@ -1,0 +1,35 @@
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/mlib/m-core.h:1806:50: note: in expansion of macro 'M_DEFAULT_ARGS2'
+ 1806 | #define M_DEFAULT_ARGS( ...) M_DEFAULT_ARGS_EVAL(M_DEFAULT_ARGS2(__VA_ARGS__))
+      |                                                  ^~~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/check.h:84:27: note: in expansion of macro 'M_DEFAULT_ARGS'
+   84 |     M_APPLY(__furi_check, M_DEFAULT_ARGS(2, (__FURI_CHECK_MESSAGE_FLAG), __VA_ARGS__))
+      |                           ^~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_03/workspace/b005_train_str_03.c:14:5: note: in expansion of macro 'furi_check'
+   14 |     furi_check(tokens.n_owned_strings == 2U && tokens.owned_strings != NULL);
+      |     ^~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_03/workspace/b005_train_str_03.c:15:5: error: implicit declaration of function 'str_buffer_clear_all_clones' [-Werror=implicit-function-declaration]
+   15 |     str_buffer_clear_all_clones(&tokens);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_03/workspace/b005_train_str_03.c:16:22: error: request for member 'owned_strings' in something not a structure or union
+   16 |     furi_check(tokens.owned_strings == NULL);
+      |                      ^
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/check.h:74:14: note: in definition of macro '__furi_check'
+   74 |         if(!(__e)) {           \
+      |              ^~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/check.h:84:5: note: in expansion of macro 'M_APPLY'
+   84 |     M_APPLY(__furi_check, M_DEFAULT_ARGS(2, (__FURI_CHECK_MESSAGE_FLAG), __VA_ARGS__))
+      |     ^~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/mlib/m-core.h:1806:30: note: in expansion of macro 'M_DEFAULT_ARGS_EVAL'
+ 1806 | #define M_DEFAULT_ARGS( ...) M_DEFAULT_ARGS_EVAL(M_DEFAULT_ARGS2(__VA_ARGS__))
+      |                              ^~~~~~~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/mlib/m-core.h:1806:50: note: in expansion of macro 'M_DEFAULT_ARGS2'
+ 1806 | #define M_DEFAULT_ARGS( ...) M_DEFAULT_ARGS_EVAL(M_DEFAULT_ARGS2(__VA_ARGS__))
+      |                                                  ^~~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/check.h:84:27: note: in expansion of macro 'M_DEFAULT_ARGS'
+   84 |     M_APPLY(__furi_check, M_DEFAULT_ARGS(2, (__FURI_CHECK_MESSAGE_FLAG), __VA_ARGS__))
+      |                           ^~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_str_03/workspace/b005_train_str_03.c:16:5: note: in expansion of macro 'furi_check'
+   16 |     furi_check(tokens.owned_strings == NULL);
+      |     ^~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b005_train_str_03/b005_train_str_03.o] Error 1

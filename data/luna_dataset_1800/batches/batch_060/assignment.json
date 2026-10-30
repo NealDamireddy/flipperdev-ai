@@ -1,0 +1,65 @@
+{
+  "batch_id": "batch_060",
+  "families": [
+    {
+      "behavior": "Create a complete external app that polls only gpio_ext_pb3 under an explicit precondition that the app exclusively uses that connector pin for its lifetime. Configure input with pull-up and low speed. Normalize active-low reads, accept a new state only when two consecutive reads agree, and retain the last stable value when they disagree. Test the pure filter with fixed synthetic booleans for stable press, stable release, and disagreement preserving previous state. Read the physical pin only to update an app variable; do not assert its level, timing, or electrical behavior. Restore the pin to Analog/PullNo/Low before return. No IRQ or output modes.",
+      "candidate_id": "b060_train_gpio_active_low_debounce",
+      "family": "train_hal_external_gpio_polling",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_gpio.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that polls only gpio_ext_pa6 and gpio_ext_pb2 under an explicit app-level exclusive-use precondition for both pins. Configure PA6 as input/pull-down/low and PB2 as input/pull-up/low. Normalize the two raw values independently (PA6 active-high, PB2 active-low) into a two-bit logical mask. Check the pure normalization helper with synthetic raw pairs, including both-active and neither-active. Read the physical pins only into the resulting mask; do not assert specific pin levels or electrical behavior. Restore both pins to Analog/PullNo/Low on return. No output or IRQ modes.",
+      "candidate_id": "b060_train_gpio_polarity_mask",
+      "family": "train_hal_external_gpio_polling",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_gpio.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that summarizes logical rising and falling edges from a bounded sequence of Boolean samples. Saturate each uint32 counter rather than wrapping. Verify a fixed synthetic sequence has two rising and one falling transition, while an unchanged sample adds none. Then configure only gpio_ext_pc0 as input/pull-down/low under an explicit app-level exclusive-use precondition, read it once, and update the same summary from the current logical level. Do not assert the physical level or sample timing. Restore the pin to Analog/PullNo/Low. No output/IRQ modes.",
+      "candidate_id": "b060_train_gpio_transition_summary",
+      "family": "train_hal_external_gpio_polling",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_gpio.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that maps a simultaneous two-pin logical input into four app modes: 00 Idle, 01 Configure, 10 Capture, and 11 Review. Verify all four synthetic combinations against those exact modes. Poll only gpio_ext_pc1 and gpio_ext_pc3, both input/pull-down/low, under an explicit app-level exclusive-use precondition. Do not claim physical levels or timing. Restore both pins to Analog/PullNo/Low. Use no outputs, interrupts, callbacks, or debug pins.",
+      "candidate_id": "b060_train_gpio_two_pin_mode_selector",
+      "family": "train_hal_external_gpio_polling",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_gpio.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that chooses a named input profile only from PA6, PB2, PB3, PC0, PC1, or PC3. An unknown name such as PB6 or PA7 must leave the previously selected profile unchanged; verify the pure selector with valid and invalid synthetic names. Under an explicit exclusive-use precondition for the selected connector, configure only the chosen pin in input mode with its declared pull and low speed, read it once without asserting a level, then restore that pin to Analog/PullNo/Low. Do not use resource lookup to admit unlisted/debug pins; no output or IRQ modes.",
+      "candidate_id": "b060_train_gpio_whitelisted_profile",
+      "family": "train_hal_external_gpio_polling",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_gpio.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "batch_id": "batch_071",
+  "families": [
+    {
+      "behavior": "Extend the accepted three-component version comparator with a strict two-bound compatibility-range evaluator. Preserve the parent's `2.10.3 > 2.9.9` and trailing-component checks. Accept exactly two comma-separated constraints, one lower (`>` or `>=`) and one upper (`<` or `<=`), each with exactly three ASCII-decimal components. Verify `>=2.9.0,<3.0.0` includes 2.9.0 and 2.10.3 but excludes 2.8.9 and 3.0.0; verify an exclusive lower and inclusive upper boundary separately. Reject signs, whitespace, malformed components, missing/extra constraints, reversed bounds, and equal bounds unless both sides include the single version; preserve the prior match output on invalid input.",
+      "candidate_id": "b071_train_extend_semver_compatibility_window",
+      "family": "scale_string_integer",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Extend the accepted bounded percent decoder with the inverse URI-component encoder. Preserve every decoder success/error and the explicit `%00` rejection contract. Pass only ASCII letters, digits, `-`, `.`, `_`, and `~`; encode every other non-NUL C-string byte as uppercase `%HH`, including space, plus, slash, and each UTF-8 byte. Do not apply HTML-form `+` conversion or Unicode normalization. Verify `a b+c/é` encodes as `a%20b%2Bc%2F%C3%A9` and round-trips through the parent's decoder. Accept exactly 64 slash bytes into the 192-byte encoded bound and reject 65 bytes without changing prior output.",
+      "candidate_id": "b071_train_extend_percent_encode_component",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/str_buffer.c",
+        "lib/toolbox/str_buffer.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Extend the accepted status-log app with a binary telemetry CRC checkpoint example. Preserve the parent's formatted snapshots and checksum assertion. Process the explicit six-byte record `{D2,00,17,FF,41,00}` using the pinned buffer CRC API: assert the independent first-three-byte checkpoint `0xF29FBD8B`, continue from that checkpoint over the remaining three bytes and assert `0x74003908`, and independently assert the one-shot full-record result is the same known value. The NUL bytes are payload and must be included by explicit lengths. Do not claim file I/O or use self-comparison as the only oracle.",
+      "candidate_id": "b071_train_extend_crc_binary_checkpoint_record",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/str_buffer.c",
+        "lib/toolbox/str_buffer.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

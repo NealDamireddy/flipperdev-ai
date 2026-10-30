@@ -1,0 +1,8 @@
+App(
+    appid="b038_train_worker_handle_reuse",
+    name="b038_train_worker_handle_reuse",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b038_train_worker_handle_reuse_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

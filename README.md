@@ -21,11 +21,20 @@ The plans formerly assigned different work to “Milestone 2.” The master plan
 | 1. Pinned corpus and uFBT foundation | Complete |
 | 2. RAG and retrieval benchmark | Complete; `make gate-2` verified at `0e01c93` (16/16 tests pass) |
 | 3. Baseline coding harness | Implemented; 8 harness tests pass (`make gate-3`) |
-| 4. Held-out base-model coding benchmark | Next decision gate; no A/B coding scorecard yet |
-| 5–6. Verified pilot data and first QLoRA comparison | Planned |
-| 7–8. Scaling, optional ablation, optional inference-agent expansion | Deferred |
+| 4. Held-out base-model coding benchmark | Historical A/B scorecard exists; trace mismatches and failed runs prevent effectiveness conclusions |
+| 5. Verified data | Pilot checks complete; resumable native-Luna production dataset in progress |
+| 6. First QLoRA comparison | Not run; training and reliable A/B/C/D evaluation remain pending |
+| 7–8. Scaling, optional ablation, optional inference-agent expansion | Dataset scaling in progress; model training, ablation, and inference-agent expansion remain pending |
 
 Implementation and demonstration builds do not establish model quality. Milestone 4 compares the unmodified model on the same held-out coding tasks **without RAG (A)** and **with corrected RAG (B)**. Pilot training follows that baseline.
+
+The [synthetic pilot](data/synthetic_pilot_v1/README.md) contains 12 train, 3 validation, and 3 test rows with separate source families. Its test split checks pipeline behavior; it is not an untouched final evaluation set. The [public-source intake](data/public_source_intake_v1/README.md) records five sources and ten downloaded files, kept separate from training and retrieval pending verification. The [comparison plan](data/synthetic_pilot_v1/comparison_plan.json) specifies base, RAG, adapter, and adapter-plus-RAG arms; no training or comparison scores have been produced.
+
+The [second synthetic batch](data/synthetic_batch_v2/README.md) adds three new programs: one training, one validation, and one test family. Independent Luna review and fresh pinned builds accepted all three after one semantic defect was rejected and corrected. This is a historical checkpoint; its runtime limits remain recorded in the batch evidence.
+
+The [resumable dataset pipeline](DATASET_PIPELINE.md) now supports checkpointed replay or local Ollama generation, pinned technical/provenance gates, independent review receipts, and deterministic release export. Its three-program replay pilot passed real-compiler pause/resume and two-run byte-identical dataset checks. The optional Ollama generation interface has mocked-test coverage; current production uses saved outputs from native Luna agents, with no Qwen generation.
+
+The [production dataset](data/luna_dataset_1800/README.md) targets 1,800 independently accepted examples with fixed train/validation/test families. [Progress](data/luna_dataset_1800/progress.json) identifies the current accepted snapshot, selected batch revisions, and remaining work. Failed candidates and reviews remain preserved; host checks do not imply device or GUI execution.
 
 ## Setup and verification
 

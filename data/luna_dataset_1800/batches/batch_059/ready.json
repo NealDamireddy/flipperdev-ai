@@ -1,0 +1,19 @@
+{
+  "batch": "059",
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_059/validation_candidates.jsonl",
+  "candidate_sha256": "cfec1eed288be31e075135bf9b1ff4ca0177e256ee931482c918e9a7f5e8793e",
+  "candidate_count": 3,
+  "split": "validation",
+  "task_family": "scale_nfc_offline_protocol_data_records",
+  "author_schema_validation": "passed with repository .venv RawCandidateSeed.model_validate",
+  "actual_pinned_source_host_preflight": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch059_nfc/run3/report.json",
+    "report_sha256": "26901188d21e4eb0fd6dabad3531ab0b911f6f0c3be98343a396107f25b3be30",
+    "scope": "all three exact candidate entrypoints, compiled against pinned ISO14443-3A, ISO15693-3, and SimpleArray implementation sources; actual-source host run only, no SDK claim"
+  },
+  "independent_sdk_and_source_review": "pending",
+  "host_runner_path": "data/luna_dataset_1800/host_oracle_trial/batch059_nfc/run_actual_source.py",
+  "host_runner_sha256": "feddf7e8abb437e0184ca5c41c6b432ab98bd30460f278935aa6c758e4a25934"
+}

@@ -1,0 +1,8 @@
+App(
+    appid="b041_val_bitlib_01",
+    name="b041_val_bitlib_01 Validation",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b041_val_bitlib_01_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/reviewer_batch062/report.json",
+    "sha256": "78ceec9b3b40802b1e11d28c65337a7dbfec1b31edc7103fa32f5d0f513a0d2e",
+    "status": "passed"
+  },
+  "answer_sha256": "61c7e7d5efcc26f4eda8c6aa2af39a4b0c115952ab498697a2fe81eaeca34a59",
+  "candidate_id": "b062_val_datetime_last_friday_01",
+  "device_runtime_claim": false,
+  "independent_review": "DateTime Gregorian API semantics and UTC conversion independently checked; fixed expected dates match Gregorian calculation and weekday numbering Monday=1. SDK and exact pinned DateTime host run passed. No device or timezone environment claim.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b062_val_datetime_last_friday_01/fresh_build.json",
+    "sha256": "e634b4963f4ab2c8935c723e87261afe2917f599b580036c0bd5d7aedca67be6",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_git_blobs": {
+    "lib/datetime/datetime.c": "4429312628d3e6016722175e10f5d45f2b3e6373",
+    "lib/datetime/datetime.h": "1dabf72408e4423dfa77a0cb216d330590f02f46"
+  },
+  "verdict": "accepted"
+}

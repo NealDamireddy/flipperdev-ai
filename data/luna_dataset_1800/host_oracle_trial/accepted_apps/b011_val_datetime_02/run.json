@@ -1,0 +1,21 @@
+{
+  "candidate_id": "b011_val_datetime_02",
+  "status": "passed",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "family": "scale_datetime_calendar_conversion",
+  "split": "validation",
+  "answer_sha256": "8bb617bee205b03278a74f3c4a7c39533641798281d07d0e83216306061be9cb",
+  "c_answer_sha256": "a52b3e75c30c7e4983ad0bbb5e79e6eb4a616c339d685c3ce4c7a14563823a5c",
+  "bound_source_hashes": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "actual_runtime_libraries": [
+    "lib/datetime/datetime.c"
+  ],
+  "runtime_library_sha256": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+  }
+}

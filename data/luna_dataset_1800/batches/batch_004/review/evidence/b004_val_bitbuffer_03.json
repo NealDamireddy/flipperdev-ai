@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_val_bitbuffer_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "split": "validation",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "answer_sha256": "f583fcd201a7313d857fc61a5fc001b9ece140889e2746881ddb4f9e9eef6199",
+  "answer_file_sha256": {
+    "application.fam": "2b5155274faf636d476b248e055264a2f2cfffea9614bbd089a33f05ab18a812",
+    "main.c": "50923103403dae660b030b7c486d210afe795505e43fde9d5dc62089018e515b"
+  },
+  "reviewed_prompt": "Create one complete standalone external Flipper app using BitBuffer that performs this deterministic scenario: Copy source bytes {0x71,0x82,0x93} into a buffer, copy_right starting at byte index 1 into a two-byte destination, and verify size=16 bits and bytes {0x82,0x93}. Free both. Return complete main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_val_bitbuffer_03\",\n    name=\"Bit Buffer 3 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_val_bitbuffer_03_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b004_val_bitbuffer_03_main(void* context) {\n    UNUSED(context);\n    const uint8_t src[3]={0x71U,0x82U,0x93U}; BitBuffer* from=bit_buffer_alloc(3U); BitBuffer* to=bit_buffer_alloc(2U); furi_check(from && to); bit_buffer_reset(from); bit_buffer_reset(to); bit_buffer_copy_bytes(from,src,3U); bit_buffer_copy_right(to,from,1U); furi_check(bit_buffer_get_size(to)==16U); furi_check(bit_buffer_get_byte(to,0U)==0x82U); furi_check(bit_buffer_get_byte(to,1U)==0x93U); bit_buffer_free(to); bit_buffer_free(from);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "`copy_right(...,1)` copies suffix starting at byte 1; two remaining bytes and exact values checked; both buffers freed.",
+  "distinctness_review": "Distinct from batch002 bit append/read/parity single-byte scenarios: capacity-size mutability, prefix copy, suffix copy, buffer concatenation, and multi-byte parity packing across output-byte boundary.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "03be3747bf872aed0f99f0f05057f368ece87a9b7a6140c52b7d70dc5541908c",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/fresh_build.json",
+        "sha256": "d6fb119fc23ac7f0c66ddc7d88e568c379423adf49f032f1e3a4dadb966c0cd0"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/fresh_build.stdout.log",
+        "sha256": "7cc0e435d5ddc85f836e277db80d2924b718c7e9027605ec8605bb8a8ff40ced"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/verification_evidence.json",
+        "sha256": "294c0256f662dcaedb347de54868f3962210a3cdc2d54ee9ac613c49eee646bb"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/workspace/.vscode/compile_commands.json",
+        "sha256": "d37c5881af1b569660918c6e1b8fc60f304ce6c2fb60b2dcd660ee4b2bb2b83e"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/workspace/application.fam",
+        "sha256": "2b5155274faf636d476b248e055264a2f2cfffea9614bbd089a33f05ab18a812"
+      },
+      "workspace/dist/b004_val_bitbuffer_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/workspace/dist/b004_val_bitbuffer_03.fap",
+        "sha256": "e134775e438ca39da176ee2cd8f6acf9557a64b4d5d77206f3dcab53e5ac9c55"
+      },
+      "workspace/dist/debug/b004_val_bitbuffer_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/workspace/dist/debug/b004_val_bitbuffer_03_d.elf",
+        "sha256": "feda9922cbc69377637c7e630aa7b6786cb9dfa3a4dc1bd9505944fe38c18de1"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_val_bitbuffer_03/workspace/main.c",
+        "sha256": "50923103403dae660b030b7c486d210afe795505e43fde9d5dc62089018e515b"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

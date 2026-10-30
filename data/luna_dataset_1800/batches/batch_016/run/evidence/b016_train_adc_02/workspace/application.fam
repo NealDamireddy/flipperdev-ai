@@ -1,0 +1,6 @@
+App(
+    appid="b016_train_adc_02",
+    name="b016_train_adc_02 Adc",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b016_train_adc_02_main",
+)

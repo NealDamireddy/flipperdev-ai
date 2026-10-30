@@ -1,0 +1,96 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "6575db18819b153d54b6a40c83e4df066c20436942af7a9a47e50ee8e0474a56",
+    "main.c": "b7cd1b01ff4a1faaf3920263377d758c963430d7734b1f99f8e38fcb3d923b24"
+  },
+  "answer_sha256": "7864c6e376e8de292dc388fc7542295d04bf2f98c620dc39ac49d7453aa51815",
+  "assignment": {
+    "family": "v2_furi_event_flag_lifecycle",
+    "registry_split": "test",
+    "sources": [
+      "furi/core/event_flag.c",
+      "furi/core/event_flag.h"
+    ],
+    "split": "test"
+  },
+  "candidate_id": "b003_test_repair_b001_test_eventflag_03",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Introduced one compiler-level type defect in the complete accepted parent app: 'FuriEventFlags* f=furi_event_flag_alloc()' replaces 'FuriEventFlag* f=furi_event_flag_alloc()' in main.c; the rest of the app is unchanged.",
+  "limitations": "A successful build is compile evidence only; the FAP was not executed. Pinned manifest license attribution is evidence, not blanket legal clearance.",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_test_eventflag_03",
+  "parent_exact_answer_sha256": "7864c6e376e8de292dc388fc7542295d04bf2f98c620dc39ac49d7453aa51815",
+  "parent_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "check": "Compared the exact incorrect symbol/signature/type/header against the pinned public declaration and checked the corrected call against the accepted parent exact answer.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/event_flag.c",
+      "furi/core/event_flag.h"
+    ]
+  },
+  "reason": "Independent repair review passed: the parent-linked broken app fails the pinned build, the exact repaired app passes, and the fix corrects the named SDK API defect while preserving parent behavior and cleanup.",
+  "repair_gate_review": {
+    "automated_accepted": true,
+    "automated_rejection_reasons": [],
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_test_repair_b001_test_eventflag_03/fresh_build.json",
+        "sha256": "6f9c75b45c63ca6c97b322b6e277d87d94cddf3aebc0b470a71bf885dd992c70"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_test_repair_b001_test_eventflag_03/fresh_build.stdout.log",
+        "sha256": "f2c1616529befdd908fe50bb12ec5840b46e00e7721a6db9bf863ecd7ac18a30"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_test_repair_b001_test_eventflag_03/verification_evidence.json",
+        "sha256": "c3daaffa192a230c15507716f40dda994d9d71962baf3fcfb8a08c0b7bf53fc7"
+      }
+    },
+    "initial_broken_error_count": 8,
+    "initial_broken_includes_application_fam": true,
+    "initial_broken_state_verified": true,
+    "initial_gate_interpretation": "The broken-source test used an isolated temporary directory. Without an application manifest, UFBT returned success with zero compiler errors; this does not prove the broken app builds or fails.",
+    "verification_record_sha256": "b97c65e1f886f602233debb9152bd08086dad99f8a0c6389335fbea6c1fc633d"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_03\",\n    name=\"Event Flag 3 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_03_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_03_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t mask=(1U<<0U)|(1U<<6U),hit=1U<<6U; uint32_t got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==0U); furi_check(furi_event_flag_set(f,hit)==hit); got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==hit); furi_check(furi_event_flag_get(f)==hit); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_03\",\n    name=\"Event Flag 3 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_03_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_03_main(void* context) {\n    UNUSED(context);\n    FuriEventFlags* f=furi_event_flag_alloc(); furi_check(f); const uint32_t mask=(1U<<0U)|(1U<<6U),hit=1U<<6U; uint32_t got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==0U); furi_check(furi_event_flag_set(f,hit)==hit); got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==hit); furi_check(furi_event_flag_get(f)==hit); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_03. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The local variable uses a nonexistent pluralized handle type. Use the exact public opaque type returned by the allocator.",
+  "reviewed_repair_rationale": "The local variable uses a nonexistent pluralized handle type. Use the exact public opaque type returned by the allocator.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/event_flag.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.c",
+        "sha256": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/event_flag.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.h",
+        "sha256": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+      "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f"
+    }
+  },
+  "transformation_description": "Introduced one compiler-level type defect in the complete accepted parent app: 'FuriEventFlags* f=furi_event_flag_alloc()' replaces 'FuriEventFlag* f=furi_event_flag_alloc()' in main.c; the rest of the app is unchanged.",
+  "verdict": "accepted"
+}

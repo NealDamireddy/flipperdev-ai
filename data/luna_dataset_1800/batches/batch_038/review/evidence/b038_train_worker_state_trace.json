@@ -1,0 +1,17 @@
+{
+  "answer_sha256": "513203b8ddd9287d4e61a3b221c3f576b45a9352dc31b32179058757b94e5eaf",
+  "candidate_id": "b038_train_worker_state_trace",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "source_contracts": "Pinned source reports Starting synchronously in start, Running and Stopping in the worker, and Stopped from the scrub thread; join polls until Stopped. The callback records only the first three ordered states and returns immediately for Stopped without touching app trace state; the app checks the trace, terminal state and return code after join. This relies on source/API ordering and is not an RTOS runtime result. Fresh SDK build passed.",
+  "source_files": [
+    "furi/core/thread.c",
+    "furi/core/thread.h"
+  ],
+  "verdict": "accepted",
+  "verification": "Fresh pipeline SDK build passed. Independent source and lifecycle review completed. No RTOS host runtime, hardware run, or target device execution was performed."
+}

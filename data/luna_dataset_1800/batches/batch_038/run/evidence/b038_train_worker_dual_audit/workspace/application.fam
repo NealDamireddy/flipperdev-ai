@@ -1,0 +1,8 @@
+App(
+    appid="b038_train_worker_dual_audit",
+    name="b038_train_worker_dual_audit",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b038_train_worker_dual_audit_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

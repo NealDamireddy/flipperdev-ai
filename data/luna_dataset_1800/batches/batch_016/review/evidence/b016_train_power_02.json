@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b016_train_power_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "1c1db63010a69e1968775a19c5392c20c0d69c799c1a72fef78638c1f9c17ea9",
+  "verdict": "accepted",
+  "independent_findings": "Remaining/full/design capacities are read in mAh and reported separately. The full==0 guard precedes division; remaining is widened to uint64 before multiplying by 100. The output labels the capacity-derived ratio distinct from the gauge percent.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_016.",
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_power.h": "96f8a474ce3943acb1a64f923555b0fd630c2503269f86195d8559b64a0f5c6d",
+    "targets/f7/furi_hal/furi_hal_power.c": "8d123e60bc91b48b0983c83918a836801b8c0ce9bf9bd5dc2741d42a7f5aaeaa"
+  },
+  "corpus_novelty_check": "Compared assigned source paths and task behavior against prior frozen batch assignments/exports; no prior assignment uses these service-family source paths or duplicates these specific getter/conversion/diagnostic behaviors. These rows add HAL telemetry, ADC channel conversion, and non-time RTC diagnostic behavior rather than rephrasing prior toolkit/UI/format tasks.",
+  "runtime_limits": [
+    "No physical measurements or device values are asserted. No HAL hardware operation was executed or mocked; review covers source contracts, lifecycle, units, and compile/provenance only."
+  ]
+}

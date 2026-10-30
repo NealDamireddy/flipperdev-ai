@@ -1,0 +1,6 @@
+App(
+    appid="b009_test_palette_03",
+    name="Color Sample Router",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_test_palette_03_main",
+)

@@ -1,0 +1,11 @@
+{
+  "candidate_id": "b037_test_ir_meta_01",
+  "entry_point": "b037_test_ir_meta_01_app",
+  "status": "passed",
+  "compile_returncode": 0,
+  "run_returncode": 0,
+  "candidate_c_sha256": "1d3601be3f3d74dd9f97861da4c6c1b4d7df19a63c6d475a8fa916999aa51760",
+  "compiled_candidate_sha256": "773c4f5caad0789488a1d52c141a303d40a531ef684922861a629569aba2f7b4",
+  "compile_stderr_tail": "",
+  "stderr": ""
+}

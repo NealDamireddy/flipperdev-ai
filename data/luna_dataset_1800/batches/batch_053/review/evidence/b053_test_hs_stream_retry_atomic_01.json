@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b053_test_hs_stream_retry_atomic_01",
+  "answer_sha256": "b1b4b0a699d971642b79cf16203ddea25e5f30886c7b796b91a4ceb9cd37e595",
+  "author_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137",
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab"
+  },
+  "source_blob_binding": {
+    "lib/toolbox/compress.h": "08839ab3fe5f40e50e7a4ff91c15397c33cb63f8",
+    "lib/toolbox/compress.c": "d37003bcb516da884391ef949c284cb71b42986d"
+  },
+  "host_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b053_independent_review/report.json",
+    "report_sha256": "27f6675bf3015dfc5f05ebf9e5a49cacb062482b8f8ac5b52c59e6c0f8081fea",
+    "runner_sha256": "2b69175396cdb9a53fb63a2c1cde2049a578f2a03c8cd8ba721dba0e8edf1bfb",
+    "candidate_result": true,
+    "canonical_answer_sha256": "f0ebfe0dcfd4e585c9639db703cf1f37895ec8d5a10d1b1ecf657be797206be4",
+    "abi_limit": "-fpack-struct=4 is used to model the pinned firmware 32-bit structure alignment for compress.c's flexible-array layout assertion. It applies to the host candidate and every linked translation unit; this is not target-device evidence."
+  },
+  "sdk": {
+    "path": "batches/batch_053/run/evidence/b053_test_hs_stream_retry_atomic_01/fresh_build.json",
+    "sha256": "72ca5fe9cd7e2803e9d49e99110c49bd13c9f5c952e9cfc3687644d82181fe6e",
+    "success": true,
+    "returncode": 0
+  },
+  "verdict": "accepted",
+  "reasons": [
+    "The app adds caller-owned transactional staging to the accepted short-sink failure behavior: public bytes remain sentinel-filled after failure, then the reader resets and the same Compress decoder is reused for successful decode before commit. It checks the fixed payload byte-for-byte.",
+    "Fresh SDK build and independent actual-source host compile/run passed against pinned compress.c, Heatshrink, and uzlib. ABI adaptation is documented; no device claim."
+  ]
+}

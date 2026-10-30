@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_strint_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create a complete external app parsing a strict dotted-decimal IPv4 address into a network-order uint32. Accept only four nonempty ASCII decimal octets separated by exactly three dots: no sign, whitespace, extra/missing component, overflow, or trailing characters. Reject any octet above 255 and preserve the caller’s previous packed result on failure.",
+  "scenario": "strict IPv4 octet parser",
+  "answer_sha256": "ef290bdf718c26e728ecab3e14f369baee79a6bbce825e90cef3272fc9bfc610",
+  "source_paths": [
+    "lib/toolbox/strint.c",
+    "lib/toolbox/strint.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: ASCII digit-only grammar, exact dots/end, overflow/range checks, and staged commit. It rejects signs/whitespace, malformed component counts, trailing junk and overflow while preserving the caller value. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "5b73efd0439966e3d3055388f9290e921ff427ee597e9078dc11c64383470305"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision3_review/report.json",
+    "report_sha256": "d3eea1098dfc30d6dd39e652898b399ed0a55a08863e3afc9fd3089c209b7c0a",
+    "answer_files_sha256": "ef290bdf718c26e728ecab3e14f369baee79a6bbce825e90cef3272fc9bfc610",
+    "exit_code": 0
+  },
+  "additional_lexical_boundary_audit": null,
+  "limitations": "Host execution validates fixed memory fixtures against pinned library source only; no device behavior is claimed."
+}

@@ -1,0 +1,28 @@
+{
+  "batch_id": "batch_023",
+  "families": [
+    {
+      "behavior": "Create a complete external app that demonstrates FIFO behavior when a bounded message queue reuses a slot freed by a read. Use a three-record queue: enqueue records with sequence values 10, 20, and 30; dequeue and validate 10; then enqueue 40. Drain and validate 20, 30, and 40 in that order, checking queue statuses and freeing the queue on every exit path. Do not assert that the SDK exposes a ring index or make any timing assumption.",
+      "candidate_id": "b023_train_mq_01",
+      "family": "scale_message_queue",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit reversible bench fixture: an external 7-bit I2C peripheral at address 0x32 has an 8-bit control register at 0x21. The register is readable and writable, its initial byte may be any value, and the fixture guarantees it remains stable except for this app's writes. Bits 3:2 are an owned mode field; request field value 2 (mask 0x0C, encoded value 0x08) while preserving every other bit. Use the public external handle, a finite timeout, read-before-write, and readback verification. If the write or verification does not succeed, make a best-effort restoration of the saved byte and verify restoration when possible. Release the bus on every path, report whether the requested field was verified or rollback was uncertain, and do not claim a physical device response beyond the supplied fixture contract.",
+      "candidate_id": "b023_train_i2c_01",
+      "family": "train_hal_external_i2c_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

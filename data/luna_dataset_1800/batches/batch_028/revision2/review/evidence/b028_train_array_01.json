@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "4d04ec84ecfaa1f3ba5a959aee2150e71928f16df5eaf069071250f27c3fdd76",
+  "candidate_id": "b028_train_array_01",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "7fd059595637ac1c01c2c3941975efc07ecf371b1c046dd7b3bba92c01347c6a"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "answer_files_sha256": "4d04ec84ecfaa1f3ba5a959aee2150e71928f16df5eaf069071250f27c3fdd76",
+    "report": "../../../host_oracle_trial/b028_r2_independent/report.json",
+    "report_sha256": "c3252312ab475c1f38ef63f2e158507150b7f602c68823294764cfb064b3fad2",
+    "scope": "Independent host compile/run of exact answer and actual pinned simple_array.c, with the pinned allocator zero-fill contract reproduced using calloc.",
+    "status": "passed"
+  },
+  "independent_review": "Accepted: the full declared uint16 raw and gain domain now multiplies in int64_t, avoiding the original signed-overflow defect; adding the signed int16 offset remains within int32 for these bounds. The independently computed extreme positive result is 16809471 for 65535*65535 with +128 rounding and +32767 offset; the code asserts it, checks -32768 at zero raw/minimum offset, and preserves the last output on unknown channel. Lookup and SimpleArray object access follow the pinned API; app populates all elements before reading and frees the array. The exact app plus actual pinned simple_array.c passed an independent host run with only the documented allocator zero-fill behavior reproduced via calloc. Fresh SDK verification passed. This fixed-point keyed calibration workflow remains distinct from the accepted sorted-threshold classifier.",
+  "limitations": "No device runtime claim. Host allocator adaptation reproduces only pinned pvPortMalloc zero-fill behavior.",
+  "reviewed_prompt": "Create an external app using a fixed SimpleArray calibration table keyed by sensor channel. Apply a full-range uint16 Q8 gain and signed int16 offset to a uint16 raw sample, rounding the product to nearest integer with a wide intermediate. An unknown channel must fail without replacing the prior converted output.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "scenario": "full-range Q8 channel calibration with signed offset and output preservation",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source entries are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/simple_array.c",
+    "lib/toolbox/simple_array.h"
+  ],
+  "verdict": "accepted"
+}

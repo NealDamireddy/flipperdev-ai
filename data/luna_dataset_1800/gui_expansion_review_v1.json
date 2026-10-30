@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "proposal_path": "train_gui_expansion_proposal.json",
+  "proposal_sha256": "be92fc9ac7df456cb4b215c5ff7e2abf3bd636280adce81cd8ed2c26043b32eb",
+  "pinned_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "result": "approve_all_seven_train_source_groups_with_constraints",
+  "basis": [
+    "All fourteen proposed .h/.c files match proposal SHA-256 and Git blob hashes at the pinned commit.",
+    "All seven proposed headers are marked SDK-exported and proposed symbols are exported in the pinned API oracle.",
+    "The targets are source-distinct GUI modules; ViewHolder may only be incidental host plumbing. Do not teach/evaluate ViewDispatcher registration/run/stop, copy reserved DialogEx or example-view-dispatcher scenarios, or claim runtime interaction from compilation.",
+    "TextBox remains deferred because prior accepted ViewHolder/TextBox task already covers it."
+  ],
+  "family_decisions": [
+    {
+      "family": "gui_submenu_selection",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/modules/submenu.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "Use unique callback IDs where candidates depend on label change/removal by ID: duplicate IDs are permitted and change/remove stop at the first matching item.",
+        "Submenu copies labels into FuriString, but callback/context must remain valid while the item can dispatch. Locked-item explanations should not imply a callback runs for locked rows."
+      ]
+    },
+    {
+      "family": "gui_variable_item_settings",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/modules/variable_item_list.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "Reducing values_count does not clamp current_value_index; candidate code must explicitly clamp it to a valid index and avoid zero value counts where the UI assumes a current value.",
+        "Per-item context pointers must outlive callbacks; callback firing and selected-item UI behavior remain source-level unless run."
+      ]
+    },
+    {
+      "family": "gui_text_input_validation",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/modules/text_input.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "The result buffer is caller-owned, writable, sized in bytes, and must remain valid through view use and callback; maximum text is size-1.",
+        "Validator callback/context getters only expose the configured function/context; they do not establish a keyboard event or validator invocation. Keep callback context and header storage alive."
+      ]
+    },
+    {
+      "family": "gui_byte_input_buffer_editing",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/modules/byte_input.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "The byte array is caller-owned and must outlive the view; bytes_count must fit the array. Detach the view before rebinding its buffer/context.",
+        "Changed/save callback ordering and actual edits are not demonstrated by compilation/source review; describe only setup and source-defined callback contracts."
+      ]
+    },
+    {
+      "family": "gui_button_menu_actions",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/modules/button_menu.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "ButtonMenuItemTypeCommon/Control changes drawing; callback index is the identifier used by set_selected_item, not the insertion position. Keep callback IDs unique for unambiguous selection.",
+        "ButtonMenu stores label/header pointers rather than copies; ensure their storage outlives display. Timer/view lifecycle must end with button_menu_free."
+      ]
+    },
+    {
+      "family": "gui_widget_composition",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/modules/widget.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "Widget owns and frees elements; string/text/button labels are copied, while Icon pointers are borrowed and must remain valid. Button callbacks receive InputType and context; source input matching should be reviewed without asserting one-shot device behavior.",
+        "No visual/layout correctness claim without render evidence; compile/source review supports geometry/configuration only."
+      ]
+    },
+    {
+      "family": "gui_popup_feedback_lifecycle",
+      "proposed_split": "train",
+      "source_paths": [
+        "applications/services/gui/modules/popup.h",
+        "applications/services/gui/modules/popup.c"
+      ],
+      "decision": "approved_with_constraints",
+      "source_hashes_verified": true,
+      "conditions": [
+        "Popup stores borrowed header/text/Icon/context pointers; keep them alive for the view. popup_reset clears content, callback/context and timeout settings.",
+        "The same PopupCallback can be invoked by a short key or timeout and receives no cause parameter; reject any task claiming it can distinguish timeout from user dismissal via this callback alone."
+      ]
+    }
+  ],
+  "source_verification": {
+    "gui_submenu_selection": [
+      {
+        "path": "applications/services/gui/modules/submenu.h",
+        "expected_sha256": "b1fbd439d50ed49d36ece4fcb0e4ba24dab655cc9d9d41b322df52f950c30032",
+        "actual_sha256": "b1fbd439d50ed49d36ece4fcb0e4ba24dab655cc9d9d41b322df52f950c30032",
+        "expected_git_blob_sha": "64ba650eefc5b1673561bee81c02eaa70b43b522",
+        "actual_git_blob_sha": "64ba650eefc5b1673561bee81c02eaa70b43b522",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/submenu.c",
+        "expected_sha256": "cb8d82dbd802782ac3a2d864d03b4b14abcb8e474b159dba0520bb0872ee02e4",
+        "actual_sha256": "cb8d82dbd802782ac3a2d864d03b4b14abcb8e474b159dba0520bb0872ee02e4",
+        "expected_git_blob_sha": "0668db53151354ac7bddfce2447a20cf4a9f186a",
+        "actual_git_blob_sha": "0668db53151354ac7bddfce2447a20cf4a9f186a",
+        "match": true
+      }
+    ],
+    "gui_variable_item_settings": [
+      {
+        "path": "applications/services/gui/modules/variable_item_list.h",
+        "expected_sha256": "ee2e67f69286f5a07a51a0a478e8924baa83baf0ff8b47e6dd86b1fd4df0ad15",
+        "actual_sha256": "ee2e67f69286f5a07a51a0a478e8924baa83baf0ff8b47e6dd86b1fd4df0ad15",
+        "expected_git_blob_sha": "00b503921e1f703aeff568f4858c50b72e6d2e7a",
+        "actual_git_blob_sha": "00b503921e1f703aeff568f4858c50b72e6d2e7a",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/variable_item_list.c",
+        "expected_sha256": "043d1f0055ae650575a14b7ba1567ddfc9691b0a688b522abc4621defe7d655f",
+        "actual_sha256": "043d1f0055ae650575a14b7ba1567ddfc9691b0a688b522abc4621defe7d655f",
+        "expected_git_blob_sha": "01321c22a4d9711ab1a9279d5f892add2195d77e",
+        "actual_git_blob_sha": "01321c22a4d9711ab1a9279d5f892add2195d77e",
+        "match": true
+      }
+    ],
+    "gui_text_input_validation": [
+      {
+        "path": "applications/services/gui/modules/text_input.h",
+        "expected_sha256": "e4bf636cfa1f3d12b49b1797d8cc8b9b60a9a1f8d1abef4634f90b4c0f0a97df",
+        "actual_sha256": "e4bf636cfa1f3d12b49b1797d8cc8b9b60a9a1f8d1abef4634f90b4c0f0a97df",
+        "expected_git_blob_sha": "6353d97327b985d2497ab08dca6002a1eb8d72b6",
+        "actual_git_blob_sha": "6353d97327b985d2497ab08dca6002a1eb8d72b6",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/text_input.c",
+        "expected_sha256": "04a9cf0c78cbb5152d4d68bb05ad524bec7102ebe0a50fbdaed08146cda1b30f",
+        "actual_sha256": "04a9cf0c78cbb5152d4d68bb05ad524bec7102ebe0a50fbdaed08146cda1b30f",
+        "expected_git_blob_sha": "2884c125785638dc54a5142bea2cf184f1c172be",
+        "actual_git_blob_sha": "2884c125785638dc54a5142bea2cf184f1c172be",
+        "match": true
+      }
+    ],
+    "gui_byte_input_buffer_editing": [
+      {
+        "path": "applications/services/gui/modules/byte_input.h",
+        "expected_sha256": "e0d42024ce5f0eaa65cdcc515f8bbfa87990e6e0c814511593f4dfcd54b965b8",
+        "actual_sha256": "e0d42024ce5f0eaa65cdcc515f8bbfa87990e6e0c814511593f4dfcd54b965b8",
+        "expected_git_blob_sha": "9cca7575e07f784b013259420fb29179ac7ca35e",
+        "actual_git_blob_sha": "9cca7575e07f784b013259420fb29179ac7ca35e",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/byte_input.c",
+        "expected_sha256": "835e9a6fe7b9f92cb2357c3d723fd89480f47e586ecc0983eab78fc421fcb196",
+        "actual_sha256": "835e9a6fe7b9f92cb2357c3d723fd89480f47e586ecc0983eab78fc421fcb196",
+        "expected_git_blob_sha": "c9f689662525b7f498bee26ee88756b81926e12c",
+        "actual_git_blob_sha": "c9f689662525b7f498bee26ee88756b81926e12c",
+        "match": true
+      }
+    ],
+    "gui_button_menu_actions": [
+      {
+        "path": "applications/services/gui/modules/button_menu.h",
+        "expected_sha256": "faf92f5b0e8036a987152bf462e2e156b6e688a2ff9ae947d6debb590c42dea0",
+        "actual_sha256": "faf92f5b0e8036a987152bf462e2e156b6e688a2ff9ae947d6debb590c42dea0",
+        "expected_git_blob_sha": "bdf445d0c31a2a5d0f1c08935592b7489a76b5b8",
+        "actual_git_blob_sha": "bdf445d0c31a2a5d0f1c08935592b7489a76b5b8",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/button_menu.c",
+        "expected_sha256": "97fd975018157ca17fc71f0329986c53b3f8da8ec10beb3363a205000c901309",
+        "actual_sha256": "97fd975018157ca17fc71f0329986c53b3f8da8ec10beb3363a205000c901309",
+        "expected_git_blob_sha": "095c57b3ce4b552cb509f079d6b17e21e12690ef",
+        "actual_git_blob_sha": "095c57b3ce4b552cb509f079d6b17e21e12690ef",
+        "match": true
+      }
+    ],
+    "gui_widget_composition": [
+      {
+        "path": "applications/services/gui/modules/widget.h",
+        "expected_sha256": "3c5d7acfeac53d3b2d167a3f2e44d4ab90b93c064ec57a2c527dcd9941de8aa8",
+        "actual_sha256": "3c5d7acfeac53d3b2d167a3f2e44d4ab90b93c064ec57a2c527dcd9941de8aa8",
+        "expected_git_blob_sha": "a087db44d3548cc4d048d8db517aa81dd4d26d61",
+        "actual_git_blob_sha": "a087db44d3548cc4d048d8db517aa81dd4d26d61",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/widget.c",
+        "expected_sha256": "c7a162201a76aa50dd02fae472ac97cd7c8c2ac0bc3dfe7224616ec0036691df",
+        "actual_sha256": "c7a162201a76aa50dd02fae472ac97cd7c8c2ac0bc3dfe7224616ec0036691df",
+        "expected_git_blob_sha": "5282d596bd9ddb63b29996699b9407226ea76d72",
+        "actual_git_blob_sha": "5282d596bd9ddb63b29996699b9407226ea76d72",
+        "match": true
+      }
+    ],
+    "gui_popup_feedback_lifecycle": [
+      {
+        "path": "applications/services/gui/modules/popup.h",
+        "expected_sha256": "96daec769c47529465ace426d80870696e07dbe3b938fa766a7be4d07270c08d",
+        "actual_sha256": "96daec769c47529465ace426d80870696e07dbe3b938fa766a7be4d07270c08d",
+        "expected_git_blob_sha": "d694dc45bbb2d9ea289132d8e21c7f4a16552777",
+        "actual_git_blob_sha": "d694dc45bbb2d9ea289132d8e21c7f4a16552777",
+        "match": true
+      },
+      {
+        "path": "applications/services/gui/modules/popup.c",
+        "expected_sha256": "af932f5f9bb387800b1ec4b34bbd6f936aefc40c2a8109ca5718e0af042d28c0",
+        "actual_sha256": "af932f5f9bb387800b1ec4b34bbd6f936aefc40c2a8109ca5718e0af042d28c0",
+        "expected_git_blob_sha": "6b5cbfdd0589ddf06767cce16cae0f756ee1ae3e",
+        "actual_git_blob_sha": "6b5cbfdd0589ddf06767cce16cae0f756ee1ae3e",
+        "match": true
+      }
+    ]
+  },
+  "global_constraints": [
+    "Preserve train split assignment; do not use these seven groups to infer holdout coverage.",
+    "No UI/device runtime, callback-order, visual-correctness, or physical-input claims absent corresponding runtime/render evidence.",
+    "Require source-bound exact APIs, valid exported includes, callback/context and buffer/pointer lifetime checks, resource cleanup, and substantively distinct scenarios rather than numeric or label paraphrases.",
+    "GPL-3.0 is source attribution metadata, not a legal approval."
+  ],
+  "explicit_proposal_correction": {
+    "family": "gui_popup_feedback_lifecycle",
+    "behavior": "Route result callback through caller context to distinguish completion from timeout-driven dismissal.",
+    "decision": "unsupported_as_written",
+    "reason": "popup_view_input_callback invokes the same callback/context for InputTypeShort; popup_timer_callback invokes the same callback/context on timeout. PopupCallback receives no event/cause parameter. Permit only if authored task is revised to avoid claiming this distinction."
+  }
+}

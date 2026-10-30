@@ -1,0 +1,31 @@
+{
+  "all_seed_rawcandidate_validation": "passed",
+  "batch": "batch_022",
+  "candidate_count": 8,
+  "candidate_file_sha256": "904a30f52cd91d525d8699e61f674514b268198a857f08f15900825390dfb433",
+  "change": "Only b022_train_strint_01 developer prompt, rationale, and exact_answer_files main.c were updated to enforce strict four-component ASCII decimal IPv4 grammar and execute the requested negative cases. Six accepted answer maps unchanged; rejected b022_train_hex_03 unchanged; all other rows unchanged.",
+  "ipv4_host_gate": {
+    "bound_source_sha256": {
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+    },
+    "candidate_id": "b022_train_strint_01",
+    "input_sha256": "904a30f52cd91d525d8699e61f674514b268198a857f08f15900825390dfb433",
+    "negative_cases_in_exact_app": [
+      "leading plus",
+      "leading whitespace",
+      "interior whitespace",
+      "missing component",
+      "extra component",
+      "uint32 overflow",
+      "trailing junk",
+      "signed component"
+    ],
+    "report": "train_scratch/ipv4_strict_host_r2/report.json",
+    "report_sha256": "bade033ff34211d6cb2a6e2641cf3e29be4d2d704492bd15fe95d83ce9a1eb08",
+    "status": "passed"
+  },
+  "revision": 2,
+  "sdk_build": false,
+  "status_context": "Parent batch review accepted six candidates and rejected two. This revision keeps the rejected MAC row unchanged; it does not restore rejected candidates to accepted counts."
+}

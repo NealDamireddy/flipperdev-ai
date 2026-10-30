@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "review_kind": "independent source/API/overlap pre-review; no candidate authorship, build, or hardware execution",
+  "proposal_path": "data/luna_dataset_1800/train_peripheral_expansion_proposal.json",
+  "proposal_sha256": "fed7ac4965e72c7b42e7e953951a6902e4784619a3f15ced023d73b6a3bbc7cd",
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "sdk_api": "87.1",
+    "target": "f7"
+  },
+  "checks": {
+    "manifest_sha256_matches_for_all_proposed_sources": true,
+    "all_checked_sources_authoritative_pinned_gpl3": true,
+    "api_symbols_exported_and_sdk_headers_present": true,
+    "registered_family_path_overlap": false,
+    "accepted_export_exact_source_path_overlap": false,
+    "prior_batch_candidate_exact_source_path_overlap": false,
+    "held_out_benchmark_reserved_path_or_symbol_overlap": false
+  },
+  "recommendation": {
+    "initial_pilot_groups": [
+      "train_hal_external_i2c_peripheral_io",
+      "train_hal_external_spi_peripheral_io",
+      "train_hal_controlled_uart_peripheral_io"
+    ],
+    "also_eligible_later": "train_hal_expansion_gpio_input_debounce",
+    "defer": "train_hal_expansion_pwm_output"
+  },
+  "family_decisions": [
+    {
+      "family": "train_hal_external_i2c_peripheral_io",
+      "decision": "approve_train_pilot",
+      "scope": "Public external I2C handle only; known 7-bit sensor addresses/registers, bounded read-only transactions or reversible explicit apply/readback.",
+      "required_constraints": [
+        "Use furi_hal_i2c_handle_external only; never internal power handle.",
+        "Acquire once per short transaction workflow and release on every success/error return.",
+        "Use finite timeouts; branch on every bool before consuming output buffers; do not infer output contents after failure.",
+        "No address-space scanning or claims that a peripheral is attached, identified, or returned a particular electrical value.",
+        "Keep addresses, register map, endianness, signedness, and device protocol explicit and task-supplied."
+      ]
+    },
+    {
+      "family": "train_hal_external_spi_peripheral_io",
+      "decision": "approve_train_pilot",
+      "scope": "Public external handles only with bounded fixed frames; use handle-owned chip select and short acquire/release windows.",
+      "required_constraints": [
+        "Initialize/deinitialize the selected handle with symmetric cleanup; acquire/release for each short exchange.",
+        "Do not directly toggle CS or overlap handle use with GPIO/PWM on shared pins.",
+        "Source shows timeout is unused in transfer-end path: do not present timeout as guaranteed recovery from a stuck transfer; keep frame size fixed and small.",
+        "Check transfer return before decoding RX; no RF/NFC protocol or attached-device identity claims."
+      ]
+    },
+    {
+      "family": "train_hal_controlled_uart_peripheral_io",
+      "decision": "approve_train_pilot_with_callback_guardrails",
+      "scope": "Serial-control lease for USART or LPUART; validate supported baud/framing, bounded TX or RX, then release once.",
+      "required_constraints": [
+        "Treat NULL acquire as busy; do not alter logging or expansion-detection configuration.",
+        "Use only public baud bounds/support query and framing enums; do not promise peer response.",
+        "Async/DMA callbacks execute in interrupt context: no allocation, logging, UI work, blocking, or parsing there. Only use a signal proven ISR-safe by pinned Furi docs/code; otherwise use bounded synchronous TX-only examples or callback capture with a documented primitive.",
+        "RX must be stopped before releasing serial control; callback context and buffers remain alive until stop; handle error events and DMA length/capacity."
+      ]
+    },
+    {
+      "family": "train_hal_expansion_gpio_input_debounce",
+      "decision": "conditional_approve_as_next_pilot",
+      "scope": "Polling/debounce only on enumerated gpio_ext_* expansion pins, never IRQ callbacks in first pilot.",
+      "required_constraints": [
+        "No per-pin lease; explicitly state exclusive-user assumption and avoid simultaneous use by I2C/SPI/UART/PWM/ADC.",
+        "Bound polling/debounce samples and restore input pins to analog on all teardown paths.",
+        "Do not treat physical levels or switch states as deterministic expected outputs; report algorithmic stable-state result only when input is supplied/observed at runtime."
+      ]
+    },
+    {
+      "family": "train_hal_expansion_pwm_output",
+      "decision": "defer_until_frequency_bounds_are_derived",
+      "scope": "Potentially limited to TIM1 PA7 and LPTIM2 PA4.",
+      "reason": "HAL has no ownership lease, start/stop reconfigures expansion pins, duty is not checked by the implementation, and extreme frequency values can yield invalid period arithmetic. Current brief says only nonzero frequency, which is insufficient. Derive validated per-channel min/max frequency and period constraints before registration; enforce started_here ownership, bounded finite previews, cleanup on every exit, and no GPIO/SPI overlap."
+    }
+  ],
+  "pilot_priority_reason": "I2C and SPI have direct exported transaction APIs with clear finite buffer/status contracts. Leased UART adds a distinct transport family with explicit arbiter ownership; pilot tasks can emphasize acquisition, bounded TX, callback-safe framing capture and teardown. GPIO is viable but lacks a pin lease; PWM is more stateful and needs frequency bounds first.",
+  "runtime_claim_limit": "These are source/API and SDK-build training candidates, not hardware-validated behavior. No host mock or hardware run is evidence of a physical peripheral response."
+}

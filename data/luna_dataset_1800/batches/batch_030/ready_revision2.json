@@ -1,0 +1,20 @@
+{
+  "status": "ready_for_independent_review",
+  "revision": 2,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_030/train_candidates_revision2.jsonl",
+  "candidate_file_sha256": "b87df0e49dcb3d4bc33b970f4f90b4124003c9f64ce3991b4efcf3c094d2e7cf",
+  "candidate_count": 6,
+  "candidate_ids": [
+    "b030_train_scene_dirty_back_guard",
+    "b030_train_scene_capture_draft_restore",
+    "b030_train_scene_event_route",
+    "b030_train_scene_recovery_priority",
+    "b030_train_scene_dashboard_return",
+    "b030_train_scene_cancel_stage_fallback"
+  ],
+  "generator_session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "report": "train_generation_revision2.md",
+  "host_report": "data/luna_dataset_1800/host_oracle_trial/b030_scene_manager_review_r2/report.json",
+  "host_report_sha256": "16f6ae024abc05c4428f75cac4e1d0d7449f2fe288cf3ee864e6f3680f9497c8",
+  "revision_scope": "Only event_route prompt, rationale, and main.c changed from revision1."
+}

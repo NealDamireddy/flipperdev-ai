@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b023_train_mq_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create a complete external app that demonstrates FIFO behavior when a bounded message queue reuses a slot freed by a read. Use a three-record queue: enqueue records with sequence values 10, 20, and 30; dequeue and validate 10; then enqueue 40. Drain and validate 20, 30, and 40 in that order, checking queue statuses and freeing the queue on every exit path after successful allocation. Follow the pinned allocator's assert-on-OOM semantics; do not add an unreachable null-return branch. Do not assert that the SDK exposes a ring index or make any timing assumption.",
+  "scenario": "FIFO slot reuse after removing the head from a full queue",
+  "answer_sha256": "6c19ad8f4834fe08740f059e1ec20b07e82a78d984332b47e242147588467041",
+  "source_paths": [
+    "furi/core/message_queue.h",
+    "furi/core/message_queue.c"
+  ],
+  "source_binding": {
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: the candidate now follows the pinned allocation contract. `furi_message_queue_alloc` calls `malloc` and does not return NULL on OOM under this firmware: pinned `pvPortMalloc` zeroes success allocations and calls `furi_check` on failure. The removed null guard was unreachable and triggered a false-positive FZ_RES_002. The task checks full-queue dequeue followed by freed-capacity reuse and subsequent FIFO order, using zero timeout and statuses before reads; the queue is freed on all ordinary success/failure paths. SDK gate passes. The queue is RTOS-backed, so no host mock or hardware claim is included.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "c8b476cd3874a40c0169d3628f11d57606a7d23d79d48ff3e2219b064d0b7c7e"
+  },
+  "runtime_evidence": {
+    "status": "not_run",
+    "reason": "Message queues are RTOS-backed and I2C is hardware-dependent; no host mock/hardware claim."
+  },
+  "limitations": "Compile and source review only; I2C remains bounded by the stated bench fixture assumptions."
+}

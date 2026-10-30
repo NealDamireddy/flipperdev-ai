@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":547.09,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b038_train_worker_dual_audit.fap","sha256":"9ca13af38b0b52a34d538f911dfee3bf286749b981d7a8c54a8c071b92388a35","size_bytes":1652}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

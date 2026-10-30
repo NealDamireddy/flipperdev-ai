@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b016_train_rtc_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "d6ac28dcf9cce577b0cb03f2b3af9eb4016da7c2aef341ec8d74bb21d2e50a3c",
+  "verdict": "accepted",
+  "independent_findings": "Uses only read-only boot-mode, fault-data, and PIN-failure getters. Every declared boot mode is mapped with a default unknown case. Fault data is shown raw; no PIN value, lock flag, DateTime, timestamp, alarm, or setters are used.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_016.",
+  "source_binding": {
+    "targets/f7/furi_hal/furi_hal_rtc.h": "d6220cbf39d25a72339a6094666512f950421ef39e41566fcde7339b8c6edae1",
+    "targets/f7/furi_hal/furi_hal_rtc.c": "70724795d28726d0ffdf5bb2b1a95999c332638abca5ed80f28f5f72b89c6965"
+  },
+  "corpus_novelty_check": "Compared assigned source paths and task behavior against prior frozen batch assignments/exports; no prior assignment uses these service-family source paths or duplicates these specific getter/conversion/diagnostic behaviors. These rows add HAL telemetry, ADC channel conversion, and non-time RTC diagnostic behavior rather than rephrasing prior toolkit/UI/format tasks.",
+  "runtime_limits": [
+    "No physical measurements or device values are asserted. No HAL hardware operation was executed or mocked; review covers source contracts, lifecycle, units, and compile/provenance only."
+  ]
+}

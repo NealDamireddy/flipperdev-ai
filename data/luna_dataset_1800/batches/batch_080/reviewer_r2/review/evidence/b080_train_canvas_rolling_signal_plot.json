@@ -1,0 +1,26 @@
+{
+  "answer_sha256": "178b8c72e22b43ec449d78180d1313633ab9f1562259018d9400eb796ec835cc",
+  "candidate_id": "b080_train_canvas_rolling_signal_plot",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build and direct review pass. The 12-slot ring remains bounded; after the 13th OK it contains fixture samples 1\u201312 in chronological order (oldest sample 1, newest sample 12). Channel toggle does not mutate history; scale index clamps to the three fixed entries; short Back resets history and fixture cursor; long Back exits. Draw copies the fixed-size history and scalar state while using zero-timeout mutex acquisition, releases before Canvas calls, and returns without drawing if acquire/release fails. Input copies the event into a zero-timeout queue; queue-full events may be dropped, consistent with nonblocking callback and no lossless-input promise. Teardown detaches and frees the ViewPort before freeing callback context resources. No GUI/device runtime claim.",
+  "prior_callback_pattern_audit": "../../../../canvas_draw_callback_scan_v1.json",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b080_train_canvas_rolling_signal_plot/fresh_build.json",
+    "sha256": "679e838a62af4fa0d7161e04d651d59bcc9e4ec7cd11ccbdccc1d03fc2b906e8",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

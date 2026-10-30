@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b016_train_power_04",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "810fcb17c05b23ee4bef9863acfc803881156af6be2d61aa15f4879f8ac5009e",
+  "verdict": "accepted",
+  "independent_findings": "USB voltage, fuel-gauge battery voltage, and configured charge-voltage limit use separate read-only APIs and distinct labels, all in documented volts. No fixed threshold or equivalence is asserted.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_016.",
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_power.h": "96f8a474ce3943acb1a64f923555b0fd630c2503269f86195d8559b64a0f5c6d",
+    "targets/f7/furi_hal/furi_hal_power.c": "8d123e60bc91b48b0983c83918a836801b8c0ce9bf9bd5dc2741d42a7f5aaeaa"
+  },
+  "corpus_novelty_check": "Compared assigned source paths and task behavior against prior frozen batch assignments/exports; no prior assignment uses these service-family source paths or duplicates these specific getter/conversion/diagnostic behaviors. These rows add HAL telemetry, ADC channel conversion, and non-time RTC diagnostic behavior rather than rephrasing prior toolkit/UI/format tasks.",
+  "runtime_limits": [
+    "No physical measurements or device values are asserted. No HAL hardware operation was executed or mocked; review covers source contracts, lifecycle, units, and compile/provenance only."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "candidate_id": "b060_train_gpio_polarity_mask",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "verdict": "accepted",
+  "answer_sha256": "88f66851198755e8c3f401a14fff75333191cd11f0681c55eb51e49c9c940b1a",
+  "source_binding": {
+    "targets/f7/furi_hal/furi_hal_gpio.c": "15fe91a11d5b262341a69869a1e232630fd7d0d142d4866428f34c1adcffc181",
+    "targets/f7/furi_hal/furi_hal_gpio.h": "ec3a79fb7f13dca7a296d20ff492134cba322a42f11c1bed360ded197864578c",
+    "targets/f7/furi_hal/furi_hal_resources.c": "71dfd2f6b9ee75fd12968b8cfe8184c99b70253fea9e42e05cff29c4c05a6200",
+    "targets/f7/furi_hal/furi_hal_resources.h": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac"
+  },
+  "source_git_blob_binding": {
+    "targets/f7/furi_hal/furi_hal_gpio.c": "0104dd8989083cc71b1ae496f248aa71240fcb46",
+    "targets/f7/furi_hal/furi_hal_gpio.h": "9e78872bbc6d0bae806a87d22aae42ed02665bb1",
+    "targets/f7/furi_hal/furi_hal_resources.c": "a6ba0b083c1a5ef3e121a0b947227446722b505b",
+    "targets/f7/furi_hal/furi_hal_resources.h": "3e8501b86aabd3c29fc4a0417aadb6a35f5daa97"
+  },
+  "source_repo": "Momentum-Firmware",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "license": "GPL-3.0",
+  "independent_source_semantic_review": {
+    "finding": "Only PA6 and PB2 are configured as input with declared pulls, both are independently normalized into separate mask bits, and both are restored to Analog/PullNo/Low. The three synthetic expected masks match the normalization code.",
+    "pin_scope": "Every used pin belongs to the approved set PA6, PB2, PB3, PC0, PC1, PC3. All are external non-debug connector inputs; no output, IRQ, debug, speaker, IR, USB, or internal resource pin use found.",
+    "ownership": "The public HAL has no pin lease. Prompt states app-level exclusive-use precondition; review treats this as an assumption, not an enforced API guarantee.",
+    "teardown": "Every configured pin is restored to Analog/PullNo/Low on the normal return path, matching pinned furi_hal_resources initialization for non-debug external pins.",
+    "limits": "Fresh F7 SDK compile and source review only. No GPIO mock or board execution. Synthetic booleans exercise application logic only, not physical levels, electrical characteristics, noise, pin wiring, or sampling time."
+  },
+  "automated_fresh_sdk": {
+    "accepted": true,
+    "ufbt_build_succeeded": true,
+    "compiler_error_count": 0,
+    "resource_finding_count": 0,
+    "fap_artifact_hashes": [
+      "12d993fc3dafca42cedc28ead120549680a9337793fad5598d6f407bc86be004"
+    ]
+  },
+  "novelty_review": "Five distinct input-only logic forms: active-low debounce with state retention; stateless mixed-polarity mask; saturating edge-count summary; full two-bit mode table; transactional profile whitelist. No hardware result or source-path overlap claim is made."
+}

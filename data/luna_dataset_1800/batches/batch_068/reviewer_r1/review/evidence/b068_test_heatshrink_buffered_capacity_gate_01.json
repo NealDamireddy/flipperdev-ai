@@ -1,0 +1,29 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/reviewer_batch068/report.json",
+    "host_abi_adaptation": "-fpack-struct=4; pinned firmware flexible-array layout only; not device evidence",
+    "sha256": "56ec909de0a21a92737b97c077df1bc99c11fb828dc5881e11b45f411e62ff93",
+    "status": "passed"
+  },
+  "answer_sha256": "fbf6206f9399f4f242b91a4f9d16a77429115ce5c292d9a2dca96f769b19a839",
+  "candidate_id": "b068_test_heatshrink_buffered_capacity_gate_01",
+  "device_runtime_claim": false,
+  "independent_review": "The fixed payload decodes into private staging and is published only on success with exact expected length. Capacity 63 failure preserves the prior published bytes/size; decoder internal scratch rollback is explicitly not claimed. Exact actual-source host run and fresh SDK build passed. Host ABI adaptation `-fpack-struct=4` models the firmware 32-bit flexible-array layout; no device run is claimed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b068_test_heatshrink_buffered_capacity_gate_01/fresh_build.json",
+    "sha256": "85b93d352c9c5780b97b6ea809ee3d2d24edb82310cf37c0416460180510ed4c",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/compress.c": "d37003bcb516da884391ef949c284cb71b42986d",
+    "lib/toolbox/compress.h": "08839ab3fe5f40e50e7a4ff91c15397c33cb63f8"
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "blocked_generation_format",
+  "scope": "one actual live Ollama generation; no retries or model switch",
+  "model": "qwen3.5:4b-mlx",
+  "model_digest": "61aa3858e9d3022e8fca725550089addd9289c4446f33bd09dfd12f95f2a6792",
+  "model_response_sha256": "817fc4c3b4f785ecdffea732af775bc3186b667c67c3fe18cfb2619afb03cceb",
+  "prompt_sha256": "d17bbf3124a75ce379595abbbeb604cd170506368b136ea3b596f76a0d779a0a",
+  "metadata_sha256": "67336e6b2db3ef69aeb9fc1d2edf530710896012085145f9b61f0173cbe5abf5",
+  "source_validity": "Not evaluated; pipeline rejected the response before exact_answer_files parsing because response was Markdown-fenced JSON rather than bare JSON.",
+  "compiler_verification": "Not run; stop-after generated was not reached.",
+  "review_status": "awaiting_review; no receipt created",
+  "blocker": "PipelineError: Model did not return exact_answer_files JSON: Expecting value: line 1 column 1 (char 0)",
+  "artifacts": {
+    "raw_response": "data/dataset_live_trial_v1/run/raw/live_string_status.json",
+    "prompt": "data/dataset_live_trial_v1/run/raw/live_string_status.prompt.txt",
+    "metadata": "data/dataset_live_trial_v1/run/raw/live_string_status.metadata.json",
+    "checkpoint": null
+  }
+}

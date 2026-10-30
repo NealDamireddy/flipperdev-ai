@@ -1,0 +1,33 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_048/train_candidates_revision2.jsonl",
+  "sha256": "5709092d74bd582865d4652ebaf39d11b73a32296bd4dc1f7177faee17ddeae0",
+  "revision": 2,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 1,
+  "split": "train",
+  "families": {
+    "gui_canvas_viewport_interaction": 1
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed",
+    "parent_acceptance_and_exact_base_files": "passed",
+    "model_state_oracle": "embedded fixed sequence checks selection, scrolling, bookmark persistence, and clamping",
+    "ASCII_event_callback_path": "preserved as copied, nonblocking, state-inert event handling",
+    "actual_GUI_runtime": "not run; no GUI runtime simulation claimed",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "performance_measurement": "not run; no performance claim",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_07ea298bdbcc1aa1",
+    "manifest_sha256": "2d41213ecd246d11a620925b7c4953e0835bb4bc536cfaccf3a444b2d3b1d444",
+    "family_registry_sha256": "1029850de7f20c333deeb13486929fd2f8269981c8ccc6bc97617f8c3a08061f"
+  }
+}

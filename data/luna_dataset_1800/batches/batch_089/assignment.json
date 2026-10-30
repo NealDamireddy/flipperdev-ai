@@ -1,0 +1,29 @@
+{
+  "batch_id": "batch_089",
+  "families": [
+    {
+      "behavior": "Create a complete external app that queues three finite jobs with distinct IDs followed by a CLOSE marker. The worker emits exactly one terminal success or error record per accepted job, processes CLOSE only after all three, emits CLOSE_ACK with processed count, and returns. The app accounts for jobs by stable ID without assuming result order; the fixed jobs yield ID 41 value 15, ID 17 value 24, and ID 29 an unsupported-operation error. Include an out-of-order reducer check and duplicate rejection. Join and verify all terminal records plus close acknowledgment before freeing the drained queues and stopped worker. No timing or forced-stop claims.",
+      "candidate_id": "b089_train_worker_drain_close_accounting",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app implementing a finite two-phase worker protocol with one-slot command/event queues. The worker owns committed value 20. For transaction 1, validate proposal 35 and emit PREPARED without modifying committed state; honor the app’s ABORT and emit ABORTED with committed value still 20. For transaction 2, prepare proposal 48 and wait for the matching COMMIT; only then update state and emit COMMITTED with value 48. The app must process each acknowledgment before its next decision and publish 48 only after commit. Include pure reducer checks for prepare/abort/prepare/commit and mismatched transaction rejection. Join before reading final worker state or freeing context/queues; no timing claims or other synchronization APIs.",
+      "candidate_id": "b089_train_worker_prepare_abort_commit",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

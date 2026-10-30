@@ -1,0 +1,22 @@
+{
+  "status": "ready_for_independent_review",
+  "revision": 3,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_032/train_candidates_revision3.jsonl",
+  "candidate_file_sha256": "bcf7cdc5ddaf86c618d94703b2ac17a589d773fe81fc83cc9df55c35a58d162d",
+  "candidate_count": 8,
+  "candidate_ids": [
+    "b032_train_pretty_hex_layout",
+    "b032_train_pretty_partial_row_padding",
+    "b032_train_pretty_append_empty",
+    "b032_train_pretty_truncation_cap",
+    "b032_train_property_hierarchical_passthrough",
+    "b032_train_property_variadic_types",
+    "b032_train_property_copy_reusable_buffers",
+    "b032_train_property_single_key_string"
+  ],
+  "generator_session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "report": "train_generation_revision3.md",
+  "host_report": "data/luna_dataset_1800/host_oracle_trial/b032_r3_pass/report.json",
+  "host_report_sha256": "2975bac9d0ed286ee4a3ccaefaaa9210ea64fe85cb382f0c831a6506069fa284",
+  "revision_scope": "Only property_variadic_types main.c changed from revision2 to supply the double through strtod."
+}

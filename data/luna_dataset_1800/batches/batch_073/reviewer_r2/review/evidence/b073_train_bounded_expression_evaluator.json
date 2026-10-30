@@ -1,0 +1,26 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b073_memory_apps_r1/report.json",
+    "sha256": "a016a0f5bf90d02bfbf87cc6167e0c889b0937200044fff9b589474ec229baa2",
+    "status": "passed"
+  },
+  "answer_sha256": "763fc041f5d558285c6db12f898149918edfc51e01f7104e2705901805863b24",
+  "candidate_id": "b073_train_bounded_expression_evaluator",
+  "device_runtime_claim": false,
+  "independent_review": "The exact answer is unchanged from the prior reviewed version. Previous independent source/behavior evidence remains applicable; this fresh revision build passed. Actual pinned-source host run for the exact app passed in the prior handoff.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b073_train_bounded_expression_evaluator/fresh_build.json",
+    "sha256": "85997491994f09713edc5cd83dafc87ca2d912b06c13d153a3f5f2ff7e0f4d5c",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

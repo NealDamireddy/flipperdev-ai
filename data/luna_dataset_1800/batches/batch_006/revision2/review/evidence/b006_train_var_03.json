@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "22c36c3c5f2dcf638258eb8e8a130f443b0709582f5d3f264de5b652fa6cccc6",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_var_03.json"
+  },
+  "candidate_id": "b006_train_var_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ]
+  },
+  "independent_semantic_review": "First complete varint decodes to 300 in two bytes. The trailing 0x80 has continuation bit and no terminator; application defers it without advancing persistent cursor. This intentionally avoids calling the permissive unpack API on an incomplete suffix.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+    "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+  },
+  "verdict": "accepted"
+}

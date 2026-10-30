@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_train_hex_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_hex_conversion",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h",
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h"
+    ]
+  },
+  "answer_sha256": "0373c34382a20ab934fdf73236dd8d00a42119ba09db3f336c103461b65c5946",
+  "answer_file_sha256": {
+    "application.fam": "36ac265a2a2842f7f53694fcee239cb7a774d977b9979c1466fba485349b13a4",
+    "b006_train_hex_03.c": "392943de4754a89da1582654b8d645d1da3d6bfe371686adcc09792fd0802c75"
+  },
+  "reviewed_prompt": "Build an app parsing two hex fields and reject the complete record if the second token contains a non-hex nibble, while retaining the already decoded first field.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_train_hex_03\",\n    name=\"b006_train_hex_03 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_train_hex_03_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b006_train_hex_03.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b006_train_hex_03_app(void* context) {\n    UNUSED(context);\nFuriString* args=furi_string_alloc_set_str(\"AA 1G\"); FuriString* w=furi_string_alloc(); uint8_t first[1]={0U},second[1]={0U}; bool accepted=false;\n    furi_check(args_read_string_and_trim(args,w) && hex_chars_to_uint8(furi_string_get_cstr(w),first) && first[0]==0xAAU);\n    furi_check(args_read_string_and_trim(args,w) && furi_string_empty(args)); accepted=hex_chars_to_uint8(furi_string_get_cstr(w),second);\n    furi_check(!accepted && first[0]==0xAAU); furi_string_free(w); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "First separate token parses to AA. Second token has invalid low nibble; parser returns false and record is rejected while already-decoded first field remains AA. Destinations are separate and initialized.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "f85054fec208f671785485ac7875b3cb4151fe2d4f3b3fa00dee0b6ffc7e236a",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/fresh_build.json",
+        "sha256": "1f3671ff64052b298df2ab505ba71ba78d475faaae38782e617b5ca0d0773f82"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/fresh_build.stdout.log",
+        "sha256": "7b386b25b194721fcdd17e83563bb5faaaf2e47945ed74c7d5e6d629e827fd1f"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/verification_evidence.json",
+        "sha256": "e9de87b7c03f0ae07d8f481c92fb7ae01cff9aa20c042abc8ffe09dcfa7f057b"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/workspace/.vscode/compile_commands.json",
+        "sha256": "743e9ea5b4fdefc65a7db92d9d4ef59d7c5671e2b79eabb4cfc3ea49418befde"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/workspace/application.fam",
+        "sha256": "36ac265a2a2842f7f53694fcee239cb7a774d977b9979c1466fba485349b13a4"
+      },
+      "workspace/b006_train_hex_03.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/workspace/b006_train_hex_03.c",
+        "sha256": "392943de4754a89da1582654b8d645d1da3d6bfe371686adcc09792fd0802c75"
+      },
+      "workspace/dist/b006_train_hex_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/workspace/dist/b006_train_hex_03.fap",
+        "sha256": "acbb1e25f0d6feaf99e3051a966b725fbdf4c70ed6a3a2b8dfc1afecdbeab2ee"
+      },
+      "workspace/dist/debug/b006_train_hex_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_hex_03/workspace/dist/debug/b006_train_hex_03_d.elf",
+        "sha256": "80c86a96eb7125475d536a97e42b29de4574234ad98b68be112f9b1f1457edc4"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "First separate token parses to AA. Second token has invalid low nibble; parser returns false and record is rejected while already-decoded first field remains AA. Destinations are separate and initialized."
+}

@@ -1,0 +1,18 @@
+{
+  "batch_id": "batch_029",
+  "families": [
+    {
+      "behavior": "Write a complete external app for this explicit read-only fixture: an external 7-bit I2C device at address 0x3C exposes a one-byte register pointer 0x52 followed by a three-byte response (signed big-endian 16-bit raw sample, then status). This device requires a repeated START with no STOP between pointer and response. Use the public external I2C handle and call `furi_hal_i2c_tx_ext` with `FuriHalI2cBeginStart` and `FuriHalI2cEndAwaitRestart`; only if that call succeeds, call `furi_hal_i2c_rx_ext` with `FuriHalI2cBeginRestart` and `FuriHalI2cEndStop`. Use finite timeouts, check both results before consuming RX bytes, and release the handle on every path. Log the signed raw sample and status only after the full read succeeds. Do not substitute `furi_hal_i2c_trx`/`read_mem` because this fixture requires repeated START, and do not claim a fixed live sample or status. Return complete application.fam and main.c.",
+      "candidate_id": "b029_train_i2c_01",
+      "family": "train_hal_external_i2c_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

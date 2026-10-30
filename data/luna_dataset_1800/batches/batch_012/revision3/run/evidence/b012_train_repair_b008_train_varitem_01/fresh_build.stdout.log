@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_012/revision3/run/evidence/b012_train_repair_b008_train_varitem_01/workspace/b008_train_varitem_01.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_012/revision3/run/evidence/b012_train_repair_b008_train_varitem_01/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_varitem_01_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_varitem_01.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_012/revision3/run/evidence/b012_train_repair_b008_train_varitem_01/workspace/dist/debug/b008_train_varitem_01_d.elf
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_varitem_01.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_varitem_01.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_012/revision3/run/evidence/b012_train_repair_b008_train_varitem_01/workspace/dist/b008_train_varitem_01.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_varitem_01.fap
+		Target: 7, API: 87.1

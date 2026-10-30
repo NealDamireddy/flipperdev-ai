@@ -1,0 +1,8 @@
+App(
+    appid="b001_mtx_06",
+    name="b001_mtx_06 API Check",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b001_mtx_06_app",
+    stack_size=1024,
+    fap_category="Examples",
+)

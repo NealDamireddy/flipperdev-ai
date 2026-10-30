@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "cee7f629b5ab4d3e67eaaad65c6077e0fc9f1e7bfe96caa57bea9161da91b3db",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_test_manchester_03/fresh_build.stdout.log",
+        "sha256": "1b811bb52246b4986e7811c3b52e208101ccf2336292f2d76f706fd10abf8e19"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_test_manchester_03.json"
+  },
+  "candidate_id": "b007_test_manchester_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/manchester_encoder.h",
+      "lib/toolbox/manchester_encoder.c",
+      "lib/toolbox/manchester_decoder.h",
+      "lib/toolbox/manchester_decoder.c"
+    ]
+  },
+  "independent_semantic_review": "The second advance false->true emits LongLow and updates prev_bit=true. Pinned `manchester_encoder_finish` resets step and returns `(prev_bit<<1)+prev_bit` = enum 3, ShortHigh. Candidate asserts LongHigh (enum 2), so its behavioral assertion is wrong even though compilation passes.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/manchester_decoder.c": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb",
+    "lib/toolbox/manchester_decoder.h": "1e2b90b61c3d715a7a624947f5a4368b2b4261f321c09b5dab144863b44e8f83",
+    "lib/toolbox/manchester_encoder.c": "6eb9e9898aa37ac1ecc1d35f9c9481c5a4d9494204fa35521a20c6b470424f6b",
+    "lib/toolbox/manchester_encoder.h": "975b455e98a04e4dc190c845ab8d06c484c8fdbfe3a4128d74019bd2fd564eb9"
+  },
+  "verdict": "rejected"
+}

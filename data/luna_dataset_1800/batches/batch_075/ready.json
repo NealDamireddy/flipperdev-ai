@@ -1,0 +1,35 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_075/train_candidates.jsonl",
+  "sha256": "a32cd2a29cde2e55f961526ef256a310ceb7b4b7e771f79a0c86edcb6b5d09d3",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 3,
+  "split": "train",
+  "families": {
+    "scale_simple_array": 3
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 3/3",
+    "unique_candidate_ids": "passed 3/3",
+    "source_hashes_and_license": "copied from accepted TRAIN sources; exact pinned paths and hashes preserved",
+    "actual_pinned_source_runs": "passed 3/3 exact standalone apps",
+    "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b075_simple_array_apps_r2/report.json",
+    "host_oracle_report_sha256": "81b7a64e15c75c7f1cbbf795114df53320c9e940114eb4a56a42f926a12e484c",
+    "host_allocator_adaptation": "calloc zero-fill wrapper matching verified pvPortMalloc; pinned SimpleArray and FuriString implementations used",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_9f506115300371f3",
+    "accepted": 528,
+    "manifest_sha256": "57f4449d5f95322b16d5ca5a4ddd28aa978e1ca9a27b7e22d9ee128b5fe8cb86",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "4651ea634bef9a59ce506944f4e27ca1a7eb6d7745fd5f802a492ee6150c3217",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_test_manchester_03/fresh_build.stdout.log",
+        "sha256": "69bf1bac6bce89366cbb96de0a3073e72364bfb38bbef505aba2ee5d5829e42a"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_test_manchester_03.json"
+  },
+  "candidate_id": "b007_test_manchester_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/manchester_encoder.h",
+      "lib/toolbox/manchester_encoder.c",
+      "lib/toolbox/manchester_decoder.h",
+      "lib/toolbox/manchester_decoder.c"
+    ]
+  },
+  "independent_semantic_review": "Independent revision2 review passed: The second advance from false to true emits LongLow and stores prev_bit=true. Finish then resets step=0 and returns (1<<1)+1 = 3, which is ManchesterEncoderResultShortHigh. Corrected assertion now matches the pinned implementation.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/manchester_decoder.c": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb",
+    "lib/toolbox/manchester_decoder.h": "1e2b90b61c3d715a7a624947f5a4368b2b4261f321c09b5dab144863b44e8f83",
+    "lib/toolbox/manchester_encoder.c": "6eb9e9898aa37ac1ecc1d35f9c9481c5a4d9494204fa35521a20c6b470424f6b",
+    "lib/toolbox/manchester_encoder.h": "975b455e98a04e4dc190c845ab8d06c484c8fdbfe3a4128d74019bd2fd564eb9"
+  },
+  "verdict": "accepted"
+}

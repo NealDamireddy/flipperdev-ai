@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":634.94,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b080_train_canvas_rolling_signal_plot.fap","sha256":"45ba1543658b844fdf18e78748465164cd222896e66da103fe7b86d2f6bff535","size_bytes":3580}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

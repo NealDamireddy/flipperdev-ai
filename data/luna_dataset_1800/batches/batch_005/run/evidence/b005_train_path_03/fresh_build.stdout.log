@@ -1,0 +1,13 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_path_03/workspace/b005_train_path_03.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_path_03/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_path_03/workspace/b005_train_path_03.c: In function 'b005_train_path_03_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_path_03/workspace/b005_train_path_03.c:8:52: error: expected ')' before 'reports'
+    8 |     FuriString* args = furi_string_alloc_set_str(""reports/week 1.csv"");
+      |                                                 ~  ^~~~~~~
+      |                                                    )
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_path_03/workspace/b005_train_path_03.c:8:65: error: invalid suffix "csv" on floating constant
+    8 |     FuriString* args = furi_string_alloc_set_str(""reports/week 1.csv"");
+      |                                                                 ^~~~~
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b005_train_path_03/b005_train_path_03.o] Error 1

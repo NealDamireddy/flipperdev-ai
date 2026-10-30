@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b052_train_extend_pretty_dump_large_buffer_pages",
+  "parent_candidate_id": "b032_train_pretty_hex_layout",
+  "answer_sha256": "f33bc13b78ee938d75cad69073fb1c049bd9d52e0e66ed698958cb5e0e654c72",
+  "parent_answer_sha256": "79015d19a7a42070fe1c0dd2c32855168477d0cef846902958179435d7c45d6d",
+  "author_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+    "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+  },
+  "host_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b052_independent_review/report.json",
+    "report_sha256": "e0a9342d4267d79fd3a260eecb8ce1b02720e27c5b5902774f8fd7b20e90f182",
+    "candidate_status": "passed",
+    "parent_status": "passed",
+    "candidate_answer_sha256": "f33bc13b78ee938d75cad69073fb1c049bd9d52e0e66ed698958cb5e0e654c72"
+  },
+  "fresh_sdk": {
+    "path": "batches/batch_052/run/evidence/b052_train_extend_pretty_dump_large_buffer_pages/fresh_build.json",
+    "sha256": "686694cd27309ad9977730c97fcc4512059983a8d1e819e2c69d7ccfe51a95e1",
+    "success": true,
+    "returncode": 0
+  },
+  "verdict": "accepted",
+  "reasons": [
+    "Compared with the selected parent\u2019s one-shot canonical layout, the extension composes 16-byte formatted rows into a full indexed dump beyond the formatter\u2019s 256-byte cap. Its 300-byte fixture checks 19 row starts, final partial-row padding/ASCII, no truncation message, preserving an existing prefix, and failure/empty-input behavior.",
+    "The exact parent and extension maps independently passed the pinned-source host runner; the fresh F7 SDK build passed. No performance improvement is claimed."
+  ]
+}

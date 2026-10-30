@@ -1,0 +1,565 @@
+{
+  "proposal_version": 2,
+  "status": "scouted_proposed_not_registered_or_authored",
+  "pinned_source": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "checkout_head_matches_pin": true,
+    "target_api_oracle": "targets/f7/api_symbols.csv",
+    "target": "F7",
+    "license_evidence": {
+      "license": "GPL-3.0",
+      "basis": "Repository-level LICENSE; each selected source header was checked and has no separate license override.",
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    }
+  },
+  "search_scope": {
+    "source_tree": "Momentum-Firmware/lib and Momentum-Firmware/furi/core outside toolbox-oriented registered families",
+    "checked_candidate_groups": 3,
+    "selected_groups": 3,
+    "registered_family_paths_checked": 58,
+    "registered_train_paths_checked": 36,
+    "benchmark_reservation_families_checked": [
+      "eval_family_notification_vibro_led",
+      "eval_family_storage_file_io",
+      "eval_family_furi_stream_buffer",
+      "eval_family_gui_dialog_ex",
+      "eval_family_storage_dir_walk_repair",
+      "m1_smoke_example_view_dispatcher",
+      "m3_demo_periodic_tick_and_stopwatch"
+    ],
+    "prior_export_path_counts": {
+      "data/synthetic_pilot_v1/export": 17,
+      "data/synthetic_batch_v2/revision2/export": 6
+    },
+    "sdk_oracle_status": "selected public headers and target symbols checked against the pinned F7 API symbol export; no SDK build was run"
+  },
+  "exclusion_summary": {
+    "candidate_families_new": true,
+    "source_paths_disjoint_from_registered_train_families": true,
+    "source_paths_disjoint_from_all_registered_families": true,
+    "source_paths_disjoint_from_prior_exports": true,
+    "source_paths_disjoint_from_benchmark_reserved_paths": true,
+    "target_symbols_disjoint_from_benchmark_reserved_symbols": true,
+    "all_candidate_target_symbols_exported": true,
+    "related_bitfield_family_alignment": "scale_bit_lib_field_serialization validation; registered scale_bit_buffer validation",
+    "flipper_format_storage_boundary": "in-memory string-backed record APIs only; no Storage/file APIs are candidate targets"
+  },
+  "proposed_families": [
+    {
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "source_paths": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "source_provenance": [
+        {
+          "path": "lib/bit_lib/bit_lib.h",
+          "git_blob_sha": "b8cc092c8164f112eddef3fbb91eb30cc52d06e0",
+          "sha256": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/bit_lib/bit_lib.c",
+          "git_blob_sha": "c00cfaca33e2def1de08eba935f5e7ad326bbed8",
+          "sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        }
+      ],
+      "api_scope": "Hardware-independent byte-order, bitfield, BCD, and bit-slice operations; related bit-buffer serialization remains within validation.",
+      "sdk_export_availability": {
+        "oracle": "Momentum-Firmware/targets/f7/api_symbols.csv at d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "headers": [
+          {
+            "path": "lib/bit_lib/bit_lib.h",
+            "status": "+"
+          }
+        ],
+        "symbols": [
+          {
+            "name": "bit_lib_num_to_bytes_be",
+            "status": "+",
+            "kind": "Function",
+            "signature": "void"
+          },
+          {
+            "name": "bit_lib_num_to_bytes_le",
+            "status": "+",
+            "kind": "Function",
+            "signature": "void"
+          },
+          {
+            "name": "bit_lib_bytes_to_num_be",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint64_t"
+          },
+          {
+            "name": "bit_lib_bytes_to_num_le",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint64_t"
+          },
+          {
+            "name": "bit_lib_get_bits_16",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint16_t"
+          },
+          {
+            "name": "bit_lib_copy_bits",
+            "status": "+",
+            "kind": "Function",
+            "signature": "void"
+          },
+          {
+            "name": "bit_lib_bytes_to_num_bcd",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint64_t"
+          }
+        ]
+      },
+      "candidate_task_behaviors": [
+        "Convert a non-palindromic fixed-width integer to both big-endian and little-endian byte arrays, then decode each with the matching inverse; verify the representations differ while each round-trips.",
+        "Extract a multi-byte field beginning at an unaligned MSB-first bit offset using a padded input buffer; verify the requested field without reading beyond allocated storage.",
+        "Copy an unaligned source bit range into the middle of a destination field and verify the source slice plus untouched prefix/suffix bits.",
+        "Decode valid packed BCD bytes and inspect the validity flag; pass a nibble above nine and require the validity flag to be false without relying on the returned numeric accumulator."
+      ],
+      "exclusion_check": {
+        "family_not_registered": true,
+        "source_paths_disjoint_from_registered_train": true,
+        "source_paths_disjoint_from_all_registered_families": true,
+        "source_paths_disjoint_from_prior_exports": true,
+        "prior_export_path_overlaps": {
+          "data/synthetic_pilot_v1/export": [],
+          "data/synthetic_batch_v2/revision2/export": []
+        },
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": [],
+        "benchmark_reserved_families_checked": [
+          "eval_family_notification_vibro_led",
+          "eval_family_storage_file_io",
+          "eval_family_furi_stream_buffer",
+          "eval_family_gui_dialog_ex",
+          "eval_family_storage_dir_walk_repair",
+          "m1_smoke_example_view_dispatcher",
+          "m3_demo_periodic_tick_and_stopwatch"
+        ]
+      },
+      "dependency_and_split_notes": [
+        "The library is a pure bit/data helper and has no hardware transaction. It is related to registered scale_bit_buffer; assign both to validation. The source file also contains CRC8/CRC16, excluded from this family’s public task scope because CRC calculation is already train-assigned. For cross-byte `bit_lib_get_bits`, allocate a following padding byte because the implementation reads the next byte on unaligned offsets. Do not use debug print APIs."
+      ],
+      "limitations": [
+        "bitfield tasks may share low-level concepts with bit_buffer, intentionally kept in the same split. CRC entry points in the same source file are excluded from candidate behaviors."
+      ],
+      "related_split_alignment": [
+        "scale_bit_buffer (validation)"
+      ]
+    },
+    {
+      "family": "scale_datetime_calendar_conversion",
+      "split": "validation",
+      "source_paths": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "source_provenance": [
+        {
+          "path": "lib/datetime/datetime.h",
+          "git_blob_sha": "1dabf72408e4423dfa77a0cb216d330590f02f46",
+          "sha256": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/datetime/datetime.c",
+          "git_blob_sha": "4429312628d3e6016722175e10f5d45f2b3e6373",
+          "sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        }
+      ],
+      "api_scope": "Hardware-independent Gregorian leap-year/month helpers and UTC DateTime/timestamp conversion; not elapsed timers or scheduling.",
+      "sdk_export_availability": {
+        "oracle": "Momentum-Firmware/targets/f7/api_symbols.csv at d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "headers": [
+          {
+            "path": "lib/datetime/datetime.h",
+            "status": "+"
+          }
+        ],
+        "symbols": [
+          {
+            "name": "datetime_is_leap_year",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "datetime_get_days_per_year",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint16_t"
+          },
+          {
+            "name": "datetime_get_days_per_month",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint8_t"
+          },
+          {
+            "name": "datetime_datetime_to_timestamp",
+            "status": "+",
+            "kind": "Function",
+            "signature": "uint32_t"
+          },
+          {
+            "name": "datetime_timestamp_to_datetime",
+            "status": "+",
+            "kind": "Function",
+            "signature": "void"
+          },
+          {
+            "name": "datetime_validate_datetime",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          }
+        ]
+      },
+      "candidate_task_behaviors": [
+        "Exercise Gregorian century leap-year rules across years divisible by 100 and 400, checking both leap predicate and days-per-year.",
+        "Round-trip a leap-day UTC DateTime through its Unix timestamp and back, checking all date/time fields and the implementation’s weekday numbering.",
+        "Advance one second across a leap-day midnight boundary and verify the resulting March date and reset time fields.",
+        "Convert the final second of year 2099 to a timestamp, advance once into 2100, and distinguish timestamp conversion support from datetime_validate_datetime’s explicit 2000–2099 year range."
+      ],
+      "exclusion_check": {
+        "family_not_registered": true,
+        "source_paths_disjoint_from_registered_train": true,
+        "source_paths_disjoint_from_all_registered_families": true,
+        "source_paths_disjoint_from_prior_exports": true,
+        "prior_export_path_overlaps": {
+          "data/synthetic_pilot_v1/export": [],
+          "data/synthetic_batch_v2/revision2/export": []
+        },
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": [],
+        "benchmark_reserved_families_checked": [
+          "eval_family_notification_vibro_led",
+          "eval_family_storage_file_io",
+          "eval_family_furi_stream_buffer",
+          "eval_family_gui_dialog_ex",
+          "eval_family_storage_dir_walk_repair",
+          "m1_smoke_example_view_dispatcher",
+          "m3_demo_periodic_tick_and_stopwatch"
+        ]
+      },
+      "dependency_and_split_notes": [
+        "DateTime is calendar conversion only; no timer, sleep, or elapsed-time behavior. `datetime_validate_datetime` checks component ranges but does not verify the day count against the selected month; do not present it as complete calendar validation. Timestamp conversion can represent dates beyond the validator’s 2099 maximum, including early 2100 within uint32 range. Keep date behavior in validation to stay separate from the reserved periodic-tick/stopwatch test family."
+      ],
+      "limitations": [
+        "Do not assert that validation rejects dates such as February 30; source validation only bounds day to 1–31. Avoid assumptions about local time zones; APIs convert UTC fields."
+      ],
+      "related_split_alignment": []
+    },
+    {
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "source_paths": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "source_provenance": [
+        {
+          "path": "lib/flipper_format/flipper_format.h",
+          "git_blob_sha": "5b13496e10d3c0223c0bf0a57bac43794b424067",
+          "sha256": "bb8c8ca18481b40a53194642d37b2c7602b7369eabf8ebe471b43b5fc9840249",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/flipper_format/flipper_format.c",
+          "git_blob_sha": "8aebf853f2f49511f52792badb245d98913d1aef",
+          "sha256": "54f2603bd122b2bef3253df98b82a5de45cfca1f4aa7df49eb283bfb4f071dfe",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/flipper_format/flipper_format_i.h",
+          "git_blob_sha": "55b06f9ff3c58fc489a37ae9346cde9ca96bce71",
+          "sha256": "f4e3fb57abf24449bda3cc29e4279e456a814d983150e7e2a7c2edcff7ea9676",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/flipper_format/flipper_format_stream.h",
+          "git_blob_sha": "88b096b2233bf132df2026681506bac665a76fbc",
+          "sha256": "4d814f9edc2c987e5ba0fed909c64d9b2dcacb00086ddb14f18b416ea6d45121",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/flipper_format/flipper_format_stream.c",
+          "git_blob_sha": "8a16dbfd9581b423a23be7528404363c21295207",
+          "sha256": "236c525e1528178c82f9d446749863625ba5bee3d11bfc8d8129a1dd808a71ce",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/flipper_format/flipper_format_stream_i.h",
+          "git_blob_sha": "f3614900755fe81f7eccde65628b4eb6862851b8",
+          "sha256": "ed381c29333e9c0f4c226356c0e0f6da3d9c14c8f6e8b68ad7540212703b55c3",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        }
+      ],
+      "api_scope": "In-memory FlipperFormat record creation, key lookup, cursor preservation, field counts, update/insert/delete semantics; candidate tasks do not use Storage or file open/write APIs.",
+      "sdk_export_availability": {
+        "oracle": "Momentum-Firmware/targets/f7/api_symbols.csv at d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "headers": [
+          {
+            "path": "lib/flipper_format/flipper_format.h",
+            "status": "+"
+          },
+          {
+            "path": "lib/flipper_format/flipper_format_i.h",
+            "status": "+"
+          },
+          {
+            "path": "lib/flipper_format/flipper_format_stream.h",
+            "status": "+"
+          }
+        ],
+        "symbols": [
+          {
+            "name": "flipper_format_string_alloc",
+            "status": "+",
+            "kind": "Function",
+            "signature": "FlipperFormat*"
+          },
+          {
+            "name": "flipper_format_free",
+            "status": "+",
+            "kind": "Function",
+            "signature": "void"
+          },
+          {
+            "name": "flipper_format_write_header_cstr",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_write_string_cstr",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_write_uint32",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_rewind",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_tell",
+            "status": "+",
+            "kind": "Function",
+            "signature": "size_t"
+          },
+          {
+            "name": "flipper_format_key_exist",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_get_value_count",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_insert_or_update_string_cstr",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_delete_key",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          },
+          {
+            "name": "flipper_format_seek_to_end",
+            "status": "+",
+            "kind": "Function",
+            "signature": "_Bool"
+          }
+        ]
+      },
+      "candidate_task_behaviors": [
+        "Create an in-memory format, write a C-string header plus typed record fields, rewind, and use key/count APIs to confirm the serialized records are discoverable without opening a Storage file.",
+        "Save the read/write cursor, query an existing and missing key with flipper_format_key_exist, and verify both searches restore the original cursor position.",
+        "Use insert-or-update on an existing and then an absent C-string field; verify the old field is replaced, the new field is appended, and each key has the expected single value.",
+        "Delete one named field from a multi-field in-memory record and verify the deleted key disappears while neighboring fields remain discoverable and their value counts are unchanged."
+      ],
+      "exclusion_check": {
+        "family_not_registered": true,
+        "source_paths_disjoint_from_registered_train": true,
+        "source_paths_disjoint_from_all_registered_families": true,
+        "source_paths_disjoint_from_prior_exports": true,
+        "prior_export_path_overlaps": {
+          "data/synthetic_pilot_v1/export": [],
+          "data/synthetic_batch_v2/revision2/export": []
+        },
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": [],
+        "benchmark_reserved_families_checked": [
+          "eval_family_notification_vibro_led",
+          "eval_family_storage_file_io",
+          "eval_family_furi_stream_buffer",
+          "eval_family_gui_dialog_ex",
+          "eval_family_storage_dir_walk_repair",
+          "m1_smoke_example_view_dispatcher",
+          "m3_demo_periodic_tick_and_stopwatch"
+        ]
+      },
+      "dependency_and_split_notes": [
+        "`flipper_format_string_alloc` uses StringStream internally, and the implementation uses FuriString, Stream, and toolbox conversion helpers. These are implementation dependencies; candidate tasks target only the public FlipperFormat memory-record contract and do not directly call FuriString, Stream, Strint, or Hex APIs.",
+        "The underlying StringStream depends on the registered train `furi/core/string` implementation; numeric read paths also call train-assigned Strint and Hex helpers. Candidate behaviors therefore use only string C APIs, key lookup, value count, update, and delete. File allocation/open/close APIs remain out of scope; this is not the reserved Storage file-I/O task family."
+      ],
+      "limitations": [
+        "The public header exposes file APIs, but this candidate family intentionally uses only string-backed in-memory records. Avoid `flipper_format_read_int32`/`read_uint32` behaviors that would directly exercise train-assigned string-integer parsing; use key, count, cursor, and update operations instead. `flipper_format_get_value_count` is a token count for the selected key, not a count of all keys."
+      ],
+      "related_split_alignment": [],
+      "implementation_dependency_provenance": [
+        {
+          "path": "lib/toolbox/stream/stream.h",
+          "git_blob_sha": "84b4f0eb2f69bd7f357a30c381dde5e4cd3db39b",
+          "sha256": "d5fb806816a9a319a149b59819333caf06a25bf49527d52dc6c8ca6a289cc57b",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/stream/stream.c",
+          "git_blob_sha": "0e4c5fc7a6edc671cdc9d4b361ed89bb2ac46cc1",
+          "sha256": "2929b36e87d40561c261b93bf071390badb3fa786ba10c0592d06244d1af45f9",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/stream/string_stream.h",
+          "git_blob_sha": "279f053f245caade0802ddadad72c675c837da6f",
+          "sha256": "35ea791512a18bad16e38d86abb2167ec13e2e30d2f45d7307b4d0195773241c",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/stream/string_stream.c",
+          "git_blob_sha": "7b014391e4fad6f008ee7eecd8e2d09a921a93d8",
+          "sha256": "04865116c1badfb88a2d5e5976c305753c215f24d4f84ed7d3a41a8889165f06",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "furi/core/string.h",
+          "git_blob_sha": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+          "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "furi/core/string.c",
+          "git_blob_sha": "804445e22d9b856c92a09993b71aef42193fba42",
+          "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/strint.h",
+          "git_blob_sha": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c",
+          "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/strint.c",
+          "git_blob_sha": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+          "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/hex.h",
+          "git_blob_sha": "740f23b776ce13ae007269ae0a6572c469c732dd",
+          "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/hex.c",
+          "git_blob_sha": "4b5bd30d3896ca31923368d6234cc79ea11faaf5",
+          "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        }
+      ]
+    }
+  ],
+  "shortfall_and_exclusions": {
+    "maximum_requested": 6,
+    "eligible_groups_found": 3,
+    "shortfall": 3,
+    "not_selected": [
+      {
+        "group": "lib/ieee754_parse_wrap",
+        "reason": "Only two thin wrappers around libc locale parsing were found; four distinct source-backed public workflows could not be justified without padding with input-string variants."
+      },
+      {
+        "group": "lib/digital_signal",
+        "reason": "The allocator/free functions needed for standalone use are not exported in the F7 oracle; the remaining helpers do not form a self-contained safe task family."
+      },
+      {
+        "group": "lib/mjs",
+        "reason": "Large embedded JavaScript runtime with a broad public surface; no narrowly scoped parser/dataformat source family was established for this bounded scout."
+      },
+      {
+        "groups": [
+          "lib/nfc",
+          "lib/lfrfid",
+          "lib/subghz",
+          "lib/one_wire",
+          "lib/infrared"
+        ],
+        "reason": "These families involve card/credential access, protocol credentials, or physical signal transmission/control and were excluded from this benign data-format scout."
+      },
+      {
+        "group": "lib/flipper_format file APIs",
+        "reason": "Storage/file allocation and open/write/close workflows are reserved; only in-memory string-backed FlipperFormat semantics are proposed."
+      }
+    ]
+  },
+  "limitations": [
+    "This is source/API scouting only; no examples, registry edits, builds, or compilations were created.",
+    "FlipperFormat internals depend on FuriString/Stream and numeric helper code; task scope explicitly targets only public FlipperFormat record semantics.",
+    "Source-path and symbol separation does not establish RAG retrieval exclusion or independent legal review."
+  ]
+}

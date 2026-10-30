@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":682.22,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b023_train_i2c_01.fap","sha256":"3615f5f9ca4d576ed0f9fc5a2e82957f7fa144586558af9044eff7950f15c3a4","size_bytes":1672}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

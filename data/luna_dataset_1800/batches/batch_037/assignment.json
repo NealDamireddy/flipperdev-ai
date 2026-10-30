@@ -1,0 +1,121 @@
+{
+  "batch_id": "batch_037",
+  "families": [
+    {
+      "behavior": "Build an offline metadata preflight for a local IR fixture catalog. Resolve the exact protocol names NEC and SIRC20, check each result with infrared_is_protocol_valid before calling any metadata getter, and compare address width, command width, and carrier frequency with the supplied catalog rows. Use the source-reported widths to reject values that do not fit before any encoder reset. An unknown name must return InfraredProtocolUnknown and must not reach an asserting getter. This utility only checks synthetic metadata and message fields; it must not send or capture a signal.",
+      "candidate_id": "b037_test_ir_meta_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create a bounded offline waveform preview for one synthetic NEC record: address 0x10, command 0x5A, non-repeat. Drain infrared_encode into a local trace and stop at the first InfraredStatusDone. Compare every level and duration with the independent standard-format fixture: initial low idle 110000 us; header mark/space 9000/4500 us; 560 us marks; 0 spaces 560 us; 1 spaces 1690 us; address and command followed by their complements, least-significant bit first; and a final 560 us mark. Return nonzero on any mismatch. Do not call a transmit, worker, or HAL API, and do not validate by decoding the generated output.",
+      "candidate_id": "b037_test_ir_encode_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_encoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Build an offline two-entry waveform preview that reuses one InfraredEncoderHandler across a NEC record and a SIRC record. The first record is NEC address 0x10/command 0x5A; drain it through its first Done and compare its whole trace with the fixed NEC fixture. Then call infrared_reset_encoder with SIRC address 5/command 0x2A, drain through Done, and compare against the independent SIRC fixture: low idle 10000 us, 2400/600 us preamble, 7 command bits followed by 5 address bits least-significant first, 1200 us mark for one, 600 us mark for zero, and 600 us spaces. Return nonzero on any wrong sample, count, or status. Do not use the decoder as an oracle or call any transmission API.",
+      "candidate_id": "b037_test_ir_encode_02",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_encoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_encoder_sirc.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Write an offline decoder journal reader for one fixed synthetic NEC timing record. Feed the supplied local standard-format fixture to one InfraredDecoderHandler. When infrared_decode returns a message, copy its protocol, address, command, and repeat fields immediately before making another handler call. Then reset and free the handler and validate that the copied record still contains NEC, address 0x10, command 0x5A, repeat=false. Return a nonzero result if no complete frame appears or any field differs. The fixture contains an ending idle interval and is not captured from hardware.",
+      "candidate_id": "b037_test_ir_decode_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Implement an offline SIRC timing-record validator for one fixed 12-bit synthetic frame. Feed the locally supplied timing intervals through infrared_decode and require that no complete message is returned during the final bit timing. After the fixture's frame-ending idle timeout, call infrared_check_decoder_ready, copy the returned message before any other handler call, and check protocol SIRC, address 5, command 0x2A, repeat=false. Return nonzero if completion is reported too early, check-ready yields nothing, or the fields disagree. Do not infer SIRC repeats; the pinned decoder reports repeat=false because SIRC repeat detection is unspecified.",
+      "candidate_id": "b037_test_ir_sirc_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_decoder_sirc.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Build an offline held-key timeline checker from a fixed NEC message followed by the standard NEC repeat frame. Feed the initial frame to one decoder, copy and verify its NEC address 0x10/command 0x5A with repeat=false, then feed the repeat gap and repeat mark/space/tail intervals. Copy the repeated result and require the same protocol/address/command with repeat=true. Count it as a continuation of the prior synthetic key record. Do not infer repeat from matching address/command alone, and do not call transmit or capture APIs.",
+      "candidate_id": "b037_test_ir_repeat_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create an offline journal scanner that reuses one decoder across records. The first record is an intentionally truncated NEC-like prefix that ends before a complete frame; it must produce no message. At the record boundary call infrared_reset_decoder. Then feed a complete independent NEC fixture and require protocol NEC, address 0x10, command 0x5A, repeat=false. Copy the completed message before freeing the handler and return nonzero if the partial prefix is accepted or the clean record is affected by the previous state.",
+      "candidate_id": "b037_test_ir_reset_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c"
+      ],
+      "split": "test"
+    }
+  ]
+}

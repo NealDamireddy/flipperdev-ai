@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "7b867fea27f32db3c51b5b65edd7cb85610419a4c5d39a6c20f3581a0d96d551",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_test_color_03.json"
+  },
+  "candidate_id": "b006_test_color_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ]
+  },
+  "independent_semantic_review": "Red maximum with blue>green makes signed hue numerator negative; integer division gives -16, stored uint8 wraps to 240; saturation=204 and value=200.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+  },
+  "verdict": "accepted"
+}

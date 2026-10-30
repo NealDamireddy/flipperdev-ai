@@ -1,0 +1,29 @@
+{
+  "batch_id": "batch_021",
+  "families": [
+    {
+      "behavior": "Repair the observed runtime behavior in the complete app below. Keep its stated result `ABQ-Z` and its assertion; do not weaken or remove the expected-result check. The pinned FuriString positional replacement removes the requested number of bytes beginning at the offset, then inserts the replacement. Change the API usage so the existing input produces the stated result, and return the complete corrected `application.fam` and C source.\n\nObserved host assertion failure: `Assertion failed: (furi_string_equal_str(code, \"ABQ-Z\"))`. The code compiled successfully before failing at runtime.\n\n### Broken `application.fam`\n```python\nApp(\n    appid=\"b004_train_str_04\",\n    name=\"b004_train_str_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_str_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Broken C source `b004_train_str_04.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b004_train_str_04_app(void* p) {\n    UNUSED(p);\n    FuriString* code = furi_string_alloc_set_str(\"AB-123-Z\");\n    furi_string_replace_at(code, 2U, 3U, \"Q\");\n    furi_check(furi_string_equal_str(code, \"ABQ-Z\"));\n    furi_string_free(code);\n    return 0;\n}\n```",
+      "candidate_id": "b021_train_repair_b004_train_str_04",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Repair the observed runtime behavior in the complete app below. Preserve the intended contract: parse the quoted path `/ext/daily logs/run.csv`, verify its `.csv` extension, convert the remaining `250ms` token to 250 milliseconds, and ensure the original argument string is fully consumed. Do not remove or weaken these checks. In the pinned SDK, `args_read_duration` converts a duration from a string but does not consume that input; use the exported argument helpers to consume the token before conversion, then return the complete corrected `application.fam` and C source.\n\nObserved host assertion failure: `Assertion failed: (delay_ms == 250U && furi_string_empty(args))`. The code compiled successfully before failing at runtime.\n\n### Broken `application.fam`\n```python\nApp(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n```\n\n### Broken C source `b005_train_args_01.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/path.h>\n\nint32_t b005_train_args_01_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"\\\"/ext/daily logs/run.csv\\\" 250ms\");\n    FuriString* path = furi_string_alloc();\n    FuriString* ext = furi_string_alloc();\n    uint32_t delay_ms = 0U;\n    furi_check(args_read_probably_quoted_string_and_trim(args, path));\n    furi_check(path_contains_only_ascii(furi_string_get_cstr(path)));\n    path_extract_ext_str(path, ext);\n    furi_check(furi_string_equal_str(ext, \".csv\"));\n    furi_check(args_read_duration(args, &delay_ms, NULL));\n    furi_check(delay_ms == 250U && furi_string_empty(args));\n    furi_string_free(ext); furi_string_free(path); furi_string_free(args);\n    return 0;\n}\n```",
+      "candidate_id": "b021_train_repair_b005_train_args_01",
+      "family": "scale_argument_parsing",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/path.c",
+        "lib/toolbox/path.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

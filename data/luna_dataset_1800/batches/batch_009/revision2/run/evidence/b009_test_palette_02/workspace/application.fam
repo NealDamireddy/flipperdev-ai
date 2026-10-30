@@ -1,0 +1,6 @@
+App(
+    appid="b009_test_palette_02",
+    name="HSV Profile Validator",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_test_palette_02_main",
+)

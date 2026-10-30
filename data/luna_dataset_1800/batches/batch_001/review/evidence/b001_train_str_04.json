@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "f1f84f2517d48336f0cbe8d52d33e48dd0a792cc97372c853e119ea7dcb8104e",
+    "b001_str_04.c": "8f156a2444687ffe9c26a3283d6b71fb6bed9bb20fd5c16d874bc325d3b663dd"
+  },
+  "answer_sha256": "c52b91490e7a7f2802f63ef28a58fb69ef3d224d74372f78ffe9ecbbc88dc3bc",
+  "assignment": {
+    "family": "v2_furi_string_builder",
+    "sources": [
+      "furi/core/string.h",
+      "furi/core/string.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_str_04/fresh_build.json",
+        "sha256": "2e65a4fa985bad2fbc6c043e18fcb348e138efc46c3e3ec645351209e1cbd393"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_str_04/fresh_build.stdout.log",
+        "sha256": "41ff3505637cf3dd19d8b9f2c5468edac3e4cb580e6a2e14f535eb08f0e75007"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_str_04/verification_evidence.json",
+        "sha256": "84330b918842b7ee2e799e90ef584e02fba1877b3af434607a2738d6e5591a37"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "e3ec99408a5622dd6f30ece861132e1a176d0d4010e56a7d6b94dd51f016b512"
+  },
+  "candidate_id": "b001_train_str_04",
+  "distinctness_review": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "search start offset 2 finds second colon at index 3; missing z returns FURI_STRING_FAILURE; free balances allocation.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_str_04\",\n    name=\"b001_str_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_str_04.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_04_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_set_str(\"a:b:c\");\n    furi_check(furi_string_search_str(s, \":\", 2U) == 3U);\n    furi_check(furi_string_search_str(s, \"z\", 0U) == FURI_STRING_FAILURE);\n    furi_string_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Write an external app that locates the second occurrence of a delimiter by starting the search after the first.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/string.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+    }
+  },
+  "verdict": "accepted"
+}

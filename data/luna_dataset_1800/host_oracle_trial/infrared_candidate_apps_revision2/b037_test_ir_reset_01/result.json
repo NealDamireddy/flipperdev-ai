@@ -1,0 +1,9 @@
+{
+  "candidate_id": "b037_test_ir_reset_01",
+  "entry_point": "b037_test_ir_reset_01_app",
+  "status": "passed",
+  "compile_returncode": 0,
+  "run_returncode": 0,
+  "candidate_c_sha256": "d6cde9031b535a9f083041aedfcc6ce506d05ccddf0536d728968389cd92e5a2",
+  "compile_stderr_tail": ""
+}

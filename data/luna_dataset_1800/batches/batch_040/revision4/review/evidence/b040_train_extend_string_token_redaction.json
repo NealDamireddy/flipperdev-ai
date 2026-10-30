@@ -1,0 +1,19 @@
+{
+  "answer_sha256": "05f318be4a799c31214c39c4f357efee92f5ded2fe70884c9e87fe7e326c065a",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b040_train_extend_string_token_redaction",
+  "current_selected_parent_export": "export_auto_5b08b7ffb02b8490",
+  "fresh_build_log_path": "../run/evidence/b040_train_extend_string_token_redaction/fresh_build.stdout.log",
+  "fresh_build_log_sha256": "4aaaf8c02e7ccf8fcd54bc520d60025ac34b5eb545642842a760d69684eecf13",
+  "fresh_sdk_build": "failed",
+  "paired_actual_source_host_report_sha256": "2c425638df5298832a21c9210bbb3b6708340b2730afc6293736026718d1dab3",
+  "parent_candidate_id": "b001_train_str_05",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_disposition": "The immutable revision now rejects empty input and a final semicolon before parsing, and tests both while checking the previous output remains unchanged; exact-key redaction and field-preservation behavior remain intact. However, this candidate fails the fresh SDK gate with two -Wmisleading-indentation errors in the helper (`if(eq==end||eq==pos)return false;size_t key_len=eq-pos;` and `if(delimiter)result[out++]=';';pos=end+1U;`). The paired host run does not substitute for the SDK gate. An immutable formatting correction is pending.",
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "rejected"
+}

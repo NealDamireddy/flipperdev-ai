@@ -29,6 +29,8 @@ flipperdev-chunk = "flipperdev.rag.structural_chunker:main"
 flipperdev-lexical-index = "flipperdev.rag.lexical_index:main"
 flipperdev-rag-bench = "flipperdev.rag.benchmark:main"
 flipperdev-hybrid-eval = "flipperdev.rag.hybrid_index:main"
+flipperdev-m4-eval = "flipperdev.evaluation.held_out_benchmark:main"
+flipperdev-m5-dry-run = "flipperdev.data_pipeline.pilot_dry_run:main"
 
 [dependency-groups]
 dev = [

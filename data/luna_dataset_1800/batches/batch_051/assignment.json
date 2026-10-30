@@ -1,0 +1,75 @@
+{
+  "batch_id": "batch_051",
+  "families": [
+    {
+      "behavior": "Create a complete external app for a batch processor that places three jobs in a message queue before subscribing an event loop. Use the default level-triggered In subscription so the already-ready queue is dispatched, drain all currently available jobs with zero-timeout reads in the void callback, then stop the loop and verify the completed batch count and weighted total. Unsubscribe on the owner thread before freeing the queue.",
+      "candidate_id": "b051_train_loop_preloaded_01",
+      "family": "train_event_loop_queue_dispatch",
+      "sources": [
+        "furi/core/event_loop.h",
+        "furi/core/event_loop.c",
+        "furi/core/event_loop_timer.h",
+        "furi/core/event_loop_timer.c",
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an external app that subscribes to an empty work queue with the Edge flag, then posts a bounded batch before running the event loop. The void notification callback must drain every currently available work item using nonblocking reads and accumulate a checksum. Verify all posted work was processed without assuming one callback per put or relying on an already-ready subscription notification.",
+      "candidate_id": "b051_train_loop_edge_batch_01",
+      "family": "train_event_loop_queue_dispatch",
+      "sources": [
+        "furi/core/event_loop.h",
+        "furi/core/event_loop.c",
+        "furi/core/event_loop_timer.h",
+        "furi/core/event_loop_timer.c",
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete app whose event-loop queue callback drains a batch of queued records, then schedules a separate owner-thread completion callback with furi_event_loop_pend_callback. The completion callback should publish the final batch result and stop the loop. Keep the result context alive until run returns, then unsubscribe before freeing the queue and loop. Verify that completion observed the fully drained result.",
+      "candidate_id": "b051_train_loop_deferred_finish_01",
+      "family": "train_event_loop_queue_dispatch",
+      "sources": [
+        "furi/core/event_loop.h",
+        "furi/core/event_loop.c",
+        "furi/core/event_loop_timer.h",
+        "furi/core/event_loop_timer.c",
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Implement a queue-driven batch publisher with a one-shot FuriEventLoop timer. A queue notification drains all currently available sensor samples into an aggregate and starts or restarts the timer after the drain; the timer callback publishes exactly one aggregate snapshot and stops the loop. Assert the total and publication count, without asserting any wall-clock duration or one callback per queued sample. Free the timer before the stopped loop and unsubscribe before freeing the queue.",
+      "candidate_id": "b051_train_loop_timer_publish_01",
+      "family": "train_event_loop_queue_dispatch",
+      "sources": [
+        "furi/core/event_loop.h",
+        "furi/core/event_loop.c",
+        "furi/core/event_loop_timer.h",
+        "furi/core/event_loop_timer.c",
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an external event-loop service that receives bounded update records followed by a shutdown command. Its void queue callback applies ordinary updates and stops the loop only after draining the shutdown command. After run returns, explicitly unsubscribe on the loop owner thread before freeing the queue, then free the stopped loop; assert all updates preceding shutdown were applied and the shutdown command was consumed.",
+      "candidate_id": "b051_train_loop_shutdown_01",
+      "family": "train_event_loop_queue_dispatch",
+      "sources": [
+        "furi/core/event_loop.h",
+        "furi/core/event_loop.c",
+        "furi/core/event_loop_timer.h",
+        "furi/core/event_loop_timer.c",
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

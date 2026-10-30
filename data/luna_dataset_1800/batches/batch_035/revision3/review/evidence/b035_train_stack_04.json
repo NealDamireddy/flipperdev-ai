@@ -1,0 +1,47 @@
+{
+  "answer_sha256": "c35461d8f4862f0e8fb9f1152519c2ef735f38c851261c58ffc191f1c36fcc6d",
+  "candidate_id": "b035_train_stack_04",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "58d02e3ac56989fa5a5b9ccbf574e25f857eeccc4f2c851fdee279b1f7357a43"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_review": "The revised ASCII view keeps an eight-digit query and actually filters three fixed synthetic serial strings, with visible result rendering. Digits pass through the top prompt; Y clears and N keeps; Back clears a nonempty query then falls through to ViewHolder exit on the next Back. Query reads/writes are serialized through ViewModelTypeLocking, and every view_get_model path commits/unlocks, including no-change input paths. The app thread defers prompt removal until callbacks return.",
+  "limitations": "Fresh SDK and source/lifecycle review only; no device GUI runtime executed.",
+  "reviewed_prompt": "Implement a two-layer local serial-number search. Start with the filter set to \"10\" and a top ASCII prompt asking whether to clear it. The prompt consumes Y/y and N/n; other ASCII input passes through so digits typed while the prompt is shown reach the filter below. Y clears the query, N retains it, and the app thread removes the prompt after handling the choice. The lower view must keep a bounded eight-digit query, append ASCII digits, erase one digit for ASCII backspace/delete, and redraw the matching records from the fixed local set AX-1042, BR-2088, and AX-7710. Show the current query and every matching record. On Back, clear a nonempty query; when empty, let the ViewHolder Back callback exit through app cleanup. Use ViewStack ASCII propagation, do all child add/remove operations in the app thread after callbacks return, track installed children, and detach the stack before removing/freeing children. This is a local display-only example with no serial I/O.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/view.c": "a79e58552c617a4b38b03f970dafd866692c75c5b5ad786fdc173888b91bc62d",
+    "applications/services/gui/view.h": "04a7e9fcaa684963441a2323e58d930f51ffb5d43ae803b210af083ca0d3d5bc",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "applications/services/gui/view_stack.c": "ab5813112a11bd3d903633a705b2480642b3714dc7676c10255537e6415ba44e",
+    "applications/services/gui/view_stack.h": "5035fb05910995b09e176ae5cab0845b3776a09c3059cb242806e18a7450d8a3",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate sources use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/view_stack.h",
+    "applications/services/gui/view_stack.c",
+    "applications/services/gui/view.h",
+    "applications/services/gui/view.c",
+    "applications/services/gui/view_holder.h",
+    "applications/services/gui/view_holder.c",
+    "applications/services/gui/gui.h",
+    "applications/services/gui/gui.c",
+    "applications/services/gui/canvas.h",
+    "furi/core/record.h",
+    "furi/core/record.c",
+    "furi/core/thread.h",
+    "furi/core/thread.c"
+  ],
+  "source_semantics": "Pinned ViewStack/GUI/View source reviewed for three-slot first-empty ownership, top-down dispatch, callback-safe deferred mutation, locking model get/commit discipline, and root-detach-before-child-free teardown.",
+  "verdict": "accepted"
+}

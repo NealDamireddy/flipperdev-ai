@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":589.3,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b066_val_datetime_holiday_business_day_add_01.fap","sha256":"fb74cff2de8a39ae0573405ac9bbac74731bea8f60e63833c142bf02a6ad4b55","size_bytes":1296}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

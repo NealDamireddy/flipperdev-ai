@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "b20d60360f5bdb7904224902c439e5cfb6fd6b9156d367fab3624b6e3d5104b8",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_val_bit_01.json"
+  },
+  "candidate_id": "b006_val_bit_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "independent_semantic_review": "Pinned bit_buffer_copy_bytes_with_parity processes 18 bits as two 9-bit groups: data bytes A5/3C, parity bits true/false packed as parity[0] low bits 01, logical data size 16. Matches explicit pinned implementation behavior.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "verdict": "accepted"
+}

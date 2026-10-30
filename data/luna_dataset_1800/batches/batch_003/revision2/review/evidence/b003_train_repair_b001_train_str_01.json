@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "2519e496a6ee1c3cfbc90791f7730bc213f83c0e67a68167132dfcddf035dc40",
+    "b001_str_01.c": "156938ba560b6ee001741c01a2401fe68088d8113d7fd481cc85ebc4d1ce6dc6"
+  },
+  "answer_sha256": "254931bef695afc2a974b267279a3a80bc1fe5ea1b4d580c28aa4c3a090acfc0",
+  "assignment": {
+    "family": "v2_furi_string_builder",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_str_01",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "non-exported formatted allocation function name",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "254931bef695afc2a974b267279a3a80bc1fe5ea1b4d580c28aa4c3a090acfc0",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_str_01",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/string.c",
+      "furi/core/string.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_train_repair_b001_train_str_01.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_str_01/fresh_build.json",
+        "sha256": "0e50dcdd3b56d1a57afbba7d9deba0f6b559bb49fbd99bc6462560ea5dd50226"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_str_01/fresh_build.stdout.log",
+        "sha256": "6fb4a5f7572ef04cc4399897e38ca68b755602ee80673d29c8190647659f2804"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_str_01/verification_evidence.json",
+        "sha256": "391ea3b78cd6bd8cc411fe67ec6b1e27d7ac96377d9870e7720f06ca1ba1d79d"
+      }
+    },
+    "initial_broken_error_count": 2,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "2b7540173f7152446401f5769ba33893e58b4fcf424e294e4a0b46d585db94d6"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "non-exported formatted allocation function name",
+    "broken_input_has_manifest": true,
+    "changed_file": "b001_str_01.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "f20b8438d51f173998b99a3d95e3775a7cc843ea2015553b3539774070db704e",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "572c0f1de14554afd190c74638cbbfb74c90ed2e2da75e259cd16f962f65eac2",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The broken source passes non-exported formatted allocation function name at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+    "transformation_description": "non-exported formatted allocation function name",
+    "unified_diff_broken_to_parent": "--- initial_broken/b001_str_01.c\n+++ corrected/b001_str_01.c\n@@ -4,5 +4,5 @@\n int32_t b001_str_01_app(void* p) {\n     UNUSED(p);\n-    FuriString* s = furi_string_printf_alloc(\"T=%+d;N=%u\", -7, 12U);\n+    FuriString* s = furi_string_alloc_printf(\"T=%+d;N=%u\", -7, 12U);\n     furi_check(furi_string_cmp_str(s, \"T=-7;N=12\") == 0);\n     furi_check(furi_string_size(s) == 9U);\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_str_01\",\n    name=\"b001_str_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_str_01.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_01_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_printf(\"T=%+d;N=%u\", -7, 12U);\n    furi_check(furi_string_cmp_str(s, \"T=-7;N=12\") == 0);\n    furi_check(furi_string_size(s) == 9U);\n    furi_string_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_str_01\",\n    name=\"b001_str_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_str_01.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_01_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_printf_alloc(\"T=%+d;N=%u\", -7, 12U);\n    furi_check(furi_string_cmp_str(s, \"T=-7;N=12\") == 0);\n    furi_check(furi_string_size(s) == 9U);\n    furi_string_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_str_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/string.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+    }
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_028",
+  "families": [
+    {
+      "behavior": "Create an external app using a fixed SimpleArray calibration table keyed by sensor channel. Apply a full-range uint16 Q8 gain and signed int16 offset to a uint16 raw sample, rounding the product to nearest integer with a wide intermediate. An unknown channel must fail without replacing the prior converted output.",
+      "candidate_id": "b028_train_array_01",
+      "family": "scale_simple_array",
+      "sources": [
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

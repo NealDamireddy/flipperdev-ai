@@ -1,0 +1,105 @@
+{
+  "batch_id": "batch_015",
+  "families": [
+    {
+      "candidate_id": "b015_val_bit_01",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Update a six-bit MSB-first status field starting at bit 5 in a padded frame. Verify the new field, the five-bit prefix, and the 13-bit suffix remain correct. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_02",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Parse two unaligned 29-bit fields from a nine-byte padded telemetry frame: a device format identifier beginning at bit 5 and a sample counter beginning at bit 35. Verify both values and confirm the reserved bit between them is clear. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_03",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Convert one LSB-first sample byte to the canonical MSB-first byte order using bit_lib_reverse_8_fast. Store the canonical byte at an unaligned bit offset, read it back, and reverse it again to recover the wire byte. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_04",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Encode six payload bits into two four-bit blocks with an Always0 marker bit on each block. Verify the produced length and markers, corrupt one marker and confirm validation fails, restore it, then remove marker bits and recover the original six payload bits. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_05",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Remove every fifth bit from a 13-bit slice beginning at bit 3 in an initialized frame. Verify the compacted 11-bit output and that the prefix and bytes after the original slice remain unchanged. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_06",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Decode a valid packed-BCD byte sequence and verify its decimal value and true validity flag. Then pass a sequence with an A-F nibble and assert only that the validity flag is false; do not rely on the returned accumulator for invalid input. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_07",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Decode a status mask using the header\u2019s numeric bit-test macros and count its active flags. Verify selected low-order flag positions and the population count, without interpreting the same integer as an MSB-first byte-array offset. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_bit_08",
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "behavior": "Reverse a ten-bit subfield starting at bit 3 in a padded frame. Verify the reversed slice and confirm the three-bit prefix and eleven-bit suffix are unchanged. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_datetime_01",
+      "family": "scale_datetime_calendar_conversion",
+      "split": "validation",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "behavior": "Demonstrate the source boundary of datetime_validate_datetime with a 2025-02-30 UTC field tuple: verify the component validator accepts values in range, then convert to a timestamp and back and verify the arithmetic date becomes March 2. Explain that this is not complete calendar validation. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b015_val_datetime_02",
+      "family": "scale_datetime_calendar_conversion",
+      "split": "validation",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "behavior": "Generate eight consecutive daily UTC schedule dates from 2027-01-28 at 08:15. Convert each day\u2019s timestamp to DateTime, verify weekday advances with Monday=1 and wraps after Sunday, and confirm the sequence crosses to 2027-02-01 on its fifth entry. Return main.c and application.fam."
+    }
+  ]
+}

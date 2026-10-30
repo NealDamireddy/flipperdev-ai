@@ -1,0 +1,8 @@
+App(
+    appid="b073_expression_eval",
+    name="Bounded Expression Evaluator",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b073_expression_eval_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

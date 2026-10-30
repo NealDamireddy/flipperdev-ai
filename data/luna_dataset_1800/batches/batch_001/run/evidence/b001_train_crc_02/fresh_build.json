@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":488.72,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b001_crc_02.fap","sha256":"0c6e8935eaa754e02058d75d155a3ab888098991057b20f589615726d3a2cb40","size_bytes":852}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

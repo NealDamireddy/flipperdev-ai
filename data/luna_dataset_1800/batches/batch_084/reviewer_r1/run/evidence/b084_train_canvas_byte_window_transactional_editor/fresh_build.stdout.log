@@ -1,0 +1,10 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_084/reviewer_r1/run/evidence/b084_train_canvas_byte_window_transactional_editor/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_084/reviewer_r1/run/evidence/b084_train_canvas_byte_window_transactional_editor/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_084/reviewer_r1/run/evidence/b084_train_canvas_byte_window_transactional_editor/workspace/main.c: In function 'draw_view':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_084/reviewer_r1/run/evidence/b084_train_canvas_byte_window_transactional_editor/workspace/main.c:121:13: error: unused variable 'cursor_col' [-Werror=unused-variable]
+  121 |     uint8_t cursor_col = (uint8_t)(cursor_byte - first);
+      |             ^~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b084_train_canvas_byte_window_transactional_editor/main.o] Error 1

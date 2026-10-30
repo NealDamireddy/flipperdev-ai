@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "aa8dccebeb84653cb4e4d72d76b9bb2b615426772c93e3d29c333d28f2ec5f55",
+    "main.c": "dcdae0cacea354c937577ea4e3b037b950c3d9fe20f4c706511dcf8f284048a2"
+  },
+  "answer_sha256": "1397fa8e22955f83eeb4cab854629d1d80b8a32f0050325aa1dacf023759fa48",
+  "assignment": {
+    "family": "v2_furi_semaphore_capacity",
+    "sources": [
+      "furi/core/semaphore.h",
+      "furi/core/semaphore.c"
+    ],
+    "split": "validation"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_val_semaphore_03/fresh_build.json",
+        "sha256": "3e21767122e9a9423a7b2155b9cd53a3bbc25fa76abfad6d1ff448d810f0b05e"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_val_semaphore_03/fresh_build.stdout.log",
+        "sha256": "8d0e5aeefee3f264c4a81142ea0a3d44cd5ebc03c6b4ed6b60f64a0843a25348"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_val_semaphore_03/verification_evidence.json",
+        "sha256": "1b763335c4b42657ffb4f8dc37cf4cc9d77c9577425452aca90c1231d1b579de"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "5c6f09ed0421e07bf4a48f4f2b70ccda61a18118a61ea14ea17595c06d4afd02"
+  },
+  "candidate_id": "b001_val_semaphore_03",
+  "distinctness_review": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Binary semaphore max=1: acquire/release restore one token; second release at capacity returns resource error and count remains one.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_03\",\n    name=\"Semaphore 3 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_03_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_val_semaphore_03_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(1U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_release(s)==FuriStatusErrorResource); furi_check(furi_semaphore_get_count(s)==1U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate binary semaphore (max 1, initial 1). Acquire the sole token, release it once, verify count=1, then verify a second release returns FuriStatusErrorResource and state remains full. Free. Return complete main.c and application.fam.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/semaphore.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.c",
+        "sha256": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/semaphore.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.h",
+        "sha256": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+      "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41"
+    }
+  },
+  "verdict": "accepted"
+}

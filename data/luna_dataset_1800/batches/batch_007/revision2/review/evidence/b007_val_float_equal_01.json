@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "a7859a8125bfc1495f0694f171eec31d03398644ba2eeb1076039aadb122fc5c",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_float_equal_01/fresh_build.stdout.log",
+        "sha256": "beac3de319218f06c60b4f5b9c2d583b36cd1b7304274c50def25f5a0fb8e4f9"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_val_float_equal_01.json"
+  },
+  "candidate_id": "b007_val_float_equal_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/float_tools.h",
+      "lib/toolbox/float_tools.c"
+    ]
+  },
+  "independent_semantic_review": "Pinned formula is |a-b| <= FLT_EPSILON*max(|a|,|b|). Identical finite positive/negative inputs and 0/0 return true; 0/1 has difference 1 against zero threshold and returns false.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/float_tools.c": "96292975a02af8e75fdc77501a5ee71076b11ea5f721a5116006ec6c0651686c",
+    "lib/toolbox/float_tools.h": "3406f130a5d529824eab8ecf28d4650b9d46d3f4c164aa87ff9c57ff2833b4ba"
+  },
+  "verdict": "accepted"
+}

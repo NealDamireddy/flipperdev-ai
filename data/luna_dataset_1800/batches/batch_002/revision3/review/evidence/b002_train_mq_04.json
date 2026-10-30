@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "979dc0ff86556a8d1e53c58f5dd717d2f559032eda08fc4749c7b79175de3fbd",
+    "b002_train_mq_04.c": "0b83d12cac818bfb9e6d9e5c872790dc65c1ac371878b98cb2b89883aa9f398a"
+  },
+  "answer_sha256": "47a06ca4be4f8a27e6e95366cbdba92ecce8cab87eca1d74cd87bf1795d0dbe2",
+  "assignment": {
+    "family": "scale_message_queue",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/message_queue.h",
+      "furi/core/message_queue.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_mq_04/fresh_build.json",
+        "sha256": "aa6e850cbb8328a3cba54f1ce3ef0333468830086ebb99543f31099e0d26706e"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_mq_04/fresh_build.stdout.log",
+        "sha256": "ba326a62d730727302746a502286404989ed2620334957dc30333c0198a42e05"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_mq_04/verification_evidence.json",
+        "sha256": "b77e75c4bf5bc56ef7bf36e3cd2082baa5d65d4100832c23f3190dda194268fe"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "f5ed8aabfde802a1b841ead10744353ebb5deb11097e1907d481cbc16756d31d"
+  },
+  "candidate_id": "b002_train_mq_04",
+  "distinctness_review": "Source scenario was reviewed independently; no acceptance inferred from task counts. Automated build failure is independently dispositive.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Empty zero-time get returns FuriStatusErrorResource and count remains zero; exact include directive is malformed and fresh compile fails.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_train_mq_04.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_train_mq_04\",\n    name=\"b002_train_mq_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_train_mq_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b002_train_mq_04.c": "#include <furi.h>\n#include <furi/core/message_queue.h>\n\nint32_t b002_train_mq_04_app(void* p) {\n    UNUSED(p);\n    FuriMessageQueue* q = furi_message_queue_alloc(2U, sizeof(uint8_t));\n    uint8_t got = 0U;\n    furi_check(furi_message_queue_get(q, &got, 0U) == FuriStatusErrorResource);\n    furi_check(furi_message_queue_get_count(q) == 0U);\n    furi_message_queue_free(q);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Demonstrate the status returned by a zero-timeout get from an empty queue.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/message_queue.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.c",
+        "sha256": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/message_queue.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.h",
+        "sha256": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+      "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68"
+    }
+  },
+  "verdict": "accepted"
+}

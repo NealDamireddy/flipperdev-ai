@@ -1,0 +1,122 @@
+{
+  "negative_control": {
+    "app_workspace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error",
+    "candidate_id": "negative_control_syntax_error",
+    "compile_success": false,
+    "control_passed": true,
+    "diagnostics": [
+      {
+        "column": 5,
+        "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c",
+        "line": 4,
+        "message": "unknown type name 'this'",
+        "severity": "error",
+        "warning_flag": null
+      },
+      {
+        "column": 13,
+        "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c",
+        "line": 4,
+        "message": "expected '=', ',', ';', 'asm' or '__attribute__' before 'a'",
+        "severity": "error",
+        "warning_flag": null
+      },
+      {
+        "column": 30,
+        "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c",
+        "line": 3,
+        "message": "unused parameter 'p'",
+        "severity": "error",
+        "warning_flag": "-Werror=unused-parameter"
+      }
+    ],
+    "expected_compile_success": false,
+    "fap_paths": [],
+    "returncode": 2,
+    "run_finished_utc": "2026-10-29T08:13:57.880604+00:00",
+    "run_started_utc": "2026-10-29T08:13:57.461488+00:00",
+    "source_sha256_before_build": {
+      "application.fam": "4d23ba8b9a341ebf7c8fa03af63d88bfa589a956bc23a8abdc5f7fa5210a8346",
+      "main.c": "f08e70eb9f27213b0c1a4b524962b7164b9e7e66431830295311ab36c57e1fd6"
+    },
+    "stderr_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/negative_control_syntax_error.stderr.log",
+    "stdout_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/negative_control_syntax_error.stdout.log"
+  },
+  "positive_builds": [
+    {
+      "app_workspace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_string_builder/positive",
+      "candidate_id": "v2_string_builder",
+      "compile_success": true,
+      "diagnostics": [],
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/v2_string_builder.fap",
+          "sha256": "73dc8ac945374ebacec54b9fe7b30637af5449f5e3b8ed77dcea6347faa1b296",
+          "size_bytes": 1412
+        }
+      ],
+      "returncode": 0,
+      "run_finished_utc": "2026-10-29T08:13:55.769055+00:00",
+      "run_started_utc": "2026-10-29T08:13:55.473414+00:00",
+      "sdk_state_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt",
+      "sdk_zip_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/download/flipper-z-f7-sdk-mntm-dev-d3f89dfe.zip",
+      "sdk_zip_sha256_actual": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1",
+      "source_sha256_before_build": {
+        "application.fam": "4d23ba8b9a341ebf7c8fa03af63d88bfa589a956bc23a8abdc5f7fa5210a8346",
+        "main.c": "2cba244e9a02d141c60ce71e9a5ab3c7a0261e030677cd715e465bc325cafeac"
+      },
+      "stderr_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/v2_string_builder.stderr.log",
+      "stdout_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/v2_string_builder.stdout.log"
+    },
+    {
+      "app_workspace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_semaphore_capacity/positive",
+      "candidate_id": "v2_semaphore_capacity",
+      "compile_success": true,
+      "diagnostics": [],
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/v2_semaphore_capacity.fap",
+          "sha256": "902dac463287af57faeba8846eaaab1fc92475e6133e31cff4db49f1472b2688",
+          "size_bytes": 1204
+        }
+      ],
+      "returncode": 0,
+      "run_finished_utc": "2026-10-29T08:13:56.563008+00:00",
+      "run_started_utc": "2026-10-29T08:13:56.305513+00:00",
+      "sdk_state_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt",
+      "sdk_zip_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/download/flipper-z-f7-sdk-mntm-dev-d3f89dfe.zip",
+      "sdk_zip_sha256_actual": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1",
+      "source_sha256_before_build": {
+        "application.fam": "3555aea8d6f6577960cd6b08c760e7476c503e115fb4ec76f4e2dd7b2434fc2b",
+        "main.c": "f8529872f1f2fedcd31d1979a1a7502b1652832ecff4f44af3e9ad9865f1a3b9"
+      },
+      "stderr_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/v2_semaphore_capacity.stderr.log",
+      "stdout_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/v2_semaphore_capacity.stdout.log"
+    },
+    {
+      "app_workspace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_event_flag_lifecycle/positive",
+      "candidate_id": "v2_event_flag_lifecycle",
+      "compile_success": true,
+      "diagnostics": [],
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/v2_event_flag_lifecycle.fap",
+          "sha256": "6c941d986c3b2e04954dd9f7d04d80ee6d1f8739d96d83549cc8693e12b54c0e",
+          "size_bytes": 1248
+        }
+      ],
+      "returncode": 0,
+      "run_finished_utc": "2026-10-29T08:13:57.446910+00:00",
+      "run_started_utc": "2026-10-29T08:13:57.172595+00:00",
+      "sdk_state_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt",
+      "sdk_zip_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/download/flipper-z-f7-sdk-mntm-dev-d3f89dfe.zip",
+      "sdk_zip_sha256_actual": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1",
+      "source_sha256_before_build": {
+        "application.fam": "16aac290fd85bda52817f36e135a9f3ad5a2a92ebdb1426f5abe760174fdcb62",
+        "main.c": "b0507de4ff93250a9a262150c4bf605abeab21e96d6fceb8b67f04449ba92a93"
+      },
+      "stderr_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/v2_event_flag_lifecycle.stderr.log",
+      "stdout_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/v2_event_flag_lifecycle.stdout.log"
+    }
+  ]
+}

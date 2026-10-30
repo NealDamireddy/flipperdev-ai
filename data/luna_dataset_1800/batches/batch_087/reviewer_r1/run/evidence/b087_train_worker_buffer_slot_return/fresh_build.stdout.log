@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_087/reviewer_r1/run/evidence/b087_train_worker_buffer_slot_return/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_087/reviewer_r1/run/evidence/b087_train_worker_buffer_slot_return/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b087_train_worker_buffer_slot_return_d.elf
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_087/reviewer_r1/run/evidence/b087_train_worker_buffer_slot_return/workspace/dist/debug/b087_train_worker_buffer_slot_return_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b087_train_worker_buffer_slot_return.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b087_train_worker_buffer_slot_return.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b087_train_worker_buffer_slot_return.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_087/reviewer_r1/run/evidence/b087_train_worker_buffer_slot_return/workspace/dist/b087_train_worker_buffer_slot_return.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b087_train_worker_buffer_slot_return.fap
+		Target: 7, API: 87.1

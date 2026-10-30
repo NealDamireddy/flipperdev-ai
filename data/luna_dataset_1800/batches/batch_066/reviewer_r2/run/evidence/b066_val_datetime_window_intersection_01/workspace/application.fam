@@ -1,0 +1,8 @@
+App(
+    appid="b066_val_datetime_window_intersection_01",
+    name="b066_val_datetime_window_intersection_01 Calendar Scheduler",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b066_val_datetime_window_intersection_01_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

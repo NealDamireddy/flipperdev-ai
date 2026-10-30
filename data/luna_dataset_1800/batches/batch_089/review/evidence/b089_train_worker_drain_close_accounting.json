@@ -1,0 +1,17 @@
+{
+  "candidate_id": "b089_train_worker_drain_close_accounting",
+  "answer_sha256": "2de4deb67decb1aa886e7003a92a69ecd6bf9325cc12ea54a709b84a931b1287",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK build/provenance/API/resource checks pass. Independently verified one terminal event per fixed job ID (including explicit unsupported-op error), duplicate rejection, correct sum/product outcomes, and close acknowledgment only after three processed jobs. Capacity four covers exactly the three terminal records plus ack; one worker serially emits them. The app accounts for all IDs and ack, joins/stopped-checks, verifies both queues drained, then frees resources. No scheduling timing or RTOS execution is claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b089_train_worker_drain_close_accounting.json",
+  "verification_sha256": "78df3169e5be3f5a4a68030a8af671380dfd621db379063ea8c754a1db15b110",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "runtime_limit": "No RTOS/thread/message-queue execution was performed; host tests cover exact extracted protocol reducers only."
+}

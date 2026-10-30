@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "40b99f419fa3d2314a7314cd532664dbdbbd7387f45800b5da3ba58c125068a5",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b009_test_palette_03/fresh_build.stdout.log",
+        "sha256": "a2f20d80e28692a09a0d0937492cf7d62c9e9a98ddeaa526a793e60c5a1ad411"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b009_test_palette_03.json"
+  },
+  "candidate_id": "b009_test_palette_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/event_flag.h",
+      "furi/core/event_flag.c",
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ]
+  },
+  "independent_semantic_review": "The wait snapshot contains both sample bits and CALIBRATED; default clear consumes the two requested bits while preserving CALIBRATED. Pinned conversions are (200,40,100)->(240,204,200) and (40,200,100)->(101,204,200); both hsvcmp checks match. This is a two-channel snapshot routing workflow, not a one-sample numeric variant.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+    "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+  },
+  "verdict": "accepted"
+}

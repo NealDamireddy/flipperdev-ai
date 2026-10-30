@@ -1,0 +1,8 @@
+App(
+    appid="b006_train_str_03",
+    name="b006_train_str_03 Utility Check",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b006_train_str_03_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

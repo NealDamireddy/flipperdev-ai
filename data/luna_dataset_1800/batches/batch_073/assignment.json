@@ -1,0 +1,49 @@
+{
+  "batch_id": "batch_073",
+  "families": [
+    {
+      "behavior": "Create a complete external app with a bounded shell-style command tokenizer for an on-device diagnostic command. Split on spaces/tabs outside quotes; remove matching single or double quote delimiters; let backslash escape the next byte inside or outside quotes; preserve empty quoted arguments. Support at most four tokens of at most 23 bytes each. Reject unmatched quotes, trailing backslash, excess tokens, and overlong token without changing the caller's prior token array/count. Verify `open \"log file.txt\" 'tag it'` and `say one\\ two`, then assert each malformed case preserves the previous successful token result. Do not execute commands or claim shell compatibility beyond this grammar.",
+      "candidate_id": "b073_train_bounded_shell_tokenizer",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app evaluating bounded decimal integer expressions with precedence and parentheses. Support nonnegative decimal literals, parentheses, unary-free `+`, `-`, `*`, and `/`; division truncates toward zero. Ignore spaces/tabs. Limit input to 64 bytes and nesting to eight. Use the pinned strint API for literal conversion, require full numeric token consumption, and reject malformed syntax, division by zero, and any intermediate signed 32-bit overflow without changing the previous result. Verify `2 + 3 * 4` is 14, `(20-8)/3` is 4, and `1-9/2` is -3. Include malformed, overflow, and divide-by-zero rollback checks.",
+      "candidate_id": "b073_train_bounded_expression_evaluator",
+      "family": "scale_string_integer",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete app implementing a four-snapshot undo/redo history in SimpleArray with FuriString-owned setting keys. Initialize `mode=1`, commit values 2 and 3, undo twice, redo once, then commit 9 from the earlier cursor. The new commit must discard the old redo state 3; redo must then fail, while undo/redo returns between 2 and 9. Reject undo at the first snapshot and reject commits past capacity without changing the current state. Use the public fixed-capacity SimpleArray API and init/reset/copy callbacks; keep callback-owned strings alive for each slot and free the array once.",
+      "candidate_id": "b073_train_owned_simple_array_undo_redo",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete app that aggregates an ordered batch of at most eight diagnostic events into a fixed three-key rate-limit table stored in SimpleArray. Each event has a nondecreasing timestamp, key, and severity (info=0, warning=1, error=2). Emit the first event for a key and each later event at least 10 seconds after that key's last emitted event; suppress events inside the window. Preserve per-key last-emitted time and emitted/suppressed counts, plus per-severity batch totals. For the supplied six events, verify radio emits at t=0,10,21 and suppresses t=4,15; battery emits at t=11. Reject out-of-order time, invalid severity, empty/overlong keys, or a fourth key atomically without changing existing table or summary. Use owned FuriString keys with SimpleArray init/reset callbacks and proper teardown.",
+      "candidate_id": "b073_train_rate_limited_event_aggregation",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "current_source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/run/release/train.jsonl",
+  "changed_rows": {
+    "b018_train_varitem_02": {
+      "parent_source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/run/release/train.jsonl",
+      "answer_file": "main.c",
+      "before_sha256": "b1599380b3a64b87ecd766cb759071f251a393aef8ced047af4ab06e3c5db9e7",
+      "after_sha256": "3e5c9e1a8760ec9fa980b8a4925d6cff01be2ff3b8e07b0fe1083eeb85f5ccd9"
+    },
+    "b018_train_buttonmenu_02": {
+      "parent_source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_018/run/release/train.jsonl",
+      "answer_file": "main.c",
+      "before_sha256": "038c832ca060149ee8c33ac9d54d0416b0408c76a1becfe3f0539b85dc5440fc",
+      "after_sha256": "06ea09ba8ad00ec0e9681d55d6cb44b1a90294208c91e20e4a04f1ec65abad21"
+    }
+  },
+  "unchanged_rejected_candidate_ids": [
+    "b018_train_buttonmenu_01",
+    "b018_train_byteinput_01",
+    "b018_train_byteinput_02",
+    "b018_train_submenu_01",
+    "b018_train_submenu_02",
+    "b018_train_submenu_03",
+    "b018_train_textinput_01",
+    "b018_train_textinput_02",
+    "b018_train_varitem_01",
+    "b018_train_varitem_03",
+    "b018_train_widget_01"
+  ]
+}

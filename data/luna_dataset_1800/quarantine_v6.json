@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "revision": 6,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "entries": [
+    {
+      "candidate_id": "b001_train_crc_04",
+      "reason": "Low-information assertion: checks equality against the same CRC API call with identical bytes and length, then only checks inequality for a shorter length; lacks an independently known expected CRC output.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_04",
+      "reason": "Repair answer inherits the weak CRC assertions of parent b001_train_crc_04; repair input is distinct, but does not improve the answer\u2019s information content.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b001_train_crc_05",
+      "reason": "Low-information assertion: verifies only that two CRC values from different initial seeds differ, without asserting a known expected result or stronger seeded-update property.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_05",
+      "reason": "Repair answer inherits the weak seed-inequality-only assertion of parent b001_train_crc_05; repair input is distinct, but does not improve the answer\u2019s information content.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b004_train_str_04",
+      "answer_sha256": "195850677c6f2d403124d63133fb8185073de50df857f89b2aee77b0e7610a94",
+      "reason": "The exact answer applies furi_string_replace_at(code, 2, 3, \"Q\") to AB-123-Z. Pinned string replace semantics remove three bytes at offset two and insert Q, yielding ABQ3-Z, so the asserted ABQ-Z is false. Actual pinned-library host execution aborts on that furi_string_equal_str assertion.",
+      "evidence_path": "actual_host_runtime_audit_v1.json",
+      "evidence_sha256": "70e489f0ec92836307c9eee4ded93596f4d20f01e7fa4e2a30bccbeee7ff1a09"
+    },
+    {
+      "candidate_id": "b005_train_args_01",
+      "answer_sha256": "87ddf52a50adafa9de03bbd4ef998661b1908dc7ff59bbbba5f90e9d3fc6e150",
+      "reason": "The exact answer calls args_read_duration on args=\"250ms\" and then asserts args is empty. Pinned args_read_duration parses and converts but does not consume or trim the FuriString; it reads through furi_string_get_cstr and leaves args unchanged. Actual pinned-library host execution aborts on delay_ms==250 && furi_string_empty(args).",
+      "evidence_path": "actual_host_runtime_audit_v1.json",
+      "evidence_sha256": "70e489f0ec92836307c9eee4ded93596f4d20f01e7fa4e2a30bccbeee7ff1a09"
+    }
+  ]
+}

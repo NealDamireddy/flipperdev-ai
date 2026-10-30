@@ -1,0 +1,19 @@
+{
+  "batch": "072",
+  "candidate_id": "b072_val_datetime_business_day_holiday_walk_01",
+  "candidate_c_sha256": "53efd3f8edccb6951612153bae2d761916ef70857a40f5448c695f362ac20bd6",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "target_family": "scale_datetime_calendar_conversion",
+  "compile_command": "clang -std=c11 -Wall -Wextra -Werror -O0 -Idata/luna_dataset_1800/host_oracle_trial/bitbuffer_support/include -IMomentum-Firmware -IMomentum-Firmware/lib main.c entry.c Momentum-Firmware/lib/datetime/datetime.c -o app",
+  "run_command": "./app",
+  "compile_exit_code": 0,
+  "run_exit_code": 0,
+  "actual_pinned_implementation_sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+  "api_header_sha256": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752",
+  "fixed_oracle": ["2026-12-28", "2026-12-30", "2026-12-31"],
+  "independent_oracle_method": "Python standard-library datetime with weekday() and an explicit fixed holiday set",
+  "license": "GPL-3.0",
+  "support_shim": "Host assert/UNUSED Furi macro shim only; DateTime APIs and implementation are actual pinned source",
+  "device_or_hardware_claim": false,
+  "result": "passed"
+}

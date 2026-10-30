@@ -1,0 +1,8 @@
+App(
+    appid="b008_train_varitem_03",
+    name="b008_train_varitem_03 GUI Utility",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b008_train_varitem_03_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

@@ -1,0 +1,16 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_01/workspace/b008_train_widget_01.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_01/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_01/workspace/b008_train_widget_01.c: In function 'b008_train_widget_01_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_01/workspace/b008_train_widget_01.c:32:71: error: passing argument 4 of 'widget_add_button_element' from incompatible pointer type [-Werror=incompatible-pointer-types]
+   32 |     widget_add_button_element(widget, GuiButtonTypeRight, "Continue", widget_action, &acknowledged);
+      |                                                                       ^~~~~~~~~~~~~
+      |                                                                       |
+      |                                                                       void (*)(void *, InputType)
+In file included from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_widget_01/workspace/b008_train_widget_01.c:4:
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/applications/services/gui/modules/widget.h:142:20: note: expected 'ButtonCallback' {aka 'void (*)(GuiButtonType,  InputType,  void *)'} but argument is of type 'void (*)(void *, InputType)'
+  142 |     ButtonCallback callback,
+      |     ~~~~~~~~~~~~~~~^~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_widget_01/b008_train_widget_01.o] Error 1

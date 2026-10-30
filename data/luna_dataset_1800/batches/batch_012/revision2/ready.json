@@ -1,0 +1,19 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_012/revision2/candidates.jsonl",
+  "sha256": "b3e097d80b057417db994e28cfdb1e27074954cc5e105ab86e543c2cde6590d7",
+  "revision": 2,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 14,
+  "changed_correct_answer_rows": 14,
+  "parent_source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/revision4/candidates.jsonl",
+  "parent_sha256": "1cbc1542d1b9abbab911730963c18d30142c97ab9d50e62bbe44b6f4d9b46553",
+  "validation": {
+    "all_parent_ids_resolve_to_B008_current_accepted": "passed",
+    "correct_answers_match_current_parent_C": "passed",
+    "initial_broken_files_unchanged": "passed",
+    "original_diagnostics_and_review_evidence": "retained_unmodified",
+    "prompts_transformations_and_provenance": "unchanged",
+    "sdk_build": "not run by author; independent gates required"
+  },
+  "answer_hash_diff": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_012/revision2/answer_hash_diff.json"
+}

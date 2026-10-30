@@ -1,0 +1,36 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_061/train_candidates_revision3.jsonl",
+  "sha256": "a0d8753417afc4fef1ba7152d7affa3504332a2c2284cfb201b5cc92ce2f0fe2",
+  "revision": 3,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 1,
+  "split": "train",
+  "families": {
+    "v2_furi_string_builder": 1
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 1/1",
+    "parent_acceptance_and_exact_base_files": "updated to corrected selected parent from export_auto_0a95fa27f4f8c6df",
+    "revision_delta": "r2 already replaced B061 table rollback memcmp; r3 additionally replaces inherited ParsedRecord padding-sensitive memcmp and embeds current selected B034 r3 exact base_files",
+    "all_comparisons": "fieldwise name/reading/status and table count/order; no struct-padding memcmp",
+    "actual_pinned_source_host_pairs": "passed 2/2; exact selected parent and revision3 compiled and exited 0",
+    "host_pair_input_sha256": "ca0e49e04e87b6a8720df90c18e59f03c0a93b2bd0ee9118cab30aaa3c39eca5",
+    "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b061_record_batch_pair_r4/report.json",
+    "host_oracle_report_sha256": "9db09e056c34253fe2de84ed94c7c399df494812feda4ef2490c8380f2e5ebf6",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_0a95fa27f4f8c6df",
+    "accepted": 509,
+    "manifest_sha256": "a8071429ac8cc914c027136ec2ee0d363b513651755a0d98cc2e8bb8e1944e05",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

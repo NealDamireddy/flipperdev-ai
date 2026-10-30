@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "c90dfe31530174b960d6c7658a50d617b6cfd8d9ccded761bd3d926f9ad0e699",
+    "main.c": "14f62362985828d4c438632c7260d7c488f8052057d963bf3f2713677dcda32d"
+  },
+  "answer_sha256": "25e4433a942ca7ee01f470d347a1e82caf734c3a323d3a7517d766dc4337d658",
+  "assignment": {
+    "family": "v2_furi_semaphore_capacity",
+    "registry_split": "validation",
+    "sources": [
+      "furi/core/semaphore.c",
+      "furi/core/semaphore.h"
+    ],
+    "split": "validation"
+  },
+  "candidate_id": "b003_val_repair_b001_val_semaphore_01",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_check(furi_semaphore_get_count()==1U)' replaces 'furi_check(furi_semaphore_get_count(s)==1U)' in main.c; the rest of the app is unchanged.",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "25e4433a942ca7ee01f470d347a1e82caf734c3a323d3a7517d766dc4337d658",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_val_semaphore_01",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/semaphore.c",
+      "furi/core/semaphore.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_val_repair_b001_val_semaphore_01.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_val_repair_b001_val_semaphore_01/fresh_build.json",
+        "sha256": "a198f3a0569d3b3a441d68a6567730e8942ebf308f0c1bb37a6e537a0ddcaf9b"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_val_repair_b001_val_semaphore_01/fresh_build.stdout.log",
+        "sha256": "9c40276903941ece32ecca28f91570b1752cc10437c08e216d1696c717361f74"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_val_repair_b001_val_semaphore_01/verification_evidence.json",
+        "sha256": "1f7b120b9f8f31aaa497ce372642868e7dbf0e6967abf3f1a990d73fe74ae7fb"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "cfd39332467dff919c94906ee82630c44a1f990913572e36fae74accbcf927ae"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_check(furi_semaphore_get_count()==1U)' replaces 'furi_check(furi_semaphore_get_count(s)==1U)' in main.c; the rest of the app is unchanged.",
+    "broken_input_has_manifest": true,
+    "changed_file": "main.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "9505f8eebb2fdd67956e11b1282307a3997e925c1813713d1405fe05bae51a17",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "e14a29f318e41155167bd3ecc11bbc5d9c927d6437630c040ef0eae8913762a7",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The count accessor is called without its semaphore instance. Restore the required handle argument; retain the post-operation count assertion.",
+    "transformation_description": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_check(furi_semaphore_get_count()==1U)' replaces 'furi_check(furi_semaphore_get_count(s)==1U)' in main.c; the rest of the app is unchanged.",
+    "unified_diff_broken_to_parent": "--- initial_broken/main.c\n+++ corrected/main.c\n@@ -3,5 +3,5 @@\n int32_t b001_val_semaphore_01_main(void* context) {\n     UNUSED(context);\n-    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count()==1U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==4U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==2U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);\n+    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==4U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==2U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);\n     return 0;\n }\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_01\",\n    name=\"Semaphore 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_01_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_val_semaphore_01_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==4U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==2U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_01\",\n    name=\"Semaphore 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_01_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_val_semaphore_01_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count()==1U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==4U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==2U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_01. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The count accessor is called without its semaphore instance. Restore the required handle argument; retain the post-operation count assertion.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/semaphore.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.c",
+        "sha256": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/semaphore.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.h",
+        "sha256": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+      "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41"
+    }
+  },
+  "verdict": "accepted"
+}

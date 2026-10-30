@@ -1,0 +1,27 @@
+{
+  "scope": "Exact pure protocol reducers extracted from candidate C; no Thread, MessageQueue, or RTOS execution simulated.",
+  "compiler": "cc -std=c11 -Wall -Wextra -Werror",
+  "runs": [
+    {
+      "candidate_id": "b087_train_worker_retry_budget",
+      "exit_code": 0,
+      "source_sha256": "da133560d8414c69e8d5b524df79e5c57969464b03f5020a4cc7a65d5397c467",
+      "binary_sha256": "cc1d65c9a0c5946b23d15d03ca75b842972f70b8c24827a1deda53cdf72dd709",
+      "scope": "exact pure reducer/state functions from candidate C; no RTOS execution"
+    },
+    {
+      "candidate_id": "b087_train_worker_buffer_slot_return",
+      "exit_code": 0,
+      "source_sha256": "fff874f6ea84de291132696f212fd162c8574af0b5bc35e5a81dea60411d6b14",
+      "binary_sha256": "6d100ac5e961c74708ca952358f15b22b0c82ad8281146c60a6fb0669d056761",
+      "scope": "exact pure reducer/state functions from candidate C; no RTOS execution"
+    },
+    {
+      "candidate_id": "b087_train_worker_job_fanin_poison_per_worker",
+      "exit_code": 0,
+      "source_sha256": "2680945ade1ace36046f94ddad22e6272fd21dcdf52605172b7b1f019cae991a",
+      "binary_sha256": "2dddfd55efb25fceebbe42f45b0b3fa4d180ce49af8cd8d3468a85e37a5977f4",
+      "scope": "exact pure reducer/state functions from candidate C; no RTOS execution"
+    }
+  ]
+}

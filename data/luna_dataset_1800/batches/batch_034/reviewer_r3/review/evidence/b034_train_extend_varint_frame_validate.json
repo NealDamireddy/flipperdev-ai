@@ -1,0 +1,36 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b034_varint_pair/report.json",
+    "sha256": "449a668c29bde3563f5e50e712d616356c721842f814e0f7786786bf4252473f",
+    "status": "passed"
+  },
+  "answer_sha256": "c6bdb75eab2a70aa3fb5ee48cebc7f593badb6a6c807e11a356de1e9d2d4970a",
+  "candidate_id": "b034_train_extend_varint_frame_validate",
+  "device_runtime_claim": false,
+  "independent_review": "Fresh SDK verification passed. Independent review confirms this row is substantively distinct and its pinned source/API behavior remains valid.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b034_train_extend_varint_frame_validate/fresh_build.json",
+    "sha256": "8219a9d4f764808cf231791d4c12b2761cf0a70695e3aec671292d2e00627c4d",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+    "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+    "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/crc32_calc.c": "60d709a364fd07532a151e769622b23389667e53",
+    "lib/toolbox/crc32_calc.h": "9455ade5c74c953d300581d50f1774a00aecd420",
+    "lib/toolbox/hex.c": "4b5bd30d3896ca31923368d6234cc79ea11faaf5",
+    "lib/toolbox/hex.h": "740f23b776ce13ae007269ae0a6572c469c732dd",
+    "lib/toolbox/varint.c": "79777c4ba5818300cbe15b3a6fcb8469c2c057b3",
+    "lib/toolbox/varint.h": "997c4d9d8bc372c481bf9de86c3e0b7d098d8f33"
+  },
+  "verdict": "accepted"
+}

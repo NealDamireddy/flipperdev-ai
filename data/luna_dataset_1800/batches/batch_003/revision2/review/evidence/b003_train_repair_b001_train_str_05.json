@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "3272410814b1582bd57c5d56dc9a396b08c1cdd5cffe65c90379c9b518be9992",
+    "b001_str_05.c": "bd6a8466533dba190a46402a9c9c0e8e75802208ba66c6ed8ebd080817bc35c6"
+  },
+  "answer_sha256": "89c4ac6bfa94ec26ce0753ac267b4c4c7e0fd8683798b35e0e494d7ac5f3e130",
+  "assignment": {
+    "family": "v2_furi_string_builder",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_str_05",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "missing replacement argument",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "89c4ac6bfa94ec26ce0753ac267b4c4c7e0fd8683798b35e0e494d7ac5f3e130",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_str_05",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/string.c",
+      "furi/core/string.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_train_repair_b001_train_str_05.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_str_05/fresh_build.json",
+        "sha256": "c447d80c375de92b27746653221e923b600ca4fb244f8b5113e0aa771ff3010b"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_str_05/fresh_build.stdout.log",
+        "sha256": "ee4d79cddc4941c7b0d7482a2aecc897eee42b80644c31420e3591d4dcc273aa"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_str_05/verification_evidence.json",
+        "sha256": "7b9114aa138b4aeaa2c41872434f6354f92767c6bafd7ae6ce8da9a463808134"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "f874b6b80722182453dc545d0865db2a9a3a8b5b8fe5eebd0b2f5cc24e3514f0"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "missing replacement argument",
+    "broken_input_has_manifest": true,
+    "changed_file": "b001_str_05.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "7e4c7fc6f018ba204f8b6293348f03b7fe377aa8accf9b52158bae6b933c1251",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "35b36fba565bd0bf41f2b8cc99071dcfa32d747cafb08b8a71e0f4812e7786f9",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The broken source passes missing replacement argument at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+    "transformation_description": "missing replacement argument",
+    "unified_diff_broken_to_parent": "--- initial_broken/b001_str_05.c\n+++ corrected/b001_str_05.c\n@@ -5,5 +5,5 @@\n     UNUSED(p);\n     FuriString* s = furi_string_alloc_set_str(\"red,red,blue\");\n-    furi_string_replace_all_str(s, \"red\");\n+    furi_string_replace_all_str(s, \"red\", \"x\");\n     furi_check(furi_string_equal_str(s, \"x,x,blue\"));\n     furi_string_free(s);\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_str_05\",\n    name=\"b001_str_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_str_05.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_05_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_set_str(\"red,red,blue\");\n    furi_string_replace_all_str(s, \"red\", \"x\");\n    furi_check(furi_string_equal_str(s, \"x,x,blue\"));\n    furi_string_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_str_05\",\n    name=\"b001_str_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_str_05.c": "#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_05_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_set_str(\"red,red,blue\");\n    furi_string_replace_all_str(s, \"red\");\n    furi_check(furi_string_equal_str(s, \"x,x,blue\"));\n    furi_string_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_str_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/string.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+    }
+  },
+  "verdict": "accepted"
+}

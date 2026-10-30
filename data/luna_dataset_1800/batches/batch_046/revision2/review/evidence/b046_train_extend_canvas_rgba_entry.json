@@ -1,0 +1,22 @@
+{
+  "candidate_id": "b046_train_extend_canvas_rgba_entry",
+  "parent_candidate_id": "b036_train_canvas_hex_entry",
+  "verdict": "accepted",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "92e2b33f03b459a44e066e40caf69c9bb2874a84d56897f510f8700ad3e7d49d",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "sdk_verification_sha256": "6919c069144af0d3200a03c580a7f04af031f4d9639645efda80b8ab011f493b",
+  "sdk_evidence_sha256": "399f9234921844afda5da90b90c8f6d0a83a1747929e55a321efc9f120ec3dcd",
+  "review_findings": [
+    "The candidate is an explicit feature_extension with full base files equal to the currently selected accepted parent b036_train_canvas_hex_entry. Parent accepts six bare hex digits only and stores RGB; extension maintains that RGB form with alpha=255 and adds explicit RGBA eight-digit form plus one optional leading #.",
+    "Parser stages into a local four-byte value and copies only after full lexical/length validation, so malformed form preserves the previously committed value. Static checks cover RGB default alpha, explicit alpha, repeated prefix, nonhex character, and overlength; UI overflow marks an over-capacity draft invalid until editing/reset.",
+    "This is a new externally observable RGBA/alpha-compatible editor contract, beyond the parent RGB-only field; the additional grammar and malformed-commit behavior are directly represented in code. I found no duplicate selected TRAIN app providing this interactive alpha edit behavior.",
+    "Callbacks enqueue copied InputEvent/AsciiEvent values; draw callback uses try-lock and draw-owned copies; app-thread mutates under lock and removes ViewPort before freeing context. No visual/device runtime is claimed.",
+    "Fresh F7 SDK build passed with zero compiler/resource findings."
+  ]
+}

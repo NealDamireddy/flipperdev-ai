@@ -1,0 +1,91 @@
+{
+  "batch_id": "batch_035",
+  "families": [
+    {
+      "behavior": "Build a two-layer draft editor with a modal discard confirmation. The base editor signals when it receives OK. The top confirmation consumes every short key, including OK, and requests its own removal only on Back. The app thread must remove that view after the callback returns; only then may a later OK reach the editor. Keep both child Views out of ViewHolder and attach only view_stack_get_view(stack). Detach the stack root, remove remaining children, then free each child and the stack in safe order. The app should log whether the editor action occurred after the modal was removed.",
+      "candidate_id": "b035_train_stack_01",
+      "family": "gui_view_stack_input_composition",
+      "sources": [
+        "applications/services/gui/view_stack.h",
+        "applications/services/gui/view_stack.c",
+        "applications/services/gui/view.h",
+        "applications/services/gui/view.c",
+        "applications/services/gui/view_holder.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/gui.c",
+        "applications/services/gui/canvas.h",
+        "furi/core/record.h",
+        "furi/core/record.c",
+        "furi/core/thread.h",
+        "furi/core/thread.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Compose the real NumberInput module underneath a small help layer. The help layer handles only Back and returns false for arrow, OK, and other input so NumberInput continues to edit the retry count. Its Back callback posts a flag; the app thread removes the help child after the stack callback returns. Keep NumberInput as a ViewStack child, never attach it directly to ViewHolder, install its result callback and bounds (current 12, 0..31) before attachment, and keep callback context alive until the root is detached and children are released. After help closes, allow Save and log the committed value; Back then ends the app.",
+      "candidate_id": "b035_train_stack_02",
+      "family": "gui_view_stack_input_composition",
+      "sources": [
+        "applications/services/gui/view_stack.h",
+        "applications/services/gui/view_stack.c",
+        "applications/services/gui/view.h",
+        "applications/services/gui/view.c",
+        "applications/services/gui/view_holder.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/gui.c",
+        "applications/services/gui/canvas.h",
+        "furi/core/record.h",
+        "furi/core/record.c",
+        "furi/core/thread.h",
+        "furi/core/thread.c",
+        "applications/services/gui/modules/number_input.h",
+        "applications/services/gui/modules/number_input.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a three-layer profile screen: base page, retained settings layer, and help overlay. OK on help requests that the app thread remove help and add a temporary quick-reference child; Back on the quick reference requests removal and re-adds the same help child. Back on restored help closes it. Perform every add/remove in the app thread after child callbacks return. The implementation must track which children are currently installed and account for first-empty-slot placement so the restored help stays above settings. Detach the stack root before removing/freeing children; no child may also be attached to ViewHolder.",
+      "candidate_id": "b035_train_stack_03",
+      "family": "gui_view_stack_input_composition",
+      "sources": [
+        "applications/services/gui/view_stack.h",
+        "applications/services/gui/view_stack.c",
+        "applications/services/gui/view.h",
+        "applications/services/gui/view.c",
+        "applications/services/gui/view_holder.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/gui.c",
+        "applications/services/gui/canvas.h",
+        "furi/core/record.h",
+        "furi/core/record.c",
+        "furi/core/thread.h",
+        "furi/core/thread.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Implement a two-layer local serial-number search. Start with the filter set to \"10\" and a top ASCII prompt asking whether to clear it. The prompt consumes Y/y and N/n; other ASCII input passes through so digits typed while the prompt is shown reach the filter below. Y clears the query, N retains it, and the app thread removes the prompt after handling the choice. The lower view must keep a bounded eight-digit query, append ASCII digits, erase one digit for ASCII backspace/delete, and redraw the matching records from the fixed local set AX-1042, BR-2088, and AX-7710. Show the current query and every matching record. On Back, clear a nonempty query; when empty, let the ViewHolder Back callback exit through app cleanup. Use ViewStack ASCII propagation, do all child add/remove operations in the app thread after callbacks return, track installed children, and detach the stack before removing/freeing children. This is a local display-only example with no serial I/O.",
+      "candidate_id": "b035_train_stack_04",
+      "family": "gui_view_stack_input_composition",
+      "sources": [
+        "applications/services/gui/view_stack.h",
+        "applications/services/gui/view_stack.c",
+        "applications/services/gui/view.h",
+        "applications/services/gui/view.c",
+        "applications/services/gui/view_holder.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/gui.c",
+        "applications/services/gui/canvas.h",
+        "furi/core/record.h",
+        "furi/core/record.c",
+        "furi/core/thread.h",
+        "furi/core/thread.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

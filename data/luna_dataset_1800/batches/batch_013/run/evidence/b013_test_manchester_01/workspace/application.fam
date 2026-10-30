@@ -1,0 +1,6 @@
+App(
+    appid="b013_test_manchester_01",
+    name="Manchester Case 1",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b013_test_manchester_01_main",
+)

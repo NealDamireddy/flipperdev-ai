@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b026_train_str_02",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "rejected",
+  "reviewed_prompt": "Write a small sensor-status app that formats a probe number and signed temperature, appends the Unicode degree sign using FuriString’s UTF-8 API, and verifies the displayed text in both codepoints and bytes.",
+  "scenario": "Unicode temperature display formatter",
+  "answer_sha256": "66145ca8549226db244cc955e5a0f2962c72301b7e65a7a1a7783a182b5f1b0e",
+  "source_paths": [
+    "furi/core/string.c",
+    "furi/core/string.h"
+  ],
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Rejected for insufficient substantive novelty: the app only formats fixed constants, pushes one degree-sign codepoint, appends `C`, and checks text/byte lengths. This is a one-call Unicode rendering smoke example with no meaningful state, validation, algorithm, or user-facing decision behavior beyond cosmetics. Passing host and SDK gates cannot establish that as a distinct training workflow.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "2e5c019a8c610abf6f9034068a45f89d5969d7576977fdbada7b97786542b332"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_026_review/report.json",
+    "report_sha256": "0dbf59f7b4b3cf9a71dec63b8bdbfea8e94dacf490012d1104e5aae438e74d96",
+    "answer_files_sha256": "66145ca8549226db244cc955e5a0f2962c72301b7e65a7a1a7783a182b5f1b0e",
+    "exit_code": 0
+  },
+  "additional_lexical_boundary_audit": null,
+  "limitations": "Host execution validates supplied memory strings against pinned library code; no device UI behavior is claimed."
+}

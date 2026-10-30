@@ -1,0 +1,8 @@
+App(
+    appid="host_scene_manager_state_probe",
+    name="host_scene_manager_state_probe",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="host_scene_manager_state_probe",
+    stack_size=2048,
+    fap_category="Examples",
+)

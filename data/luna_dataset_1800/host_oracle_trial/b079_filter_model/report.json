@@ -1,0 +1,16 @@
+{
+  "candidate_id": "b079_train_submenu_catalog_query_filter",
+  "scope": "exact extracted pure filtering helpers and static catalog from candidate main.c; no Flipper GUI execution",
+  "compiler": "cc -std=c11 -Wall -Wextra -Werror",
+  "exit_code": 0,
+  "checks": [
+    "case-insensitive RF selects stable ID 101",
+    "mixed-case remote returns IDs 103,104 in catalog order",
+    "zz returns zero matches",
+    "undersized output preserves caller buffer and count",
+    "empty query rejected",
+    "stable ID membership positive and negative"
+  ],
+  "source_sha256": "36d68a8e2fbdc4e6d188a2ba237810b0e70f951d64ca20881e8fb055c195c695",
+  "binary_sha256": "2d67d63652629eebe3bed87b5ae9eac43ccba3ace56e4c4f8dfe9dfdc59239e6"
+}

@@ -1,0 +1,17 @@
+{
+  "answer_sha256": "463b5867da052d75604ea9d9fee24c6a0dbbce81f56c78678c055f3ce09e11e7",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b040_train_extend_property_upsert_table",
+  "fresh_sdk_build": "passed",
+  "paired_actual_source_host_report_sha256": "0a331891d035c4864dec5406187a1cb8d16c2b268d99fd58770bc63783549c7d",
+  "parent_candidate_id": "b032_train_property_copy_reusable_buffers",
+  "parent_selected_current_export": "export_auto_eb05c9c081a8ae35",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_disposition": "Exact parent answer and identity are preserved. Callback snapshots remain checked. The fixed-capacity collector replaces `node/status` in place, retains `node/rssi` and insertion order, and increments the completed-batch count once for the final marker. Fresh SDK build and paired actual pinned Property/FuriString host run passed; no device runtime claim.",
+  "source_binding": {
+    "lib/toolbox/property.c": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+    "lib/toolbox/property.h": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "accepted"
+}

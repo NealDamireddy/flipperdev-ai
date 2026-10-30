@@ -1,0 +1,48 @@
+{
+  "candidate_id": "b059_val_nfc_3a_uid_shape_01",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "verdict": "accepted",
+  "answer_sha256": "1c7cbe3f1114d8b2a28609041f2079d7920018b900ae402854e9d737a695055f",
+  "source_binding": {
+    "lib/nfc/protocols/iso14443_3a/iso14443_3a.c": "c837b633cef31ed148106b4062a36b7ed99ef5bf46fd87ad03c5892fe272d458",
+    "lib/nfc/protocols/iso14443_3a/iso14443_3a.h": "4e327587a96930797c160d5d6c3e91aaf2de1753529314bfa4ab0f62e0ee0b33",
+    "lib/nfc/protocols/iso14443_3b/iso14443_3b.c": "ef419d47e9932cb54d70a8d3cf3f44fd04e2a929ce959df80abb7b1ac63aec28",
+    "lib/nfc/protocols/iso14443_3b/iso14443_3b.h": "ae9d72c362f61d570334fd2f30be5db3c7a150a7681f4dfd2415394b58858b2b",
+    "lib/nfc/protocols/iso15693_3/iso15693_3.c": "7431ac97b6d9c6fec08ef90a811a628da32cfc3d84c5744bd1b537a6562cdc88",
+    "lib/nfc/protocols/iso15693_3/iso15693_3.h": "6874f69a1efc273adae46c6287952af1170028d6d810a0f1582a51e1135e325f"
+  },
+  "source_git_blob_binding": {
+    "lib/nfc/protocols/iso14443_3a/iso14443_3a.c": "fc527a59c3ac26e43c3f1a47e31fcfdbdbf7f2fa",
+    "lib/nfc/protocols/iso14443_3a/iso14443_3a.h": "0a8bd2413bcbe5402df5287e32f2a853f8a39a6d",
+    "lib/nfc/protocols/iso14443_3b/iso14443_3b.c": "caae5f0c925cc64617a5dfd10bc77fc4a708faaa",
+    "lib/nfc/protocols/iso14443_3b/iso14443_3b.h": "7281dc62bb1592cedfa16d6905b8e19232778c96",
+    "lib/nfc/protocols/iso15693_3/iso15693_3.c": "576177b5f28f3b063cc0ecb37d564a33ec60d24b",
+    "lib/nfc/protocols/iso15693_3/iso15693_3.h": "d727429bd79a36478911bd648b8d16f5dad7889e"
+  },
+  "source_repo": "Momentum-Firmware",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "license": "GPL-3.0",
+  "independent_semantic_review": {
+    "scope": "Synthetic offline protocol data only; public setters/getters; no RF, capture, storage, private helpers, real identifiers, or card memory.",
+    "finding": "Tests all three supported UID lengths and invalid five-byte rejection preserving prior seven-byte UID and length; reset precedes reads and borrowed UID is compared before further mutation.",
+    "source_contract": "Reviewed source implementations and public headers at exact pinned commit. Only target APIs used are exported; no 3B API is called by these rows."
+  },
+  "automated_fresh_sdk": {
+    "accepted": true,
+    "ufbt_build_succeeded": true,
+    "compiler_error_count": 0,
+    "resource_finding_count": 0,
+    "fap_artifact_hashes": [
+      "e0a6c3e5a45f56eae0bf54f9ed725b4ded2d82f8baebcf42a743a2b557278133"
+    ]
+  },
+  "independent_actual_source_runtime": {
+    "report_path": "../../../../host_oracle_trial/batch059_nfc/independent_reviewer_run/report.json",
+    "report_sha256": "5d066791d841d3586e95c3c1f239afe5908afc951257bd8e7da0e10e8e9e611b",
+    "compile_exit_code": 0,
+    "run_exit_code": 0,
+    "oracle": "4-byte, 7-byte, and 10-byte UID setters succeed; a 5-byte setter fails and leaves the 7-byte UID and its length intact.",
+    "limitations": "Host runtime links exact pinned ISO14443-3A, ISO15693-3, and SimpleArray implementations; Furi allocation/check are adapters. No RF hardware behavior is tested. ISO14443-3B is hash-bound in the family seed but unused by these apps."
+  },
+  "novelty_review": "The three rows exercise distinct public contracts: 3A UID shape/transactional invalid rejection, 3A CUID plus SAK/ATQA summary, and 15693 UID canonicalization plus manufacturer byte extraction. These avoid the previously excluded duplicate 3B/15693 copy-reset pattern."
+}

@@ -1,0 +1,49 @@
+{
+  "actual_source_app_run": {
+    "candidate_result": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_revision2/b037_test_ir_decode_01/result.json",
+    "candidate_result_sha256": "8945b144552f84b526592d4211a034245b2d2ae890c0e09b5387e0a30f64eb9c",
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_revision2/report.json",
+    "report_sha256": "f0d0fdeefa2a483aee03b988e305f464ce78a5f8b3b2dcd6033694838934dd1e",
+    "scope": "Exact revision2 app C compiled/run with every actual pinned encoder_decoder source and host assertion/common macro shims.",
+    "status": "passed"
+  },
+  "answer_sha256": "b4b6e6e838f174bde35ae9b89bb26ffb9be3f7a7ed5c35285a4cc463aadcd09e",
+  "candidate_id": "b037_test_ir_decode_01",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "230703f36a667955a5fddd107b4694484fc195a0a13cf439a62226e90a4f6560"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_fixture_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_support/report.json",
+    "report_sha256": "21164daab9927600a35a5675f4cc153389847d3b952c1fca20f7281d4adc701d",
+    "scope": "Independent fixed timing and expected-message fixtures, no encoder-to-decoder roundtrip as sole oracle."
+  },
+  "independent_review": "Feeds a fixed independent NEC timing trace to the decoder and copies the borrowed message before any further handler call/reset/free; validates protocol/address/command/repeat fields.",
+  "limitations": "Actual pinned codec and exact app code ran on macOS host; no physical device, transmission, capture, or receiver integration.",
+  "reviewed_prompt": "Write an offline decoder journal reader for one fixed synthetic NEC timing record. Feed the supplied local standard-format fixture to one InfraredDecoderHandler. When infrared_decode returns a message, copy its protocol, address, command, and repeat fields immediately before making another handler call. Then reset and free the handler and validate that the copied record still contains NEC, address 0x10, command 0x5A, repeat=false. Return a nonzero result if no complete frame appears or any field differs. The fixture contains an ending idle interval and is not captured from hardware.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c": "1a3e45d8ca9f43835bacbb65f272da4b0c47da8a4c5da9609eecd286c17b35d0",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h": "dc8111e7f6086a6e162da9a46f481a2e28befa7b26f429256336c1cd076d70bd",
+    "lib/infrared/encoder_decoder/infrared.c": "2dd4bae08c4ad16ad56d8a9f73f06314a7820307109cd5000052c2324c056de8",
+    "lib/infrared/encoder_decoder/infrared.h": "d8595a63723328b70a8c8ec9df66ddd457a7eaffedd0449562bfad01f244c590",
+    "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c": "ae3bd780e20871a7b9f0898919ec04b9679a8acf8f8a120eed016db067e995b2",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c": "3ec2509a924fc50eb4a7788756f77dbaf254269dd3c29ecf57fb57869c58aebd",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h": "58b48623c37be79a09a78e0a5b360842f183d6790b9fff096b26377c8a9c39c0",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h": "d5148713a4473e75064395356293d1023df489e1b186c800573be3faf0ae630c"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate bound source files use GPL-3.0.",
+  "source_paths": [
+    "lib/infrared/encoder_decoder/infrared.h",
+    "lib/infrared/encoder_decoder/infrared.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+    "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c"
+  ],
+  "verdict": "accepted"
+}

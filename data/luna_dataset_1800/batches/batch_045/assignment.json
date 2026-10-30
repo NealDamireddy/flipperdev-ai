@@ -1,0 +1,53 @@
+{
+  "batch_id": "batch_045",
+  "families": [
+    {
+      "behavior": "Replace an unfinished local encoder frame without leaking its partial trace into the next protocol frame Feed only synthetic local fixtures; use the public infrared API, assert the fixed expected behavior, and release the handler. Do not use signal capture, transmission, HAL, or storage APIs.",
+      "candidate_id": "b045_test_ir_replace_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/infrared_i.h",
+        "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_encoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_decoder_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_encoder_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Process two consecutive synthetic records through one public InfraredDecoderHandler without calling infrared_reset_decoder or reallocating it. The first fixture is a standard NEC frame (address 0x10, command 0x5A) followed by a 110000 us low inter-frame gap. The second is a standard 12-bit SIRC frame (address 5, command 0x2A); use the NEC gap as its leading idle interval and feed the SIRC trace from its 2400 us mark. Copy the NEC result before the next decode call, obtain SIRC with infrared_check_decoder_ready if no decode call returned it, and require exactly one result for each fixture with the expected protocol/address/command and repeat=false. Recheck the copied NEC fields after all SIRC calls. Free the decoder. Fixtures are local and synthetic; do not call capture, transmit, HAL, or storage APIs.",
+      "candidate_id": "b045_test_ir_stream_01",
+      "family": "scale_offline_infrared_encoder_decoder",
+      "sources": [
+        "lib/infrared/encoder_decoder/infrared.h",
+        "lib/infrared/encoder_decoder/infrared.c",
+        "lib/infrared/encoder_decoder/infrared_i.h",
+        "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_encoder.c",
+        "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+        "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+        "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_decoder_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_encoder_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h",
+        "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h"
+      ],
+      "split": "test"
+    }
+  ]
+}

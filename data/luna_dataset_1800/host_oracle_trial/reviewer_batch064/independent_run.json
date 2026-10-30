@@ -1,0 +1,18 @@
+{
+  "method": "independent clang compile and execution of exact main.c extracted from frozen JSONL with minimal furi assertion adapter against pinned Momentum-Firmware/lib/toolbox/manchester_decoder.c",
+  "runs": [
+    {
+      "binary_sha256": "59a5649c951cba453427d6caf3adda814f6391a6c5a83686a1399062e4c225d2",
+      "candidate_id": "b064_test_manchester_decode_trace_01",
+      "compile_exit_code": 0,
+      "run_exit_code": 0
+    },
+    {
+      "binary_sha256": "fb7822edf471e44c21ce1768a03e710a96af8abc7058bf39dba0521427ffa6ef",
+      "candidate_id": "b064_test_manchester_invalid_transition_recovery_01",
+      "compile_exit_code": 0,
+      "run_exit_code": 0
+    }
+  ],
+  "source_sha256": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb"
+}

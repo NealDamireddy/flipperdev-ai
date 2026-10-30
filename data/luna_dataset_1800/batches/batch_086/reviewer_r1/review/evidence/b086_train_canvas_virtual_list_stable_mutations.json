@@ -1,0 +1,26 @@
+{
+  "answer_sha256": "966644670a5058c60928ad54c342e80ee1323bf646b2031621dc93a627897838",
+  "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build passes, but the behavioral prompt contradicts the submitted implementation. Starting with selected ID 10 and next_id=41, insert_after_selection inserts 41 immediately after the selected item while retaining selection at index 0, and each later insert again occurs after 10. Six inserts therefore yield [10,41,42,43,44,45,46,20,30,40], not the prompt\u2019s [10,46,45,44,43,42,41,20,30,40]. Six Downs then select ID 46, not ID 41 as claimed. This invalidates a central expected sequence; no code/prompt repair made. Fresh SDK build passed; no GUI runtime claim.",
+  "prior_callback_pattern_audit": "../../../../canvas_draw_callback_scan_v1.json",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b086_train_canvas_virtual_list_stable_mutations/fresh_build.json",
+    "sha256": "560915713365d375406d20401968286963e00466dfc7b053e86c5cff0968eb08",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "rejected"
+}

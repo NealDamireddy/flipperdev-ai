@@ -1,0 +1,8 @@
+App(
+    appid="b018_train_submenu_03",
+    name="b018_train_submenu_03 GUI Workflow",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b018_train_submenu_03_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

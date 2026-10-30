@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "scope": "Compile/run each Batch 039 application C answer against actual pinned BitBuffer, BitLib, or DateTime implementation; only furi assert/macro host shim provided.",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "platform": "macOS host",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "mocked_library_behavior": false,
+  "support_shims": [
+    "bitbuffer_support/include/furi.h: assert/UNUSED/FURI_BIT/furi_crash macro definitions",
+    "bitbuffer_support/include/core/check.h: includes host furi shim"
+  ],
+  "results": [
+    {
+      "id": "b039_val_bitbuffer_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+      "candidate_c_sha256": "4a621418dfb5cc689118ef22a39387c7f9d4e50e3bb745e3b2d4e23ddb748804"
+    },
+    {
+      "id": "b039_val_bitbuffer_02",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+      "candidate_c_sha256": "8505a477d9c732158b74419f7782694b46dbc2e7295ef0386fe5a8db2241cf7c"
+    },
+    {
+      "id": "b039_val_bitlib_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+      "candidate_c_sha256": "d609bf8a0061736dcbdfb3c6b96fd42f5a67f1721e5c0c164c767372502912fe"
+    },
+    {
+      "id": "b039_val_bitlib_02",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+      "candidate_c_sha256": "c8853fe3a26706a523a6f3c651024c8204009a3b2f0cbd78e74205e456956803"
+    },
+    {
+      "id": "b039_val_bitlib_03",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+      "candidate_c_sha256": "2790fa7e8be202bca2e47b2ca0f2e99305b5a83b0720adc2d52ad84ed5d91054"
+    },
+    {
+      "id": "b039_val_datetime_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+      "candidate_c_sha256": "679de352da885065d0e937aac4cc1410562834be41b2e3570b1989135a64f0d5"
+    },
+    {
+      "id": "b039_val_datetime_02",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_source_sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+      "candidate_c_sha256": "b0af48e922873ffa005a9ab6cecc7f1794e7ed2a1bd7221c88ec13f4365a9596"
+    }
+  ],
+  "all_passed": true
+}

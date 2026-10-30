@@ -1,0 +1,103 @@
+{
+  "blocking_draw_mutex_waits": [],
+  "callbacks_scanned": 14,
+  "export": "export_auto_22254588c7dc17d0",
+  "method": "Extracted functions named draw*/render* from each selected same-split exact-answer C file bound to Canvas or ViewPort sources; searched those callback bodies for FuriWaitForever together with furi_mutex_acquire. App-thread waits outside callbacks were excluded. ViewModelTypeLocking is distinct from app-owned custom mutex locking.",
+  "result": "No selected callback contains a FuriWaitForever custom mutex acquire. No mass quarantine indicated by this pattern scan.",
+  "rows": [
+    {
+      "callbacks": [
+        "layer_draw"
+      ],
+      "candidate_id": "b035_train_stack_01",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "layer_draw"
+      ],
+      "candidate_id": "b035_train_stack_02",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "layer_draw"
+      ],
+      "candidate_id": "b035_train_stack_03",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "filter_draw",
+        "layer_draw"
+      ],
+      "candidate_id": "b035_train_stack_04",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b036_train_canvas_grid_checklist",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b036_train_canvas_hex_entry",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b036_train_canvas_orientation_inspector",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b036_train_canvas_range_editor",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b036_train_canvas_scroll_sections",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b036_train_canvas_trace_inspector",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b046_train_extend_canvas_rgba_entry",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b046_train_extend_canvas_trace_range_stats",
+      "split": "train"
+    },
+    {
+      "callbacks": [
+        "draw_view"
+      ],
+      "candidate_id": "b048_train_refactor_canvas_scroll_snapshot",
+      "split": "train"
+    }
+  ],
+  "schema_version": 1,
+  "selected_canvas_viewport_rows_scanned": 13
+}

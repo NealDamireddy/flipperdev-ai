@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "39edb9970af920136101553e651c26f69c5762f444893d684e34583276b654e4",
+    "b002_train_strint_01.c": "08263c73417988d72b93ddeeecdcc30d4d28559d405f8ec9c03b5a4f9855a1e4"
+  },
+  "answer_sha256": "bb806a464bc18439466884413b8d84328547e8ae7c955915d56193ebec7bcc39",
+  "assignment": {
+    "family": "scale_string_integer",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/strint.h",
+      "lib/toolbox/strint.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_strint_01/fresh_build.json",
+        "sha256": "a0ed452e1db8c47db9463ee1eaab129c27cb442e308254d616296ae4e34fb28d"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_strint_01/fresh_build.stdout.log",
+        "sha256": "a917c20fb66e33f54af65742737f76fda6ae3153ad42c0cf69e1541a7ce50a69"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_strint_01/verification_evidence.json",
+        "sha256": "1224773d225d6c163a5e348432a897afe706f7feeaeda2417dc14c8bc79e84b4"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "29683ffefac924f5284f14ef89cab263a69051587f9f8f5bfa3e29e1bb032260"
+  },
+  "candidate_id": "b002_train_strint_01",
+  "distinctness_review": "Source scenario was reviewed independently; no acceptance inferred from task counts. Automated build failure is independently dispositive.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Rechecked base-0 hexadecimal autodetection: 0x2A parses to 42 and end points after the prefix and digits at input+4. The revised file now includes furi.h for UNUSED/furi_check.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_train_strint_01.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_train_strint_01\",\n    name=\"b002_train_strint_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_train_strint_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b002_train_strint_01.c": "#include <furi.h>\n#include <lib/toolbox/strint.h>\n#include <limits.h>\n\nint32_t b002_train_strint_01_app(void* p) {\n    UNUSED(p);\n    const char input[] = \"0x2A\";\n    uint32_t value = 0U; char* end = NULL;\n    furi_check(strint_to_uint32(input, &end, &value, 0U) == StrintParseNoError);\n    furi_check(value == 42U);\n    furi_check(end == input + 4);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create an app that parses an auto-detected hexadecimal uint32 and verifies the end pointer is after the prefix and digits.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/strint.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.c",
+        "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.h",
+        "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+    }
+  },
+  "verdict": "accepted"
+}

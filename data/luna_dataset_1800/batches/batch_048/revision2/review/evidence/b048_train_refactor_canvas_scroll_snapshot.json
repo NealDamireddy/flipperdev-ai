@@ -1,0 +1,22 @@
+{
+  "candidate_id": "b048_train_refactor_canvas_scroll_snapshot",
+  "parent_candidate_id": "b036_train_canvas_scroll_sections",
+  "verdict": "accepted",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "887233998ca3eb1c417297e01db9013820e503ac7bc326f939cd7cf359acb2d8",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "sdk_verification_sha256": "50bbe3bdd550663d53e6af3943c52f915f4f1ff0e2d97e1f3a2ea21b67aa4dd1",
+  "sdk_evidence_sha256": "6653d2f48702fce29c5add8dfe0e7bf1531e7ec60cc8b6abef9da6ea86d3bdd2",
+  "findings": [
+    "The accepted parent files are byte-identical to the selected b036_train_canvas_scroll_sections answer. This is a behavior_preserving_refactor with an explicit full parent/base_files lineage.",
+    "Navigation model transition helper reproduces the parent short-key state transitions, including selection clamp, visible-first adjustment, bookmark toggle/persistence, and same 5-row initial viewport. Embedded oracle checks six Down, bookmark, six Up, then bottom clamp.",
+    "Renderer-owned snapshot is only updated in draw callback after successful zero-timeout mutex acquisition; app mutates navigation model while holding the same mutex. The immutable local snapshot is read after release. No UI runtime or performance claim is made.",
+    "Parent ASCII callback/event queue/consume path is preserved. Queue and mutex ownership and GUI/viewport teardown ordering match parent.",
+    "Fresh F7 SDK build passed with zero compiler/resource findings."
+  ]
+}

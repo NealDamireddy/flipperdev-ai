@@ -1,0 +1,34 @@
+{
+  "batch": "062",
+  "candidate_id": "b062_val_datetime_last_friday_01",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_062/validation_candidates.jsonl",
+  "candidate_sha256": "cf0e447870d4fc4a64f6ceafbcf166d06639489b6668c28219cad73bc9f1e1d6",
+  "app_main_sha256": "339a963de615d364a579ab96fcaad9ace3a8624dd2b7dc701bbd094a20e88b04",
+  "split": "validation",
+  "method": "exact application entrypoint compiled and run against pinned datetime.c; no mocks for DateTime APIs",
+  "command": "clang -std=c11 -O0 -g -I host_oracle_trial/scale_validation_043/include -I Momentum-Firmware -I Momentum-Firmware/lib -I Momentum-Firmware/furi -I Momentum-Firmware/lib/datetime main.c runner.c Momentum-Firmware/lib/datetime/datetime.c -o b062_datetime && ./b062_datetime",
+  "compile_exit_code": 0,
+  "run_exit_code": 0,
+  "timeout_seconds": 10,
+  "fixed_independent_oracle": [
+    "2028-01-28 Friday",
+    "2028-02-25 Friday",
+    "2028-03-31 Friday",
+    "2028-04-28 Friday"
+  ],
+  "independent_oracle_source": "Python standard-library Gregorian calendar date arithmetic, independent of Momentum datetime.c",
+  "source_sha256": {
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752",
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+  },
+  "source_git_blobs": {
+    "lib/datetime/datetime.h": "1dabf72408e4423dfa77a0cb216d330590f02f46",
+    "lib/datetime/datetime.c": "4429312628d3e6016722175e10f5d45f2b3e6373"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "path": "Momentum-Firmware/LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "runtime_caveat": "Host execution evidence only; no SDK build or device runtime claim. Fresh SDK build/source review remains independent."
+}

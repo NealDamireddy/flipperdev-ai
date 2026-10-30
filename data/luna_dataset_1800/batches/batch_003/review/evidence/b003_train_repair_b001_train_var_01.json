@@ -1,0 +1,97 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "8f71843da23ed14f11b4440e2a236c4c8bb984a81fd4cb56cb209b8d0607c185",
+    "b001_var_01.c": "61d15b310cc32e4cd4d0d6f90dd7fd31af206ccf25f7188bad0da164dc673d25"
+  },
+  "answer_sha256": "58dd25228b387ce38f5bf9b85415cb46f941b906801e43fde2da06a0326fdbd6",
+  "assignment": {
+    "family": "scale_varint_encoding",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_var_01",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "non-exported unsigned varint encoding function name",
+  "limitations": "A successful build is compile evidence only; the FAP was not executed. Pinned manifest license attribution is evidence, not blanket legal clearance.",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_var_01",
+  "parent_exact_answer_sha256": "58dd25228b387ce38f5bf9b85415cb46f941b906801e43fde2da06a0326fdbd6",
+  "parent_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "check": "Compared the exact incorrect symbol/signature/type/header against the pinned public declaration and checked the corrected call against the accepted parent exact answer.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ]
+  },
+  "reason": "Rejected by the required automated repair gate: initial_broken_files contains only the .c file and omits application.fam, so the isolated UFBT attempt succeeds with zero compiler errors instead of proving the broken app fails. The code-level defect is real, but acceptance requires the broken-input gate; no files were repaired.",
+  "repair_gate_review": {
+    "automated_accepted": false,
+    "automated_rejection_reasons": [
+      "REPAIR_INITIAL_STATE_NOT_BROKEN: initial_broken_files unexpectedly succeeded ufbt build"
+    ],
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_var_01/fresh_build.json",
+        "sha256": "cd19e66bd0d80eeea9b9b89c51199b07c662b91b5ca5638117bef6bd7a2fdc18"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_var_01/fresh_build.stdout.log",
+        "sha256": "09a4726a28963c25a87abf4f4ba736341ffd7aa21604c27489b176dec5d2045e"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_var_01/verification_evidence.json",
+        "sha256": "62ff0ea5cac3afe1e2bc92256e350077196391a141e2a3dd7a787304aab1f6e7"
+      }
+    },
+    "initial_broken_error_count": 0,
+    "initial_broken_includes_application_fam": false,
+    "initial_broken_state_verified": false,
+    "initial_gate_interpretation": "The broken-source test used an isolated temporary directory. Without an application manifest, UFBT returned success with zero compiler errors; this does not prove the broken app builds or fails.",
+    "verification_record_sha256": "0fc0e3336d5e41bbb3c449728f53d98918af4989c77050089eb484d15037e374"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_var_01\",\n    name=\"b001_var_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_var_01.c": "#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_01_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0U};\n    furi_check(varint_uint32_length(127U) == 1U);\n    furi_check(varint_uint32_pack(127U, out) == 1U && out[0] == 0x7FU);\n    furi_check(varint_uint32_pack(128U, out) == 2U);\n    furi_check(out[0] == 0x80U && out[1] == 0x01U);\n    uint32_t value = 0U;\n    furi_check(varint_uint32_unpack(&value, out, 2U) == 2U && value == 128U);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "b001_var_01.c": "#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_01_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0U};\n    furi_check(varint_uint32_length(127U) == 1U);\n    furi_check(varint_uint32_encode(127U, out) == 1U && out[0] == 0x7FU);\n    furi_check(varint_uint32_pack(128U, out) == 2U);\n    furi_check(out[0] == 0x80U && out[1] == 0x01U);\n    uint32_t value = 0U;\n    furi_check(varint_uint32_unpack(&value, out, 2U) == 2U && value == 128U);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_var_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewed_repair_rationale": "The broken source passes non-exported unsigned varint encoding function name at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/varint.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.c",
+        "sha256": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/varint.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.h",
+        "sha256": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+      "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+    }
+  },
+  "transformation_description": "non-exported unsigned varint encoding function name",
+  "verdict": "rejected"
+}

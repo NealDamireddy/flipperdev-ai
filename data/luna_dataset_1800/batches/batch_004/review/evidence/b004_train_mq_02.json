@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_mq_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_message_queue",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/message_queue.h",
+      "furi/core/message_queue.c"
+    ]
+  },
+  "answer_sha256": "432be4e0cedac42333fa7b9015a98d6857c5026e2f4603f09ecbdecda0701606",
+  "answer_file_sha256": {
+    "application.fam": "43016772e91ad718b489425d5392d19d7215d0502c1ccd87404a4a3376a5b88c",
+    "b004_train_mq_02.c": "1183bd88c57d4ee3d92cdeb45601ffd90e33ea46572f12b682f4fc9a6e003847"
+  },
+  "reviewed_prompt": "Write a message-queue app that fills its only slot, then verifies a second send with a nonzero timeout reports timeout.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_mq_02\",\n    name=\"b004_train_mq_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_mq_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_mq_02.c": "#include <furi.h>\n#include <furi/core/message_queue.h>\n\nint32_t b004_train_mq_02_app(void* p) {\n    UNUSED(p);\n    FuriMessageQueue* queue = furi_message_queue_alloc(1U, sizeof(uint8_t));\n    uint8_t first = 11U, second = 12U, received = 0U;\n    furi_check(furi_message_queue_put(queue, &first, 0U) == FuriStatusOk);\n    furi_check(furi_message_queue_put(queue, &second, 1U) == FuriStatusErrorTimeout);\n    furi_check(furi_message_queue_get_count(queue) == 1U);\n    furi_check(furi_message_queue_get(queue, &received, 0U) == FuriStatusOk);\n    furi_check(received == first);\n    furi_message_queue_free(queue);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Capacity-one queue accepts first item; second finite-timeout put returns timeout; count remains one and first item is retrieved; queue freed.",
+  "distinctness_review": "Distinct scenarios test finite receive timeout, finite send timeout while preserving the queued item, NULL destination rejection without dequeue, and typed-structure item copying/introspection; these are different status, non-consumption, and payload-size behaviors.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+      "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39"
+    },
+    "manifest_records": {
+      "furi/core/message_queue.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.h",
+        "sha256": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/message_queue.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.c",
+        "sha256": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "c2790c88fcb283ba58a43ab2f104d93433a5f57b443271b8f09207bb9ba8ec22",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/fresh_build.json",
+        "sha256": "f176bcc8a8991fc2efe149c3589df7b266f3b9a676326512dd8e4cabb8ce2e94"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/fresh_build.stdout.log",
+        "sha256": "2e2d24eaf63cbfd63466a6b9f216c3c789d4d986e8b90e6b3f95d71d2d83166c"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/verification_evidence.json",
+        "sha256": "82f645001e0d5cd26f201e67149ed66a2fe5cde27f89600168cf80899807fa9d"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/workspace/.vscode/compile_commands.json",
+        "sha256": "50ae284ad95f7a0d99fd4c1404fdab398fddd178c22432a8a8082a09b9ba02f2"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/workspace/application.fam",
+        "sha256": "43016772e91ad718b489425d5392d19d7215d0502c1ccd87404a4a3376a5b88c"
+      },
+      "workspace/b004_train_mq_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/workspace/b004_train_mq_02.c",
+        "sha256": "1183bd88c57d4ee3d92cdeb45601ffd90e33ea46572f12b682f4fc9a6e003847"
+      },
+      "workspace/dist/b004_train_mq_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/workspace/dist/b004_train_mq_02.fap",
+        "sha256": "52b7c52662a13e65f9eb890d9bff14d0984f835d8e655e6f872fb3b7796ff127"
+      },
+      "workspace/dist/debug/b004_train_mq_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_mq_02/workspace/dist/debug/b004_train_mq_02_d.elf",
+        "sha256": "bf9c49edabe8b097db21a6ca5de0fd2e2360109cc26dd02a53a96a425f29a8a3"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

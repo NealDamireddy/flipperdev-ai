@@ -1,0 +1,8 @@
+App(
+    appid="b078_val_bitlib_unaligned_crc_packet_atomic_01",
+    name="b078_val_bitlib_unaligned_crc_packet_atomic_01 CRC Packet Validation",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b078_val_bitlib_unaligned_crc_packet_atomic_01_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

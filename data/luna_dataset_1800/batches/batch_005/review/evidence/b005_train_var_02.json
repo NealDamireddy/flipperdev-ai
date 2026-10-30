@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_var_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_varint_encoding",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ]
+  },
+  "answer_sha256": "6095cb4d06a30cd8afabe8de27f74398d1862d25fb9eb9595ad163fbe3134c68",
+  "answer_file_sha256": {
+    "application.fam": "05e54309c8ccbfb3e58287a700cd9a1046c3f3fcd8610a525eeb131569fbf6db",
+    "b005_train_var_02.c": "3850c42c2425ee6c24ef749622aa10ecbef1264062a0f213625857eb0cfc4a84"
+  },
+  "reviewed_prompt": "Write an app that walks a byte stream of three unsigned varints of different encoded widths and verifies each value and final cursor.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_var_02\",\n    name=\"b005_train_var_02 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_var_02_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_var_02.c": "#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b005_train_var_02_app(void* p) {\n    UNUSED(p);\n    const uint8_t stream[] = {0x2AU, 0xACU, 0x02U, 0x80U, 0x01U};\n    const uint32_t expected[] = {42U, 300U, 128U};\n    size_t cursor = 0U;\n    for(size_t i = 0U; i < 3U; ++i) {\n        uint32_t value = 0U;\n        size_t used = varint_uint32_unpack(&value, stream + cursor, sizeof(stream) - cursor);\n        furi_check(value == expected[i] && used > 0U);\n        cursor += used;\n    }\n    furi_check(cursor == sizeof(stream));\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Independent review passed: stream contains valid 1-, 2-, and 2-byte varints 42, 300, and 128; bounded remaining size and returned consumed lengths advance to exact end.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+      "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+    },
+    "manifest_records": {
+      "lib/toolbox/varint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.c",
+        "sha256": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/varint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.h",
+        "sha256": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "b77cb79715d8104bf77f7816582a912cfb548da5bb22de885ee33b3515ee162f",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/fresh_build.json",
+        "sha256": "eaddd18b3e7d8bf5ccfc3da5df52f17e1b78ea3748e3fdc96cfa92ffacf57eb7"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/fresh_build.stdout.log",
+        "sha256": "333e3138a19c52d96fb70e0576c81075f87a45d8654b7b20141a70acd40f0c97"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/verification_evidence.json",
+        "sha256": "94bc592bea59c8b8b224bff8364e3aa57a6598b8efa1f77011da679196e315f2"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/workspace/.vscode/compile_commands.json",
+        "sha256": "c28b0a6807e3e4e7c9b7d39f1ff2a03de461f621b5a8bbdec5694485ef451d94"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/workspace/application.fam",
+        "sha256": "05e54309c8ccbfb3e58287a700cd9a1046c3f3fcd8610a525eeb131569fbf6db"
+      },
+      "workspace/b005_train_var_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/workspace/b005_train_var_02.c",
+        "sha256": "3850c42c2425ee6c24ef749622aa10ecbef1264062a0f213625857eb0cfc4a84"
+      },
+      "workspace/dist/b005_train_var_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/workspace/dist/b005_train_var_02.fap",
+        "sha256": "f394f58e3682b5068e03963f5384cbcebcb9552c75b87f00c8311400a7568bfa"
+      },
+      "workspace/dist/debug/b005_train_var_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_var_02/workspace/dist/debug/b005_train_var_02_d.elf",
+        "sha256": "f9c6bc167d48e1e4b3c69e50b821b10df53d6a9149d335a82d50a3a7d63791f3"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent review passed: stream contains valid 1-, 2-, and 2-byte varints 42, 300, and 128; bounded remaining size and returned consumed lengths advance to exact end."
+}

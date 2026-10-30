@@ -1,0 +1,20 @@
+{
+  "accepted_review_receipts_verified": 493,
+  "errors": [],
+  "exported_accepted_rows": 489,
+  "exported_split_counts": {
+    "test": 85,
+    "train": 314,
+    "validation": 90
+  },
+  "progress_path": "data/luna_dataset_1800/progress.json",
+  "quarantine_sha256": "31f0536bdd2c31c0a46a0d9c413d97da6a26348d51cb32b0c9489774fccca458",
+  "review_evidence_files_verified": 493,
+  "selected_accepted_before_quarantine": 493,
+  "selected_export": "data/luna_dataset_1800/export_auto_6da0a8c2c0224976",
+  "selected_historical_rejected_rows": 27,
+  "selected_quarantined_accepted_rows": 4,
+  "selected_release_count": 57,
+  "status": "passed",
+  "verified_release_file_count": 342
+}

@@ -1,0 +1,33 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_044/train_candidates_revision3.jsonl",
+  "sha256": "e2c08bb5e0a6fc9d107670f2dd38c39e78e306cad9e8c8de67c236ffe15ac508",
+  "revision": 3,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 5,
+  "split": "train",
+  "families": {
+    "train_timer_one_shot_lifecycle": 5
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema_and_row_structure": "passed 5/5",
+    "source_hashes_and_license": "passed",
+    "F7_API_exports": "passed",
+    "pinned_allocator_contract": "passed; allocation failure is fail-fast",
+    "restart_observability": "two tagged one-shot events separated by timer-service flush barriers",
+    "actual_timer_runtime": "not run; no faithful host timer service available",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_5edf09e5634541a6",
+    "manifest_sha256": "1ad67e89dc19b9df4cba6f98c8deab58295ac3ac0c84d64e7e5eb91bb1475a40",
+    "family_registry_sha256": "1029850de7f20c333deeb13486929fd2f8269981c8ccc6bc97617f8c3a08061f"
+  }
+}

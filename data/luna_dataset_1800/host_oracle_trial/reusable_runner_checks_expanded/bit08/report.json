@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "purpose": "standalone host execution gate for pure-memory examples; results do not constitute semantic acceptance",
+  "host": "macOS arm64",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "input_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_015/revision3/candidates.jsonl",
+  "input_sha256": "32ec40d71a75dd0e11fe25c873cf8d3cd4e5d687265f3aedf0b855382f0579ce",
+  "per_candidate_run_timeout_seconds": 5,
+  "supported_families": [
+    "scale_argument_parsing",
+    "scale_bit_lib_field_serialization",
+    "scale_crc32_calculation",
+    "scale_datetime_calendar_conversion",
+    "scale_flipper_format_memory_records",
+    "scale_hex_conversion",
+    "scale_path_helpers",
+    "scale_string_integer",
+    "scale_varint_encoding",
+    "v2_furi_string_builder"
+  ],
+  "results": [
+    {
+      "candidate_id": "b015_val_bit_08",
+      "family": "scale_bit_lib_field_serialization",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_015/revision3/candidates.jsonl",
+      "input_row_index": 1,
+      "status": "passed",
+      "entry_point": "b015_val_bit_08_main",
+      "answer_files_sha256": "2be54941e471d8b5bd73ef51284b9321f6ed78c7299b316ce9718e0aeab68fef",
+      "answer_c_sha256": {
+        "main.c": "c8b19b3bbd2d7180ebf9cfeed693032c2f13733bf5667e8beea115cd0b9ff722"
+      },
+      "bound_source_sha256": {
+        "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+        "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "lib/bit_lib/bit_lib.c",
+          "source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DARWIN_C_SOURCE",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/toolbox",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "-include",
+        "furi.h",
+        "-include",
+        "strings.h",
+        "-include",
+        "math.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks_expanded/bit08/001_b015_val_bit_08/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks_expanded/bit08/001_b015_val_bit_08/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks_expanded/bit08/compiled_libraries/scale_bit_lib_field_serialization/lib__bit_lib__bit_lib.c.o",
+        "-Wl,-dead_strip",
+        "-lm",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks_expanded/bit08/001_b015_val_bit_08/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "status_counts": {
+    "passed": 1,
+    "runtime_failed": 0,
+    "timeout": 0,
+    "compile_failed": 0,
+    "compile_timeout": 0,
+    "unsupported": 0,
+    "invalid_input": 0
+  }
+}

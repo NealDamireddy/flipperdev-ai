@@ -1,0 +1,6 @@
+App(
+    appid="b007_test_version_03",
+    name="Version Branch Number",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b007_test_version_03_main",
+)

@@ -104,6 +104,7 @@ class ModelProposalRecord(BaseModel):
     termination_reason: str
     usage: TokenUsage
     latency_ms: float
+    error_detail: str | None = None
 
 
 class HarnessActionRecord(BaseModel):
@@ -438,6 +439,7 @@ class FlipperCodingAgent:
                     termination_reason=turn_resp.termination_reason.value,
                     usage=turn_resp.usage,
                     latency_ms=turn_resp.latency_ms,
+                    error_detail=turn_resp.error_detail,
                 )
 
                 if turn_resp.termination_reason in (
@@ -460,6 +462,36 @@ class FlipperCodingAgent:
                     )
                     stop_reason = StopReason.MODEL_PROVIDER_ERROR
                     break
+
+                if (
+                    turn_resp.termination_reason == TerminationReason.INVALID_TOOL_CALL_FORMAT
+                    and not turn_resp.tool_calls
+                ):
+                    snap, _ = evaluate_workspace_verification(
+                        task, executor, last_compiled_digest=last_compiled_digest
+                    )
+                    self._append_trace_step(
+                        trace_jsonl_path,
+                        TraceStepEntry(
+                            step_index=iterations_used,
+                            timestamp_utc=datetime.now(timezone.utc).isoformat(),
+                            model_proposal=proposal_record,
+                            harness_actions=[],
+                            environment_observations=[],
+                            verified_outcome=snap,
+                        ),
+                    )
+                    messages.append(
+                        ConversationMessage(
+                            role=Role.USER,
+                            content=(
+                                "HARNESS TOOL PARSER ERROR: Your tool call had malformed syntax "
+                                f"({turn_resp.error_detail or 'invalid format'}). "
+                                "Please re-emit a single well-formed tool call."
+                            ),
+                        )
+                    )
+                    continue
 
                 # Append assistant message to conversation history
                 messages.append(

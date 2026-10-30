@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b015_val_datetime_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "9bb9c78fdbde223c30dbe5f4fb733d920cfdd7fd0b38f0e08592cdf41121ee05",
+  "verdict": "accepted",
+  "independent_findings": "The exact answer is byte-identical to the previous independently reviewed answer; prior source-level finding remains applicable. Actual pinned-library host execution also passed for this exact answer hash.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_015 revision3.",
+  "actual_host_gate": {
+    "report_path": "../../../../host_oracle_trial/batch_015_revision3/report.json",
+    "report_sha256": "cf5ad0309eef4f70091a9c2ee130eced7abf33e10713b89d8a79a452292f08f4",
+    "candidate_status": "passed",
+    "host_answer_files_sha256": "9bb9c78fdbde223c30dbe5f4fb733d920cfdd7fd0b38f0e08592cdf41121ee05",
+    "host_c_answer_sha256": "8a4114ab8b169bd8473f93b17140465abd88d01727e0f1365757e1af3ec52e1e",
+    "runtime_library_sources": [
+      {
+        "source_path": "lib/datetime/datetime.c",
+        "source_sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+        "compile_returncode": 0,
+        "compile_stderr": ""
+      }
+    ]
+  },
+  "source_binding": {
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752",
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+  },
+  "limitations": [
+    "Actual host execution covers these pure bit_lib/DateTime memory operations using the pinned implementation, not device hardware, firmware services, concurrency, or physical behavior."
+  ]
+}

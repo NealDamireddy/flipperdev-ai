@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_052",
+  "families": [
+    {
+      "behavior": "Extend the accepted canonical hex-layout app with a bounded indexed dump builder for buffers larger than the formatter's 256-byte single-call cap. Preserve the original `pre` append example exactly. The new helper must validate arguments before mutating output, stage the whole addition, and append only on success. Render at most 16 bytes per formatter call, prefix each row with its absolute byte offset, and support arbitrary final partial rows. Verify a 300-byte fixture containing values 0..299 produces 19 rows at offsets 0x0000 through 0x0120, preserves an existing `capture\\n` prefix, renders the last 12 bytes with the formatter's padding/ASCII view, and contains no truncation notice. Empty input must append nothing; zero or over-16 row width must fail without changing the existing output. Do not claim performance improvements. Keep the parent app ID, split, family, and source bindings; return complete files.",
+      "candidate_id": "b052_train_extend_pretty_dump_large_buffer_pages",
+      "family": "toolbox_pretty_hex_dump",
+      "sources": [
+        "lib/toolbox/pretty_format.c",
+        "lib/toolbox/pretty_format.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

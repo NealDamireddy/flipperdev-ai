@@ -1,0 +1,30 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b073_array_apps_r3/report.json",
+    "sha256": "5f2746a0924ca987261fc0f4a81dda82111ce9f23a4e97a880c1318374749179",
+    "status": "passed"
+  },
+  "answer_sha256": "568654bec8d336ac9666612ee3bfe7e36f77383df335e1d9855697f6679f7364",
+  "candidate_id": "b073_train_rate_limited_event_aggregation",
+  "device_runtime_claim": false,
+  "independent_review": "Reviewed the revised app against the prior cross-batch stale-time finding. It now compares each existing key event timestamp against persisted last_emitted before unsigned subtraction, stages all state, and rejects stale t=20 after stored t=21 without changing table/summary; t=31 is accepted and tested. Explicit aggregate initializers remove the previous SDK warning. Fresh SDK build passed. The author exact-source run passed both SimpleArray apps against pinned SimpleArray/FuriString sources with the documented calloc adapter for zero-fill allocator semantics.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b073_train_rate_limited_event_aggregation/fresh_build.json",
+    "sha256": "740379de0d09aa01df5adf1c7c82941adf12c153a17774c8a2ee0b651d1b02b3",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+    "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+  },
+  "verdict": "accepted"
+}

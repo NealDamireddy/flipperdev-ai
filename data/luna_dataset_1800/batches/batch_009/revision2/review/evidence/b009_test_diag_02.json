@@ -1,0 +1,39 @@
+{
+  "answer_sha256": "70548eb183d339fd45f2165f4276509926a852352e242e51ec25fc391a511fb4",
+  "automated_gate": {
+    "accepted": false,
+    "compiler_error_count": 1,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b009_test_diag_02/fresh_build.stdout.log",
+        "sha256": "6eb1518035b243a3eb96aa35df7b7e49624e8d35f3a07a068ead56124ecd7ed1"
+      }
+    ],
+    "rejection_reasons": [
+      "UFBT_BUILD_FAILED: returncode=2, error_count=1",
+      "FRESH_RETAINED_BUILD_FAILED"
+    ],
+    "verified_file": "run/verified/b009_test_diag_02.json"
+  },
+  "candidate_id": "b009_test_diag_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/compress.h",
+      "lib/toolbox/compress.c",
+      "lib/toolbox/version.h",
+      "lib/toolbox/version.c"
+    ]
+  },
+  "independent_semantic_review": "Automatic fresh SDK compilation failed under -Werror=misleading-indentation: the `for` copy loop and following `input_size` declaration share one line, making the declaration appear loop-controlled. No repair was made. Independent source logic otherwise uses bounded record/input/output arrays, repeated version metadata and the documented raw-stream decoder contract, but the fresh compile gate is mandatory.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137",
+    "lib/toolbox/version.c": "66b181e277e2b10dcfe0f4277568bb978f7757448d49896f62eb05dc76f8af31",
+    "lib/toolbox/version.h": "f1a588ed04909b272002a9dfe2ba559842b84d4a88550df9b41666276c3924bd"
+  },
+  "verdict": "rejected"
+}

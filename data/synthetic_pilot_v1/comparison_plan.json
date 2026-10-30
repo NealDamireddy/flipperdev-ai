@@ -1,0 +1,80 @@
+{
+  "status": "not_run",
+  "dataset": {
+    "format": "flipperdev_synthetic_dataset_v1",
+    "manifest": "data/synthetic_pilot_v1/export/manifest.json",
+    "counts": {
+      "train": 12,
+      "validation": 3,
+      "test": 3
+    },
+    "independent_parent_programs": 6,
+    "parent_programs_by_split": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    },
+    "sha256": {
+      "instructions_input": "2f62f0d4d379246886cf004f829d63572eeec08c9de9d166bb760273d9751db1",
+      "parents_input": "12f68a35ba377860c93eccc8aa2ad970fd84769be6d1e6411222b3037e44ff94",
+      "train_jsonl": "11b538cbb198bb18fc4d5a5959c2274b2fa5bd25651feb04112b99b9d9c2d778",
+      "validation_jsonl": "776a95d1169c7fe0be690b6382c8c46b2b7669a844b52206425c9c015cec5dde",
+      "test_jsonl": "48b30f47723f18b7298a52528e0e40b5da1ef228462c63f23bd0e8960067c400"
+    },
+    "verification_note": "Compilation flags are inherited from accepted parent records; exported instruction/message/code combinations were not freshly compiled or behaviorally validated."
+  },
+  "comparisons": [
+    {
+      "arm": "A",
+      "configuration": "base model, no RAG, no adapter"
+    },
+    {
+      "arm": "B",
+      "configuration": "same base model, RAG enabled, no adapter"
+    },
+    {
+      "arm": "C",
+      "configuration": "same base model plus adapter, no RAG"
+    },
+    {
+      "arm": "D",
+      "configuration": "same base model plus adapter, RAG enabled"
+    }
+  ],
+  "controls": [
+    "Use the same base model, task prompts, generation limits, firmware revision, and verifier across all arms.",
+    "Freeze and identify the retrieval index used by arms B and D before evaluation; use the same index for both.",
+    "Exclude held-out answer and example groups from retrieval indexes and adapter training.",
+    "Use new held-out task families for final evaluation. The current one-family test split is a pipeline diagnostic and may already occur in the retrieval corpus; it is not untouched confirmatory evaluation."
+  ],
+  "planned_contrasts": [
+    "B versus A: effect of RAG without an adapter.",
+    "C versus A: effect of the adapter without RAG.",
+    "D versus B: adapter effect with RAG enabled.",
+    "D versus C: RAG effect with the adapter enabled."
+  ],
+  "unfrozen_parameters": {
+    "base_model": null,
+    "adapter_training_configuration": null,
+    "generation_limits": null,
+    "retrieval_index_identity": null,
+    "evaluation_sample_size": null,
+    "scoring_protocol": null
+  },
+  "readiness": {
+    "scores": null,
+    "improvement_claim": null,
+    "final_evaluation_ready": false,
+    "requirements": [
+      "Create genuinely new held-out task families and verify answer/example group exclusion from both training and retrieval.",
+      "Train and record the adapter configuration before comparison.",
+      "Repair benchmark provenance and provider reliability before relying on final evaluation results."
+    ]
+  },
+  "limitations": [
+    "There are 18 instruction variations but only six independent parent programs (four train, one validation, one test).",
+    "The task set is narrow; GPL source attribution is carried in exported metadata.",
+    "Parent build success is inherited verification, not fresh compilation or behavioral proof for each exported example.",
+    "No scores or improvement claims have been produced."
+  ]
+}

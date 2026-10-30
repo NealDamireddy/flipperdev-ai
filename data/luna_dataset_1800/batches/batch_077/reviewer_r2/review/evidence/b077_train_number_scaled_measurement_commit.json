@@ -1,0 +1,37 @@
+{
+  "answer_sha256": "272239a1bef2c75a41843b4b880c3bdddfee5552542d73b66507490141d0d01e",
+  "candidate_id": "b077_train_number_scaled_measurement_commit",
+  "gui_runtime_claim": false,
+  "independent_review": "Revision 2 resolves the earlier units mismatch: for nonnegative values, one tenth of a millimeter is 100 \u00b5m, so (ticks*\u00b5m_per_tick+50)/100 is the stated nearest-integer half-up conversion. Independent arithmetic confirms scale 250 => [0,250,3125,750000], scale 1 => [0,1,13,3000], and scale 5000 exceeds the 1,000,000 tenths-mm limit at the last sample. The output staging and calibration_apply preserve all fields on rejection; the Save branch applies valid results, and Back skips commit. Callback is installed before attachment; state remains alive until ViewHolder detaches the view, then NumberInput is freed. Fresh SDK build passed. No GUI runtime/device claim.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b077_train_number_scaled_measurement_commit/fresh_build.json",
+    "sha256": "427d8a31b3ac3322a76c107636761cb74c8d2bac0737e071005a7b45f58ecde3",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/number_input.c": "1aa767341ac76c281d268fec4d59e7a543c5f6abd992edf625f5ae3319af6cff",
+    "applications/services/gui/modules/number_input.h": "2ff0a4cdd4d242b962ce7ba4658a065aac361463b273b4a526e46eccb5e4e823",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/gui.c": "c4e15c35676facab7c2e3b16da5a02a69fac89b0",
+    "applications/services/gui/gui.h": "644336556cf63790fb30ef2f0b503bce3abd3e81",
+    "applications/services/gui/modules/number_input.c": "ec801d2dc5046aa6b8f1b056780cff7bf4dbe009",
+    "applications/services/gui/modules/number_input.h": "80e631e9bd399fa6b5b12c9732ee8522fab2afb8",
+    "applications/services/gui/view_holder.c": "6de5528a3315c145c053bf66bb72072238ab4881",
+    "applications/services/gui/view_holder.h": "78dbfda0ecb3e9cd5364325f29cead497d1903e5",
+    "furi/core/record.c": "17c95aa9b42c8ee24268e69d52c749eb4567e6a1",
+    "furi/core/record.h": "1fb20ed6f94a4bf675044b00dbfacf47f65d59b7",
+    "furi/core/thread.c": "6a41489efb130633062d03d47b6d657901ac9c13",
+    "furi/core/thread.h": "c1f615d16481e331a11a88014fb48be041d78b17"
+  },
+  "verdict": "accepted"
+}

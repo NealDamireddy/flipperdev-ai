@@ -1,0 +1,43 @@
+{
+  "batch": "batch_028",
+  "candidate_count": 1,
+  "candidate_file_sha256": "bd526a68883064d37874eb44475efa86728b2d287fe3edec1d399e5d1270558b",
+  "candidate_id": "b028_train_array_01",
+  "generator": {
+    "effort": "medium",
+    "method": "native_agent_authored",
+    "model": "gpt-6-luna",
+    "session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a"
+  },
+  "host_runtime": {
+    "allocator_basis": "furi/core/memmgr.c malloc delegates to pvPortMalloc; furi/core/memmgr_heap.c zeroes the returned allocation before returning.",
+    "report": "train_scratch/simple_array_host_r2/report.json",
+    "report_sha256": "159f26046e59dcb227fa85bfda076a4c52932f76b1388d6155af74ba910020ef",
+    "scope": "Host compile/run of exact candidate app C and actual pinned SimpleArray source. Zero-fill allocator wrapper matches observed Furi pvPortMalloc behavior; no SimpleArray API or algorithm semantics are mocked.",
+    "status": "passed"
+  },
+  "novelty_cards": "novelty_cards.md",
+  "raw_candidate_seed_validation": "passed",
+  "registry_split_source_check": "passed",
+  "sdk_build": false,
+  "selected_export": "export_auto_87185e39dda0964d",
+  "selected_progress_accepted": 378,
+  "source_binding": {
+    "git_blob_shas": {
+      "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+      "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+    },
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "sha256_hashes": {
+      "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+      "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+    },
+    "source_paths": [
+      "lib/toolbox/simple_array.c",
+      "lib/toolbox/simple_array.h"
+    ],
+    "task_family": "scale_simple_array"
+  },
+  "split": "train"
+}

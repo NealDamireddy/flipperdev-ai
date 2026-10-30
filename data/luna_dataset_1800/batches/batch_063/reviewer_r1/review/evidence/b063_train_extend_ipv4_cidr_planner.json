@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/reviewer_batch063/report.json",
+    "sha256": "ca6e35194b07fed6aadea3a41d83f4bc00f8901ceda210b3d17d70791d7de33c",
+    "status": "passed"
+  },
+  "answer_sha256": "da412f73498a837c3d51b3e70a405e459862b4d1844654152d6f9a4bcb31cac2",
+  "candidate_id": "b063_train_extend_ipv4_cidr_planner",
+  "device_runtime_claim": false,
+  "independent_review": "CIDR parser is transactional and preserves strict IPv4 parent behavior. Prefix lexical checks and /0,/31,/32 mask edge cases are coherent; output struct has four uint32 fields and no padding-sensitive compare. Parent/extension exact-source host run and fresh SDK build passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b063_train_extend_ipv4_cidr_planner/fresh_build.json",
+    "sha256": "a88402eafaa81c3a4baa2418b6fcb2e8ef71ca031f14f04e393bbc01300203d3",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

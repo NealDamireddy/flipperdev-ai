@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "export": "export_auto_167b2f38b4e57b27",
+  "export_manifest_sha256": "4b9d8259e549264ec68b6c264d030ec634f309eaf58483d4b3cbcd6fa9bf119c",
+  "rows_checked_including_quarantine": 376,
+  "accepted": 372,
+  "normalized_author_reviewer_pairs": [
+    [
+      "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+      "01a1894d-1342-7303-9743-777849a981e8"
+    ],
+    [
+      "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+      "01a1894d-1342-7303-9743-777849a981e8"
+    ],
+    [
+      "01a18a9f-798a-7460-b472-11947d2ade5a",
+      "01a1894d-1342-7303-9743-777849a981e8"
+    ]
+  ],
+  "errors": [],
+  "scope": "Read-only normalized UUID independence and checkpoint receipt hash audit. Aggregate replay with reversed selected release order and saved registry snapshot also passed; not a replacement for row semantic review."
+}

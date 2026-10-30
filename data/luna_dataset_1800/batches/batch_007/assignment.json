@@ -1,0 +1,253 @@
+{
+  "batch_id": "batch_007",
+  "families": [
+    {
+      "candidate_id": "b007_val_pubsub_01",
+      "family": "scale_pubsub_dispatch",
+      "split": "validation",
+      "sources": [
+        "furi/core/pubsub.h",
+        "furi/core/pubsub.c"
+      ],
+      "behavior": "Create a PubSub object with two subscribers using different callbacks and separate contexts: one accumulates the message value, the other XORs it. Publish two messages synchronously, verify each callback\u2019s independent result, unsubscribe both, then free the object. Callbacks must not invoke PubSub operations. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_pubsub_02",
+      "family": "scale_pubsub_dispatch",
+      "split": "validation",
+      "sources": [
+        "furi/core/pubsub.h",
+        "furi/core/pubsub.c"
+      ],
+      "behavior": "Subscribe two independent recorders to one PubSub. Unsubscribe the first before publishing a message. Verify the removed recorder remains unchanged and only the still-subscribed recorder records the message. Unsubscribe the remaining subscription and free the object. Do not use a subscription pointer after unsubscribe. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_pubsub_03",
+      "family": "scale_pubsub_dispatch",
+      "split": "validation",
+      "sources": [
+        "furi/core/pubsub.h",
+        "furi/core/pubsub.c"
+      ],
+      "behavior": "Allocate PubSub with no subscriptions and publish a message; verify the operation completes without invoking a callback. Then subscribe one recorder, publish a different message, verify its count and value, unsubscribe, and free. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_pubsub_04",
+      "family": "scale_pubsub_dispatch",
+      "split": "validation",
+      "sources": [
+        "furi/core/pubsub.h",
+        "furi/core/pubsub.c"
+      ],
+      "behavior": "Register the same recorder callback twice with two different context records. Publish a message and verify both records independently capture it. Unsubscribe one subscription, publish a second message, verify only the remaining context updates, then unsubscribe and free. The callback must only update its context and must not reenter PubSub. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_value_index_01",
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "behavior": "Use value_index_int32 on {4,12,19}. Verify searching for 12 returns index 1, while searching for 11 returns 0 even though 12 is the closest entry; demonstrate that values[0] is not 11 so zero is the no-match sentinel in this case. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_value_index_02",
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "behavior": "Use value_index_uint32 with {UINT32_MAX, UINT32_MAX-1, UINT32_MAX-1}. Search UINT32_MAX-1 and verify the first exact duplicate at index 1 is returned. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_value_index_03",
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "behavior": "Use value_index_float on {30.0,100.0}. Search 100.9 and verify index 1 is accepted under the candidate element\u2019s 1% tolerance. Then search 101.01 and verify the function returns the zero no-match sentinel because it exceeds the 100.0 candidate\u2019s 1% bound. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_value_index_04",
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "behavior": "Use value_index_bool on {true,false,false}. Search for false and verify index 1, the first exact false value. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_float_equal_01",
+      "family": "scale_float_equality",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/float_tools.h",
+        "lib/toolbox/float_tools.c"
+      ],
+      "behavior": "Verify float_is_equal returns true for identical positive values, identical negative values, and two zeros; verify it returns false for 0.0 and 1.0. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_float_equal_02",
+      "family": "scale_float_equality",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/float_tools.h",
+        "lib/toolbox/float_tools.c"
+      ],
+      "behavior": "Use nextafterf around 1.0f. Verify the next representable value toward 2.0f compares equal to 1.0f, while the value two representable steps above 1.0f does not. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_float_equal_03",
+      "family": "scale_float_equality",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/float_tools.h",
+        "lib/toolbox/float_tools.c"
+      ],
+      "behavior": "Show that float_is_equal does not apply a fixed absolute epsilon near zero: verify 0.0f is not equal to 1.0e-20f, and 1.0e-20f is not equal to 1.000002e-20f. Verify a value equals itself. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_val_float_equal_04",
+      "family": "scale_float_equality",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/float_tools.h",
+        "lib/toolbox/float_tools.c"
+      ],
+      "behavior": "At a large finite magnitude, verify 1048576.0f and 1048576.125f compare equal, while 1048576.0f and 1048576.25f do not. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_manchester_01",
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "behavior": "Zero-initialize an encoder state and reset it. Encode a first bit of true and verify ShortLow with advance=true. Reset and encode a first bit of false; verify ShortHigh with advance=true. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_manchester_02",
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "behavior": "Start an encoder with a first bit of true, then advance with the same bit. Verify the second result is ShortHigh and the function returns false, indicating the short pulse has not completed an encoded bit. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_manchester_03",
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "behavior": "Start with bit false, then advance with bit true. Verify the transition emits LongLow and returns true. Call finish and verify it returns the short result for the remembered final bit and resets step to zero. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_manchester_04",
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "behavior": "Exercise two decoder transitions with nonnull next_state. From Start1 with ShortLow, verify manchester_advance returns true, writes data=true, and selects Mid1. From Mid1 with LongHigh, verify it returns true, writes data=false, and selects Mid0. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_heatshrink_01",
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "behavior": "Allocate a Heatshrink compressor with the default configuration. Encode a 64-byte repeated payload into a generously sized buffer, then decode the produced header-bearing stream into another large buffer. Verify reported lengths and byte-for-byte equality, then free the compressor. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_heatshrink_02",
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "behavior": "Encode the three-byte high-entropy payload {0x00,0x11,0x22} using Heatshrink and an output buffer larger than the input. Verify the noncompressed fallback header byte is zero and the encoded size is input size plus one. Free the compressor. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_heatshrink_03",
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "behavior": "Decode an uncompressed icon payload whose first byte is the zero compression marker. Verify compress_icon_decode returns a pointer to the payload immediately after that marker and that the payload bytes are intact. Allocate and free the icon decoder. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_heatshrink_04",
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "behavior": "Encode a repeated payload with Heatshrink, verify it selected the compressed format, then pass only the raw codec bytes after the four-byte wrapper header to compress_decode_streamed. Use bounded memory reader/writer callbacks. Verify streamed output equals the original payload and free the compressor. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_version_01",
+      "family": "scale_firmware_version_metadata",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/version.h",
+        "lib/toolbox/version.c"
+      ],
+      "behavior": "Get the current Version handle twice and verify it is nonnull and stable. Verify githash and gitbranch getters return the same strings when called with the explicit handle and with NULL. Do not hard-code the repository metadata. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_version_02",
+      "family": "scale_firmware_version_metadata",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/version.h",
+        "lib/toolbox/version.c"
+      ],
+      "behavior": "Using the current Version handle, verify version_get_version and version_get_builddate return the same strings as their NULL-handle forms, and verify both values are nonnull. Do not assert specific build labels or dates. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_version_03",
+      "family": "scale_firmware_version_metadata",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/version.h",
+        "lib/toolbox/version.c"
+      ],
+      "behavior": "Query version_get_gitbranchnum with both the current Version handle and NULL. Verify both return the pinned implementation\u2019s branch-number string \"0\". Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b007_test_version_04",
+      "family": "scale_firmware_version_metadata",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/version.h",
+        "lib/toolbox/version.c"
+      ],
+      "behavior": "Capture target, dirty flag, firmware origin, and git origin using the current Version handle. Verify each getter returns the same value when called with NULL, without assuming a particular target, dirty state, or origin string. Return main.c and application.fam."
+    }
+  ]
+}

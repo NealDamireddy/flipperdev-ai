@@ -1,0 +1,6 @@
+App(
+    appid="b007_val_value_index_04",
+    name="Boolean Index Lookup",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b007_val_value_index_04_main",
+)

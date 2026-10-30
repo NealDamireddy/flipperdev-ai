@@ -1,0 +1,72 @@
+{
+  "batch": "batch_026",
+  "candidate_count": 2,
+  "candidate_file_sha256": "60a387c62ac5cc66a4b8952a69a21487dbcba2f82f62fc198f1c727a93f88f4c",
+  "candidate_ids": [
+    "b026_train_str_01",
+    "b026_train_str_02"
+  ],
+  "generator": {
+    "effort": "medium",
+    "method": "native_agent_authored",
+    "model": "gpt-6-luna",
+    "session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a"
+  },
+  "novelty_cards": "novelty_cards.md",
+  "raw_candidate_seed_validation": "passed for both",
+  "runtime": {
+    "input_sha256": "60a387c62ac5cc66a4b8952a69a21487dbcba2f82f62fc198f1c727a93f88f4c",
+    "report": "train_scratch/host_run/report.json",
+    "report_sha256": "86ec1e07403074600c14cb532f6d1ec4d21b6f1ce77ed63608668584c178dbf3",
+    "runner": "data/luna_dataset_1800/host_oracle_trial/run_memory_candidates.py",
+    "scope": "Actual pinned FuriString/MLib implementation host run; no firmware SDK/device claim.",
+    "status_counts": {
+      "compile_failed": 0,
+      "compile_timeout": 0,
+      "invalid_input": 0,
+      "passed": 2,
+      "runtime_failed": 0,
+      "timeout": 0,
+      "unsupported": 0
+    }
+  },
+  "selected_export": "export_auto_80f0cb6fb7700dd4",
+  "selected_progress_accepted": 373,
+  "source_bindings": {
+    "b026_train_str_01": {
+      "git_blob_shas": {
+        "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+        "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67"
+      },
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "sha256_hashes": {
+        "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+      },
+      "source_paths": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "task_family": "v2_furi_string_builder"
+    },
+    "b026_train_str_02": {
+      "git_blob_shas": {
+        "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+        "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67"
+      },
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "sha256_hashes": {
+        "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+      },
+      "source_paths": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "task_family": "v2_furi_string_builder"
+    }
+  },
+  "split": "train"
+}

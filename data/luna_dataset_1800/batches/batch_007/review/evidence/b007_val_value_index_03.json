@@ -1,0 +1,34 @@
+{
+  "answer_sha256": "1929b69126ce48fc91f2cf53ac4a7f222b93e802c415d9b8af82146ff809b853",
+  "automated_gate": {
+    "accepted": false,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_value_index_03/fresh_build.stdout.log",
+        "sha256": "4d9383da43edcecd3929bc17e8149a105022c4e473988e463986b9f877f64e57"
+      }
+    ],
+    "rejection_reasons": [
+      "PRIVATE_SDK_API_USED: private unexported SDK symbols called: ['fabsf']"
+    ],
+    "verified_file": "run/verified/b007_val_value_index_03.json"
+  },
+  "candidate_id": "b007_val_value_index_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/value_index.h",
+      "lib/toolbox/value_index.c"
+    ]
+  },
+  "independent_semantic_review": "The 1% tolerance example is numerically source-consistent (100.9 is within 1.0 of 100; 101.01 exceeds 1.0 and also differs from 30 by more than 0.3), but fresh API compatibility rejects unexported `fabsf` calls in the candidate assertions. Mandatory API/export gate failed; no repair was made.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/value_index.c": "e7aad3cb25e31c0043dbc1c5dd0087402b93f028059b32cbcd094e0df8046e7f",
+    "lib/toolbox/value_index.h": "87ae8481693a40bd0283c459c68ca443ac749e19ade0edd0394ff57d03a3e412"
+  },
+  "verdict": "rejected"
+}

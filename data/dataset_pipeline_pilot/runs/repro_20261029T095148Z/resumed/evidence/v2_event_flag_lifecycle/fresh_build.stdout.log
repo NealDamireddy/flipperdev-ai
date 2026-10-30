@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/resumed/evidence/v2_event_flag_lifecycle/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/resumed/evidence/v2_event_flag_lifecycle/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_event_flag_lifecycle_d.elf
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/resumed/evidence/v2_event_flag_lifecycle/workspace/dist/debug/v2_event_flag_lifecycle_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_event_flag_lifecycle.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_event_flag_lifecycle.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_event_flag_lifecycle.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/dataset_pipeline_pilot/runs/repro_20261029T095148Z/resumed/evidence/v2_event_flag_lifecycle/workspace/dist/v2_event_flag_lifecycle.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_event_flag_lifecycle.fap
+		Target: 7, API: 87.1

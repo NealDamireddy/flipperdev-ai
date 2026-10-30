@@ -1,0 +1,13 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_05/workspace/b002_train_path_05.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_05/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_05/workspace/b002_train_path_05.c:2:10: error: #include expects "FILENAME" or <FILENAME>
+    2 | #include #include <lib/toolbox/path.h>
+      |          ^
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_05/workspace/b002_train_path_05.c: In function 'b002_train_path_05_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_path_05/workspace/b002_train_path_05.c:7:5: error: implicit declaration of function 'path_append' [-Werror=implicit-function-declaration]
+    7 |     path_append(path, " /exports/ ");
+      |     ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_train_path_05/b002_train_path_05.o] Error 1

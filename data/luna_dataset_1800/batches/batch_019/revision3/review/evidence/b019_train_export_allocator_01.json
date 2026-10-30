@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b019_train_export_allocator_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create a standalone memory-only export-name planner for requests `incoming/release.v2.txt`, `incoming/release.v2.txt`, and `incoming/archive.tar.gz`, writing beneath `/memory/export/`. The in-memory reserved leaf names are `release.v2.txt`, `release.v2~1.txt`, and `archive.tar.gz`. For each request, require an ASCII-safe leaf and an extension, preserve the base name and final extension, and choose the smallest unused `~N` suffix inserted immediately before that final extension; names selected earlier in the current batch become reserved for later requests. Construct output paths with the path helpers and publish the entire list only if every request is valid. Then try a second batch containing `incoming/café.txt`; reject it and retain the previously published list. Return complete main.c and application.fam.",
+  "reviewed_architectural_explanation": "Prior tasks extract one path, append one suffix, or check a bounded extension. This card allocates a deterministic batch of distinct export names against an in-memory reserved-name set, inserts collision suffixes before the final extension, and atomically rejects a batch containing a non-ASCII leaf.",
+  "answer_sha256": "3f38c66c67e37b9006272b34b55eb1b18ca1875542dd3d8d37e1fef89164a8c4",
+  "exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b019_train_export_allocator_01\",\n    name=\"Atomic in-memory export-name allocation with collision suffixes\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b019_train_export_allocator_01_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/path.h>\n#include <string.h>\n#include <inttypes.h>\n\n#define REQUEST_LIMIT 4U\n#define SUFFIX_LIMIT 32U\n\nstatic bool name_is_used(\n    const FuriString* candidate,\n    const char* const reserved[],\n    size_t reserved_count,\n    FuriString* const chosen[],\n    size_t chosen_count) {\n    for(size_t i = 0U; i < reserved_count; ++i) {\n        if(furi_string_equal_str(candidate, reserved[i])) return true;\n    }\n    for(size_t i = 0U; i < chosen_count; ++i) {\n        if(furi_string_equal(candidate, chosen[i])) return true;\n    }\n    return false;\n}\n\nstatic bool plan_batch(\n    const char* const requests[],\n    size_t request_count,\n    const char* destination,\n    const char* const reserved[],\n    size_t reserved_count,\n    FuriString* published) {\n    if(!requests || !destination || !published || request_count == 0U || request_count > REQUEST_LIMIT) {\n        return false;\n    }\n    FuriString* staged = furi_string_alloc();\n    FuriString* path_text = furi_string_alloc();\n    FuriString* base = furi_string_alloc();\n    FuriString* extension = furi_string_alloc();\n    FuriString* candidate = furi_string_alloc();\n    FuriString* output_path = furi_string_alloc();\n    FuriString* chosen[REQUEST_LIMIT] = {0};\n    furi_check(staged && path_text && base && extension && candidate && output_path);\n    bool valid = true;\n\n    for(size_t i = 0U; i < request_count; ++i) {\n        if(!path_contains_only_ascii(requests[i])) {\n            valid = false;\n            break;\n        }\n        furi_string_set_str(path_text, requests[i]);\n        path_extract_filename_no_ext(requests[i], base);\n        path_extract_ext_str(path_text, extension);\n        if(furi_string_size(base) == 0U || furi_string_size(extension) < 2U) {\n            valid = false;\n            break;\n        }\n\n        bool selected = false;\n        for(uint32_t suffix = 0U; suffix <= SUFFIX_LIMIT; ++suffix) {\n            furi_string_set(candidate, base);\n            if(suffix > 0U) furi_string_cat_printf(candidate, \"~%\" PRIu32, suffix);\n            furi_string_cat(candidate, extension);\n            if(!name_is_used(candidate, reserved, reserved_count, chosen, i)) {\n                selected = true;\n                break;\n            }\n        }\n        if(!selected) {\n            valid = false;\n            break;\n        }\n\n        chosen[i] = furi_string_alloc_set(candidate);\n        furi_check(chosen[i]);\n        path_concat(destination, furi_string_get_cstr(candidate), output_path);\n        if(i > 0U) furi_string_cat_str(staged, \"\\n\");\n        furi_string_cat(staged, output_path);\n    }\n\n    if(valid) furi_string_swap(published, staged);\n    for(size_t i = 0U; i < request_count; ++i) {\n        if(chosen[i]) furi_string_free(chosen[i]);\n    }\n    furi_string_free(output_path);\n    furi_string_free(candidate);\n    furi_string_free(extension);\n    furi_string_free(base);\n    furi_string_free(path_text);\n    furi_string_free(staged);\n    return valid;\n}\n\nint32_t b019_train_export_allocator_01_main(void* context) {\n    UNUSED(context);\n    const char* const reserved[] = {\"release.v2.txt\", \"release.v2~1.txt\", \"archive.tar.gz\"};\n    const char* const requests[] = {\n        \"incoming/release.v2.txt\",\n        \"incoming/release.v2.txt\",\n        \"incoming/archive.tar.gz\",\n    };\n    const char* const invalid_requests[] = {\"incoming/next.txt\", \"incoming/caf\\xC3\\xA9.txt\"};\n    FuriString* published = furi_string_alloc_set_str(\"previous-result\");\n    furi_check(published);\n    furi_check(plan_batch(requests, 3U, \"/memory/export/\", reserved, 3U, published));\n    furi_check(furi_string_equal_str(\n        published,\n        \"/memory/export/release.v2~2.txt\\n/memory/export/release.v2~3.txt\\n/memory/export/archive.tar~1.gz\"));\n    furi_check(!plan_batch(invalid_requests, 2U, \"/memory/export/\", reserved, 3U, published));\n    furi_check(furi_string_equal_str(\n        published,\n        \"/memory/export/release.v2~2.txt\\n/memory/export/release.v2~3.txt\\n/memory/export/archive.tar~1.gz\"));\n    furi_string_free(published);\n    return 0;\n}\n"
+  },
+  "source_paths": [
+    "lib/toolbox/path.h",
+    "lib/toolbox/path.c",
+    "furi/core/string.h",
+    "furi/core/string.c"
+  ],
+  "source_binding": {
+    "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a",
+    "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; all assigned sources are authoritative_pinned GPL-3.0 per manifest.",
+  "independent_semantic_novelty_review": "Accepted after fresh review: exact answer and prompt are unchanged from revision 2 and retain the prior approval. It checks ASCII and extension, inserts the smallest unused suffix before only the final extension, considers reserved and earlier-in-batch names, and swaps staged paths into published output only after the complete batch validates. The non-ASCII failure retains the prior output; temporary strings are freed. Fresh SDK and host execution pass. This adds atomic batch allocation/collision avoidance beyond prior single-path helper examples.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "69a7c51e8cd42b1292fc069703e519ff2e7780538b518fd40806d083541204d7",
+    "evidence_files": {}
+  },
+  "host_runtime_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_019_revision3_review/report.json",
+    "report_sha256": "f41b28769e15cdec9de33304068101f396eb4c5ca72818ffa7d5eaa9049b5f32",
+    "answer_files_sha256": "3f38c66c67e37b9006272b34b55eb1b18ca1875542dd3d8d37e1fef89164a8c4",
+    "answer_c_sha256": {
+      "main.c": "63c14d0dba0cc31705019b95ba964b54cfa175994e708257d39cc9d6be44b2a9"
+    },
+    "exit_code": 0
+  },
+  "author_provenance": {
+    "candidate_sha256": "27aefab149051d791dc26190a89595a977984242cc5e28320ab6f8417434088a",
+    "ready_metadata_path": "ready_revision3.json",
+    "ready_metadata_sha256": "03f3892d6f77e74c2ad29e3bc861b8bc98be3f66c6a245997f1780271f488fa6",
+    "author_report_path": "train_candidates_revision3_report.md",
+    "author_report_sha256": "07945fa7118c41d9145a0ffe43284e16a86ae417ab6c32e99f0cdd9e9a029231"
+  },
+  "limitations": "Pure-memory host execution and fresh SDK build establish the tested fixture behavior, not device runtime behavior."
+}

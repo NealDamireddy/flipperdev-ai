@@ -1,0 +1,11 @@
+{
+  "batch": "batch_051",
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_051/train_candidates.jsonl",
+  "sha256": "228be50f2fb640bd00a7128c44e410dbb2b6b61d3dfa6abf6b67bbb9876269fd",
+  "candidate_count": 5,
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "review_required": [
+    "fresh SDK gate",
+    "independent source/liveness review"
+  ]
+}

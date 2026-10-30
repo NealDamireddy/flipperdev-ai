@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b013_val_value_index_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "c9a49576d6c840db9561801fbb01375bb52e5791504f6c567c51270578c011e2",
+  "verdict": "accepted",
+  "independent_findings": "Pinned `value_index_float` loops in array order and accepts when `fabs(values[i]-query) <= fabs(values[i]*0.01f)`. At 100.5, both 100 and 101 satisfy tolerance, so first matching index 0 is the source-defined result; it is not a nearest-value test. The two distances and thresholds in the prompt are supported.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split verification passed; compiler success is not the semantic verdict.",
+  "source_binding": {
+    "lib/toolbox/value_index.c": "e7aad3cb25e31c0043dbc1c5dd0087402b93f028059b32cbcd094e0df8046e7f",
+    "lib/toolbox/value_index.h": "87ae8481693a40bd0283c459c68ca443ac749e19ade0edd0394ff57d03a3e412"
+  },
+  "limitations": [
+    "Paper/source oracle and compilation only; no runtime or hardware behavior was exercised."
+  ]
+}

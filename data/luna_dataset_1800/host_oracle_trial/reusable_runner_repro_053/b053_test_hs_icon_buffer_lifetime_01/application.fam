@@ -1,0 +1,8 @@
+App(
+    appid="b053_test_hs_icon_buffer_lifetime_01",
+    name="b053_test_hs_icon_buffer_lifetime_01 Heatshrink",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b053_test_hs_icon_buffer_lifetime_01_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

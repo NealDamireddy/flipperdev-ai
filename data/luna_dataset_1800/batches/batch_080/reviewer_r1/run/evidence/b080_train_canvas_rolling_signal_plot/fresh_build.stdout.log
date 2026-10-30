@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_080/reviewer_r1/run/evidence/b080_train_canvas_rolling_signal_plot/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_080/reviewer_r1/run/evidence/b080_train_canvas_rolling_signal_plot/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b080_train_canvas_rolling_signal_plot_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b080_train_canvas_rolling_signal_plot.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_080/reviewer_r1/run/evidence/b080_train_canvas_rolling_signal_plot/workspace/dist/debug/b080_train_canvas_rolling_signal_plot_d.elf
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b080_train_canvas_rolling_signal_plot.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b080_train_canvas_rolling_signal_plot.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_080/reviewer_r1/run/evidence/b080_train_canvas_rolling_signal_plot/workspace/dist/b080_train_canvas_rolling_signal_plot.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b080_train_canvas_rolling_signal_plot.fap
+		Target: 7, API: 87.1

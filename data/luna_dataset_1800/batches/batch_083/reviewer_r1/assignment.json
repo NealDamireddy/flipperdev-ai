@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_083",
+  "families": [
+    {
+      "behavior": "Create a complete external app with one ordinary FuriThread worker and bounded request/reply FuriMessageQueues. Queue three requests before starting the worker: generation 7 for key 4, generation 8 for key 3, and generation 8 for key 4. The worker returns a reply carrying the exact generation and key for every request. The app is waiting for generation 8/key 4; it must ignore the old-generation reply and the current-generation wrong-key reply, then accept only the matching reply with value 44. Include pure reducer checks for the stale, wrong-key, and matching cases. Configure the worker while stopped, keep both queues and its context alive until join, verify the worker return code and final selection, then free the stopped thread and queues. Do not assert scheduling order or use timeouts.",
+      "candidate_id": "b083_train_worker_generation_correlated_reply",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app whose finite worker processes one chunk only after receiving a RUN_CHUNK command. Each chunk contains two fixed values; after processing a chunk, the worker publishes a progress event and waits for the next command. Send RUN_CHUNK twice and verify the two progress acknowledgments and partial total. Then send CANCEL while the worker is waiting at the boundary; require an explicit CANCELLED event carrying the completed-chunk count and partial total, join the returned worker, verify its cancellation code, and tear down both queues only after join. The third fixed chunk must remain unprocessed. Use one-slot command/event queues with app-thread request/response handshakes so no delay or timing assertion is needed. Keep the worker context alive through join and do not use thread flags, event flags, semaphores, or service threads.",
+      "candidate_id": "b083_train_worker_chunk_cancel_ack",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app with a finite worker that publishes four typed sample records followed by an explicit END marker to a bounded FuriMessageQueue. The queue capacity must fit the complete fixture, including the marker, so every producer put can use zero timeout without depending on consumer scheduling. The app consumes until END, checks each sequence number and the exact count and sum (four records, total 54), joins the worker, verifies its return code and an empty queue, then frees the stopped thread and queue. Do not infer completion from a quiet queue and do not use timing assumptions, service threads, thread flags, event flags, semaphores, or StreamBuffer.",
+      "candidate_id": "b083_train_worker_batch_end_marker",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

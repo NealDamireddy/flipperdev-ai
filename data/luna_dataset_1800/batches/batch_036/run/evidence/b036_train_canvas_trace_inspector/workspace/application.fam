@@ -1,0 +1,8 @@
+App(
+    appid="b036_train_canvas_trace_inspector",
+    name="b036_train_canvas_trace_inspector",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b036_train_canvas_trace_inspector_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

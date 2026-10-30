@@ -1,0 +1,6 @@
+App(
+    appid="v2_event_flag_lifecycle",
+    name="Event Flag Lifecycle Check",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="event_flag_lifecycle_main",
+)

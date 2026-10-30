@@ -1,0 +1,85 @@
+{
+  "batch_id": "batch_022",
+  "families": [
+    {
+      "behavior": "Create a complete external app parsing a strict dotted-decimal IPv4 address into a network-order uint32. Accept only four nonempty ASCII decimal octets separated by exactly three dots: no sign, whitespace, extra/missing component, overflow, or trailing characters. Reject any octet above 255 and preserve the caller’s previous packed result on failure.",
+      "candidate_id": "b022_train_strint_01",
+      "family": "scale_string_integer",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an external app parsing a three-component numeric version and comparing it component by component. Reject missing or trailing components; demonstrate that 2.10.3 sorts after 2.9.9.",
+      "candidate_id": "b022_train_strint_02",
+      "family": "scale_string_integer",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an app converting a strict HH:MM:SS string to elapsed seconds. Require two digits per component, minutes and seconds below 60, and keep the previous result unchanged for an invalid timecode.",
+      "candidate_id": "b022_train_strint_03",
+      "family": "scale_string_integer",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete app that parses required `--name` and `--count` options in either order. Accept a quoted name with spaces, reject duplicates and unknown options, and publish outputs only after the whole command is valid.",
+      "candidate_id": "b022_train_args_01",
+      "family": "scale_argument_parsing",
+      "sources": [
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a color utility app that decodes exactly three RGB bytes from six hex digits, calculates the channel spread, and emits the canonical uppercase hex text. Verify `3A7FC2` yields channels 58/127/194 and spread 136.",
+      "candidate_id": "b022_train_hex_01",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an app decoding a three-byte big-endian two’s-complement sensor sample from six hex digits and sign-extending it to int32. Confirm `FFFC18` represents -1000, and malformed input leaves the published sample unchanged.",
+      "candidate_id": "b022_train_hex_02",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a utility converting exactly twelve hexadecimal digits into a canonical uppercase MAC address with colon separators. Preserve byte order and verify `021A2B3C4D5E` becomes `02:1A:2B:3C:4D:5E`.",
+      "candidate_id": "b022_train_hex_03",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an app that serializes signed measurement deltas and reconstructs the absolute readings with a bounded cursor. For deltas 1000, +5, -7, +32, verify readings 1000, 1005, 998, 1030 and report the correct minimum and maximum.",
+      "candidate_id": "b022_train_var_01",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "batch_id": "batch_090",
+  "families": [
+    {
+      "behavior": "Build a fixed-duration timeline editor with initial segments [(ID1,10),(ID2,20),(ID3,30)] and total duration 60. Up/Down selects a segment; Left/Right swaps it with the adjacent segment while keeping that segment selected. Short OK splits a segment of duration at least two into floor(d/2) and the remainder, inserting a unique ID after it; short Back merges the selected segment with its successor, or into its predecessor at the end. Long OK restores the immediately preceding structural snapshot once (including selection and next-ID state); another long OK is a no-op until a new structural change. Long Back exits. Never allow zero-duration segments or change the total. From initial state, Down+OK produces IDs/durations [(1,10),(2,10),(4,10),(3,30)]; Right then Back produces [(1,10),(4,10),(2,40)] with total 60. One long-OK after the merge restores [(1,10),(4,10),(2,10),(3,30)] with ID2 selected; a second long-OK leaves that state unchanged. Verify splits at capacity or duration 1, boundary reorders, and merging the final pair preserve the invariant. Use nonblocking events/draw snapshots and detach before freeing state.",
+      "candidate_id": "b090_train_canvas_undoable_timeline_segments",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a two-stage in-memory unit conversion panel for synthetic lengths using millimetres, centimetres, and inches. Stage 1 chooses source and target units; Left/Right focuses one field and Up/Down cycles only that field. Short OK advances to Stage 2, where Up/Down edits an integer source value in [0,999]; short OK commits only if units differ and value is nonzero. Convert using exact factors in tenths of a millimetre (mm=10, cm=100, in=254) and round to nearest tenth of the target unit. A rejected commit must retain the previous committed conversion. Short Back from Stage 2 returns to Stage 1 without discarding the draft; short Back at Stage 1 cancels the draft to the last committed settings (or initial defaults). Long Back exits. Initial draft cm→in, value 25 commits as 9.8 in (98 tenths). Changing target to cm is rejected and leaves that committed result unchanged. Returning to the draft, setting target to mm and value to zero is rejected; value 1 commits as 10.0 mm. Show stage, focus, draft, validation status, and last committed result. Use bounded integer arithmetic, a nonblocking queue, zero-timeout draw snapshot, and detach before cleanup.",
+      "candidate_id": "b090_train_canvas_two_stage_unit_conversion",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

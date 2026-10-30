@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_strint_03",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create an app converting a strict HH:MM:SS string to elapsed seconds. Require two digits per component, minutes and seconds below 60, and keep the previous result unchanged for an invalid timecode.",
+  "scenario": "validated timecode conversion",
+  "answer_sha256": "c070ca743f9e2685becba6edcfb6cdb73b0520859137a9ee5e246945368644f7",
+  "source_paths": [
+    "lib/toolbox/strint.c",
+    "lib/toolbox/strint.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: enforces exact two-digit fields, colon boundaries and terminator, minutes/seconds below 60, and commits only a valid elapsed-seconds result. Two-digit hours bound the arithmetic. This is a duration parser, distinct from held-out calendar/date conversion. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "b23afe473f87627e93e1499746efcfc3a43a2e58f6faed01551991fae5669456"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision2_review/report.json",
+    "report_sha256": "4410b7b8f2e822e14556e24d605bd18cbcbbebdd76b578ef27f2a4d4987647c9",
+    "answer_files_sha256": "c070ca743f9e2685becba6edcfb6cdb73b0520859137a9ee5e246945368644f7",
+    "exit_code": 0
+  },
+  "limitations": "Host execution validates the supplied memory fixture against pinned source only; no device behavior is claimed."
+}

@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "4b3bb9c4a1f2d5c531b680f989c268aa1860da75370198375d2d388482ae7a27",
+    "b002_train_args_05.c": "24c000f06447c54b90e0160474b68146ecbb8761c338ec3b2857e092f970e4e5"
+  },
+  "answer_sha256": "915032287bdb2f2d7994cad3d2e76ec28d08110b644d149d079ac042a25bd2c8",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/args.h",
+      "lib/toolbox/args.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_args_05/fresh_build.json",
+        "sha256": "82f4d86746772921d6c5915bb383d96274e6d8afd119403bcb019c259eefb7ca"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_args_05/fresh_build.stdout.log",
+        "sha256": "fc32a54ab6a1851e267c0229c5ae8248be0ff9b2b7b014d6b1cc26860a8c7445"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_args_05/verification_evidence.json",
+        "sha256": "19638b18cb82a3fcec44f11661e00a1902e06cbd22ebd1721c8bebf3fddec635"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "1edea9217cdf6454d3ec2259dad1138adfd75558972c796e3524fea818b8c354"
+  },
+  "candidate_id": "b002_train_args_05",
+  "distinctness_review": "Source scenario was reviewed independently; no acceptance inferred from task counts. Automated build failure is independently dispositive.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Hex-byte reader requires first token width to equal four chars and parses two bytes 01 AF; exact include directive is malformed and fresh compile fails.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_train_args_05.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_train_args_05\",\n    name=\"b002_train_args_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_train_args_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b002_train_args_05.c": "#include <furi.h>\n#include <lib/toolbox/args.h>\n\nint32_t b002_train_args_05_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"01aF trailing\");\n    uint8_t bytes[2] = {0U, 0U};\n    furi_check(args_read_hex_bytes(args, bytes, 2U));\n    furi_check(bytes[0] == 0x01U && bytes[1] == 0xAFU);\n    furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Write an app parsing two hexadecimal bytes from an exact four-character token and checking each output byte.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/args.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+    }
+  },
+  "verdict": "accepted"
+}

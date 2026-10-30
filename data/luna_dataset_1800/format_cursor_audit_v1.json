@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "finding": "flipper_format_stream_get_value_count stores stream_tell(stream), scans forward using seek_to_key, then restores the saved cursor. Since the scan is forward-only, it does not count keys that precede the current cursor; if called at EOF after writing a key, it returns false/zero for that key. The reviewed candidates call it at EOF and furi_check the result, so they fail when run despite compiling. A rewind/seek to an appropriate position before counting is required.",
+  "pinned_source": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "path": "lib/flipper_format/flipper_format_stream.c",
+    "sha256": "236c525e1528178c82f9d446749863625ba5bee3d11bfc8d8129a1dd808a71ce",
+    "lines": "450-481",
+    "excerpt": "450: bool flipper_format_stream_get_value_count(\n451:     Stream* stream,\n452:     const char* key,\n453:     uint32_t* count,\n454:     bool strict_mode) {\n455:     bool result = false;\n456:     bool last = false;\n457: \n458:     FuriString* value;\n459:     value = furi_string_alloc();\n460: \n461:     uint32_t position = stream_tell(stream);\n462:     do {\n463:         if(!flipper_format_stream_seek_to_key(stream, key, strict_mode)) break;\n464:         *count = 0;\n465: \n466:         result = true;\n467:         while(true) {\n468:             if(!flipper_format_stream_read_value(stream, value, &last)) {\n469:                 result = false;\n470:                 break;\n471:             }\n472: \n473:             *count = *count + 1;\n474:             if(last) break;\n475:         }\n476: \n477:     } while(false);\n478: \n479:     if(!stream_seek(stream, position, StreamOffsetFromStart)) {\n480:         result = false;\n481:     }\n482: \n"
+  },
+  "prior_registry_sha256": "ad1b82498d020f3db108455456a593007711d5d3f4ad3bc15001d65812d179b4",
+  "affected_rows": [
+    {
+      "candidate_id": "b011_test_format_01",
+      "answer_sha256": "543acb119744a64f4b3379fc153e469892fe4a01279b2ef7664c49a93f8fa31a",
+      "receipt": "batches/batch_011/revision2/reviews.jsonl",
+      "evidence": "batches/batch_011/revision2/review/evidence/b011_test_format_01.json"
+    },
+    {
+      "candidate_id": "b011_test_format_03",
+      "answer_sha256": "1f735fa420984741cbb36583b3f0a7739618ab080804083e3a41cd4dfc3885bb",
+      "receipt": "batches/batch_011/revision2/reviews.jsonl",
+      "evidence": "batches/batch_011/revision2/review/evidence/b011_test_format_03.json"
+    },
+    {
+      "candidate_id": "b014_test_format_08",
+      "answer_sha256": "2a3b832c5bc9956f43cc11d33d8c5595f66684a7b75ed3173d34e2ed8d2b47be",
+      "receipt": "batches/batch_014/reviews.jsonl",
+      "evidence": "batches/batch_014/review/evidence/b014_test_format_08.json"
+    },
+    {
+      "candidate_id": "b014_test_format_09",
+      "answer_sha256": "16041fb5b06be9971ac0e4330b8cab7fe4f4ab7d5b93d4f93b1dc74aab8806be",
+      "receipt": "batches/batch_014/reviews.jsonl",
+      "evidence": "batches/batch_014/review/evidence/b014_test_format_09.json"
+    }
+  ],
+  "runtime_limit": "Static source review establishes the cursor behavior. It does not establish device execution or other runtime properties."
+}

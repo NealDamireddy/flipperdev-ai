@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "cdb41faf1bed92814f5fbddbe99872d67a31766358b529b00d5b6cd479e5d646",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_test_flag_01.json"
+  },
+  "candidate_id": "b006_test_flag_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/event_flag.h",
+      "furi/core/event_flag.c"
+    ]
+  },
+  "independent_semantic_review": "Wait-any returns the pre-clear event-group snapshot including unrelated C; default clear removes matched A|B only, leaving C.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+    "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f"
+  },
+  "verdict": "accepted"
+}

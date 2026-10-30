@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "Exact B070 BitBuffer application answer executed against the pinned Momentum-Firmware lib/toolbox/bit_buffer.c implementation.",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "target_family": "scale_bit_buffer",
+  "platform": "macOS host",
+  "compiler_command": "clang -std=c11 -Wall -Wextra -Werror -O0 -Idata/luna_dataset_1800/host_oracle_trial/bitbuffer_support/include -IMomentum-Firmware main.c entry.c Momentum-Firmware/lib/toolbox/bit_buffer.c -o app",
+  "execution_command": "./app",
+  "compiler_exit_code": 0,
+  "application_exit_code": 0,
+  "candidate_id": "b070_val_bitbuffer_flag_unstuff_01",
+  "candidate_c_sha256": "94a1506922daf2341e9e390bee833debe872515506ddf1b2a430b0da2f7ed8fc",
+  "actual_implementation_sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+  "library_header_sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+  "license": "GPL-3.0",
+  "support_shims": ["furi_check maps to host assert", "UNUSED", "FURI_BIT and furi_crash definitions"],
+  "mocked_library_behavior": false,
+  "independent_fixture": "Packed fixed LSB-first fixture 7E 88 CF 0F with an additional zero storage byte; opening and closing flag 7E, 4-bit declared length 8, payload F8 with one stuffed zero; expected output exactly one byte F8 at 8 logical bits.",
+  "result": "passed"
+}

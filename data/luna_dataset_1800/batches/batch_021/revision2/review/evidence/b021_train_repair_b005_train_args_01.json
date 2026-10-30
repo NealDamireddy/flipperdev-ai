@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b021_train_repair_b005_train_args_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "parent_candidate_id": "b005_train_args_01",
+  "verdict": "accepted",
+  "reviewed_prompt": "Repair the observed runtime behavior in the complete app below. Preserve the intended contract: parse the quoted path `/ext/daily logs/run.csv`, verify its `.csv` extension, convert the remaining `250ms` token to 250 milliseconds, and ensure the original argument string is fully consumed. Do not remove or weaken these checks. In the pinned SDK, `args_read_duration` converts a duration from a string but does not consume that input; use the exported argument helpers to consume the token before conversion, then return the complete corrected `application.fam` and C source.\n\nObserved host assertion failure: `Assertion failed: (delay_ms == 250U && furi_string_empty(args))`. The code compiled successfully before failing at runtime.\n\n### Broken `application.fam`\n```python\nApp(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n```\n\n### Broken C source `b005_train_args_01.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/path.h>\n\nint32_t b005_train_args_01_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"\\\"/ext/daily logs/run.csv\\\" 250ms\");\n    FuriString* path = furi_string_alloc();\n    FuriString* ext = furi_string_alloc();\n    uint32_t delay_ms = 0U;\n    furi_check(args_read_probably_quoted_string_and_trim(args, path));\n    furi_check(path_contains_only_ascii(furi_string_get_cstr(path)));\n    path_extract_ext_str(path, ext);\n    furi_check(furi_string_equal_str(ext, \".csv\"));\n    furi_check(args_read_duration(args, &delay_ms, NULL));\n    furi_check(delay_ms == 250U && furi_string_empty(args));\n    furi_string_free(ext); furi_string_free(path); furi_string_free(args);\n    return 0;\n}\n```",
+  "exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_args_01.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/path.h>\n\nint32_t b005_train_args_01_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"\\\"/ext/daily logs/run.csv\\\" 250ms\");\n    FuriString* path = furi_string_alloc();\n    FuriString* ext = furi_string_alloc();\n    uint32_t delay_ms = 0U;\n    FuriString* duration_text = furi_string_alloc();\n    furi_check(args_read_probably_quoted_string_and_trim(args, path));\n    furi_check(path_contains_only_ascii(furi_string_get_cstr(path)));\n    path_extract_ext_str(path, ext);\n    furi_check(furi_string_equal_str(ext, \".csv\"));\n    furi_check(args_read_string_and_trim(args, duration_text));\n    furi_check(furi_string_empty(args));\n    furi_check(args_read_duration(duration_text, &delay_ms, NULL));\n    furi_check(delay_ms == 250U);\n    furi_string_free(duration_text); furi_string_free(ext); furi_string_free(path); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "broken_initial_files": {
+    "application.fam": "App(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_args_01.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/path.h>\n\nint32_t b005_train_args_01_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"\\\"/ext/daily logs/run.csv\\\" 250ms\");\n    FuriString* path = furi_string_alloc();\n    FuriString* ext = furi_string_alloc();\n    uint32_t delay_ms = 0U;\n    furi_check(args_read_probably_quoted_string_and_trim(args, path));\n    furi_check(path_contains_only_ascii(furi_string_get_cstr(path)));\n    path_extract_ext_str(path, ext);\n    furi_check(furi_string_equal_str(ext, \".csv\"));\n    furi_check(args_read_duration(args, &delay_ms, NULL));\n    furi_check(delay_ms == 250U && furi_string_empty(args));\n    furi_string_free(ext); furi_string_free(path); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "answer_sha256": "c6a9b3bd5b39a541fcc1df5f887cae6b1f4259ef8ec7b6a816e52b159358e8f2",
+  "source_paths": [
+    "furi/core/string.c",
+    "furi/core/string.h",
+    "lib/toolbox/args.c",
+    "lib/toolbox/args.h",
+    "lib/toolbox/path.c",
+    "lib/toolbox/path.h"
+  ],
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+    "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+    "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+  },
+  "current_selected_parent_answer_sha256": "c6a9b3bd5b39a541fcc1df5f887cae6b1f4259ef8ec7b6a816e52b159358e8f2",
+  "correct_answer_matches_current_parent": true,
+  "source_license_basis": "Pinned Momentum-Firmware sources bound to authoritative_pinned GPL-3.0 manifest entries.",
+  "independent_behavior_repair_review": "The prompt carries the full original broken source and the precise observed failure. Its broken C hash matches the prior actual pinned-library runtime audit for b005_train_args_01; that report records the empty-args assertion failure. The corrected exact files match the currently selected accepted B005 revision3 parent byte-for-byte. In the independent fresh exact-source host run, the corrected candidate passes; its code consumes the duration token with args_read_string_and_trim, then converts it separately, validates the empty remainder, and frees all strings. It is a substantive repair of behavior, not a compiler-only fix.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "3ffd5749cdf92336a6da34bc9ad563407509dadd472b3eee3e30b6ac229a0eef",
+    "evidence_files": {}
+  },
+  "corrected_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_021_revision2_review/report.json",
+    "report_sha256": "d803e5d0144688069a11fd45db81b77719d5b7fc0241e6bc679b8da8b88a8b56",
+    "answer_files_sha256": "c6a9b3bd5b39a541fcc1df5f887cae6b1f4259ef8ec7b6a816e52b159358e8f2",
+    "answer_c_sha256": {
+      "b005_train_args_01.c": "54f7dbeb43490cdf80e9a2bc0770216a00925c86b0e8590388dea909dab1cce2"
+    },
+    "exit_code": 0
+  },
+  "original_broken_host_evidence": {
+    "report_path": "host_oracle_trial/export_curated_017_r3_expanded_retry2/report.json",
+    "report_sha256": "ad97138e93f95dff5e6540791ba0d4a62f3e1368f0d1099c42ab1781c5eaa52a",
+    "audit_path": "data/luna_dataset_1800/actual_host_runtime_audit_v1.json",
+    "audit_sha256": "70e489f0ec92836307c9eee4ded93596f4d20f01e7fa4e2a30bccbeee7ff1a09",
+    "entry": {
+      "candidate_id": "b005_train_args_01",
+      "answer_sha256": "87ddf52a50adafa9de03bbd4ef998661b1908dc7ff59bbbba5f90e9d3fc6e150",
+      "c_answer_sha256": {
+        "b005_train_args_01.c": "74847d4bdbb62028d9924a2fdd3260713d39f27fbe2f035823fb4a1533206f5a"
+      },
+      "reason": "The exact answer calls args_read_duration on args=\"250ms\" and then asserts args is empty. Pinned args_read_duration parses and converts but does not consume or trim the FuriString; it reads through furi_string_get_cstr and leaves args unchanged. Actual pinned-library host execution aborts on delay_ms==250 && furi_string_empty(args).",
+      "prior_verdict": "accepted",
+      "prior_review_receipt_path": "batches/batch_005/revision2/reviews.jsonl",
+      "prior_review_evidence_path": "batches/batch_005/revision2/review/evidence/b005_train_args_01.json",
+      "prior_review_evidence_sha256": "471a75b36745444df464b29d8e6b52e754ca72818222bab4681cd463b11e7a1e",
+      "source_binding": {
+        "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+      },
+      "host_status": "runtime_failed",
+      "host_returncode": null,
+      "host_stderr": "Assertion failed: (delay_ms == 250U && furi_string_empty(args)), function b005_train_args_01_app, file b005_train_args_01.c, line 17.\n"
+    },
+    "broken_source_sha256": {
+      "application.fam": "8267e1b90449af6fa2d8d421010c91be3928d690c69d90c1530131c0ae3b3f15",
+      "b005_train_args_01.c": "74847d4bdbb62028d9924a2fdd3260713d39f27fbe2f035823fb4a1533206f5a"
+    }
+  },
+  "limitations": "Host execution tests only the fixed in-memory fixture against pinned library code; no device or physical hardware behavior is claimed."
+}

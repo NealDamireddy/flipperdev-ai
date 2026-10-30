@@ -1,0 +1,8 @@
+App(
+    appid="b036_train_canvas_orientation_inspector",
+    name="b036_train_canvas_orientation_inspector",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b036_train_canvas_orientation_inspector_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

@@ -1,0 +1,6 @@
+App(
+    appid="b014_test_format_08",
+    name="Format Boolean Array Count And Typed Roundtrip",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b014_test_format_08_main",
+)

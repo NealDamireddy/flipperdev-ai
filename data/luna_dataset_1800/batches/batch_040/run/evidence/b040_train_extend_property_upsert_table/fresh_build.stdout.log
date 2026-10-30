@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_property_upsert_table/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_property_upsert_table/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_property_copy_reusable_buffers_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_property_copy_reusable_buffers.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_property_copy_reusable_buffers.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_property_upsert_table/workspace/dist/debug/b032_train_property_copy_reusable_buffers_d.elf
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_property_copy_reusable_buffers.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_property_upsert_table/workspace/dist/b032_train_property_copy_reusable_buffers.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b032_train_property_copy_reusable_buffers.fap
+		Target: 7, API: 87.1

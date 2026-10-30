@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "target_accepted_rows": 1800,
+  "target_splits": {
+    "train": 1440,
+    "validation": 180,
+    "test": 180
+  },
+  "generator": "gpt-6-luna",
+  "reviewer": "separate gpt-6-luna session",
+  "generation_mode": "native_agents_only",
+  "qwen_allowed": false,
+  "manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+  "families": [
+    {
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c",
+        "lib/toolbox/str_buffer.h",
+        "lib/toolbox/str_buffer.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "train_family_furi_mutex_synchronization",
+      "split": "train",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "scale_crc32_calculation",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "scale_simple_array",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/simple_array.h",
+        "lib/toolbox/simple_array.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "v2_furi_event_flag_lifecycle",
+      "split": "test",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "first_batch_target": 6
+    },
+    {
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "first_batch_target": 6,
+      "introduced_batch": "batch_002"
+    },
+    {
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "first_batch_target": 6,
+      "introduced_batch": "batch_002"
+    },
+    {
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "first_batch_target": 6,
+      "introduced_batch": "batch_002"
+    },
+    {
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c"
+      ],
+      "first_batch_target": 6,
+      "introduced_batch": "batch_002"
+    },
+    {
+      "family": "scale_bit_buffer",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "first_batch_target": 6,
+      "introduced_batch": "batch_002"
+    },
+    {
+      "family": "scale_color_conversion",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "first_batch_target": 6,
+      "introduced_batch": "batch_002"
+    },
+    {
+      "family": "scale_pubsub_dispatch",
+      "split": "validation",
+      "sources": [
+        "furi/core/pubsub.h",
+        "furi/core/pubsub.c"
+      ],
+      "introduced_batch": "batch_007",
+      "registration_basis": "independent Luna source/API/export review; examples still require verification and semantic acceptance"
+    },
+    {
+      "family": "scale_value_index_lookup",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/value_index.h",
+        "lib/toolbox/value_index.c"
+      ],
+      "introduced_batch": "batch_007",
+      "registration_basis": "independent Luna source/API/export review; examples still require verification and semantic acceptance"
+    },
+    {
+      "family": "scale_float_equality",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/float_tools.h",
+        "lib/toolbox/float_tools.c"
+      ],
+      "introduced_batch": "batch_007",
+      "registration_basis": "independent Luna source/API/export review; examples still require verification and semantic acceptance"
+    },
+    {
+      "family": "scale_manchester_codec",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/manchester_encoder.h",
+        "lib/toolbox/manchester_encoder.c",
+        "lib/toolbox/manchester_decoder.h",
+        "lib/toolbox/manchester_decoder.c"
+      ],
+      "introduced_batch": "batch_007",
+      "registration_basis": "independent Luna source/API/export review; examples still require verification and semantic acceptance"
+    },
+    {
+      "family": "scale_heatshrink_compression",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "introduced_batch": "batch_007",
+      "registration_basis": "independent Luna source/API/export review; examples still require verification and semantic acceptance"
+    },
+    {
+      "family": "scale_firmware_version_metadata",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/version.h",
+        "lib/toolbox/version.c"
+      ],
+      "introduced_batch": "batch_007",
+      "registration_basis": "independent Luna source/API/export review; examples still require verification and semantic acceptance"
+    },
+    {
+      "family": "gui_submenu_selection",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/modules/submenu.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/modules/variable_item_list.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/modules/text_input.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "gui_byte_input_buffer_editing",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/modules/byte_input.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "gui_button_menu_actions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/modules/button_menu.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "gui_widget_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/modules/widget.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "gui_popup_feedback_lifecycle",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/popup.h",
+        "applications/services/gui/modules/popup.c"
+      ],
+      "introduced_batch": "batch_008",
+      "registration_basis": "gui_expansion_review_v1.json independent source/API/split review; row acceptance pending"
+    },
+    {
+      "family": "scale_bit_lib_field_serialization",
+      "split": "validation",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "introduced_batch": "batch_011",
+      "registration_basis": "source fingerprint/existing registry collision check; independent row review still mandatory"
+    },
+    {
+      "family": "scale_datetime_calendar_conversion",
+      "split": "validation",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "introduced_batch": "batch_011",
+      "registration_basis": "source fingerprint/existing registry collision check; independent row review still mandatory"
+    },
+    {
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "introduced_batch": "batch_011",
+      "registration_basis": "source fingerprint/existing registry collision check; independent row review still mandatory"
+    },
+    {
+      "family": "service_power_readonly_telemetry",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_power.h",
+        "targets/f7/furi_hal/furi_hal_power.c"
+      ],
+      "introduced_batch": "batch_016",
+      "registration_basis": "train_service_expansion_review_v1.json independent review",
+      "scope": "Read-only telemetry or bounded ADC acquire/configure/read/release. RTC non-time diagnostics only; no DateTime/timestamps/alarms/datetime_* or Version/LFS/PinValue/Lock flag tasks."
+    },
+    {
+      "family": "service_adc_sampling_conversion",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_adc.h",
+        "targets/f7/furi_hal/furi_hal_adc.c"
+      ],
+      "introduced_batch": "batch_016",
+      "registration_basis": "train_service_expansion_review_v1.json independent review",
+      "scope": "Read-only telemetry or bounded ADC acquire/configure/read/release. RTC non-time diagnostics only; no DateTime/timestamps/alarms/datetime_* or Version/LFS/PinValue/Lock flag tasks."
+    },
+    {
+      "family": "service_rtc_readonly_diagnostics",
+      "split": "train",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_rtc.h",
+        "targets/f7/furi_hal/furi_hal_rtc.c"
+      ],
+      "introduced_batch": "batch_016",
+      "registration_basis": "train_service_expansion_review_v1.json independent review",
+      "scope": "Read-only telemetry or bounded ADC acquire/configure/read/release. RTC non-time diagnostics only; no DateTime/timestamps/alarms/datetime_* or Version/LFS/PinValue/Lock flag tasks."
+    },
+    {
+      "family": "train_hal_external_i2c_peripheral_io",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "introduced_batch": "batch_020",
+      "registration_basis": "train_peripheral_expansion_review_v1.json",
+      "scope": "External peripherals only, explicit ownership/protocol assumptions; no hardware execution. I2C no scans/internal bus. SPI no hard-timeout guarantee. Initial UART TX-only controlled lease."
+    },
+    {
+      "family": "train_hal_external_spi_peripheral_io",
+      "split": "train",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_spi.h",
+        "targets/f7/furi_hal/furi_hal_spi_config.h",
+        "targets/f7/furi_hal/furi_hal_spi_types.h",
+        "targets/f7/furi_hal/furi_hal_spi.c",
+        "targets/f7/furi_hal/furi_hal_spi_config.c",
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "introduced_batch": "batch_020",
+      "registration_basis": "train_peripheral_expansion_review_v1.json",
+      "scope": "External peripherals only, explicit ownership/protocol assumptions; no hardware execution. I2C no scans/internal bus. SPI no hard-timeout guarantee. Initial UART TX-only controlled lease."
+    },
+    {
+      "family": "train_hal_controlled_uart_peripheral_io",
+      "split": "train",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_serial_control.h",
+        "targets/f7/furi_hal/furi_hal_serial_control.c",
+        "targets/f7/furi_hal/furi_hal_serial.h",
+        "targets/f7/furi_hal/furi_hal_serial.c",
+        "targets/f7/furi_hal/furi_hal_serial_types.h",
+        "targets/f7/furi_hal/furi_hal_serial_types_i.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "introduced_batch": "batch_020",
+      "registration_basis": "train_peripheral_expansion_review_v1.json",
+      "scope": "External peripherals only, explicit ownership/protocol assumptions; no hardware execution. I2C no scans/internal bus. SPI no hard-timeout guarantee. Initial UART TX-only controlled lease."
+    },
+    {
+      "family": "gui_scene_manager_state_transitions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "introduced_batch": "batch_030_onward",
+      "registration_basis": "train_expansion_round2_review.json",
+      "review_sha256": "5b242dcd0a4ed308647f859a4324a0a9840ba25d5c26f751ecf6075b5332732a",
+      "scope": "General ViewDispatcher wiring may be incidental; primary target must be SceneManager transition/state semantics.",
+      "contracts": [
+        "SceneManagerHandlers is retained by pointer; handlers, arrays and context must outlive manager.",
+        "Validate scene IDs against scene_num; initialize a scene before current-state reads.",
+        "scene_manager_stop invokes current on_exit but leaves stack and state intact, so repeated stop may invoke it again.",
+        "search_and_switch_to_another_scene keeps the first stack entry and pushes the requested scene; it does not clear the whole history.",
+        "Test on_enter/on_exit/on_event state transitions and consumption; keep DialogEx and the reserved example_view_dispatcher fixture out of target behavior."
+      ]
+    },
+    {
+      "family": "gui_number_input_bounded_commit",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/modules/number_input.h",
+        "applications/services/gui/modules/number_input.c"
+      ],
+      "introduced_batch": "batch_030_onward",
+      "registration_basis": "train_expansion_round2_review.json",
+      "review_sha256": "5b242dcd0a4ed308647f859a4324a0a9840ba25d5c26f751ecf6075b5332732a",
+      "scope": "Train target is bounded integer entry and commit flow. Do not target date/time validation.",
+      "contracts": [
+        "Set non-null result callback before exposing the view; keep callback context alive through callback and teardown.",
+        "Require min <= max and current within range; API argument order is current, min, max (implementation clamps using max then min).",
+        "Result callback fires on save/Enter, and the save value is range checked; this is not a continuous update callback.",
+        "Keep ranges away from INT32_MIN sign toggling, whose implementation multiplies by -1."
+      ]
+    },
+    {
+      "family": "toolbox_pretty_hex_dump",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/pretty_format.h",
+        "lib/toolbox/pretty_format.c"
+      ],
+      "introduced_batch": "batch_030_onward",
+      "registration_basis": "train_expansion_round2_review.json",
+      "review_sha256": "5b242dcd0a4ed308647f859a4324a0a9840ba25d5c26f751ecf6075b5332732a",
+      "scope": "Target canonical aligned hex/ASCII layout, distinct from generic uppercase byte-pair formatting in scale_hex_conversion.",
+      "contracts": [
+        "num_places must be > 0; implementation divides by it with no guard.",
+        "Bound num_places and data_size; implementation displays at most 256 bytes.",
+        "data must be non-null even when data_size is zero.",
+        "Function appends to initialized result FuriString; reset first if replacing."
+      ]
+    },
+    {
+      "family": "toolbox_property_emission",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/property.h",
+        "lib/toolbox/property.c"
+      ],
+      "introduced_batch": "batch_030_onward",
+      "registration_basis": "train_expansion_round2_review.json",
+      "review_sha256": "5b242dcd0a4ed308647f859a4324a0a9840ba25d5c26f751ecf6075b5332732a",
+      "scope": "Target hierarchical key/value property emission; FuriString is a support dependency, not primary behavior.",
+      "contracts": [
+        "Initialize key and value FuriStrings and set a non-null output callback.",
+        "Callback receives borrowed pointers into reusable key/value buffers; copy to retain across calls.",
+        "nparts and variadic key/value types must exactly match; with NULL fmt the value is a C string, otherwise arguments follow printf format.",
+        "Callback executes synchronously."
+      ]
+    },
+    {
+      "family": "gui_view_stack_input_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/view_stack.h",
+        "applications/services/gui/view_stack.c"
+      ],
+      "introduced_batch": "batch_035",
+      "registration_basis": "train_expansion_round2_review.json",
+      "review_sha256": "5b242dcd0a4ed308647f859a4324a0a9840ba25d5c26f751ecf6075b5332732a",
+      "scope": "Target overlay composition, input propagation or callback lifecycle, not dispatcher plumbing.",
+      "contracts": [
+        "Stack holds at most three child Views.",
+        "Children cannot also be attached to ViewDispatcher or ViewHolder simultaneously.",
+        "Add/remove invoke child enter/exit and rebind/detach update callback/context.",
+        "ViewStack does not own child Views; remove/detach them and free child views separately.",
+        "Drawing visits layers bottom-up; input and ASCII dispatch top-down until consumed.",
+        "Child callbacks must not add/remove views from their own stack while stack input/draw holds its locking model; signal owning application to mutate stack after callback returns.",
+        "Each child appears once in one stack; adding fills first empty slot, not necessarily top after prior removal. Explicitly track order and detach stack before releasing children."
+      ]
+    }
+  ],
+  "prior_exports": [
+    "data/synthetic_pilot_v1/export",
+    "data/synthetic_batch_v2/revision2/export"
+  ],
+  "evaluation_status": "diagnostic until RAG exclusion and fresh final evaluation policy are enforced",
+  "quality_policy": "Distinct behavior or repair scenarios; no mere paraphrase/constant changes to meet quota. No acceptance inferred from candidate count."
+}

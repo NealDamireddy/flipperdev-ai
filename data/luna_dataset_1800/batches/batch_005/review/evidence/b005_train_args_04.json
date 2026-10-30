@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_args_04",
+  "verdict": "rejected",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h",
+      "lib/toolbox/hex.c",
+      "lib/toolbox/hex.h"
+    ]
+  },
+  "answer_sha256": "d541fc3c5e9fc25951d02fb2b72efcc247c37165aa34b55891425ac919110c82",
+  "answer_file_sha256": {
+    "application.fam": "611b6f6168095c827bf92fbf5ab5fb429cb3fbed4b7d2bc6b1ceb7a3aebc7884",
+    "b005_train_args_04.c": "2430e1d1fa9e81eeda61cd2bdfe0d677cd136d32981f298cb54fc97b6587784d"
+  },
+  "reviewed_prompt": "Build a diagnostic app that scans one input token and records the exact character offset of its first invalid hex digit.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_args_04\",\n    name=\"b005_train_args_04 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_04_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_args_04.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b005_train_args_04_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"A21G\");\n    FuriString* token = furi_string_alloc();\n    furi_check(args_read_string_and_trim(args, token) && furi_string_empty(args));\n    size_t invalid_offset = FURI_STRING_FAILURE;\n    for(size_t i = 0U; i < furi_string_size(token); ++i) {\n        uint8_t nibble = 0U;\n        if(!hex_char_to_hex_nibble(furi_string_get_char(token, i), &nibble)) {\n            invalid_offset = i;\n            break;\n        }\n    }\n    furi_check(invalid_offset == 3U);\n    furi_string_free(token); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Rejected: near-duplicate of b005_train_hex_03. Both scan the same four-nibble token with hex_char_to_hex_nibble, find the first invalid character at offset 3, and exercise the same failure-location behavior. The hex03 version adds byte/nibble mapping; keep only that more informative variant.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "67f30a64bbd913a929488373cb9577bd6ae6b925ef8fd7a0c028a7eab421116b",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/fresh_build.json",
+        "sha256": "6acedee0baf572047d72debeae837c3109f8265194ce21269d2ad3bb78ee0640"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/fresh_build.stdout.log",
+        "sha256": "38efc32e81d9fa1485c44f5fb5e0c1151695f876f2ad29d902900db23a91359b"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/verification_evidence.json",
+        "sha256": "8d696367059bd0c9aac05626d2714f40a9595c537671dad7383eb5d09f70409b"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/workspace/.vscode/compile_commands.json",
+        "sha256": "c199f5574d002274bb02c29eb66c6fe1e930542c8e6102a670cb0fa4ae789280"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/workspace/application.fam",
+        "sha256": "611b6f6168095c827bf92fbf5ab5fb429cb3fbed4b7d2bc6b1ceb7a3aebc7884"
+      },
+      "workspace/b005_train_args_04.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/workspace/b005_train_args_04.c",
+        "sha256": "2430e1d1fa9e81eeda61cd2bdfe0d677cd136d32981f298cb54fc97b6587784d"
+      },
+      "workspace/dist/b005_train_args_04.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/workspace/dist/b005_train_args_04.fap",
+        "sha256": "58e3e7d754661e98631a9761c60772b0b82e46bc20c084be7a0de9a4420ebd59"
+      },
+      "workspace/dist/debug/b005_train_args_04_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_04/workspace/dist/debug/b005_train_args_04_d.elf",
+        "sha256": "237b0a3c00cf4d0ae035de9877748a34407d78d776ce90aa59b32524e5633c9f"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Rejected: near-duplicate of b005_train_hex_03. Both scan the same four-nibble token with hex_char_to_hex_nibble, find the first invalid character at offset 3, and exercise the same failure-location behavior. The hex03 version adds byte/nibble mapping; keep only that more informative variant."
+}

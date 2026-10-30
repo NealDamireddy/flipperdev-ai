@@ -1,0 +1,30 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/batch078_bitlib_crc_packet/run1/report.json",
+    "sha256": "df68742f1e30511d8e0d75473f51b385a62d8840f9e7d85217cc62b50437c284",
+    "status": "passed"
+  },
+  "answer_sha256": "9568d6f834e99ff8b22e3005f2614ea86ad2b0763ff3f57dee41c8fe808a4c6d",
+  "candidate_id": "b078_val_bitlib_unaligned_crc_packet_atomic_01",
+  "device_runtime_claim": false,
+  "independent_review": "Reviewed exact bit offsets independently: packed input decodes LSB-first preamble 101 then A5 02 2C 64 0E. A separate CRC-8/ATM recurrence gives 0x0E; toggling wire bit 35 changes the CRC byte LSB, while payload remains unchanged. The parser stages packet bytes and writes caller state only after exact 43-bit framing, preamble, marker, length, and CRC checks. BitBuffer bounds are checked; allocated buffer is freed. Fresh SDK build and exact pinned bit_lib/bit_buffer host run passed; no device claim.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b078_val_bitlib_unaligned_crc_packet_atomic_01/fresh_build.json",
+    "sha256": "2753fe49772ab4701b14b1facb378ef3afd0284cb692e0e8c24ec93dd4c36dc2",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a",
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "source_git_blobs": {
+    "lib/bit_lib/bit_lib.c": "c00cfaca33e2def1de08eba935f5e7ad326bbed8",
+    "lib/bit_lib/bit_lib.h": "b8cc092c8164f112eddef3fbb91eb30cc52d06e0",
+    "lib/toolbox/bit_buffer.c": "e261e80d4fd01acd8f12cbca62ce2a2bf3ae5500",
+    "lib/toolbox/bit_buffer.h": "bd95ec95ce56946cbd585662adb1a0ce7f8ba7f4"
+  },
+  "verdict": "accepted"
+}

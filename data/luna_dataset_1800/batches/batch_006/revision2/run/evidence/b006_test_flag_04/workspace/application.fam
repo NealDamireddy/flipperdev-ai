@@ -1,0 +1,6 @@
+App(
+    appid="b006_test_flag_04",
+    name="Event Flag 4",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b006_test_flag_04_main",
+)

@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":537.89,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b066_val_datetime_window_intersection_01.fap","sha256":"e879a21e02fa62ea455c4808ecbf75eb26f57eaa7d9c7fc26d228edb10c5616c","size_bytes":1460}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

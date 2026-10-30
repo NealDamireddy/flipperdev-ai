@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_val_bit_07",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "split": "validation",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "answer_sha256": "daeab7a65f1b0c93cbfc9bab3170eda05b5516f28c5b8102e28e903f7f72330f",
+  "answer_file_sha256": {
+    "application.fam": "9e6af7fe26774731a7b5685de39ef23f8b23addb506811cfe1003320ff4cd57b",
+    "main.c": "dddeecd86644f0ad78bbd2247edf6b1d129063b82084fb6a5ac613729804da8a"
+  },
+  "reviewed_prompt": "Create a 13-bit BitBuffer from bytes {0xA5,0xEF}, then call bit_buffer_write_bytes into a two-byte destination. Verify both rounded storage bytes are copied exactly, including the five trailing stored bits in the final partial byte. The function returns void, so do not expect a byte count. Free it. Return main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_val_bit_07\",\n    name=\"Bit Buffer 7\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_val_bit_07_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b006_val_bit_07_main(void* context) {\n    UNUSED(context);\n    const uint8_t input[2] = {0xA5U, 0xEFU}; uint8_t out[2] = {0U, 0U};\n    BitBuffer* b = bit_buffer_alloc(2U); furi_check(b); bit_buffer_reset(b); bit_buffer_copy_bits(b, input, 13U);\n    bit_buffer_write_bytes(b, out, sizeof(out)); furi_check(out[0] == 0xA5U && out[1] == 0xEFU);\n    bit_buffer_free(b);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "write_bytes is void and copies get_size_bytes rounded storage (two bytes) including untouched trailing bits in the partial final byte; assertion matches implementation.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "51a4055b830663d0e02af1e413ddecd7a7afde0bf43914f44cf8ce5fb59c2e86",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/fresh_build.json",
+        "sha256": "cc3c7c0568c1f248e91ace249ee659d7ac267ee73b856e0497fa822e5d2f9c1c"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/fresh_build.stdout.log",
+        "sha256": "96a9e4881c25f9a162d4a6815e44a749d15f0c95abaa98288970067fe8319856"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/verification_evidence.json",
+        "sha256": "f6e59857c14e25d1b712258912157e75be60c6743522a6512e73f7fa91d50ef9"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/workspace/.vscode/compile_commands.json",
+        "sha256": "70884d471d3cc5d07c13ab7ebedd6038d7501f655a64703d2f4376cf4dd8fdbe"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/workspace/application.fam",
+        "sha256": "9e6af7fe26774731a7b5685de39ef23f8b23addb506811cfe1003320ff4cd57b"
+      },
+      "workspace/dist/b006_val_bit_07.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/workspace/dist/b006_val_bit_07.fap",
+        "sha256": "fa22536e323c70ca398d91905d14646ff7275928d8cdcde629b6a2d1c15c7593"
+      },
+      "workspace/dist/debug/b006_val_bit_07_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/workspace/dist/debug/b006_val_bit_07_d.elf",
+        "sha256": "a89eac8f63479ffe0f0a34819917731aadc5984fed930a193d37ec6fc8d88220"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_07/workspace/main.c",
+        "sha256": "dddeecd86644f0ad78bbd2247edf6b1d129063b82084fb6a5ac613729804da8a"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "write_bytes is void and copies get_size_bytes rounded storage (two bytes) including untouched trailing bits in the partial final byte; assertion matches implementation."
+}

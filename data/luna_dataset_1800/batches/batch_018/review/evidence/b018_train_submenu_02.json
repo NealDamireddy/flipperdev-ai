@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b018_train_submenu_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "cf32e0e7246dce17d1a6c64f45e98d0ff1ebe77375370fc6ba261eaa882514c4",
+  "verdict": "rejected",
+  "independent_findings": "The locked calibration item is correctly created locked, but the reset confirmation branch treats IDs 20 (Confirm) and 21 (Keep) identically: it only checks that either ID occurred. No state records a reset intent or distinguishes the confirm choice, so confirmation does not gate the requested action.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification was run in batch_018. See the candidate verification record; only SDK-passing, independently accepted rows can enter release.",
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/submenu.c": "cb8d82dbd802782ac3a2d864d03b4b14abcb8e474b159dba0520bb0872ee02e4",
+    "applications/services/gui/modules/submenu.h": "b1fbd439d50ed49d36ece4fcb0e4ba24dab655cc9d9d41b322df52f950c30032",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "corpus_comparison": "Reviewed assigned GUI module source and behavior against prior GUI releases, especially B010 and B008. Similarities/novelty are described explicitly in the finding; candidate ID/source-family difference alone is not treated as novelty.",
+  "runtime_limits": [
+    "GUI/Widget behavior is unsupported by the pure-library host gate and was not host-mocked. Review covers pinned source APIs, callback behavior, ownership, and compile/provenance; no display/input runtime was exercised."
+  ]
+}

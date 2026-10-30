@@ -1,0 +1,21 @@
+{
+  "candidate_id": "b015_val_bit_06",
+  "status": "passed",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "family": "scale_bit_lib_field_serialization",
+  "split": "validation",
+  "answer_sha256": "1a3455c40e8680b9eb31140a822262e22180ee0e0f03dac85721978a2a6adbc0",
+  "c_answer_sha256": "ece208ec1fe808ac7d4ba5d7c35ee7f660a5d5e837333a9d2b8c91bd973a69a9",
+  "bound_source_hashes": {
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a"
+  },
+  "actual_runtime_libraries": [
+    "lib/bit_lib/bit_lib.c"
+  ],
+  "runtime_library_sha256": {
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+  }
+}

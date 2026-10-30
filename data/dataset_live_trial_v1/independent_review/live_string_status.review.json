@@ -1,0 +1,42 @@
+{
+  "review_type": "independent_source_level_review",
+  "candidate_id": "live_string_status",
+  "verdict": "rejected",
+  "scope": "Inspection only; parsed a single exact enclosing ```json fence for review. Raw envelope and model output preserved.",
+  "raw_envelope_sha256": "817fc4c3b4f785ecdffea732af775bc3186b667c67c3fe18cfb2619afb03cceb",
+  "model_response_text_sha256": "247f6b51159e49460f60d1486ff28125a98b704ddc1855b920bcb4f983aa8fda",
+  "parsed_exact_answer_files_sha256_canonical_json_sorted_keys_compact_utf8": "77937655de37d8848edf2e597f08ebaf6ce7deddc0d8f4eae25d5e90df6e963b",
+  "parsed_files": [
+    "main.c"
+  ],
+  "source_level_failures": [
+    {
+      "finding": "External app is incomplete: exact_answer_files contains main.c only and omits application.fam.",
+      "basis": "Repository validation gate marks a C candidate without application.fam as FAM_MANIFEST_MISSING and skips ufbt build; app instructions require App(... apptype=FlipperAppType.EXTERNAL, entry_point=...)."
+    },
+    {
+      "finding": "Entry point is host-style int main(void), incompatible with the external-app callback entry-point convention and no manifest declares it.",
+      "basis": "External app instructions specify an application.fam entry_point and callback-style entry point; pinned reference candidate uses int32_t status_string_main(void* context)."
+    },
+    {
+      "finding": "Allocated FuriString is leaked on each failed check: returns -1, -2, or -3 precede furi_string_free(status).",
+      "basis": "All non-success branches bypass the sole free call."
+    },
+    {
+      "finding": "No null/allocation failure guard is present before dereferencing status.",
+      "basis": "furi_string_size(status) is called immediately after allocation."
+    },
+    {
+      "finding": "Empty state check uses furi_string_empty only; no explicit size/content assertion after reset.",
+      "basis": "The task asks to assert it is empty; API predicate is a direct check, but the pinned reference additionally checks size zero and NUL content. This is a weaker validation detail, not the primary rejection."
+    }
+  ],
+  "behavior_assessment": "The intended success path constructs MODE:READY via furi_string_alloc_set_str, checks reported size 10 and strcmp equality, resets and checks empty predicate, then frees. This does not rescue the missing external-app structure, wrong entrypoint shape, or failure-path resource leaks.",
+  "not_tested": [
+    "No fam/API/resource validators were run.",
+    "No compilation or runtime execution was run; pipeline stopped at response JSON parsing and its stop-after-generated stage was not reached.",
+    "The exact target behavior therefore has not been independently executed."
+  ],
+  "scale_1800_basis": false,
+  "reviewer_session": "No dedicated reviewer-session interface was available in this environment; this JSON is the saved independent review record."
+}

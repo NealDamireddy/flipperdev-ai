@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_075",
+  "families": [
+    {
+      "behavior": "Create a complete external app merging two bounded newline-delimited `KEY,signed_integer` snapshots into a keyed SimpleArray table. Preserve first-seen key order across base then overlay sources; later duplicate keys replace values without moving the key. Accept up to four unique ASCII alphanumeric/underscore keys. Parse signed int32 values strictly and commit the final table only after both sources validate. For base `TEMP,42` and `VOLT,3300`, overlay `VOLT,3400`, `RSSI,-54`, `TEMP,45`, verify ordered output `TEMP=45`, `VOLT=3400`, `RSSI=-54`. Reject malformed later rows, overflow, and capacity excess atomically; preserve a copied pre-failure snapshot. Use owned FuriString keys with balanced SimpleArray callbacks.",
+      "candidate_id": "b075_train_csv_keyed_snapshot_merge",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app reassembling a fixed six-byte diagnostic payload from bounded out-of-order fragments stored in SimpleArray. Apply fragments at offsets 3, 1, then 0; identical repeated bytes are idempotent, but a conflicting overlap or out-of-range fragment is rejected without changing buffer bytes or received mask. Report complete only when every byte is present. Verify final bytes are `D2 00 17 FF 41 00`, including both NUL payload bytes, and ensure incomplete states never claim completion. Use the public fixed SimpleArray byte API; do not invent resizing, networking, or hardware transport.",
+      "candidate_id": "b075_train_simple_array_fragment_reassembly",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app summarizing a fixed set of on-device operation durations stored in SimpleArray. Use four half-open bins: `<100`, `[100,500)`, `[500,1000)`, and `>=1000` milliseconds. Also compute nearest-rank P90 as `ceil(0.90*n)` in sorted ascending order without modifying the source array. For `[10,20,30,40,50,60,70,80,90,1000]`, verify bin counts `[9,0,0,1]` and P90 `90`. Reject a null sample array without replacing the previous summary; SimpleArray itself requires a positive initialized count. State the percentile convention explicitly.",
+      "candidate_id": "b075_train_simple_array_duration_histogram_p90",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

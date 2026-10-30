@@ -1,0 +1,25 @@
+{
+  "actual_source_host": {
+    "evidence_path": "../../../../host_oracle_trial/batch072_datetime/run1/report.json",
+    "sha256": "f01532c88c415d44cf620f40d26c4af739c4f2bd033f3bcb6aa2d08b4cc6bb20",
+    "status": "passed"
+  },
+  "answer_sha256": "30bc8af90d3f897fe00e25218e412abf66c7443a8627da5d9c2d2494e9c631b6",
+  "candidate_id": "b072_val_datetime_business_day_holiday_walk_01",
+  "device_runtime_claim": false,
+  "independent_review": "Reviewed exact C/FAM and prompt against pinned datetime.c. The conversion-to-timestamp path uses year/month/day/time and does not read DateTime.weekday; timestamp-to-datetime computes weekday. The example keeps its 09:00 time while stepping whole days, applies fixed holiday/weekend filters, and bounds the search to 14 iterations. Gregorian expected sequence is correct. Fresh pipeline SDK build passed. Actual pinned datetime.c host report passed. Hardware/device execution is not established.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b072_val_datetime_business_day_holiday_walk_01/fresh_build.json",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_git_blobs": {
+    "lib/datetime/datetime.c": "4429312628d3e6016722175e10f5d45f2b3e6373",
+    "lib/datetime/datetime.h": "1dabf72408e4423dfa77a0cb216d330590f02f46"
+  },
+  "verdict": "accepted"
+}

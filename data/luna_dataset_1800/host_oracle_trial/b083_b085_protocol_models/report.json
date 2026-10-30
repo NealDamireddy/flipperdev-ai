@@ -1,0 +1,42 @@
+{
+  "title": "B083/B085 exact extracted pure protocol model checks",
+  "limitations": "These compile and execute only the exact pure reducers/helpers extracted from candidate C. They do not simulate FuriThread, FuriMessageQueue, RTOS scheduling, blocking, or queue wakeups. Fresh SDK and independent lifecycle review remain required.",
+  "compiler": "cc -std=c11 -Wall -Wextra -Werror",
+  "runs": [
+    {
+      "candidate_id": "b083_train_worker_generation_correlated_reply",
+      "exit_code": 0,
+      "model_source_sha256": "a5f86f4d9ac32db5e15fa73495bd2e1e24cd4fc4dfe2d4d5186c6b96ba3fa78d",
+      "binary_sha256": "2ae69e968ac61a4a784a820637210a1756459754043416a216b61918a6eafd4f",
+      "scope": "exact pure reducer/helper code extracted from candidate main.c; no thread or RTOS behavior simulated"
+    },
+    {
+      "candidate_id": "b083_train_worker_chunk_cancel_ack",
+      "exit_code": 0,
+      "model_source_sha256": "89bdcc96e38f6d94644964556f9affd845ed160af6b37108ed1a8a6a2b6613d6",
+      "binary_sha256": "e55f963ed0d97672591d659fd4a4080aebd9baefa53be2a6ff65ed4504ea3fb6",
+      "scope": "exact pure reducer/helper code extracted from candidate main.c; no thread or RTOS behavior simulated"
+    },
+    {
+      "candidate_id": "b083_train_worker_batch_end_marker",
+      "exit_code": 0,
+      "model_source_sha256": "296308d688d6e997b4449236fa3c691a3258f087dea0070c896f6fb14687e205",
+      "binary_sha256": "0624a82fc5ca2fb89f127bfc252f3b30bdaaa910f3c613ba5f162a16d3195f35",
+      "scope": "exact pure reducer/helper code extracted from candidate main.c; no thread or RTOS behavior simulated"
+    },
+    {
+      "candidate_id": "b085_train_worker_error_atomic_drain",
+      "exit_code": 0,
+      "model_source_sha256": "218297770edc9d8003f522788b79ea45fe0379a28f3792b5d35b2905439ad00f",
+      "binary_sha256": "adb2bbb137ed32b1088e7b7d6188dad0c811df7305d7ea7f3357dbe9b12ae1a9",
+      "scope": "exact pure reducer/helper code extracted from candidate main.c; no thread or RTOS behavior simulated"
+    },
+    {
+      "candidate_id": "b085_train_worker_coalesced_progress_final",
+      "exit_code": 0,
+      "model_source_sha256": "b95bce199078ad94d4932e19e2c63e9fee3f72ace01160afc163581a431c5734",
+      "binary_sha256": "07b71d2760218af4431cf8315d1318f205e53485477637cfa9dc0148ef4db9a9",
+      "scope": "exact pure reducer/helper code extracted from candidate main.c; no thread or RTOS behavior simulated"
+    }
+  ]
+}

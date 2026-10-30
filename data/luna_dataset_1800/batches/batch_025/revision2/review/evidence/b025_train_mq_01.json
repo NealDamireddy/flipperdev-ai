@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b025_train_mq_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create a complete external app that uses a four-item FuriMessageQueue to feed a bounded sample reassembler. The input events arrive in FIFO order with (sequence,value) pairs (2,200), (1,100), (3,300), and (2,999). Start with next_sequence 1. Retain at most one event exactly one sequence ahead; when the missing event arrives, commit it and then the retained event in sequence order. Ignore an event whose sequence is older than next_sequence, and do not replace an already retained future event. Validate committed records are exactly (1,100), (2,200), (3,300), total 600, and no pending event remains. Check every queue status and free the queue on all exits; no timing or thread scheduling assumptions.",
+  "scenario": "bounded one-event sequence reassembly with stale duplicate suppression",
+  "answer_sha256": "041d235e4bb9a273ffb52d571642cfec8de108e90a56a8b82c58b77cba3752b0",
+  "source_paths": [
+    "furi/core/message_queue.h",
+    "furi/core/message_queue.c"
+  ],
+  "source_binding": {
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: this adds an application-level bounded reassembly state machine over the FIFO queue. It retains a single one-step-ahead event, commits the missing event then the pending one, suppresses stale sequence 2, and checks exact committed sequence/value order and total. Duplicate pending events do not replace retained state. All queue statuses are checked before reads and the queue is freed on ordinary paths. This is behaviorally distinct from FIFO drain and slot reuse. The pinned allocator is non-null-or-fatal, so the removed null guard matches the source contract. SDK gate passes; RTOS behavior is not host-simulated.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "6d3e6f732afe3127d0b67da0f1ec0ee42ff382309c592b4f5513993945005227"
+  },
+  "runtime_evidence": {
+    "status": "not_run",
+    "reason": "Queue is RTOS-backed and SPI is hardware-dependent; no runtime mock or physical-device claim."
+  },
+  "limitations": "Source and SDK compilation review only. SPI operation remains bounded by the explicit fixture and pinned HAL behavior; actual hardware was not executed."
+}

@@ -1,0 +1,6 @@
+App(
+    appid="b006_test_comp_01",
+    name="Gated Color Conversion",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b006_test_comp_01_main",
+)

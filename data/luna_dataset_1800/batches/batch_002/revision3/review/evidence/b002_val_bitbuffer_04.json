@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "ceb10375dc4fdc4f9e779e034019a81993e8bba442a4c90ad2be0ff677785b7c",
+    "main.c": "85a582d204c636d4f4ba7871328f0ad9acec0dfb93eae22b3e88bda4d374a92a"
+  },
+  "answer_sha256": "b676e33472713b167e61ce9db71d4d6b1068ba7d203965823d67ee143b52d2c8",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ],
+    "split": "validation"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_val_bitbuffer_04/fresh_build.json",
+        "sha256": "d07a7c8ba23840092ebd3dad98ce9e455bfd5c9c782c33914113ede8e0285da3"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_val_bitbuffer_04/fresh_build.stdout.log",
+        "sha256": "4583a2b0fb3cca2d950c910f81191346ded774b4a85ec547560d3a37a63a4c47"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_val_bitbuffer_04/verification_evidence.json",
+        "sha256": "01764ca32ec878cea602b8771bf74ce3f2bdff51b26eaee51d25766b4884f3cf"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "b6b1aaf15d9348ceb157656f8108c7f472588b0211e4151dd558a82d0139bfbb"
+  },
+  "candidate_id": "b002_val_bitbuffer_04",
+  "distinctness_review": "No same-family prior task appears in v1, v2, or batch001; this candidate has a distinct API behavior within its assigned batch family.",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Starting at bit offset 3, pinned implementation combines 0x96 >> 3 with 0x3C << 5, yielding 0x92; index stays within allocated two bytes.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_val_bitbuffer_04.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_val_bitbuffer_04\",\n    name=\"Bit Buffer 4 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_val_bitbuffer_04_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b002_val_bitbuffer_04_main(void* context) {\n    UNUSED(context);\n    const uint8_t src[2]={0x96U,0x3CU}; BitBuffer* b=bit_buffer_alloc(2U); furi_check(b); bit_buffer_reset(b); bit_buffer_copy_bytes(b,src,2U); furi_check(bit_buffer_get_byte_from_bit(b,3U)==0x92U); bit_buffer_free(b);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create a standalone external Flipper app with a proper int32_t entry point that uses BitBuffer to Copy bytes 0x96 and 0x3C into a reset two-byte buffer. Read a byte starting at bit index 3 and require 0x92, confirming adjacent-byte composition; free. Return complete main.c and application.fam.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+    }
+  },
+  "verdict": "accepted"
+}

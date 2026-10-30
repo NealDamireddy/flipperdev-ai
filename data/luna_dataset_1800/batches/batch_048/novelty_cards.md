@@ -1,0 +1,5 @@
+# Batch 048 novelty card
+
+Authoring used selected TRAIN export `export_auto_07ea298bdbcc1aa1` (463 accepted; manifest SHA-256 `2d41213ecd246d11a620925b7c4953e0835bb4bc536cfaccf3a444b2d3b1d444`). The parent is accepted `b036_train_canvas_scroll_sections` (answer SHA-256 `cd74d064c075f2b37608d8be680483dd5a40a649a7bb5a1f5a6334798e238f55`), and the stored `base_files` exactly match its selected FAM/C.
+
+- **`b048_train_refactor_canvas_scroll_snapshot`** — behavior-preserving state/render refactor. The closest comparison is the parent itself: it uses the same ten-section list and callback/render behavior but stores `draw_selected`, `draw_first`, and `draw_saved` beside the mutable model and has each draw callback update those fields under the mutex. The refactor introduces a distinct navigation/bookmark model, a renderer-owned cached `RenderSnapshot`, and a local `const` snapshot consumed after the mutex is released. The event state machine is isolated and checked against the parent's six-Down, bookmark, six-Up, and bottom-clamp results. No other selected TRAIN row targets this model/snapshot ownership change. The task makes no performance claim.

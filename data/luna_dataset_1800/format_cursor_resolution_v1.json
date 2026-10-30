@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "batch_release": "batches/batch_011/revision3/run/release",
+  "resolutions": [
+    {
+      "candidate_id": "b011_test_format_01",
+      "resolution": "removed_from_quarantine_after_corrected_release",
+      "old_answer_sha256": "543acb119744a64f4b3379fc153e469892fe4a01279b2ef7664c49a93f8fa31a",
+      "new_answer_sha256": "a7556158b3665be29addcf8666722726111ba06202a8e2f083188924c6e03ab8",
+      "old_quarantine_reason": "At end-of-stream the candidate calls flipper_format_stream_get_value_count for a key written earlier; pinned implementation scans only forward from the current cursor, so it returns false/zero and the subsequent assertion fails. Source-backed evidence and exact pinned lines are recorded in format_cursor_audit_v1.json.",
+      "new_verdict": "accepted",
+      "new_review_receipt_path": "batches/batch_011/revision3/reviews.jsonl",
+      "new_review_sha256": "ddd7ff828c9a13d83e3fc647d353077c6d7d873e321816ad75181e5aceae3656",
+      "source_evidence_path": "batches/batch_011/revision3/review/evidence/b011_test_format_01.json",
+      "source_evidence_sha256": "ec3f33d9353e794d997aff69f518b1193dbc42537060171e400b246ce986610b",
+      "pinned_cursor_audit_path": "format_cursor_audit_v1.json",
+      "pinned_cursor_audit_sha256": "c25dd9446dafa4c3cf641fc07c3377052a850e3ce003f943471148203813e034"
+    },
+    {
+      "candidate_id": "b011_test_format_03",
+      "resolution": "removed_from_quarantine_after_corrected_release",
+      "old_answer_sha256": "1f735fa420984741cbb36583b3f0a7739618ab080804083e3a41cd4dfc3885bb",
+      "new_answer_sha256": "05bd4d0476d278303c0b861f4f8245612a593376c9829ff47e516d3d2a6ba543",
+      "old_quarantine_reason": "At end-of-stream the candidate calls flipper_format_stream_get_value_count for a key written earlier; pinned implementation scans only forward from the current cursor, so it returns false/zero and the subsequent assertion fails. Source-backed evidence and exact pinned lines are recorded in format_cursor_audit_v1.json.",
+      "new_verdict": "accepted",
+      "new_review_receipt_path": "batches/batch_011/revision3/reviews.jsonl",
+      "new_review_sha256": "bdb8edd61a6f18a5210e7a222789034b402ebb4588add8e974d35345ab54bd22",
+      "source_evidence_path": "batches/batch_011/revision3/review/evidence/b011_test_format_03.json",
+      "source_evidence_sha256": "cd9ed98b9bd81e5152a6aa85dc9d020f010e9dfbebb24cfaa169d09d4fe97ec5",
+      "pinned_cursor_audit_path": "format_cursor_audit_v1.json",
+      "pinned_cursor_audit_sha256": "c25dd9446dafa4c3cf641fc07c3377052a850e3ce003f943471148203813e034"
+    }
+  ]
+}

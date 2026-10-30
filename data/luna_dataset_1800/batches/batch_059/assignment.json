@@ -1,0 +1,47 @@
+{
+  "batch_id": "batch_059",
+  "families": [
+    {
+      "behavior": "Create a validation-only app using one reset ISO14443-3A data record and fabricated local UID bytes. Verify `set_uid` accepts each supported length (4, 7, and 10 bytes), and after setting the 7-byte value, rejects a 5-byte proposal without changing the previous UID bytes or reported length. Read only through the public UID getter; do not use RF, device capture, storage, private headers, or real identifiers.",
+      "candidate_id": "b059_val_nfc_3a_uid_shape_01",
+      "family": "scale_nfc_offline_protocol_data_records",
+      "sources": [
+        "lib/nfc/protocols/iso14443_3a/iso14443_3a.h",
+        "lib/nfc/protocols/iso14443_3a/iso14443_3a.c",
+        "lib/nfc/protocols/iso14443_3b/iso14443_3b.h",
+        "lib/nfc/protocols/iso14443_3b/iso14443_3b.c",
+        "lib/nfc/protocols/iso15693_3/iso15693_3.h",
+        "lib/nfc/protocols/iso15693_3/iso15693_3.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Build a validation-only summary from one reset ISO14443-3A record containing a fabricated 7-byte UID, synthetic ATQA, and two SAK values. Verify CUID is formed from UID bytes 3 through 6 for a 7-byte UID, verify the copied ATQA bytes, and check that ISO14443-4 support is false with SAK bit 5 clear and true with bit 5 set. Use only public data setters/getters and local arrays; no RF, device capture, storage, private headers, or real identifiers.",
+      "candidate_id": "b059_val_nfc_3a_cuid_sak_01",
+      "family": "scale_nfc_offline_protocol_data_records",
+      "sources": [
+        "lib/nfc/protocols/iso14443_3a/iso14443_3a.h",
+        "lib/nfc/protocols/iso14443_3a/iso14443_3a.c",
+        "lib/nfc/protocols/iso14443_3b/iso14443_3b.h",
+        "lib/nfc/protocols/iso14443_3b/iso14443_3b.c",
+        "lib/nfc/protocols/iso15693_3/iso15693_3.h",
+        "lib/nfc/protocols/iso15693_3/iso15693_3.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Implement an offline validation of the public ISO15693-3 UID setter using a fabricated eight-byte input. Verify it accepts exactly eight bytes, canonicalizes byte 0 to 0xE0, and exposes byte 1 through the manufacturer-id getter. Then submit a seven-byte proposal and verify the call rejects it without changing the previously accepted eight-byte UID. Use only public data APIs and synthetic arrays; do not inspect block data or security state and do not use RF, storage, private headers, or real identifiers.",
+      "candidate_id": "b059_val_nfc_15693_uid_canonical_01",
+      "family": "scale_nfc_offline_protocol_data_records",
+      "sources": [
+        "lib/nfc/protocols/iso14443_3a/iso14443_3a.h",
+        "lib/nfc/protocols/iso14443_3a/iso14443_3a.c",
+        "lib/nfc/protocols/iso14443_3b/iso14443_3b.h",
+        "lib/nfc/protocols/iso14443_3b/iso14443_3b.c",
+        "lib/nfc/protocols/iso15693_3/iso15693_3.h",
+        "lib/nfc/protocols/iso15693_3/iso15693_3.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

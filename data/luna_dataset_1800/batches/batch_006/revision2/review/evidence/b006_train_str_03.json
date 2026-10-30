@@ -1,0 +1,33 @@
+{
+  "answer_sha256": "780ee05898b65be9e24d7e96ee49b97847bd8311b643f30d7c1f2d8f74e51bcc",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_str_03.json"
+  },
+  "candidate_id": "b006_train_str_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/str_buffer.c",
+      "lib/toolbox/str_buffer.h",
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h"
+    ]
+  },
+  "independent_semantic_review": "Parsed integer 17 and message are formatted in order on separate lines; exact string and byte length 14 are correct; all strings freed.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/str_buffer.c": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+    "lib/toolbox/str_buffer.h": "7ef9e89631616eb067173f527f52cebb60b149f8b2d214d521558366f304b8b8",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "verdict": "accepted"
+}

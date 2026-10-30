@@ -1,0 +1,39 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_065/train_candidates.jsonl",
+  "sha256": "d7a07f447842d2d53734b6e7fe78005adcd97147c8e35499412cbc5ad94765d5",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 3,
+  "split": "train",
+  "families": {
+    "scale_simple_array": 1,
+    "v2_furi_string_builder": 2
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 3/3",
+    "parent_acceptance_and_exact_base_files": "passed against current selected export export_auto_cabd2eda97cc32fd",
+    "source_hashes_and_license": "copied from selected accepted parents; source bindings unchanged",
+    "actual_pinned_source_host_pairs": "passed 6/6 across the three exact selected parent/extension pairs",
+    "string_host_pair_input_sha256": "42cc3ac444641ed25e3ac23003b841c9ba716a9d9bbb87a871bd821212bd588f",
+    "string_host_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b065_csv_percent_pairs_r6/report.json",
+    "string_host_report_sha256": "2c0a35b64c39a824032233c7649193623c73cf848c7dfbc371db817de97d7b36",
+    "simple_array_host_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b065_array_pair_r1/report.json",
+    "simple_array_host_report_sha256": "bfce2d02a5702f74d162e0f60c9c40f4f6fcd502e43f03ba60879e735c9c7777",
+    "simple_array_allocator_adaptation": "calloc wrapper matching pinned pvPortMalloc zero-fill; actual pinned SimpleArray and FuriString implementation used",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_cabd2eda97cc32fd",
+    "accepted": 501,
+    "manifest_sha256": "bb6bcf8477ed2dd9312ba2d32dcf39e93d0b07d7adb48825217522901658ec70",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

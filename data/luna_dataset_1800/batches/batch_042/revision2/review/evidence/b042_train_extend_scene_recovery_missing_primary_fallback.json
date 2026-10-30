@@ -1,0 +1,18 @@
+{
+  "answer_sha256": "9365ae09c43898e26691c9391a48e15dd1e853856806ed7c48c8e147bfcf9d53",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b042_train_extend_scene_recovery_missing_primary_fallback",
+  "current_selected_parent_export": "export_auto_feb000e0a68f0ac2",
+  "fresh_sdk_build": "passed",
+  "host_scope_limit": "Host execution covers actual pinned SceneManager only; GUI, ViewStack, RTOS, and device behavior were not simulated or claimed.",
+  "independent_review": "Current selected parent code and FAM are preserved. The second independent manager stack omits preferred Source but retains Dashboard 0, Authentication 2, Progress 3; the ordered search selects Dashboard, preserves its checkpoint 41, and never enters Source. Actual pinned SceneManager host pair passed; no GUI runtime claim.",
+  "paired_actual_pinned_scenemanager_host_report_sha256": "c04f75b32a31d44ef82ffd9744448c2247990406be52659813944fc425be9c5b",
+  "parent_candidate_id": "b030_train_scene_recovery_priority",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+    "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "accepted"
+}

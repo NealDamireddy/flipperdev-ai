@@ -1,0 +1,85 @@
+{
+  "batch_id": "batch_032",
+  "families": [
+    {
+      "behavior": "Build an external app that formats a four-byte diagnostic record as two canonical hex-dump lines, two bytes per line, with prefix `R:`. Check the exact appended output for ASCII `A`, NUL, tilde, and DEL so the hex columns, ASCII substitutions, separators, and final newline behavior are verified.",
+      "candidate_id": "b032_train_pretty_hex_layout",
+      "family": "toolbox_pretty_hex_dump",
+      "sources": [
+        "lib/toolbox/pretty_format.h",
+        "lib/toolbox/pretty_format.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Format a three-byte partial capture with four bytes per line and no line prefix. Verify the final row pads the missing hex byte columns while rendering a space as printable and a tab as `.` in the ASCII column.",
+      "candidate_id": "b032_train_pretty_partial_row_padding",
+      "family": "toolbox_pretty_hex_dump",
+      "sources": [
+        "lib/toolbox/pretty_format.h",
+        "lib/toolbox/pretty_format.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a log prefix, pass a non-null data pointer with size zero, and verify formatting leaves the string unchanged. Then append a one-byte record with no prefix and check the exact combined result.",
+      "candidate_id": "b032_train_pretty_append_empty",
+      "family": "toolbox_pretty_hex_dump",
+      "sources": [
+        "lib/toolbox/pretty_format.h",
+        "lib/toolbox/pretty_format.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Format an input array of 257 bytes whose final byte is a unique `0xA7` marker. Confirm that exactly 256 bytes are shown, the truncation notice is appended, and the marker beyond the cap is absent. Repeat at exactly 256 bytes and verify no truncation notice appears.",
+      "candidate_id": "b032_train_pretty_truncation_cap",
+      "family": "toolbox_pretty_hex_dump",
+      "sources": [
+        "lib/toolbox/pretty_format.h",
+        "lib/toolbox/pretty_format.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a property callback that copies key and value text synchronously. Emit a three-part `device/radio/channel` key with a C-string value via `fmt == NULL`, then emit a two-part `device/battery` key with a formatted percentage and `last == true`. Verify copied keys, values, and each last flag.",
+      "candidate_id": "b032_train_property_hierarchical_passthrough",
+      "family": "toolbox_property_emission",
+      "sources": [
+        "lib/toolbox/property.h",
+        "lib/toolbox/property.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Emit a sensor property keyed as `sensor/temperature/reading` with formatted unsigned hexadecimal ID, signed calibration offset, and floating-point Celsius reading. Verify the exact value text, joined key, callback count, and `last == false`.",
+      "candidate_id": "b032_train_property_variadic_types",
+      "family": "toolbox_property_emission",
+      "sources": [
+        "lib/toolbox/property.h",
+        "lib/toolbox/property.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Use a synchronous callback to retain snapshots of two successive formatted properties. Emit a longer `network/interface/name` value and then a shorter `n/i/up` value using the same PropertyValueContext. Confirm the second callback has the new values while the first copied snapshot remains intact; check false then true last flags.",
+      "candidate_id": "b032_train_property_copy_reusable_buffers",
+      "family": "toolbox_property_emission",
+      "sources": [
+        "lib/toolbox/property.h",
+        "lib/toolbox/property.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Emit a one-part `serial` key with `fmt == NULL` and value `FZ-1042`. Use a non-default separator to prove that a single key part has no separator, and verify that the callback receives the exact string and the final-item flag.",
+      "candidate_id": "b032_train_property_single_key_string",
+      "family": "toolbox_property_emission",
+      "sources": [
+        "lib/toolbox/property.h",
+        "lib/toolbox/property.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

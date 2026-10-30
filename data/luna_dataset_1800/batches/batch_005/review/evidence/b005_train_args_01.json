@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_args_01",
+  "verdict": "rejected",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h",
+      "lib/toolbox/path.c",
+      "lib/toolbox/path.h"
+    ]
+  },
+  "answer_sha256": "fbbf8db1845a7035fd588ebf8f6b9bb23d497b99b21b4f4c738b9fc875e47b14",
+  "answer_file_sha256": {
+    "application.fam": "8267e1b90449af6fa2d8d421010c91be3928d690c69d90c1530131c0ae3b3f15",
+    "b005_train_args_01.c": "07524e978c731db9d2ea6cd29158c5af562180a9cfb2da3ddfaead828cc2dc1a"
+  },
+  "reviewed_prompt": "Create a complete external app that parses a quoted output path followed by a duration, then validates the path extension and converted milliseconds.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_args_01.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/path.h>\n\nint32_t b005_train_args_01_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"\"/ext/daily logs/run.csv\" 250ms\");\n    FuriString* path = furi_string_alloc();\n    FuriString* ext = furi_string_alloc();\n    uint32_t delay_ms = 0U;\n    furi_check(args_read_probably_quoted_string_and_trim(args, path));\n    furi_check(path_contains_only_ascii(furi_string_get_cstr(path)));\n    path_extract_ext_str(path, ext);\n    furi_check(furi_string_equal_str(ext, \".csv\"));\n    furi_check(args_read_duration(args, &delay_ms, NULL));\n    furi_check(delay_ms == 250U && furi_string_empty(args));\n    furi_string_free(ext); furi_string_free(path); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Rejected: answer source has malformed C string quoting (`\"\"/ext/...`) for the quoted path; automated fresh compilation failed (3 errors). The intended argument text requires escaped quote characters in a valid C literal.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+      "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.c",
+        "sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.h",
+        "sha256": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": false,
+    "verification_record_sha256": "907ce56e2be9784227168b45eb323dcb0ae77699728d6b5e0004b351baac188f",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/fresh_build.json",
+        "sha256": "7efd06c44ce151aedc9cc914eb24ed79208d36dc142099f2d0089a75057325d4"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/fresh_build.stdout.log",
+        "sha256": "38d4527938541ff7bff98cfebde0fc13f032303b2d53c227ff8890aef51bd25b"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/verification_evidence.json",
+        "sha256": "4bcb94ca5e64ebe6bd5eef5fd70defb99597a357376cb960ca89902da29cf0fc"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/.vscode/compile_commands.json",
+        "sha256": "a390f519015279be5d9bea39c448b7d25745d691a05afb7a5300e69a09a584fa"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/application.fam",
+        "sha256": "8267e1b90449af6fa2d8d421010c91be3928d690c69d90c1530131c0ae3b3f15"
+      },
+      "workspace/b005_train_args_01.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c",
+        "sha256": "07524e978c731db9d2ea6cd29158c5af562180a9cfb2da3ddfaead828cc2dc1a"
+      }
+    },
+    "rejection_reasons": [
+      "UFBT_BUILD_FAILED: returncode=2, error_count=3",
+      "FRESH_RETAINED_BUILD_FAILED"
+    ]
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Rejected: answer source has malformed C string quoting (`\"\"/ext/...`) for the quoted path; automated fresh compilation failed (3 errors). The intended argument text requires escaped quote characters in a valid C literal."
+}

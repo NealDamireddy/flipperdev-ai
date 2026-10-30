@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "f82678bebb5d0c12b30c81903817bd1dd15d5975c01c669032abebee307b9b74",
+  "candidate_id": "b032_train_pretty_append_empty",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "7afae26e0ff8b4133ea241bc008d9cdb42d7ce7d7bd2f64513900e0d35f872e9"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "answer_files_sha256": "f82678bebb5d0c12b30c81903817bd1dd15d5975c01c669032abebee307b9b74",
+    "bound_source_sha256": {
+      "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+      "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+    },
+    "report": "../../../../host_oracle_trial/b032_r3_independent/report.json",
+    "report_sha256": "f6809d30b734ec21d156ed74add29b76b908fa3f78ce64724ccb6fa2e309b96d",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "scope": "Exact candidate against actual pinned PrettyFormat/Property/FuriString implementation; no platform GUI simulation.",
+    "status": "passed"
+  },
+  "independent_review": "The formatter appends to an existing log string; a non-null buffer with zero length adds no bytes or line, then a one-byte chunk appends the expected record. This checks a useful empty-capture/append boundary. Independently compared against selected export export_auto_c6725c8af73a6d07 and inspected pinned source branches. Fresh SDK build and actual pinned-library host run passed; compiler/runtime evidence alone does not establish novelty.",
+  "limitations": "Host run covers helper library behavior only, with no device UI or time behavior.",
+  "reviewed_prompt": "Create a log prefix, pass a non-null data pointer with size zero, and verify formatting leaves the string unchanged. Then append a one-byte record with no prefix and check the exact combined result.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+    "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound sources are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/pretty_format.h",
+    "lib/toolbox/pretty_format.c"
+  ],
+  "verdict": "accepted"
+}

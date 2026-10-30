@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b017_val_semaphore_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "3846abef11ece3952b8c6dc471b262f7388fd2ec84c39fd847d1bf4985899c15",
+  "verdict": "accepted",
+  "independent_findings": "Both binary semaphores start empty. Worker publishes request then blocks on acknowledgement; entry consumes request before releasing one ack. Join and return-code check occur before count checks and frees, so there is no lost notification or early destruction.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_017.",
+  "source_binding": {
+    "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+    "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907"
+  },
+  "supporting_dependency_review": "FuriThread is reviewed as supporting lifecycle plumbing only; semaphore operations are the task target. Pinned thread source says join waits for Stopped and is the required precondition for free; return-code access requires Stopped.",
+  "limitations": [
+    "Source review and compilation only. No target RTOS execution, scheduling timing, fairness, or hardware behavior was tested or claimed. Thread/RTOS happens-before reasoning is limited to the public synchronization protocol and pinned wrapper call ordering."
+  ]
+}

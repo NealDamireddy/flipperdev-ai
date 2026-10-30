@@ -1,0 +1,8 @@
+App(
+    appid="b086_train_canvas_multichannel_threshold_dashboard",
+    name="Multichannel Threshold Dashboard",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b086_train_canvas_multichannel_threshold_dashboard_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

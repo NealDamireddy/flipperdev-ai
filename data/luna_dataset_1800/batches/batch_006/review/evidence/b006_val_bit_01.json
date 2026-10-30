@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_val_bit_01",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "split": "validation",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "answer_sha256": "b20d60360f5bdb7904224902c439e5cfb6fd6b9156d367fab3624b6e3d5104b8",
+  "answer_file_sha256": {
+    "application.fam": "c3e7fef77657ae1f5890dde3333f255a546ca8bb98498eb8f86a06bc5424381d",
+    "main.c": "4b234d4cac5eaff6bde10754f19ced3be3b4e5176979393fd233f987316c64d9"
+  },
+  "reviewed_prompt": "Create a two-byte BitBuffer and decode the exact 18-bit LSB-first stream {0xA5, 0x79, 0x00} with bit_buffer_copy_bytes_with_parity. Verify logical size is 16 bits, payload bytes are 0xA5 and 0x3C, and parity bits 0 and 1 are respectively one and zero. Free it. Return main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_val_bit_01\",\n    name=\"Bit Buffer 1\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_val_bit_01_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b006_val_bit_01_main(void* context) {\n    UNUSED(context);\n    const uint8_t packed[3] = {0xA5U, 0x79U, 0x00U};\n    BitBuffer* b = bit_buffer_alloc(2U); furi_check(b); bit_buffer_reset(b);\n    bit_buffer_copy_bytes_with_parity(b, packed, 18U);\n    furi_check(bit_buffer_get_size(b) == 16U);\n    furi_check(bit_buffer_get_byte(b, 0U) == 0xA5U && bit_buffer_get_byte(b, 1U) == 0x3CU);\n    const uint8_t* parity = bit_buffer_get_parity(b);\n    furi_check((parity[0] & 0x03U) == 0x01U); bit_buffer_free(b);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Pinned bit_buffer_copy_bytes_with_parity processes 18 bits as two 9-bit groups: data bytes A5/3C, parity bits true/false packed as parity[0] low bits 01, logical data size 16. Matches explicit pinned implementation behavior.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "f90ca9282e558683a6b9a39d2ef8489af86b09fec6fce9856ac0e44af0430b1c",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/fresh_build.json",
+        "sha256": "15df16a261b35d4965d67ac8c22a0963a86a5c4e71cb371b7e3e0f96920e2d07"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/fresh_build.stdout.log",
+        "sha256": "7b7bdcb25264bd31a81b45571221401558b2a08c7ab7af93b8d2905760920d6a"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/verification_evidence.json",
+        "sha256": "ecb3e9bd947d27499ce92639edba9d4b1e123ff8c5efa3cad43ce575c9648da2"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/workspace/.vscode/compile_commands.json",
+        "sha256": "6b56a0ddd39ebdbdd17884d7a00060b29c64f5a9086694e3e6fa382e76c08941"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/workspace/application.fam",
+        "sha256": "c3e7fef77657ae1f5890dde3333f255a546ca8bb98498eb8f86a06bc5424381d"
+      },
+      "workspace/dist/b006_val_bit_01.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/workspace/dist/b006_val_bit_01.fap",
+        "sha256": "cd9af0ad609ea2a82ce4c950c401e053214ea0a9b5f469f276da9a1fee66a32a"
+      },
+      "workspace/dist/debug/b006_val_bit_01_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/workspace/dist/debug/b006_val_bit_01_d.elf",
+        "sha256": "2adda936783c957d269a35730668c3bd061f4969001d819682119392bd10c296"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_01/workspace/main.c",
+        "sha256": "4b234d4cac5eaff6bde10754f19ced3be3b4e5176979393fd233f987316c64d9"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "Pinned bit_buffer_copy_bytes_with_parity processes 18 bits as two 9-bit groups: data bytes A5/3C, parity bits true/false packed as parity[0] low bits 01, logical data size 16. Matches explicit pinned implementation behavior."
+}

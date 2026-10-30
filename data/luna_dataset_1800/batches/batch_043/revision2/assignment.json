@@ -1,0 +1,25 @@
+{
+  "batch_id": "batch_043",
+  "families": [
+    {
+      "behavior": "Read a ten-byte local payload carrying one LSB-first parity bit after each data byte, then extract bytes 7 and 8 without losing their parity association. The 90-bit packed input is {0x81,0x05,0x90,0xBE,0x93,0x13,0xDE,0x56,0x69,0x6C,0x23,0x03}; payload bytes 7 and 8 are 0xD2 and 0x6C, with parity flags 0 and 1. Decode into a reset ten-byte BitBuffer. Build a reset two-byte segment, set its logical size to two bytes, and copy the selected payload/parity values with bit_buffer_set_byte_with_parity. Export it with parity and verify bits_written=18 and exact bytes {0xD2,0xD8,0x02}. This range crosses from source parity metadata byte 0 bit 7 to metadata byte 1 bit 0; the extracted pair must be normalized into destination parity bits 0 and 1. Free both buffers.",
+      "candidate_id": "b043_val_bitbuffer_01",
+      "family": "scale_bit_buffer",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Implement a bounded inclusive daily UTC timestamp-range reader. The range is [UINT32_MAX-86400, UINT32_MAX], exactly two timestamps one UTC day apart. Convert each timestamp to DateTime and verify the entries are 2106-02-06 06:28:15 Saturday and 2106-02-07 06:28:15 Sunday, with Monday=1 through Sunday=7. Stop when the inclusive end is reached before attempting another day increment. Guard any addition with UINT32_MAX-cursor >= 86400. Also try an end one second before the second daily boundary: reject the unaligned range and leave both the destination entries and output count unchanged. These timestamps are within uint32 conversion range but outside datetime_validate_datetime’s supported year range, so do not treat that validator as a conversion limit.",
+      "candidate_id": "b043_val_datetime_01",
+      "family": "scale_datetime_calendar_conversion",
+      "sources": [
+        "lib/datetime/datetime.h",
+        "lib/datetime/datetime.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

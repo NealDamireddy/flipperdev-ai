@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "b2f5d4e92098be022d1d5ec2c807cc9915094fae91243086e26668f874c94cdb",
+    "b001_mtx_06.c": "f8e8488ca5c4632665922d90bb5bf56bf846755e0091d7b2277653b04349279f"
+  },
+  "answer_sha256": "cd5b297202dd031091359f7c745cb479ac8a6e03456b797c35519a750c043f9d",
+  "assignment": {
+    "family": "train_family_furi_mutex_synchronization",
+    "sources": [
+      "furi/core/mutex.h",
+      "furi/core/mutex.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_06/fresh_build.json",
+        "sha256": "e8e3fc6bc6b9c98e857b880a4ab0f1b00d1a8c3376a85e7f9b022aa37fe0ff60"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_06/fresh_build.stdout.log",
+        "sha256": "d9f6237ed9ba2c3902699c09d2d36027ee22aa9deda6be651743ce8a774055ca"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_06/verification_evidence.json",
+        "sha256": "c693f100faa7801c855c3b194c892817aeb096f873ab00f97a7de875158c3ac1"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "4772f106fff0ec03101d7fa19a729b3131d3664c5d4bef19e6e636d6feb8451b"
+  },
+  "candidate_id": "b001_train_mtx_06",
+  "distinctness_review": "Redundant composition of b001_train_mtx_01 (recursive second acquire succeeds) and b001_train_mtx_02 (normal second acquire fails). Juxtaposing those same assertions adds no distinct behavior beyond the existing pair.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Assertions are valid, but recursive and normal branches reproduce b001_train_mtx_01 and b001_train_mtx_02 without a new behavior.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Redundant composition of b001_train_mtx_01 (recursive second acquire succeeds) and b001_train_mtx_02 (normal second acquire fails). Juxtaposing those same assertions adds no distinct behavior beyond the existing pair.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_mtx_06\",\n    name=\"b001_mtx_06 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_06_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_mtx_06.c": "#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_06_app(void* p) {\n    UNUSED(p);\n    FuriMutex* normal = furi_mutex_alloc(FuriMutexTypeNormal);\n    FuriMutex* recursive = furi_mutex_alloc(FuriMutexTypeRecursive);\n    furi_check(normal != NULL && recursive != NULL);\n    furi_check(furi_mutex_acquire(normal, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(recursive, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(normal, 0U) == FuriStatusErrorResource);\n    furi_check(furi_mutex_acquire(recursive, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_release(recursive) == FuriStatusOk);\n    furi_check(furi_mutex_release(recursive) == FuriStatusOk);\n    furi_check(furi_mutex_release(normal) == FuriStatusOk);\n    furi_mutex_free(normal); furi_mutex_free(recursive);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Write an external app contrasting a normal mutex with a recursive mutex when each is acquired twice by its owner.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/mutex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.c",
+        "sha256": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/mutex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.h",
+        "sha256": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/mutex.c": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+      "furi/core/mutex.h": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1"
+    }
+  },
+  "verdict": "rejected"
+}

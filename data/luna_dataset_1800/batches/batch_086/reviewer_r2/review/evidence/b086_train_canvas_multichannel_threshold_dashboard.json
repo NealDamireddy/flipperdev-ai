@@ -1,0 +1,26 @@
+{
+  "answer_sha256": "672aab908a6e9e5106801a569fde2ced1924e9d0f10c0b91b44532bea8d0e2a4",
+  "candidate_id": "b086_train_canvas_multichannel_threshold_dashboard",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build passed. Three channel pages preserve independent thresholds and focus; input navigation does not reset other pages; adjustments clamp to [0,100] with a five-point gap; reset affects only the active page. The bounded display mapping is within the screen range. Draw uses nonblocking snapshot-and-release before Canvas calls; no GUI runtime claim.",
+  "model_fragment_reproduction": null,
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b086_train_canvas_multichannel_threshold_dashboard/fresh_build.json",
+    "sha256": "149e62ecd92a706be33f0321c3230396bbb7086e2b3f79b8910ab712b24fb42e",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b054_train_extend_array_membership_transaction",
+  "parent_candidate_id": "b024_train_array_02",
+  "answer_sha256": "25e2558eca0bb0f1659e52c250df0dbdf0bf7f69718857f3a0025caaef3f2e7f",
+  "parent_answer_sha256": "3f6d6f2b60814cd3af4f0a7e4bf4dd126b93682fd2400dc499de1da2c97ec701",
+  "author_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_blob_binding": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+    "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+  },
+  "host_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b054_independent_review/report.json",
+    "report_sha256": "33d4d4c6c1d9c7f54a21ad104a2395b552976ef85b6ce2becfee36efd0250985",
+    "input_sha256": "9799ecdbc40e322a507d7830447d17b81a7db6617a68229376fbbf1b88ba0ad5",
+    "candidate_status": "passed",
+    "parent_status": "passed",
+    "allocator_adaptation": "Dmalloc=host_zero_malloc delegates to calloc to match pinned pvPortMalloc zero-fill contract only."
+  },
+  "fresh_sdk": {
+    "path": "batches/batch_054/run/evidence/b054_train_extend_array_membership_transaction/fresh_build.json",
+    "sha256": "888bc64d28a3bca2aca61c6e3865de0c5942a78dd8e404e0b879bb519dd5ca75",
+    "success": true,
+    "returncode": 0
+  },
+  "verdict": "accepted",
+  "reasons": [
+    "The extension changes membership rather than only updating stored values: it stages ordered insert/delete operations, stably compacts after deletion, reuses the freed slot, and commits to live owned strings only after the complete batch validates. Duplicate insert, unknown delete, late failure, capacity failure, and deep-copy snapshot independence are checked. It uses only public SimpleArray operations and configured FuriString ownership callbacks.",
+    "The selected parent and extension were independently compiled/run against pinned SimpleArray and FuriString implementations. The only host adaptation is calloc for the pinned pvPortMalloc zero-fill allocation contract. Fresh F7 SDK build passed; no device execution is claimed."
+  ]
+}

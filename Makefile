@@ -1,4 +1,4 @@
-.PHONY: help setup quick gate-1 gate-2 gate-3 rag-rebuild rag-benchmark status
+.PHONY: help setup quick gate-1 gate-2 gate-3 gate-4 gate-5-dry-run rag-rebuild rag-benchmark status
 
 UV := uv run --locked --extra build --extra rag
 
@@ -10,6 +10,8 @@ help:
 	@echo 'make rag-benchmark  Rerun the retrieval benchmark on the current index'
 	@echo 'make gate-2         Rebuild RAG artifacts, rerun benchmark, run RAG tests'
 	@echo 'make gate-3         Run harness tests and demo builds'
+	@echo 'make gate-4         Verify held-out M4 task feasibility and run M4 evaluation tests'
+	@echo 'make gate-5-dry-run Run M5 synthetic-data dry-run pipeline and verification tests'
 	@echo 'make status         Show current working-tree changes'
 
 setup:
@@ -38,6 +40,13 @@ gate-2: rag-rebuild rag-benchmark
 
 gate-3:
 	$(UV) pytest -q tests/test_harness_milestone3.py
+
+gate-4:
+	$(UV) pytest -q tests/test_evaluation_milestone4.py
+
+gate-5-dry-run:
+	$(UV) python -m flipperdev.data_pipeline.pilot_dry_run
+	$(UV) pytest -q tests/test_pilot_dry_run_milestone5.py
 
 status:
 	git status --short

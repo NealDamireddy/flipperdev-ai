@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "65226dadc4721320c9b705e9597a99cde1d0183f6c58d298975801d4b946b525",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_test_heatshrink_03/fresh_build.stdout.log",
+        "sha256": "7fd879555408bb67903ce259a07b72ab6cf3f1fbd167989900e715898662ddb0"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_test_heatshrink_03.json"
+  },
+  "candidate_id": "b007_test_heatshrink_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/compress.h",
+      "lib/toolbox/compress.c"
+    ]
+  },
+  "independent_semantic_review": "Pinned icon decoder checks first header byte; marker zero returns a pointer to `icon_data[1]`, not decoder storage. Four-byte input remains live during pointer/data assertions; decoder freed afterward.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab",
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137"
+  },
+  "verdict": "accepted"
+}

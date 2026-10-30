@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "0610ada79463eec02c4733460ba73478613086b92806b22c29635a9354a1fbab",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_value_index_01/fresh_build.stdout.log",
+        "sha256": "3273dd535b131fedfa05e45f9dba88ed34fae198acf95b278041fafe3c6e0853"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_val_value_index_01.json"
+  },
+  "candidate_id": "b007_val_value_index_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/value_index.h",
+      "lib/toolbox/value_index.c"
+    ]
+  },
+  "independent_semantic_review": "Pinned int32 implementation uses exact equality and returns zero both for index zero and no match. 12 is index 1; searching for 11 returns zero and values[0] is 4, disambiguating the sentinel. No nearest-value behavior is claimed.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/value_index.c": "e7aad3cb25e31c0043dbc1c5dd0087402b93f028059b32cbcd094e0df8046e7f",
+    "lib/toolbox/value_index.h": "87ae8481693a40bd0283c459c68ca443ac749e19ade0edd0394ff57d03a3e412"
+  },
+  "verdict": "accepted"
+}

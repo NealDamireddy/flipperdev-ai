@@ -1,0 +1,61 @@
+[
+  {
+    "accepted": true,
+    "candidate_id": "v2_string_builder",
+    "fresh_build_success": true,
+    "fresh_fap_artifacts": [
+      {
+        "rel_path": "dist/v2_string_builder.fap",
+        "sha256": "73dc8ac945374ebacec54b9fe7b30637af5449f5e3b8ed77dcea6347faa1b296",
+        "size_bytes": 1412
+      }
+    ],
+    "rejection_reasons": [],
+    "source_hashes_before_build": {
+      "application.fam": "4d23ba8b9a341ebf7c8fa03af63d88bfa589a956bc23a8abdc5f7fa5210a8346",
+      "main.c": "2cba244e9a02d141c60ce71e9a5ab3c7a0261e030677cd715e465bc325cafeac"
+    },
+    "split": "train",
+    "static_behavior_and_lifecycle_review": "PASS: expected exact string/length, reset-to-empty, and free; no leaked allocation on successful path."
+  },
+  {
+    "accepted": true,
+    "candidate_id": "v2_semaphore_capacity",
+    "fresh_build_success": true,
+    "fresh_fap_artifacts": [
+      {
+        "rel_path": "dist/v2_semaphore_capacity.fap",
+        "sha256": "902dac463287af57faeba8846eaaab1fc92475e6133e31cff4db49f1472b2688",
+        "size_bytes": 1204
+      }
+    ],
+    "rejection_reasons": [],
+    "source_hashes_before_build": {
+      "application.fam": "3555aea8d6f6577960cd6b08c760e7476c503e115fb4ec76f4e2dd7b2434fc2b",
+      "main.c": "f8529872f1f2fedcd31d1979a1a7502b1652832ecff4f44af3e9ad9865f1a3b9"
+    },
+    "split": "validation",
+    "static_behavior_and_lifecycle_review": "PASS: nonblocking acquire/release result codes and count transitions match pinned semaphore semantics; free on successful path."
+  },
+  {
+    "accepted": false,
+    "candidate_id": "v2_event_flag_lifecycle",
+    "fresh_build_success": true,
+    "fresh_fap_artifacts": [
+      {
+        "rel_path": "dist/v2_event_flag_lifecycle.fap",
+        "sha256": "6c941d986c3b2e04954dd9f7d04d80ee6d1f8739d96d83549cc8693e12b54c0e",
+        "size_bytes": 1248
+      }
+    ],
+    "rejection_reasons": [
+      "STATIC_BEHAVIOR_FAILURE: Momentum-Firmware/furi/core/event_flag.c returns event flags before clearing; after bits 0 and 1 are set, furi_event_flag_clear(flags, bit0) returns pre-clear 0x3, but the candidate requires 0x2 and furi_check aborts before the following getter verifies remaining state."
+    ],
+    "source_hashes_before_build": {
+      "application.fam": "16aac290fd85bda52817f36e135a9f3ad5a2a92ebdb1426f5abe760174fdcb62",
+      "main.c": "b0507de4ff93250a9a262150c4bf605abeab21e96d6fceb8b67f04449ba92a93"
+    },
+    "split": "test",
+    "static_behavior_and_lifecycle_review": "FAIL: clear return value is pre-clear bitset; assertion expects post-clear state and prevents reaching the subsequent getter check. Allocation is freed on intended success path, but behavior cannot complete."
+  }
+]

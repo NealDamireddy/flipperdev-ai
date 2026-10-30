@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b018_train_varitem_03",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "189e3c7e8345d852f692dc9644c40f7d5ce652393ae07831985959684c8e8f26",
+  "verdict": "rejected",
+  "independent_findings": "The dependent calibration list is built after the submenu is detached, and callbacks hold safe app-owned context. However, offset/direction callbacks update only draft fields and the final Enter callback merely checks ranges; there is no committed calibration or copy gated by Enter, so the requested commit behavior is absent.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification was run in batch_018. See the candidate verification record; only SDK-passing, independently accepted rows can enter release.",
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/variable_item_list.c": "043d1f0055ae650575a14b7ba1567ddfc9691b0a688b522abc4621defe7d655f",
+    "applications/services/gui/modules/variable_item_list.h": "ee2e67f69286f5a07a51a0a478e8924baa83baf0ff8b47e6dd86b1fd4df0ad15",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "corpus_comparison": "Reviewed assigned GUI module source and behavior against prior GUI releases, especially B010 and B008. Similarities/novelty are described explicitly in the finding; candidate ID/source-family difference alone is not treated as novelty.",
+  "runtime_limits": [
+    "GUI/Widget behavior is unsupported by the pure-library host gate and was not host-mocked. Review covers pinned source APIs, callback behavior, ownership, and compile/provenance; no display/input runtime was exercised."
+  ]
+}

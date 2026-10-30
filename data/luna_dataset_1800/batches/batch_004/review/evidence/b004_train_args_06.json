@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_args_06",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/args.h",
+      "lib/toolbox/args.c"
+    ]
+  },
+  "answer_sha256": "0904a4d9ac877cb4c49dc4d81c80f8229f52854f431f001dd927077a1e2f3d9b",
+  "answer_file_sha256": {
+    "application.fam": "6f29ade50ce5cce7c9e633bc9b36db2b93181f37e43857ff13d22b3740497438",
+    "b004_train_args_06.c": "fd3018186b164463eaaf513e1bb976339376c63c15420bd10234be4b5b297269"
+  },
+  "reviewed_prompt": "Demonstrate args_char_to_hex converts one valid pair and rejects an invalid pair without changing the output byte.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_args_06\",\n    name=\"b004_train_args_06 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_args_06_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_args_06.c": "#include <furi.h>\n#include <lib/toolbox/args.h>\n\nint32_t b004_train_args_06_app(void* p) {\n    UNUSED(p);\n    uint8_t value = 0x44U;\n    furi_check(args_char_to_hex('B', '2', &value));\n    furi_check(value == 0xB2U);\n    furi_check(!args_char_to_hex('G', '2', &value));\n    furi_check(value == 0xB2U);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Valid nibble pair writes 0xB2; invalid high nibble returns false and leaves prior output unchanged.",
+  "distinctness_review": "Distinct parser contracts cover float exponent/token consumption, empty source preservation, partial writes for malformed later byte pair, case-insensitive duration unit, failure output preservation across distinct invalid classes, and nibble conversion output preservation.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632"
+    },
+    "manifest_records": {
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "d4740fb74b88988b9b99fd6bcabdf51dcbd6607d68bc2b3381684d60b7e65bc0",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/fresh_build.json",
+        "sha256": "66f06475d4a2e567b8480e917fb5f586e9fbba77edf99b71f5db71c77f92df84"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/fresh_build.stdout.log",
+        "sha256": "282d05f768565caf18b91fee432b1c88b50e17651aae213ed8fef2fec086d3c5"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/verification_evidence.json",
+        "sha256": "d47bbd29a0711b9617be692a3a1aff362c47afcacba40603ba089f26324c5fd3"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/workspace/.vscode/compile_commands.json",
+        "sha256": "f593b93b34405d1b30524cd6aaa2f7d923029e8a1474e2f85a77c29ef83f0091"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/workspace/application.fam",
+        "sha256": "6f29ade50ce5cce7c9e633bc9b36db2b93181f37e43857ff13d22b3740497438"
+      },
+      "workspace/b004_train_args_06.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/workspace/b004_train_args_06.c",
+        "sha256": "fd3018186b164463eaaf513e1bb976339376c63c15420bd10234be4b5b297269"
+      },
+      "workspace/dist/b004_train_args_06.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/workspace/dist/b004_train_args_06.fap",
+        "sha256": "60640347e1f5840da21882ab29d081699c69b530c063df82cb0a57ac12866b8c"
+      },
+      "workspace/dist/debug/b004_train_args_06_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_06/workspace/dist/debug/b004_train_args_06_d.elf",
+        "sha256": "07b91d8674cf446dd0297503083a896ed74519bdface4536b28a5e8bd694167c"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

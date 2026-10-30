@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b053_test_hs_stream_rewind_01",
+  "answer_sha256": "73a1db0daffa7ea14b1148dee6bfd56a8242e45342ee24850c8b0c20a16306ad",
+  "author_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137",
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab"
+  },
+  "source_blob_binding": {
+    "lib/toolbox/compress.h": "08839ab3fe5f40e50e7a4ff91c15397c33cb63f8",
+    "lib/toolbox/compress.c": "d37003bcb516da884391ef949c284cb71b42986d"
+  },
+  "host_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b053_independent_review/report.json",
+    "report_sha256": "27f6675bf3015dfc5f05ebf9e5a49cacb062482b8f8ac5b52c59e6c0f8081fea",
+    "runner_sha256": "2b69175396cdb9a53fb63a2c1cde2049a578f2a03c8cd8ba721dba0e8edf1bfb",
+    "candidate_result": true,
+    "canonical_answer_sha256": "97643ce1feb80d54ed65ce19943255babe4a3a887ebfa588ebbe469d31bf8a25",
+    "abi_limit": "-fpack-struct=4 is used to model the pinned firmware 32-bit structure alignment for compress.c's flexible-array layout assertion. It applies to the host candidate and every linked translation unit; this is not target-device evidence."
+  },
+  "sdk": {
+    "path": "batches/batch_053/run/evidence/b053_test_hs_stream_rewind_01/fresh_build.json",
+    "sha256": "12bf04a82dfa2702aec7b4a29e5f8a623d777882c4a8e82fc47a96d5db4984ee",
+    "success": true,
+    "returncode": 0
+  },
+  "verdict": "accepted",
+  "reasons": [
+    "The app coordinates both sides of rewind as documented: it repositions the caller-owned compressed reader, rewinds decoder state, confirms tell resets, then compares replayed and subsequent bytes to the fixed input. This differs from forward-only seek and chunked-read coverage.",
+    "Fresh SDK build and independent actual-source host compile/run passed against pinned compress.c, Heatshrink, and uzlib. ABI adaptation is documented; no device claim."
+  ]
+}

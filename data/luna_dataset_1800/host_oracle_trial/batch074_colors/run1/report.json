@@ -1,0 +1,28 @@
+{
+  "batch": "074",
+  "candidate_id": "b074_test_color_palette_classifier_01",
+  "candidate_c_sha256": "6e7c20de542cef39a0e565b393d30ade17c858fd5c1c3e7156c72e683525490b",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "target_family": "scale_color_conversion",
+  "compile_command": "clang -std=c11 -Wall -Wextra -Werror -O0 -Idata/luna_dataset_1800/host_oracle_trial/bitbuffer_support/include -IMomentum-Firmware main.c entry.c Momentum-Firmware/lib/toolbox/colors.c -o app",
+  "run_command": "./app",
+  "compile_exit_code": 0,
+  "run_exit_code": 0,
+  "actual_pinned_source_sha256": {
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d",
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6"
+  },
+  "independently_derived_rgb2hsv_fixtures": [
+    {"rgb": [200, 0, 20], "hsv": [252, 255, 200], "circular_red_distance": 4, "expected_class": "Red"},
+    {"rgb": [20, 200, 0], "hsv": [81, 255, 200], "circular_green_distance": 4, "expected_class": "Green"},
+    {"rgb": [20, 0, 200], "hsv": [175, 255, 200], "circular_blue_distance": 4, "expected_class": "Blue"},
+    {"rgb": [80, 80, 80], "hsv": [0, 0, 80], "expected_class": "Neutral"},
+    {"rgb": [200, 100, 0], "hsv": [21, 255, 200], "nearest_anchor_distance": 21, "expected_class": "Other"}
+  ],
+  "independent_oracle_method": "Manually evaluated the pinned integer rgb2hsv equations, including C truncation toward zero and uint8 hue wrap; category distances computed with a separate 0..255 circular-distance rule.",
+  "license": "GPL-3.0",
+  "support_shim": "Furi assert/UNUSED macro shim only; color conversion comes from actual pinned colors.c",
+  "mocked_library_behavior": false,
+  "device_or_hardware_claim": false,
+  "result": "passed"
+}

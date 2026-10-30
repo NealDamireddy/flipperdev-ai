@@ -1,0 +1,445 @@
+{
+  "batch_id": "batch_004",
+  "families": [
+    {
+      "candidate_id": "b004_train_str_01",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Create a complete external app that checks whether an FuriString begins with a requested command prefix, including a mismatch."
+    },
+    {
+      "candidate_id": "b004_train_str_02",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Write an app comparing a stored command and lowercase user input without changing either string."
+    },
+    {
+      "candidate_id": "b004_train_str_03",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Build an external app that finds a later separator character in a string using the character-search API start offset."
+    },
+    {
+      "candidate_id": "b004_train_str_04",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Create an app replacing a selected fixed-length span inside an FuriString and checking the resulting contents."
+    },
+    {
+      "candidate_id": "b004_train_str_05",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Write a complete app that trims underscore delimiters from both ends while preserving an underscore inside the value."
+    },
+    {
+      "candidate_id": "b004_train_str_06",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Create an app that reduces a FuriString to a three-byte middle slice using furi_string_mid."
+    },
+    {
+      "candidate_id": "b004_train_str_07",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Demonstrate that `furi_string_alloc_set` duplicates a source string and subsequent destination assignment leaves the original value intact."
+    },
+    {
+      "candidate_id": "b004_train_str_08",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Create an external app moving one FuriString into another and checking that the destination owns the moved text."
+    },
+    {
+      "candidate_id": "b004_train_str_09",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "behavior": "Show that reset clears content, reports empty, and permits a subsequent character append."
+    },
+    {
+      "candidate_id": "b004_train_mq_01",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "behavior": "Create an external app that requests one message with a finite nonzero timeout from an empty queue and checks the timeout status."
+    },
+    {
+      "candidate_id": "b004_train_mq_02",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "behavior": "Write a message-queue app that fills its only slot, then verifies a second send with a nonzero timeout reports timeout."
+    },
+    {
+      "candidate_id": "b004_train_mq_03",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "behavior": "Create an app verifying that a null destination pointer is rejected by queue get without consuming a queued item."
+    },
+    {
+      "candidate_id": "b004_train_mq_04",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "behavior": "Build an app that sends and receives a small typed record containing a tag and sequence number."
+    },
+    {
+      "candidate_id": "b004_train_path_01",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "behavior": "Write an app using the filename helper to compare retaining and trimming a suffix extension."
+    },
+    {
+      "candidate_id": "b004_train_path_02",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "behavior": "Create an app that extracts a long extension into a short fixed-size buffer and checks the bounded copied prefix."
+    },
+    {
+      "candidate_id": "b004_train_path_03",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "behavior": "Demonstrate that extracting an extension from a path without a qualifying dot resets a previously populated FuriString output."
+    },
+    {
+      "candidate_id": "b004_train_path_04",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "behavior": "Create a path utility app confirming a normal ASCII basename is accepted by path_contains_only_ascii."
+    },
+    {
+      "candidate_id": "b004_train_path_05",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "behavior": "Write an app checking the dirname result when the only slash is the root separator before a filename."
+    },
+    {
+      "candidate_id": "b004_train_args_01",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "behavior": "Create an app parsing a floating-point token with exponent notation and verifying the untouched next argument."
+    },
+    {
+      "candidate_id": "b004_train_args_02",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "behavior": "Show that args_read_string_and_trim returns false for an empty argument source without replacing the destination word."
+    },
+    {
+      "candidate_id": "b004_train_args_03",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "behavior": "Create an app that parses two bytes from a token whose first pair is valid and second pair contains an invalid nibble."
+    },
+    {
+      "candidate_id": "b004_train_args_04",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "behavior": "Write a duration parser example using an uppercase hour suffix and verify conversion to milliseconds."
+    },
+    {
+      "candidate_id": "b004_train_args_05",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "behavior": "Create an app checking duration parsing rejects a negative value and an unknown suffix without overwriting the prior result."
+    },
+    {
+      "candidate_id": "b004_train_args_06",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c"
+      ],
+      "behavior": "Demonstrate args_char_to_hex converts one valid pair and rejects an invalid pair without changing the output byte."
+    },
+    {
+      "candidate_id": "b004_train_strint_01",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c"
+      ],
+      "behavior": "Create an app parsing UINT64_MAX from decimal text and checking the returned end pointer."
+    },
+    {
+      "candidate_id": "b004_train_strint_02",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c"
+      ],
+      "behavior": "Write a conversion app that accepts UINT16_MAX and rejects the next integer while preserving output and end pointer."
+    },
+    {
+      "candidate_id": "b004_train_strint_03",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c"
+      ],
+      "behavior": "Create an app parsing a leading-zero octal number with base autodetection and checking its value and consumed offset."
+    },
+    {
+      "candidate_id": "b004_train_strint_04",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c"
+      ],
+      "behavior": "Show that a negative sign is rejected by an unsigned conversion and both output sentinels remain unchanged."
+    },
+    {
+      "candidate_id": "b004_train_strint_05",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c"
+      ],
+      "behavior": "Create an app parsing a negative decimal value that exceeds int32 magnitude but fits int64."
+    },
+    {
+      "candidate_id": "b004_train_hex_01",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "behavior": "Write an app that parses a numeric nibble and verifies an invalid character does not overwrite the prior nibble value."
+    },
+    {
+      "candidate_id": "b004_train_hex_02",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "behavior": "Create an app passing three hex characters to the byte-array parser and checking the one complete byte it reports."
+    },
+    {
+      "candidate_id": "b004_train_hex_03",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "behavior": "Build an app encoding three hex characters from two source bytes, including only the high nibble of the second byte."
+    },
+    {
+      "candidate_id": "b004_train_hex_04",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "behavior": "Check that a two-byte hex parse fails when its second pair is malformed after a valid first pair."
+    },
+    {
+      "candidate_id": "b004_train_hex_05",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "behavior": "Create an app that checks the 64-bit hex parser reports failure when its final pair contains a non-hex character."
+    },
+    {
+      "candidate_id": "b004_val_bitbuffer_01",
+      "family": "scale_bit_buffer",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using BitBuffer that performs this deterministic scenario: Allocate/reset a two-byte buffer. Set its size to 13 bits and verify size=13, size_bytes=2, and partial-byte true. Then set size to one whole byte and verify size=8 and partial-byte false. Free. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_val_bitbuffer_02",
+      "family": "scale_bit_buffer",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using BitBuffer that performs this deterministic scenario: Copy source bytes {0x19,0x2A,0x3B} into a buffer, then copy_left the first two bytes into a separate two-byte destination. Verify destination size=16 bits and bytes are 0x19 and 0x2A. Free both. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_val_bitbuffer_03",
+      "family": "scale_bit_buffer",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using BitBuffer that performs this deterministic scenario: Copy source bytes {0x71,0x82,0x93} into a buffer, copy_right starting at byte index 1 into a two-byte destination, and verify size=16 bits and bytes {0x82,0x93}. Free both. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_val_bitbuffer_04",
+      "family": "scale_bit_buffer",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using BitBuffer that performs this deterministic scenario: Create a destination holding {0xA1,0xB2} and a source holding {0xC3,0xD4}. Append the source to the destination and verify 32-bit size plus all four bytes in order. Free both. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_val_bitbuffer_05",
+      "family": "scale_bit_buffer",
+      "split": "validation",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using BitBuffer that performs this deterministic scenario: Create/reset a two-byte buffer, append {0xA5,0x3C}, and set parity bits true and false for the two data bytes. Write with parity to a three-byte initialized output. Verify 18 bits were written and serialized bytes are {0xA5,0x79,0x00}. Free. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_test_color_01",
+      "family": "scale_color_conversion",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using the pinned RGB/HSV API that performs this deterministic scenario: Compare two equal RGB triples and require rgbcmp returns zero; change only the blue channel in a third triple and require the comparison is nonzero. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_test_color_02",
+      "family": "scale_color_conversion",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using the pinned RGB/HSV API that performs this deterministic scenario: Compare equal HSV triples and require hsvcmp returns zero. Then change only saturation and require a nonzero result. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_test_color_03",
+      "family": "scale_color_conversion",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using the pinned RGB/HSV API that performs this deterministic scenario: Convert HSV {86,255,128} to RGB and require {0,128,0}; convert that RGB back and require HSV {85,255,128}. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_test_color_04",
+      "family": "scale_color_conversion",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using the pinned RGB/HSV API that performs this deterministic scenario: Convert RGB {200,200,0} to HSV and require {h=43,s=255,v=200}. Return complete main.c and application.fam."
+    },
+    {
+      "candidate_id": "b004_test_color_05",
+      "family": "scale_color_conversion",
+      "split": "test",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "behavior": "Create one complete standalone external Flipper app using the pinned RGB/HSV API that performs this deterministic scenario: Convert HSV {h=0,s=128,v=1} to RGB and require {1,0,0}, showing sub-channel contributions truncate to zero at low value. Return complete main.c and application.fam."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "batch_id": "batch_053",
+  "families": [
+    {
+      "behavior": "Build a complete external app that encodes a fixed repeated record payload, then reads it with CompressStreamDecoder. After verifying an initial decoded prefix and tell position, reposition the caller-owned compressed-input reader to byte zero, call compress_stream_decoder_rewind, and verify the same prefix and a following chunk decode correctly from the start. The read callback must honor its requested bound. Explain that rewind resets decoder state but the caller must reposition its own source.",
+      "candidate_id": "b053_test_hs_stream_rewind_01",
+      "family": "scale_heatshrink_compression",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create a complete app that streams a fixed compressed record into a private staging buffer and publishes it only after complete decoding. First make the output callback accept one byte fewer than requested on its first nonempty write; require compress_decode_streamed to fail while the published buffer remains unchanged. Reset the caller reader and retry the same compressed stream with a full sink, then atomically copy the complete verified output to the published buffer and compare it to the fixed source record. The same Compress object may be reused; do not expose partially staged bytes.",
+      "candidate_id": "b053_test_hs_stream_retry_atomic_01",
+      "family": "scale_heatshrink_compression",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Write a complete app that uses compress_encode to make two distinct compressible icon records and passes each to one CompressIcon decoder. Verify the compressed marker for both. Decode the first icon and copy its returned bytes into app-owned storage before decoding the second; then verify the copied first record remains intact and the second pointer contains the second record. Use the documented lifetime boundary: a compressed output pointer is valid only until the next decode or decoder free. Free both compression objects.",
+      "candidate_id": "b053_test_hs_icon_buffer_lifetime_01",
+      "family": "scale_heatshrink_compression",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "split": "test"
+    }
+  ]
+}

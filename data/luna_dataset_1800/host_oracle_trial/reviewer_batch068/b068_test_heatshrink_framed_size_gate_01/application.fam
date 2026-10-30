@@ -1,0 +1,8 @@
+App(
+    appid="b068_test_heatshrink_framed_size_gate_01",
+    name="b068_test_heatshrink_framed_size_gate_01 Framed Decode",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b068_test_heatshrink_framed_size_gate_01_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

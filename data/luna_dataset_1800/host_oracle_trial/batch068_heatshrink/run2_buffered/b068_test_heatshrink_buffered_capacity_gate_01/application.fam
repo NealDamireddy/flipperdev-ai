@@ -1,0 +1,8 @@
+App(
+    appid="b068_test_heatshrink_buffered_capacity_gate_01",
+    name="b068_test_heatshrink_buffered_capacity_gate_01 Buffered Decode",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b068_test_heatshrink_buffered_capacity_gate_01_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_hex_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_hex_conversion",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/hex.h",
+      "lib/toolbox/hex.c"
+    ]
+  },
+  "answer_sha256": "81e6820f97adc5dea41b86a2a8384b7339fad2ab40e21e0266841d9f805976a8",
+  "answer_file_sha256": {
+    "application.fam": "b85ee4eaf45b105750d7325ca5d6cb61763f7b2ff2c523a02249e3d9d4d309cd",
+    "b004_train_hex_02.c": "103c8f0b6d8455cf6ed0ebff63aec0b67c39ac4a83997436c54950cf378d37f6"
+  },
+  "reviewed_prompt": "Create an app passing three hex characters to the byte-array parser and checking the one complete byte it reports.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_hex_02\",\n    name=\"b004_train_hex_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_hex_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_hex_02.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b004_train_hex_02_app(void* p) {\n    UNUSED(p);\n    uint8_t byte = 0U;\n    furi_check(hex_chars_to_uint8(\"A5F\", &byte));\n    furi_check(byte == 0xA5U);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Pinned `hex_chars_to_uint8` loop consumes complete pairs while two characters remain; `A5F` parses A5 and leaves unmatched final F unconsumed. This is the pinned implementation edge behavior; source does not claim the unmatched nibble is parsed.",
+  "distinctness_review": "Distinct operations cover nibble conversion, odd trailing nibble behavior, partial nibble encoding, partial array writes on later malformed pair, and uint64 final-pair rejection; earlier examples cover valid pairs, invalid first pair, full arrays, and zero-length encoding.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74"
+    },
+    "manifest_records": {
+      "lib/toolbox/hex.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "cb943d3c685401c8fe518c49daa0ccab2d72147005f070eb57b3facbb4fbd853",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/fresh_build.json",
+        "sha256": "9327d6c8550acfaed25f3875afb97292dd038047cff880e95d9bd770deea01e2"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/fresh_build.stdout.log",
+        "sha256": "fbd7eddb67c4f73231143dbd54e785c5e60b940e96846e9aa2b34c29cd60b558"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/verification_evidence.json",
+        "sha256": "32f475df8b8aefd62be6dbe8be249230fcf29609cf855462d11a6c286e0b72a8"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/workspace/.vscode/compile_commands.json",
+        "sha256": "30e67c2cadb7a2474319653d4fc2068368bc91bdaf6cb7243109406429b346bf"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/workspace/application.fam",
+        "sha256": "b85ee4eaf45b105750d7325ca5d6cb61763f7b2ff2c523a02249e3d9d4d309cd"
+      },
+      "workspace/b004_train_hex_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/workspace/b004_train_hex_02.c",
+        "sha256": "103c8f0b6d8455cf6ed0ebff63aec0b67c39ac4a83997436c54950cf378d37f6"
+      },
+      "workspace/dist/b004_train_hex_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/workspace/dist/b004_train_hex_02.fap",
+        "sha256": "e3e0b7ccf3b8f033da121840a102cfe533d558153569186b0c04da51f1dfae6d"
+      },
+      "workspace/dist/debug/b004_train_hex_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_02/workspace/dist/debug/b004_train_hex_02_d.elf",
+        "sha256": "e4628dd0f1439adee57ba81b871af1a3073dc0512d952b56fbe274650d7cadaa"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

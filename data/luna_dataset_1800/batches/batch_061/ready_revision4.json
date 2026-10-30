@@ -1,0 +1,35 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_061/train_candidates_revision4.jsonl",
+  "sha256": "2acddd55bb27ecaee86ec983e34639daa968587e0fb797689653f6e7980ea0f7",
+  "revision": 4,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 1,
+  "split": "train",
+  "families": {
+    "v2_furi_string_builder": 1
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 1/1",
+    "parent_acceptance_and_exact_base_files": "uses corrected selected B034 parent from export_auto_ece3a964b0a38d2e",
+    "revision_delta": "replaces both inherited ParsedRecord and new RecordTable memcmp comparisons with field-wise checks; no memcmp remains in answer; r3 base_files retained from corrected B034",
+    "actual_pinned_source_host_pairs": "passed 2/2; exact parent and revision4 compiled and exited 0",
+    "host_pair_input_sha256": "3c9297c00bf5f1a6910c4ab28ed5003a69f39076413f0595133102804fb3608d",
+    "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b061_record_batch_pair_r5/report.json",
+    "host_oracle_report_sha256": "23a5d2884884a864e5904dc89797f3fffe68ae7b865fd070ae5faff79ba2773d",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_ece3a964b0a38d2e",
+    "accepted": 512,
+    "manifest_sha256": "ce7094fc9de932962a89f19ae18d6d3bd54a748fad3db3b390a1a973b4debf58",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

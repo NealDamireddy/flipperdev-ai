@@ -1,0 +1,365 @@
+{
+  "batch_id": "batch_010_revision2",
+  "families": [
+    {
+      "candidate_id": "b010_train_submenu_01",
+      "family": "gui_submenu_selection",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Build a two-stage import chooser: selecting Import or Restore in the first submenu must wake the app thread, detach that view, and route to a source submenu. Record the selected source ID before cleaning up."
+    },
+    {
+      "candidate_id": "b010_train_submenu_02",
+      "family": "gui_submenu_selection",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Create an extended-callback submenu where a short press records a selected operation and a long press records a help request for that same action. Wake the app thread and branch on the captured callback type after detachment."
+    },
+    {
+      "candidate_id": "b010_train_submenu_03",
+      "family": "gui_submenu_selection",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "After a profile callback selects one of two profiles, detach the first menu and build a profile-specific submenu containing only the supported operation choices. Store the profile and operation IDs separately."
+    },
+    {
+      "candidate_id": "b010_train_varitem_01",
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Use a VariableItemList with editable channel and power rows. Change callbacks update a draft record and labels; an Enter callback signals Apply only after the user confirms. Commit the draft only after detaching the settings view."
+    },
+    {
+      "candidate_id": "b010_train_varitem_02",
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Build a mode and channel list where switching to narrow mode reduces the channel choices. On the app thread after a mode-change event, clamp the dependent current index before setting its smaller value count, update its text, and reattach the list."
+    },
+    {
+      "candidate_id": "b010_train_varitem_03",
+      "family": "gui_variable_item_settings",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "A prerequisite item controls an advanced item. When the prerequisite callback signals a mode transition, detach the list, update the advanced item lock state and preserve its explanation for later relocking, then reattach."
+    },
+    {
+      "candidate_id": "b010_train_textinput_01",
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Collect a fixed-width device code, reject malformed characters with a validator error, and on a successful result callback split the value into a type prefix and decimal sequence. The app handles the completion signal after the attached view has detached."
+    },
+    {
+      "candidate_id": "b010_train_textinput_02",
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Collect a bounded storage basename, enable TextInput\u2019s illegal-symbol keyboard, and reject separators, reserved punctuation, or control characters in a custom validator. On accepted result, publish the basename only after app-thread wakeup and view detachment."
+    },
+    {
+      "candidate_id": "b010_train_textinput_03",
+      "family": "gui_text_input_validation",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Accept a bounded `host:port` string, validate that it contains one separator and decimal port digits, then parse the port with overflow checks and store parsed fields before the app enters its confirmation state."
+    },
+    {
+      "candidate_id": "b010_train_byteinput_01",
+      "family": "gui_byte_input_buffer_editing",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Edit a four-byte record with ByteInput. On save, detach first, then accept only the expected magic byte and supported version; changed callback records dirty state without prematurely ending the edit session."
+    },
+    {
+      "candidate_id": "b010_train_byteinput_02",
+      "family": "gui_byte_input_buffer_editing",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "While editing a three-byte payload, recompute a rolling 8-bit sum in the change callback and retain the derived state. The save callback wakes the app thread; after detaching, copy the payload and independently recompute its checksum before commit."
+    },
+    {
+      "candidate_id": "b010_train_byteinput_03",
+      "family": "gui_byte_input_buffer_editing",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Maintain original and draft byte arrays. A save callback signals commit; a back event means cancel. Detach ByteInput before either decision, copy draft to committed only on save, and restore draft from original on cancel."
+    },
+    {
+      "candidate_id": "b010_train_buttonmenu_01",
+      "family": "gui_button_menu_actions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Present Apply and Discard actions with stable IDs. The callback stores the selected action and wakes the app thread. After detaching the menu, commit the draft on Apply or restore its saved value on Discard."
+    },
+    {
+      "candidate_id": "b010_train_buttonmenu_02",
+      "family": "gui_button_menu_actions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Use a first ButtonMenu to choose a storage target, then detach and reset/repopulate the same model with actions appropriate to that target. Preserve the target and final action as separate callback values."
+    },
+    {
+      "candidate_id": "b010_train_buttonmenu_03",
+      "family": "gui_button_menu_actions",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Create one common ButtonMenu action for a destructive maintenance operation. Record the source-defined Press callback without waking the app; only a matching Release callback may signal the app thread and mark the operation armed. Reject an unmatched or wrong-ID event."
+    },
+    {
+      "candidate_id": "b010_train_widget_01",
+      "family": "gui_widget_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/widget.c",
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Create a status Widget with Retry and Continue buttons. Their callbacks store the button result in caller state and signal the app thread; after detaching and freeing the widget, branch into retry or completion state."
+    },
+    {
+      "candidate_id": "b010_train_widget_02",
+      "family": "gui_widget_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/widget.c",
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Build a widget-based threshold stepper with decrement, increment, and apply buttons. Each callback wakes the app thread; after detaching and freeing the widget, update the bounded draft, rebuild its copied summary text, and stop only when Apply is selected."
+    },
+    {
+      "candidate_id": "b010_train_widget_03",
+      "family": "gui_widget_composition",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/widget.c",
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Use one Widget for a running-job state and an acknowledgment button. Its callback signals the app thread; the app detaches and frees that widget, updates its persistent job model, then creates a completion-summary Widget."
+    },
+    {
+      "candidate_id": "b010_train_popup_01",
+      "family": "gui_popup_feedback_lifecycle",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/popup.c",
+        "applications/services/gui/modules/popup.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Configure a timed completion popup whose callback signals the app thread with only a generic closed event. After detachment and cleanup, advance to the same follow-up stage without distinguishing timeout from short-key dismissal."
+    },
+    {
+      "candidate_id": "b010_train_popup_02",
+      "family": "gui_popup_feedback_lifecycle",
+      "split": "train",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/popup.c",
+        "applications/services/gui/modules/popup.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "behavior": "Show a first status notice, wait for its generic callback, detach and reset the popup, then bind a second notice/context and wait again. Each callback merely records closed; the app advances by sequence stage, not dismissal cause."
+    }
+  ]
+}

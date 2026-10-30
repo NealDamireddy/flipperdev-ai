@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_070",
+  "families": [
+    {
+      "behavior": "Create one complete standalone external Flipper app using the pinned BitBuffer API to parse a fixed, synthetic, LSB-first framed bit stream. The 29 meaningful wire bits are an opening 0x7E flag (8 bits), a four-bit payload length field equal to 8, payload byte 0xF8, one required stuffed zero after its five consecutive one bits, and a closing 0x7E flag. The packed storage bytes are {0x7E,0x88,0xCF,0x0F}; allocate an extra zero byte because bit-offset reads may access the following storage byte. Validate both flags and the declared length, unstuff exactly one zero while decoding exactly eight payload bits into a separate BitBuffer, then validate the closing flag. Assert the decoded size is 8 bits and byte is 0xF8. Use explicit bounds before every read, free both buffers, and return complete main.c and application.fam. No RF, hardware, or external input.",
+      "candidate_id": "b070_val_bitbuffer_flag_unstuff_01",
+      "family": "scale_bit_buffer",
+      "sources": [
+        "lib/toolbox/bit_buffer.h",
+        "lib/toolbox/bit_buffer.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

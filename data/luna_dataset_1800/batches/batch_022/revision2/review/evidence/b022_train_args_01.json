@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_args_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write a complete app that parses required `--name` and `--count` options in either order. Accept a quoted name with spaces, reject duplicates and unknown options, and publish outputs only after the whole command is valid.",
+  "scenario": "order-independent strict options",
+  "answer_sha256": "f64ed44e20806a80149584b15d0f4c955acbd493672b603ee2cd90c0605b6374",
+  "source_paths": [
+    "lib/toolbox/args.c",
+    "lib/toolbox/args.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: stages values locally, allows either required-option order, rejects duplicates/unknown/missing options and commits only when input is fully consumed. Allocated strings are freed. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "114180c07090c3ec64f21e98ba439991fa64bba150772fbb2a9667b9826d3b16"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision2_review/report.json",
+    "report_sha256": "4410b7b8f2e822e14556e24d605bd18cbcbbebdd76b578ef27f2a4d4987647c9",
+    "answer_files_sha256": "f64ed44e20806a80149584b15d0f4c955acbd493672b603ee2cd90c0605b6374",
+    "exit_code": 0
+  },
+  "limitations": "Host execution validates the supplied memory fixture against pinned source only; no device behavior is claimed."
+}

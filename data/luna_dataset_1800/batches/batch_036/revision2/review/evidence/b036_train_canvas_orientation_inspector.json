@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "da0e1ebac2d29d3be9357855daccee1edff984bd9b1c2c07baa25415f82aceb2",
+  "candidate_id": "b036_train_canvas_orientation_inspector",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "d68e26000c3bd60a3ab09a462575496cf3bad6ef7a5c1cf07fb726ea0addf2f3"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_review": "Displays delivered key/type/source and counts post-ViewPort mapping; it does not infer raw physical key behavior. Pinned ViewPort only remaps hardware sequence sources, and vertical orientation is selected before GUI attachment. r2 buffer growth resolves SDK format-truncation failure.",
+  "limitations": "Fresh SDK and pinned-source review only; no device display/input runtime was executed. Three compiler-failing rows from revision1 were corrected in this immutable revision.",
+  "reviewed_prompt": "Build a direct ViewPort diagnostic that sets `ViewPortOrientationVertical` before GUI attachment and displays the `InputEvent.key`, type, sequence source, and counts received by its input callback. Treat displayed keys as the post-ViewPort mapping. The pinned source maps hardware Up\u2192Right, Down\u2192Left, Right\u2192Down, and Left\u2192Up for vertical orientation; non-hardware sequence sources bypass that mapping. Do not assert physical key behavior or hand-orientation changes. Exit on long Back and detach before freeing the callback context.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/canvas.c",
+    "applications/services/gui/canvas.h",
+    "applications/services/gui/view_port.c",
+    "applications/services/gui/view_port.h"
+  ],
+  "source_semantics": "Reviewed against pinned ViewPort and Canvas source; GUI callbacks do not update app state or invoke viewport methods, and cleanup removes viewport before freeing the app-state context.",
+  "verdict": "accepted"
+}

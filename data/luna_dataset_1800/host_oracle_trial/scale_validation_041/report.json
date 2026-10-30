@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Compile and run each Batch 041 answer against the actual pinned implementation for its target family. Host shims only map Furi assertions and the FURI_BIT macro.",
+  "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "platform": "macOS host",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "library_behavior_mocked": false,
+  "results": [
+    {
+      "id": "b041_val_bitbuffer_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "candidate_c_sha256": "b4297e2feb00084b903af38278c41e3c829c336da210a90c333dcc36df640b2d",
+      "pinned_implementation_sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    {
+      "id": "b041_val_bitlib_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "candidate_c_sha256": "f03b01f99e51b8ee16c8a250862808e6d2bf28ecba0f71d28c12cbf1420f7567",
+      "pinned_implementation_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+    },
+    {
+      "id": "b041_val_datetime_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "candidate_c_sha256": "087065be0acb09ee270a72275b9262d624cc4c0ce464c64df9d10d4f5a22f65b",
+      "pinned_implementation_sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+    }
+  ],
+  "all_passed": true
+}

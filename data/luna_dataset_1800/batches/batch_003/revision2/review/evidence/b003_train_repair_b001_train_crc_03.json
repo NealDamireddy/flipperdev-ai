@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "842436a5dfad6535515379323ad34de510faa2f41f7982f2a2b5dd60645e9deb",
+    "b001_crc_03.c": "33e86c326d6dc756d9b04672af67916e2378c5ae9fbc76c41a07b1392ac59222"
+  },
+  "answer_sha256": "7db01d90092cb79cd6c26e28123d0597b551f59e434221a1c988f92a3ff300d6",
+  "assignment": {
+    "family": "scale_crc32_calculation",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/crc32_calc.c",
+      "lib/toolbox/crc32_calc.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_crc_03",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "extra argument to three-parameter buffer calculator",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "7db01d90092cb79cd6c26e28123d0597b551f59e434221a1c988f92a3ff300d6",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_crc_03",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "lib/toolbox/crc32_calc.c",
+      "lib/toolbox/crc32_calc.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_train_repair_b001_train_crc_03.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_crc_03/fresh_build.json",
+        "sha256": "18ad305a7e4341ec09f31e5c5935e9589b673511d2422e221f523922a8daf4d8"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_crc_03/fresh_build.stdout.log",
+        "sha256": "c871ab040278ccb0c1af0eaa24e561779e7097eca3880f07939b0f264734e43f"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_train_repair_b001_train_crc_03/verification_evidence.json",
+        "sha256": "f17bd8e7edefa0a373b29363472732bb383751bac87c59a3a8da555a52857854"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "ec3b66819602b1b8b0c35d6b11144ba95db4d8bfdec8165ca2fbbece638908ac"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "extra argument to three-parameter buffer calculator",
+    "broken_input_has_manifest": true,
+    "changed_file": "b001_crc_03.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "ea2f3f9d9b6b955a58b639e66e10a575d6efa1420ae3606410711656856b4efc",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "2fbbc123715b57ebeee8a6876e11eca26b7e98f15f01d571bb615e3d0b7655eb",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The broken source passes extra argument to three-parameter buffer calculator at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+    "transformation_description": "extra argument to three-parameter buffer calculator",
+    "unified_diff_broken_to_parent": "--- initial_broken/b001_crc_03.c\n+++ corrected/b001_crc_03.c\n@@ -7,5 +7,5 @@\n     uint32_t chained = crc32_calc_buffer(0U, all, 4U);\n     chained = crc32_calc_buffer(chained, all + 4U, sizeof(all) - 1U - 4U);\n-    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U, 0U));\n+    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U));\n     return 0;\n }\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_crc_03\",\n    name=\"b001_crc_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_crc_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_crc_03.c": "#include <furi.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b001_crc_03_app(void* p) {\n    UNUSED(p);\n    const char all[] = \"packet:42\";\n    uint32_t chained = crc32_calc_buffer(0U, all, 4U);\n    chained = crc32_calc_buffer(chained, all + 4U, sizeof(all) - 1U - 4U);\n    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U));\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_crc_03\",\n    name=\"b001_crc_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_crc_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_crc_03.c": "#include <furi.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b001_crc_03_app(void* p) {\n    UNUSED(p);\n    const char all[] = \"packet:42\";\n    uint32_t chained = crc32_calc_buffer(0U, all, 4U);\n    chained = crc32_calc_buffer(chained, all + 4U, sizeof(all) - 1U - 4U);\n    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U, 0U));\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_crc_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/crc32_calc.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/crc32_calc.c",
+        "sha256": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/crc32_calc.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/crc32_calc.h",
+        "sha256": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+      "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca"
+    }
+  },
+  "verdict": "accepted"
+}

@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/batch066_validation/run_revision2/report.json",
+    "sha256": "1c68242a781cdc841f918fa2f008561999e5a5efad9d8dd6adc895e6e5591713",
+    "status": "passed"
+  },
+  "answer_sha256": "a5e9d4675446e9e3566b7274c026c367b1287cc0facd02f9b2a5941d3d103fdc",
+  "candidate_id": "b066_val_datetime_holiday_business_day_add_01",
+  "device_runtime_claim": false,
+  "independent_review": "Source review confirms UTC conversions, weekday classification and explicit holiday set. Independent calendar arithmetic gives Wednesday 2029-01-03 16:00 after five eligible days. Fresh SDK and exact pinned-source host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b066_val_datetime_holiday_business_day_add_01/fresh_build.json",
+    "sha256": "42562a5cae54b1a1d7603bd736f626a591402e7fadaa84c4372e2609446662fd",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_git_blobs": {
+    "lib/datetime/datetime.c": "4429312628d3e6016722175e10f5d45f2b3e6373",
+    "lib/datetime/datetime.h": "1dabf72408e4423dfa77a0cb216d330590f02f46"
+  },
+  "verdict": "accepted"
+}

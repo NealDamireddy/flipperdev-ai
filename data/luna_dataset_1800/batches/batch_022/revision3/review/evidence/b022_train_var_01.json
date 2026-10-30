@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_var_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write an app that serializes signed measurement deltas and reconstructs the absolute readings with a bounded cursor. For deltas 1000, +5, -7, +32, verify readings 1000, 1005, 998, 1030 and report the correct minimum and maximum.",
+  "scenario": "signed delta history reconstruction",
+  "answer_sha256": "ac977720cbc0eba17ea606ae917b8b7c8fd77cdb0635d8b441a8ecd7df3df566",
+  "source_paths": [
+    "lib/toolbox/varint.c",
+    "lib/toolbox/varint.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+    "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: bounded varint encoding/decoding advances by actual consumed byte count, reconstructs cumulative signed measurements, and computes range over reconstructed readings. This is distinct from prior count-prefixed samples. Host and fresh SDK gates pass.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "f188d32759d6cd822355ca84c21d685dabf8b252cb3de77187423e90a344af4d"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision3_review/report.json",
+    "report_sha256": "d3eea1098dfc30d6dd39e652898b399ed0a55a08863e3afc9fd3089c209b7c0a",
+    "answer_files_sha256": "ac977720cbc0eba17ea606ae917b8b7c8fd77cdb0635d8b441a8ecd7df3df566",
+    "exit_code": 0
+  },
+  "additional_lexical_boundary_audit": null,
+  "limitations": "Host execution validates fixed memory fixtures against pinned library source only; no device behavior is claimed."
+}

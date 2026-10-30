@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_test_color_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "scale_color_conversion",
+    "split": "test",
+    "registry_split": "test",
+    "sources": [
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ]
+  },
+  "answer_sha256": "7b867fea27f32db3c51b5b65edd7cb85610419a4c5d39a6c20f3581a0d96d551",
+  "answer_file_sha256": {
+    "application.fam": "558f04b21d1a66252b0ad7bd15b051c38920275cb0cfc6fc8c136ad5cf1a23b7",
+    "main.c": "4e7fdefe98e4ba4e34c1850ab7929702d29fb76a1f84ec8b8d322b5a68a13eb9"
+  },
+  "reviewed_prompt": "Convert RGB {r=200,g=40,b=100} to HSV and verify {h=240,s=204,v=200}, including the uint8 hue wrap from the negative red-maximum expression. Return main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_test_color_03\",\n    name=\"Color Conversion 3\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_test_color_03_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/colors.h>\n\nint32_t b006_test_color_03_main(void* context) {\n    UNUSED(context);\n    RgbColor rgb = {.r = 200U, .g = 40U, .b = 100U}; HsvColor hsv = {0}; rgb2hsv(&rgb, &hsv);\n    furi_check(hsv.h == 240U && hsv.s == 204U && hsv.v == 200U);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Red maximum with blue>green makes signed hue numerator negative; integer division gives -16, stored uint8 wraps to 240; saturation=204 and value=200.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d",
+      "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6"
+    },
+    "manifest_records": {
+      "lib/toolbox/colors.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/colors.h",
+        "sha256": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/colors.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/colors.c",
+        "sha256": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "f05c7d141ca00492c8c362bb477abb36d31a8f8f4762ba3a05d8fdde9c38cb76",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/fresh_build.json",
+        "sha256": "f399077789641644aeff68111bf625c2432b4713ce0f8a124f66e846c7af6c47"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/fresh_build.stdout.log",
+        "sha256": "645b2071bea9b6385387d73854f99e56ab5a1b879ebfe9104e36d87decc2b1eb"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/verification_evidence.json",
+        "sha256": "863c7af59d425d0c2d27d0e6f16cfc7b53979d364fc2ed514733804649ebba7a"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/workspace/.vscode/compile_commands.json",
+        "sha256": "bd6035d6400a79ddfe9ec4fdf542d1aec6b1737f5f6450ce3ee96c9d06ece869"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/workspace/application.fam",
+        "sha256": "558f04b21d1a66252b0ad7bd15b051c38920275cb0cfc6fc8c136ad5cf1a23b7"
+      },
+      "workspace/dist/b006_test_color_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/workspace/dist/b006_test_color_03.fap",
+        "sha256": "e7230c19ac2daf316126a670b44571a9e684f43ab54141a290b469c1f8521e00"
+      },
+      "workspace/dist/debug/b006_test_color_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/workspace/dist/debug/b006_test_color_03_d.elf",
+        "sha256": "ff86d0c5270d4a1b1ccc5d456296e59fb6585abbb1bffebf020449693ca94e81"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_test_color_03/workspace/main.c",
+        "sha256": "4e7fdefe98e4ba4e34c1850ab7929702d29fb76a1f84ec8b8d322b5a68a13eb9"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "Red maximum with blue>green makes signed hue numerator negative; integer division gives -16, stored uint8 wraps to 240; saturation=204 and value=200."
+}

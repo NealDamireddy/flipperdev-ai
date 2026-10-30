@@ -1,0 +1,6 @@
+App(
+    appid="b011_test_format_03",
+    name="Format Case 3",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b011_test_format_03_main",
+)

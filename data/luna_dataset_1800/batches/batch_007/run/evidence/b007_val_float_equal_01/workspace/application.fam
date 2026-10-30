@@ -1,0 +1,6 @@
+App(
+    appid="b007_val_float_equal_01",
+    name="Float Equality Basics",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b007_val_float_equal_01_main",
+)

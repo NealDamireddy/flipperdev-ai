@@ -1,0 +1,12 @@
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c: In function 'syntax_control':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c:4:5: error: unknown type name 'this'
+    4 |     this is a deliberate syntax error;
+      |     ^~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c:4:13: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'a'
+    4 |     this is a deliberate syntax error;
+      |             ^
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c:3:30: error: unused parameter 'p' [-Werror=unused-parameter]
+    3 | int32_t syntax_control(void* p) {
+      |                        ~~~~~~^
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_string_builder/main.o] Error 1

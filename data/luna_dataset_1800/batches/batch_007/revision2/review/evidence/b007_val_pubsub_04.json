@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "0d02ba91dd2a1ba561efaa7e2f4952afbcc3cf5e94fdf05760ecb9915d7451c0",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_pubsub_04/fresh_build.stdout.log",
+        "sha256": "62783970e5ac6a6a92194199730791dfa1578c0822c83c74403f1eaaa1f5c758"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_val_pubsub_04.json"
+  },
+  "candidate_id": "b007_val_pubsub_04",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/pubsub.h",
+      "furi/core/pubsub.c"
+    ]
+  },
+  "independent_semantic_review": "Independent revision2 review passed: Same callback pointer is registered with two distinct contexts; first publication increments both logs. After removing a, second publication only increments right, as asserted. Callback does not reenter PubSub.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/pubsub.c": "1579ebcf1d5dfb0cce7d5f21d155db45c0ee973c91c6b7d2dd882334cce34551",
+    "furi/core/pubsub.h": "329e2155d854043b79e699f7a6744a33c3b3713665d8d67ef5d12158df21435e"
+  },
+  "verdict": "accepted"
+}

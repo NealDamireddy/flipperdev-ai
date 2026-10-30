@@ -1,0 +1,37 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_073/train_candidates_revision2.jsonl",
+  "sha256": "79e510ca9ebacde79cc74cb9459c35830a4685117554f4d093581aa474f16e40",
+  "revision": 2,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 4,
+  "split": "train",
+  "families": {
+    "scale_simple_array": 2,
+    "scale_string_integer": 1,
+    "v2_furi_string_builder": 1
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 4/4",
+    "revision_delta": "only b073_train_rate_limited_event_aggregation changed: explicit aggregate initializers, reject timestamp earlier than persisted key last_emitted before subtraction, test stale prior batch rollback and next allowed t=31 emit",
+    "all_other_rows": "byte-for-byte candidate-row data preserved from original B073 JSONL",
+    "actual_pinned_source_runs": "passed 2/2 SimpleArray apps including revised rate limiter; other B073 apps unchanged and previously passed 2/2",
+    "simple_array_host_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b073_array_apps_r3/report.json",
+    "simple_array_host_report_sha256": "5f2746a0924ca987261fc0f4a81dda82111ce9f23a4e97a880c1318374749179",
+    "simple_array_allocator_adaptation": "calloc zero-fill adapter matching verified pvPortMalloc; actual SimpleArray and FuriString source used",
+    "firmware_sdk_build": "not run by author; independent reviewer owns fresh gate",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_e49aa4c299dfc8c6",
+    "accepted": 527,
+    "manifest_sha256": "8d8268eb0a84c5875186adfd7dd1b5545eca66d8d56c0279a051e713d7179bdd",
+    "family_registry_sha256": "456188f0017498e2ba0afa578d9df9e21cc3783aface29da7eaaf3ab4b15c24d"
+  }
+}

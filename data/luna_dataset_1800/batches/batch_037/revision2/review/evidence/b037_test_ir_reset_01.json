@@ -1,0 +1,49 @@
+{
+  "actual_source_app_run": {
+    "candidate_result": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_revision2/b037_test_ir_reset_01/result.json",
+    "candidate_result_sha256": "0991dc41285fc6f84bf27ffaee4f78f9799554a6e0006a91db34f1ad0167e7d5",
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_revision2/report.json",
+    "report_sha256": "f0d0fdeefa2a483aee03b988e305f464ce78a5f8b3b2dcd6033694838934dd1e",
+    "scope": "Exact revision2 app C compiled/run with every actual pinned encoder_decoder source and host assertion/common macro shims.",
+    "status": "passed"
+  },
+  "answer_sha256": "0b5cad3a89198f701e0b7c331799ad4e16094c19bb26a0845c40a857ec5af2fe",
+  "candidate_id": "b037_test_ir_reset_01",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "ff05c830050320403f7c58a9ff8c82aa5f81057b6cad4a8f9cbddae42b62fcd7"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_fixture_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_support/report.json",
+    "report_sha256": "21164daab9927600a35a5675f4cc153389847d3b952c1fca20f7281d4adc701d",
+    "scope": "Independent fixed timing and expected-message fixtures, no encoder-to-decoder roundtrip as sole oracle."
+  },
+  "independent_review": "Feeds an incomplete NEC-like prefix, confirms it produces no message, resets the same decoder at a record boundary, and validates a complete independent NEC record. The result is copied before freeing.",
+  "limitations": "Actual pinned codec and exact app code ran on macOS host; no physical device, transmission, capture, or receiver integration.",
+  "reviewed_prompt": "Create an offline journal scanner that reuses one decoder across records. The first record is an intentionally truncated NEC-like prefix that ends before a complete frame; it must produce no message. At the record boundary call infrared_reset_decoder. Then feed a complete independent NEC fixture and require protocol NEC, address 0x10, command 0x5A, repeat=false. Copy the completed message before freeing the handler and return nonzero if the partial prefix is accepted or the clean record is affected by the previous state.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c": "1a3e45d8ca9f43835bacbb65f272da4b0c47da8a4c5da9609eecd286c17b35d0",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h": "dc8111e7f6086a6e162da9a46f481a2e28befa7b26f429256336c1cd076d70bd",
+    "lib/infrared/encoder_decoder/infrared.c": "2dd4bae08c4ad16ad56d8a9f73f06314a7820307109cd5000052c2324c056de8",
+    "lib/infrared/encoder_decoder/infrared.h": "d8595a63723328b70a8c8ec9df66ddd457a7eaffedd0449562bfad01f244c590",
+    "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c": "ae3bd780e20871a7b9f0898919ec04b9679a8acf8f8a120eed016db067e995b2",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c": "3ec2509a924fc50eb4a7788756f77dbaf254269dd3c29ecf57fb57869c58aebd",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h": "58b48623c37be79a09a78e0a5b360842f183d6790b9fff096b26377c8a9c39c0",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h": "d5148713a4473e75064395356293d1023df489e1b186c800573be3faf0ae630c"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate bound source files use GPL-3.0.",
+  "source_paths": [
+    "lib/infrared/encoder_decoder/infrared.h",
+    "lib/infrared/encoder_decoder/infrared.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+    "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c"
+  ],
+  "verdict": "accepted"
+}

@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "3505105e3094611b1f966578163ec003c1953d9731b7554c9c138ecd73ad6965",
+  "candidate_id": "b083_train_worker_chunk_cancel_ack",
+  "host_runtime_claim": false,
+  "independent_review": "Fresh SDK build and direct source/liveness review pass. App waits for a progress event before issuing each next command; the one-slot command/event queues cannot require timing assumptions. Worker processes exactly one chunk per RUN and acknowledges CANCEL at the boundary with completed count/total, then returns. The reducer validates progress increments and terminal acknowledgment; context/queues remain live through join, and return code is checked. No RTOS mock, thread flags, or scheduling claims.",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b083_train_worker_chunk_cancel_ack/fresh_build.json",
+    "sha256": "800350cb67c04d2304d5043c3a0936e6ad2d94a90068159d8fe36e67fa0bac58",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_git_blobs": {
+    "furi/core/message_queue.c": "b0862e501270d767a2f96258d1afa472d77bcaa4",
+    "furi/core/message_queue.h": "4c5b5af3c9095b876c8be59f73731780c474d0de",
+    "furi/core/thread.c": "6a41489efb130633062d03d47b6d657901ac9c13",
+    "furi/core/thread.h": "c1f615d16481e331a11a88014fb48be041d78b17"
+  },
+  "verdict": "accepted"
+}

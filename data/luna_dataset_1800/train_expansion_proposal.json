@@ -1,0 +1,210 @@
+{
+  "proposal_version": 1,
+  "status": "scout_proposal_not_registered_or_authored",
+  "pinned_source": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "target_api_oracle": "targets/f7/api_symbols.csv",
+    "registry_families_checked": 14,
+    "prior_export_families_checked": 9,
+    "registered_and_prior_source_paths_checked": 43,
+    "proposed_holdout_families_excluded": [
+      "scale_firmware_version_metadata",
+      "scale_float_equality",
+      "scale_heatshrink_compression",
+      "scale_manchester_codec",
+      "scale_pretty_hex_format",
+      "scale_pubsub_dispatch",
+      "scale_value_index_lookup"
+    ],
+    "proposed_holdout_source_paths_excluded": [
+      "furi/core/pubsub.c",
+      "furi/core/pubsub.h",
+      "lib/toolbox/compress.c",
+      "lib/toolbox/compress.h",
+      "lib/toolbox/float_tools.c",
+      "lib/toolbox/float_tools.h",
+      "lib/toolbox/manchester_decoder.c",
+      "lib/toolbox/manchester_decoder.h",
+      "lib/toolbox/manchester_encoder.c",
+      "lib/toolbox/manchester_encoder.h",
+      "lib/toolbox/pretty_format.c",
+      "lib/toolbox/pretty_format.h",
+      "lib/toolbox/value_index.c",
+      "lib/toolbox/value_index.h",
+      "lib/toolbox/version.c",
+      "lib/toolbox/version.h"
+    ],
+    "reserved_benchmark_families_checked": [
+      "eval_family_furi_stream_buffer",
+      "eval_family_gui_dialog_ex",
+      "eval_family_notification_vibro_led",
+      "eval_family_storage_dir_walk_repair",
+      "eval_family_storage_file_io",
+      "m1_smoke_example_view_dispatcher",
+      "m3_demo_periodic_tick_and_stopwatch"
+    ]
+  },
+  "licensing_evidence": {
+    "license": "GPL-3.0",
+    "basis": "Repository-level LICENSE; previous release sources_licenses.json identifies these repository sources with license_basis repository_LICENSE. Selected file headers contain no separate SPDX/license override.",
+    "path": "Momentum-Firmware/LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+  },
+  "eligible_train_families": [
+    {
+      "family": "scale_name_generator_deterministic",
+      "split": "train",
+      "source_paths": [
+        "lib/toolbox/name_generator.h",
+        "lib/toolbox/name_generator.c"
+      ],
+      "source_provenance": [
+        {
+          "path": "lib/toolbox/name_generator.h",
+          "git_blob_sha": "f8d4ecc8eaa5999a6ae25c2af6366c3df349c417",
+          "sha256": "520a3d6d114ecd7ef91dfff51d2bc06552dc1689c504f7e17d42c075fe0cfb05",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        },
+        {
+          "path": "lib/toolbox/name_generator.c",
+          "git_blob_sha": "1700006e7b4fbd4165308f1d1de2e84eead64dad",
+          "sha256": "9cc33cc76deb77efb998e961353dd98908e870ab6b75365b449557968083e64d",
+          "license": "GPL-3.0",
+          "license_basis": "Momentum-Firmware/LICENSE at pinned commit"
+        }
+      ],
+      "sdk_export_availability": {
+        "oracle": "Momentum-Firmware/targets/f7/api_symbols.csv at d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "headers": [
+          {
+            "path": "lib/toolbox/name_generator.h",
+            "status": "+"
+          }
+        ],
+        "symbols": [
+          {
+            "name": "name_generator_make_detailed_datetime",
+            "entry": "Function",
+            "status": "+"
+          }
+        ],
+        "note": "Use the explicitly exported name_generator_make_detailed_datetime API with non-NULL caller-supplied DateTime; this branch avoids RTC reads and randomized-name variants."
+      },
+      "candidate_task_behaviors": [
+        "Format a caller-supplied timestamp with no prefix.",
+        "Check deterministic prefix-before-timestamp layout.",
+        "Check deterministic timestamp-before-prefix layout.",
+        "Exercise month/day/hour formatting at chosen boundaries using caller-supplied DateTime.",
+        "Verify bounded output and NUL termination with a deliberately small nonzero output capacity.",
+        "Compare inputs that differ in one time field to identify formatting placement."
+      ],
+      "family_separation_check": {
+        "family_not_in_registry_prior_exports_or_holdout_proposal": true,
+        "source_paths_disjoint_from_registered_prior_and_holdout_paths": true,
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": []
+      },
+      "limitations": [
+        "Other APIs in this source module select RTC data, random names, or global Momentum settings; deterministic tasks must stay on make_detailed_datetime with explicit time and prefix_after value.",
+        "This family centers on one exported function; candidate authors should demonstrate distinct formatting/layout/bounds behaviors and stop if six useful scenarios require numeric-only variants."
+      ],
+      "reviewer_checkpoints": [
+        "Confirm all proposed tasks call only name_generator_make_detailed_datetime with explicit custom_time.",
+        "Confirm output sizes are sufficient for exact-output assertions; use too-small buffers only for bounded truncation tests.",
+        "Reject family quota expansion if the remaining tasks reduce to input-value substitutions."
+      ]
+    }
+  ],
+  "eligible_count": 1,
+  "shortfall_note": "Only one new train family met the strict source, API, dependency, and deterministic-behavior screen. Do not create the remaining eleven quota slots from thin wrappers or indirect benchmark-related APIs. Broaden corpus discovery or revise family/split policy before claiming adequate train-family diversity.",
+  "excluded_or_deferred_candidates": [
+    {
+      "source_paths": [
+        "lib/toolbox/keys_dict.h",
+        "lib/toolbox/keys_dict.c"
+      ],
+      "reason": "Storage-backed key-list operations overlap held-out storage file-I/O semantics; also require persistent filesystem setup/cleanup."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/saved_struct.h",
+        "lib/toolbox/saved_struct.c",
+        "lib/toolbox/tar/tar_archive.h",
+        "lib/toolbox/tar/tar_archive.c"
+      ],
+      "reason": "Storage and file-backed serialization overlap held-out storage file-I/O semantics and add filesystem state."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/dir_walk.h",
+        "lib/toolbox/dir_walk.c"
+      ],
+      "reason": "Directly related to reserved storage directory-walk repair family and its reserved source/symbol set."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/pipe.h",
+        "lib/toolbox/pipe.c",
+        "lib/toolbox/buffer_stream.h",
+        "lib/toolbox/buffer_stream.c"
+      ],
+      "reason": "Pipe/buffer stream implementations rely on the reserved FuriStreamBuffer family; buffer_stream is not an exported SDK header."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/str_buffer.h",
+        "lib/toolbox/str_buffer.c"
+      ],
+      "reason": "Strongly related to registered train FuriString builder family; strict related-family rule co-locates them rather than proposing a new family."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/pretty_format.h",
+        "lib/toolbox/pretty_format.c"
+      ],
+      "reason": "Already deferred in holdout proposal because it uses train-assigned FuriString; keep pending dependency policy rather than silently moving it."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/protocols/protocol_dict.h",
+        "lib/toolbox/protocols/protocol_dict.c"
+      ],
+      "reason": "Protocol dictionary covers Sub-GHz protocol families and is too close to prior exported Sub-GHz Princeton test material under strict family grouping."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/md5_calc.h",
+        "lib/toolbox/md5_calc.c"
+      ],
+      "reason": "File-backed API depends on storage reads, overlapping held-out storage I/O; not appropriate for isolated deterministic tests."
+    },
+    {
+      "source_paths": [
+        "lib/toolbox/cli/cli_registry.h",
+        "lib/toolbox/cli/cli_registry.c"
+      ],
+      "reason": "Registry reload uses storage directory scanning; command callbacks also introduce CLI pipe/thread behavior and reserved stream-buffer dependencies."
+    },
+    {
+      "source_paths": [
+        "furi/core/record.h",
+        "furi/core/record.c"
+      ],
+      "reason": "Record implementation uses mutex and event flags across existing train and held-out families; strict dependency-family grouping makes this a cross-split leak risk."
+    },
+    {
+      "source_paths": [
+        "furi/core/thread_list.h",
+        "furi/core/thread_list.c"
+      ],
+      "reason": "Observes live threads, CPU counters, ticks, and mutable runtime state; no stable standalone deterministic oracle without task/thread side effects."
+    }
+  ],
+  "limitations": [
+    "Source path/API inventory and reserved blocklist checks do not prove exclusion from RAG or all upstream examples.",
+    "No builds, registrations, or training rows were created; the export decision should be rechecked by the independent reviewer."
+  ]
+}

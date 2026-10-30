@@ -1,0 +1,8 @@
+App(
+    appid="b008_train_popup_01",
+    name="b008_train_popup_01 GUI Utility",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b008_train_popup_01_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

@@ -1,0 +1,485 @@
+{
+  "title": "Exact extracted Canvas/ViewPort pure-model checks",
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "limitations": "Compiles and executes exact extracted pure state/model declarations and helpers from candidate main.c. Uses exact InputKey enum from pinned F7 furi_hal_resources.h and exact InputType/InputEvent typedefs from pinned applications/services/input/input.h. FuriMessageQueue/FuriMutex are opaque forward declarations only. No GUI, mutex, queue, RTOS or device behavior is simulated; fresh SDK and independent lifecycle review remain required.",
+  "input_definitions": {
+    "input_key": {
+      "path": "targets/f7/furi_hal/furi_hal_resources.h",
+      "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+      "line_range": [
+        254,
+        23
+      ],
+      "exact_source_fragment_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "input_type": {
+      "path": "applications/services/input/input.h",
+      "sha256": "e936004b63e1b21918ee8e583b787b68c805cf4fd2c38eba9ce83a3bc564d361",
+      "line_range": [
+        101,
+        30
+      ],
+      "exact_source_fragment_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "input_event": {
+      "path": "applications/services/input/input.h",
+      "sha256": "e936004b63e1b21918ee8e583b787b68c805cf4fd2c38eba9ce83a3bc564d361",
+      "line_range": [
+        23,
+        43
+      ],
+      "exact_source_fragment_sha256": "072934e01daeafe45f5e4704245cfd06f06260ea0463baab819decc40f0b9b2f"
+    }
+  },
+  "runs": [
+    {
+      "candidate_id": "b084_train_canvas_histogram_bin_inspector",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl",
+      "candidate_main_sha256": "e35d240a69ff9c6d86637cc65be40d34bb0718445e99582c36df2f73470f3933",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c",
+      "model_source_sha256": "8ddaaccb7fb87463a12ceed163d1577c449b64497dc6e02a88c08f8986ce5581",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:59:27: error: unknown type name 'HistogramApp'\n   59 | static void process_input(HistogramApp* app, const InputEvent* event, bool* running) {\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:60:22: error: use of undeclared identifier 'InputKeyBack'\n   60 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:67:10: error: use of undeclared identifier 'InputKeyLeft'\n   67 |     case InputKeyLeft:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:70:10: error: use of undeclared identifier 'InputKeyRight'\n   70 |     case InputKeyRight:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:73:10: error: use of undeclared identifier 'InputKeyUp'\n   73 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:74:10: error: use of undeclared identifier 'InputKeyDown'\n   74 |     case InputKeyDown: {\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:77:26: error: use of undeclared identifier 'InputKeyUp'\n   77 |         if(event->key == InputKeyUp && next_index < 2U) next_index++;\n      |                          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:78:26: error: use of undeclared identifier 'InputKeyDown'\n   78 |         if(event->key == InputKeyDown && next_index > 0U) next_index--;\n      |                          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:85:10: error: use of undeclared identifier 'InputKeyOk'\n   85 |     case InputKeyOk: {\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:94:10: error: use of undeclared identifier 'InputKeyBack'\n   94 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:103:2: error: use of undeclared identifier 'HistogramApp'\n  103 |  HistogramApp a={0}; bool running=true;\n      |  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:105:48: error: use of undeclared identifier 'InputKeyUp'\n  105 |  for(unsigned i=0;i<2;i++){ InputEvent e={.key=InputKeyUp,.type=InputTypeShort}; process_input(&a,&e,&running); }\n      |                                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:105:97: error: use of undeclared identifier 'a'\n  105 |  for(unsigned i=0;i<2;i++){ InputEvent e={.key=InputKeyUp,.type=InputTypeShort}; process_input(&a,&e,&running); }\n      |                                                                                                 ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:106:9: error: use of undeclared identifier 'a'\n  106 |  assert(a.resolution_index==2U && a.selected_bin==0U);\n      |         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:106:35: error: use of undeclared identifier 'a'\n  106 |  assert(a.resolution_index==2U && a.selected_bin==0U);\n      |                                   ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:107:25: error: use of undeclared identifier 'InputKeyRight'\n  107 |  InputEvent right={.key=InputKeyRight,.type=InputTypeShort}; process_input(&a,&right,&running);\n      |                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:107:77: error: use of undeclared identifier 'a'\n  107 |  InputEvent right={.key=InputKeyRight,.type=InputTypeShort}; process_input(&a,&right,&running);\n      |                                                                             ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_histogram.c:108:66: error: use of undeclared identifier 'a'\n  108 |  assert(a.selected_bin==1U && count_values(a.selected_bin,widths[a.resolution_index])==15U);\n      |                                                                  ^\nfatal error: too many errors emitted, stopping now [-ferror-limit=]\n20 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define VALUE_COUNT": [
+          11,
+          11
+        ],
+        "define FINE_BINS": [
+          12,
+          12
+        ],
+        "define MIN_VALUE": [
+          13,
+          13
+        ],
+        "typedef HistogramApp": [
+          157,
+          21
+        ],
+        "array values": [
+          23,
+          26
+        ],
+        "array widths": [
+          27,
+          27
+        ],
+        "function bin_count": [
+          29,
+          31
+        ],
+        "function count_values": [
+          32,
+          40
+        ],
+        "function fine_mask_for_bin": [
+          41,
+          47
+        ],
+        "function process_input": [
+          53,
+          94
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b084_train_canvas_byte_window_transactional_editor",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl",
+      "candidate_main_sha256": "ce7eeebaaac3f3cb29cc1490070fc2577201d29d4dca90da98b19a12c439f402",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c",
+      "model_source_sha256": "c1323ec680af717ffbe9d044db8490e4fc2f7d0cb2576881cdf703006c96ec6f",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:70:22: error: use of undeclared identifier 'InputKeyBack'\n   70 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:76:10: error: use of undeclared identifier 'InputKeyLeft'\n   76 |     case InputKeyLeft:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:80:10: error: use of undeclared identifier 'InputKeyRight'\n   80 |     case InputKeyRight:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:84:10: error: use of undeclared identifier 'InputKeyUp'\n   84 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:87:10: error: use of undeclared identifier 'InputKeyDown'\n   87 |     case InputKeyDown:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:90:10: error: use of undeclared identifier 'InputKeyOk'\n   90 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:93:10: error: use of undeclared identifier 'InputKeyBack'\n   93 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:103:36: error: unknown type name 'InputKey'\n  103 | static void send(ByteEditorApp* a, InputKey k, InputType t) { InputEvent e={.key=k,.type=t}; bool running=true; process_input(a,&e,&running); assert(running); }\n      |                                    ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:107:36: error: use of undeclared identifier 'InputKeyRight'\n  107 |  for(unsigned i=0;i<3;i++) send(&a,InputKeyRight,InputTypeShort);\n      |                                    ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:108:10: error: use of undeclared identifier 'InputKeyUp'\n  108 |  send(&a,InputKeyUp,InputTypeShort); assert(a.draft[1]==0x22U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:109:10: error: use of undeclared identifier 'InputKeyOk'\n  109 |  send(&a,InputKeyOk,InputTypeShort); assert(a.committed[1]==0x22U && a.status==EditCommitted);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:110:36: error: use of undeclared identifier 'InputKeyRight'\n  110 |  for(unsigned i=0;i<9;i++) send(&a,InputKeyRight,InputTypeShort);\n      |                                    ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:111:10: error: use of undeclared identifier 'InputKeyUp'\n  111 |  send(&a,InputKeyUp,InputTypeShort); assert(a.cursor_nibble==12U && a.draft[6]==0x15U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:112:10: error: use of undeclared identifier 'InputKeyOk'\n  112 |  send(&a,InputKeyOk,InputTypeShort); assert(a.status==EditBadFlags && a.committed[6]==0x05U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:113:10: error: use of undeclared identifier 'InputKeyBack'\n  113 |  send(&a,InputKeyBack,InputTypeShort); assert(a.draft[6]==0x05U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:114:37: error: use of undeclared identifier 'InputKeyLeft'\n  114 |  for(unsigned i=0;i<12;i++) send(&a,InputKeyLeft,InputTypeShort);\n      |                                     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:115:10: error: use of undeclared identifier 'InputKeyUp'\n  115 |  send(&a,InputKeyUp,InputTypeShort); assert(a.draft[0]==0xB6U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b084_byte_editor.c:116:10: error: use of undeclared identifier 'InputKeyOk'\n  116 |  send(&a,InputKeyOk,InputTypeShort); assert(a.status==EditBadHeader && a.committed[0]==0xA6U);\n      |          ^\n19 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define RECORD_BYTES": [
+          11,
+          11
+        ],
+        "define VISIBLE_BYTES": [
+          12,
+          12
+        ],
+        "typedef EditStatus": [
+          164,
+          14
+        ],
+        "typedef ByteEditorApp": [
+          14,
+          23
+        ],
+        "function update_window": [
+          26,
+          32
+        ],
+        "function edit_nibble": [
+          33,
+          40
+        ],
+        "function commit_draft": [
+          46,
+          55
+        ],
+        "function process_input": [
+          56,
+          88
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_multichannel_threshold_dashboard",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "a805913a10e7db72339775fca4a1df170f0b5f3e172f935540cff7675941e7a9",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c",
+      "model_source_sha256": "849d530b37e2fefe66562c2f1363512c9e55797908195a706f822614a6acc4b8",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:35:29: error: unknown type name 'DashboardApp'\n   35 | static void adjust_endpoint(DashboardApp* app, int8_t direction) {\n      |                             ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:53:27: error: unknown type name 'DashboardApp'\n   53 | static void process_input(DashboardApp* app, const InputEvent* event, bool* running) {\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:54:22: error: use of undeclared identifier 'InputKeyBack'\n   54 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:60:10: error: use of undeclared identifier 'InputKeyLeft'\n   60 |     case InputKeyLeft:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:63:10: error: use of undeclared identifier 'InputKeyRight'\n   63 |     case InputKeyRight:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:66:10: error: use of undeclared identifier 'InputKeyUp'\n   66 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:69:10: error: use of undeclared identifier 'InputKeyDown'\n   69 |     case InputKeyDown:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:72:10: error: use of undeclared identifier 'InputKeyOk'\n   72 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:75:10: error: use of undeclared identifier 'InputKeyBack'\n   75 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:85:18: error: unknown type name 'DashboardApp'\n   85 | static void send(DashboardApp* a, InputKey k) { InputEvent e={.key=k,.type=InputTypeShort}; bool running=true; process_input(a,&e,&running); assert(running); }\n      |                  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:85:35: error: unknown type name 'InputKey'\n   85 | static void send(DashboardApp* a, InputKey k) { InputEvent e={.key=k,.type=InputTypeShort}; bool running=true; process_input(a,&e,&running); assert(running); }\n      |                                   ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:87:2: error: use of undeclared identifier 'DashboardApp'\n   87 |  DashboardApp a={.low={20U,30U,10U},.high={70U,80U,60U}};\n      |  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:88:8: error: use of undeclared identifier 'a'\n   88 |  send(&a,InputKeyUp); send(&a,InputKeyOk); send(&a,InputKeyDown);\n      |        ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:88:10: error: use of undeclared identifier 'InputKeyUp'\n   88 |  send(&a,InputKeyUp); send(&a,InputKeyOk); send(&a,InputKeyDown);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:88:29: error: use of undeclared identifier 'a'\n   88 |  send(&a,InputKeyUp); send(&a,InputKeyOk); send(&a,InputKeyDown);\n      |                             ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:88:31: error: use of undeclared identifier 'InputKeyOk'\n   88 |  send(&a,InputKeyUp); send(&a,InputKeyOk); send(&a,InputKeyDown);\n      |                               ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:88:50: error: use of undeclared identifier 'a'\n   88 |  send(&a,InputKeyUp); send(&a,InputKeyOk); send(&a,InputKeyDown);\n      |                                                  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_dashboard.c:88:52: error: use of undeclared identifier 'InputKeyDown'\n   88 |  send(&a,InputKeyUp); send(&a,InputKeyOk); send(&a,InputKeyDown);\n      |                                                    ^\nfatal error: too many errors emitted, stopping now [-ferror-limit=]\n20 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define CHANNEL_COUNT": [
+          11,
+          11
+        ],
+        "typedef DashboardApp": [
+          145,
+          20
+        ],
+        "array default_low": [
+          24,
+          24
+        ],
+        "array default_high": [
+          25,
+          25
+        ],
+        "function adjust_endpoint": [
+          32,
+          49
+        ],
+        "function process_input": [
+          50,
+          80
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_bounded_polygon_editor",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "98b279d29b8bb4e45bf76423ceaa30e7eedf95b6646cc1fe5cf715872d36c43d",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c",
+      "model_source_sha256": "f7d17c644bf5b0c9f9cb7634e7af935aeae8c4325ac45a53a8ba0438ad12e0dc",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:62:22: error: use of undeclared identifier 'InputKeyBack'\n   62 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:66:22: error: use of undeclared identifier 'InputKeyOk'\n   66 |     if(event->key == InputKeyOk && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:73:10: error: use of undeclared identifier 'InputKeyLeft'\n   73 |     case InputKeyLeft:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:76:10: error: use of undeclared identifier 'InputKeyRight'\n   76 |     case InputKeyRight:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:79:10: error: use of undeclared identifier 'InputKeyUp'\n   79 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:82:10: error: use of undeclared identifier 'InputKeyDown'\n   82 |     case InputKeyDown:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:85:10: error: use of undeclared identifier 'InputKeyOk'\n   85 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:88:10: error: use of undeclared identifier 'InputKeyBack'\n   88 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:96:33: error: unknown type name 'InputKey'\n   96 | static void send(PolygonApp* a, InputKey k, InputType t) { InputEvent e={.key=k,.type=t}; bool running=true; process_input(a,&e,&running); assert(running); }\n      |                                 ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:99:10: error: use of undeclared identifier 'InputKeyOk'\n   99 |  send(&a,InputKeyOk,InputTypeLong);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:101:10: error: use of undeclared identifier 'InputKeyUp'\n  101 |  send(&a,InputKeyUp,InputTypeShort); assert(a.points[1].y==25U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:102:36: error: use of undeclared identifier 'InputKeyOk'\n  102 |  for(unsigned i=0;i<8;i++) send(&a,InputKeyOk,InputTypeLong);\n      |                                    ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:104:10: error: use of undeclared identifier 'InputKeyOk'\n  104 |  send(&a,InputKeyOk,InputTypeLong); assert(a.count==POINT_CAPACITY);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:105:37: error: use of undeclared identifier 'InputKeyBack'\n  105 |  for(unsigned i=0;i<10;i++) send(&a,InputKeyBack,InputTypeShort);\n      |                                     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_polygon.c:107:10: error: use of undeclared identifier 'InputKeyBack'\n  107 |  send(&a,InputKeyBack,InputTypeShort); assert(a.count==POINT_MINIMUM);\n      |          ^\n16 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define POINT_CAPACITY": [
+          11,
+          11
+        ],
+        "define POINT_MINIMUM": [
+          12,
+          12
+        ],
+        "typedef Point": [
+          145,
+          14
+        ],
+        "typedef PolygonApp": [
+          14,
+          21
+        ],
+        "function insert_midpoint": [
+          29,
+          41
+        ],
+        "function delete_selected": [
+          42,
+          47
+        ],
+        "function process_input": [
+          48,
+          81
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "e61f30921fe8706bcc6ee181f49aa2784b29661804606d4e854cb2777e4e8485",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c",
+      "model_source_sha256": "a249b3516ec28160a89a365ff9ddd2dd5d179072a4e0ff930b4472375841e36b",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:34:36: error: unknown type name 'VirtualListApp'\n   34 | static void keep_selection_visible(VirtualListApp* app) {\n      |                                    ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:42:36: error: unknown type name 'VirtualListApp'\n   42 | static void insert_after_selection(VirtualListApp* app) {\n      |                                    ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:50:30: error: unknown type name 'VirtualListApp'\n   50 | static void delete_selection(VirtualListApp* app) {\n      |                              ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:57:27: error: unknown type name 'VirtualListApp'\n   57 | static void process_input(VirtualListApp* app, const InputEvent* event, bool* running) {\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:58:22: error: use of undeclared identifier 'InputKeyBack'\n   58 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:64:10: error: use of undeclared identifier 'InputKeyUp'\n   64 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:68:10: error: use of undeclared identifier 'InputKeyDown'\n   68 |     case InputKeyDown:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:72:10: error: use of undeclared identifier 'InputKeyOk'\n   72 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:75:10: error: use of undeclared identifier 'InputKeyBack'\n   75 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:83:18: error: unknown type name 'VirtualListApp'\n   83 | static void send(VirtualListApp* a, InputKey k) { InputEvent e={.key=k,.type=InputTypeShort}; bool running=true; process_input(a,&e,&running); assert(running); }\n      |                  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:83:37: error: unknown type name 'InputKey'\n   83 | static void send(VirtualListApp* a, InputKey k) { InputEvent e={.key=k,.type=InputTypeShort}; bool running=true; process_input(a,&e,&running); assert(running); }\n      |                                     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:85:2: error: use of undeclared identifier 'VirtualListApp'\n   85 |  VirtualListApp a={.ids={10U,20U,30U,40U},.next_id=41U,.count=4U};\n      |  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:86:8: error: use of undeclared identifier 'a'\n   86 |  send(&a,InputKeyDown); assert(a.ids[a.selected]==20U);\n      |        ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:86:10: error: use of undeclared identifier 'InputKeyDown'\n   86 |  send(&a,InputKeyDown); assert(a.ids[a.selected]==20U);\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:86:32: error: use of undeclared identifier 'a'\n   86 |  send(&a,InputKeyDown); assert(a.ids[a.selected]==20U);\n      |                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:86:38: error: use of undeclared identifier 'a'\n   86 |  send(&a,InputKeyDown); assert(a.ids[a.selected]==20U);\n      |                                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:87:8: error: use of undeclared identifier 'a'\n   87 |  send(&a,InputKeyOk); assert(a.ids[a.selected]==20U && a.ids[2]==41U);\n      |        ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b086_virtual_list.c:87:10: error: use of undeclared identifier 'InputKeyOk'\n   87 |  send(&a,InputKeyOk); assert(a.ids[a.selected]==20U && a.ids[2]==41U);\n      |          ^\nfatal error: too many errors emitted, stopping now [-ferror-limit=]\n20 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define ITEM_CAPACITY": [
+          11,
+          11
+        ],
+        "define VISIBLE_ROWS": [
+          12,
+          12
+        ],
+        "typedef VirtualListApp": [
+          132,
+          22
+        ],
+        "function keep_selection_visible": [
+          25,
+          32
+        ],
+        "function insert_after_selection": [
+          33,
+          40
+        ],
+        "function delete_selection": [
+          41,
+          47
+        ],
+        "function process_input": [
+          53,
+          77
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_obstacle_grid_bfs_preview",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "18d79fdd8e359c8771c72ff7bfb775fcdd97ae8de3f0c11bf2abd644c78434db",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c",
+      "model_source_sha256": "27f189ac66f555d502e77892b8a34ec12affc215cd0ddf8e833466b26cce0567",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:90:27: error: unknown type name 'PathApp'\n   90 | static void process_input(PathApp* app, const InputEvent* event, bool* running) {\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:91:22: error: use of undeclared identifier 'InputKeyBack'\n   91 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:97:10: error: use of undeclared identifier 'InputKeyUp'\n   97 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:102:10: error: use of undeclared identifier 'InputKeyDown'\n  102 |     case InputKeyDown:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:107:10: error: use of undeclared identifier 'InputKeyLeft'\n  107 |     case InputKeyLeft:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:112:10: error: use of undeclared identifier 'InputKeyRight'\n  112 |     case InputKeyRight:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:117:10: error: use of undeclared identifier 'InputKeyOk'\n  117 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:120:10: error: use of undeclared identifier 'InputKeyBack'\n  120 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:129:2: error: use of undeclared identifier 'PathApp'\n  129 |  PathApp a={.goal_x=9U,.goal_y=7U}; uint8_t d=0U; uint16_t route[MAP_HEIGHT];\n      |  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:133:44: error: use of undeclared identifier 'InputKeyRight'\n  133 |  bool running=true; InputEvent right={.key=InputKeyRight,.type=InputTypeShort}; process_input(&a,&right,&running);\n      |                                            ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:133:96: error: use of undeclared identifier 'a'\n  133 |  bool running=true; InputEvent right={.key=InputKeyRight,.type=InputTypeShort}; process_input(&a,&right,&running);\n      |                                                                                                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:134:9: error: use of undeclared identifier 'a'\n  134 |  assert(a.goal_x==9U && !a.route_valid);\n      |         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:134:26: error: use of undeclared identifier 'a'\n  134 |  assert(a.goal_x==9U && !a.route_valid);\n      |                          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:135:22: error: use of undeclared identifier 'InputKeyOk'\n  135 |  InputEvent ok={.key=InputKeyOk,.type=InputTypeShort}; process_input(&a,&ok,&running);\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:135:71: error: use of undeclared identifier 'a'\n  135 |  InputEvent ok={.key=InputKeyOk,.type=InputTypeShort}; process_input(&a,&ok,&running);\n      |                                                                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:136:9: error: use of undeclared identifier 'a'\n  136 |  assert(a.route_valid && a.distance==16U);\n      |         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_path_preview.c:136:26: error: use of undeclared identifier 'a'\n  136 |  assert(a.route_valid && a.distance==16U);\n      |                          ^\n18 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define MAP_WIDTH": [
+          11,
+          11
+        ],
+        "define MAP_HEIGHT": [
+          12,
+          12
+        ],
+        "define CELL_COUNT": [
+          13,
+          13
+        ],
+        "typedef PathApp": [
+          186,
+          23
+        ],
+        "array walls": [
+          25,
+          27
+        ],
+        "function is_wall": [
+          28,
+          30
+        ],
+        "function shortest_path": [
+          31,
+          79
+        ],
+        "function process_input": [
+          85,
+          121
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_ordered_calibration_curve",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "fa3c1bc898b3e1dbda85dc8fee48d09dd8578800c55ef696eb13d29bba44fdb5",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c",
+      "model_source_sha256": "245bbc104e75ce6556bdac1769840038c144245146b823c3506adf6d2925a390",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:55:22: error: use of undeclared identifier 'InputKeyBack'\n   55 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:62:10: error: use of undeclared identifier 'InputKeyLeft'\n   62 |     case InputKeyLeft: {\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:67:10: error: use of undeclared identifier 'InputKeyRight'\n   67 |     case InputKeyRight: {\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:72:10: error: use of undeclared identifier 'InputKeyUp'\n   72 |     case InputKeyUp:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:75:10: error: use of undeclared identifier 'InputKeyDown'\n   75 |     case InputKeyDown:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:78:10: error: use of undeclared identifier 'InputKeyOk'\n   78 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:81:10: error: use of undeclared identifier 'InputKeyBack'\n   81 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:96:41: error: use of undeclared identifier 'InputKeyOk'\n   96 |  bool running=true; InputEvent ok={.key=InputKeyOk,.type=InputTypeShort}; process_input(&a,&ok,&running);\n      |                                         ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_calibration_curve.c:97:24: error: use of undeclared identifier 'InputKeyLeft'\n   97 |  InputEvent left={.key=InputKeyLeft,.type=InputTypeShort};\n      |                        ^\n10 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define CURVE_POINTS": [
+          11,
+          11
+        ],
+        "typedef CurvePoint": [
+          146,
+          12
+        ],
+        "typedef CurveApp": [
+          12,
+          18
+        ],
+        "function interpolate": [
+          21,
+          34
+        ],
+        "function process_input": [
+          40,
+          77
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_bitmap_transform_undo",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "0d743b44b310d508e7f4ae53062134883df6fb2bb325646dc52882d1d4a72a65",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c",
+      "model_source_sha256": "15f13a73aed05a54bc5a59f1c59bfde963971a31e322b232885508fd5d33fe21",
+      "binary_sha256": null,
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap"
+      ],
+      "compile_exit_code": 1,
+      "compile_stdout": "",
+      "compile_stderr": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:28:5: error: unknown type name 'InputKey'\n   28 |     InputKey key;\n      |     ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:33:23: error: unknown type name 'BitmapApp'\n   33 | static void save_undo(BitmapApp* app) {\n      |                       ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:48:27: error: unknown type name 'BitmapApp'\n   48 | static void process_input(BitmapApp* app, const InputEvent* event, bool* running) {\n      |                           ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:49:22: error: use of undeclared identifier 'InputKeyBack'\n   49 |     if(event->key == InputKeyBack && event->type == InputTypeLong) {\n      |                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:53:54: error: use of undeclared identifier 'InputKeyOk'\n   53 |     if(event->type == InputTypeLong && event->key == InputKeyOk) {\n      |                                                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:60:54: error: use of undeclared identifier 'InputKeyLeft'\n   60 |     if(event->type == InputTypeLong && event->key == InputKeyLeft) {\n      |                                                      ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:69:10: error: use of undeclared identifier 'InputKeyUp'\n   69 |     case InputKeyUp: if(app->cursor_y > 0U) app->cursor_y--; break;\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:70:10: error: use of undeclared identifier 'InputKeyDown'\n   70 |     case InputKeyDown: if(app->cursor_y + 1U < BITMAP_SIDE) app->cursor_y++; break;\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:71:10: error: use of undeclared identifier 'InputKeyLeft'\n   71 |     case InputKeyLeft: if(app->cursor_x > 0U) app->cursor_x--; break;\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:72:10: error: use of undeclared identifier 'InputKeyRight'\n   72 |     case InputKeyRight: if(app->cursor_x + 1U < BITMAP_SIDE) app->cursor_x++; break;\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:73:10: error: use of undeclared identifier 'InputKeyOk'\n   73 |     case InputKeyOk:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:77:10: error: use of undeclared identifier 'InputKeyBack'\n   77 |     case InputKeyBack:\n      |          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:88:2: error: use of undeclared identifier 'BitmapApp'\n   88 |  BitmapApp a={.bitmap={0x18U,0x18U,0x18U,0x7EU,0xFFU,0x7EU,0x3CU,0x18U}};\n      |  ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:89:49: error: use of undeclared identifier 'a'\n   89 |  uint8_t rotated[BITMAP_SIDE]; transform_bitmap(a.bitmap,rotated,true);\n      |                                                 ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:92:45: error: use of undeclared identifier 'InputKeyOk'\n   92 |  bool running=true; InputEvent rotate={.key=InputKeyOk,.type=InputTypeLong}; process_input(&a,&rotate,&running);\n      |                                             ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:92:93: error: use of undeclared identifier 'a'\n   92 |  bool running=true; InputEvent rotate={.key=InputKeyOk,.type=InputTypeLong}; process_input(&a,&rotate,&running);\n      |                                                                                             ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:93:16: error: use of undeclared identifier 'a'\n   93 |  assert(memcmp(a.bitmap,expected,sizeof(expected))==0 && a.undo_valid);\n      |                ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:93:58: error: use of undeclared identifier 'a'\n   93 |  assert(memcmp(a.bitmap,expected,sizeof(expected))==0 && a.undo_valid);\n      |                                                          ^\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run1/b088_bitmap.c:94:24: error: use of undeclared identifier 'InputKeyBack'\n   94 |  InputEvent undo={.key=InputKeyBack,.type=InputTypeShort}; process_input(&a,&undo,&running);\n      |                        ^\nfatal error: too many errors emitted, stopping now [-ferror-limit=]\n20 errors generated.\n",
+      "run_exit_code": null,
+      "run_stdout": null,
+      "run_stderr": null,
+      "extracted_candidate_fragment_line_ranges": {
+        "define BITMAP_SIDE": [
+          11,
+          11
+        ],
+        "typedef BitmapApp": [
+          140,
+          20
+        ],
+        "function save_undo": [
+          22,
+          25
+        ],
+        "function transform_bitmap": [
+          26,
+          36
+        ],
+        "function process_input": [
+          42,
+          79
+        ]
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    }
+  ]
+}

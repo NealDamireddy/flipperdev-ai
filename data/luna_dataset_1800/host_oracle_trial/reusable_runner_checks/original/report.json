@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "purpose": "standalone host execution gate for pure-memory examples; results do not constitute semantic acceptance",
+  "host": "macOS arm64",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "input_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_015/holdout_candidates.jsonl",
+  "input_sha256": "fae0fe7f511fccc8af89f2fadc0640889a74b55b547761486bab40dd5a877dc9",
+  "per_candidate_run_timeout_seconds": 5,
+  "supported_families": [
+    "scale_bit_lib_field_serialization",
+    "scale_datetime_calendar_conversion",
+    "scale_flipper_format_memory_records"
+  ],
+  "results": [
+    {
+      "candidate_id": "b015_val_bit_04",
+      "family": "scale_bit_lib_field_serialization",
+      "input_file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_015/holdout_candidates.jsonl",
+      "input_row_index": 1,
+      "status": "passed",
+      "entry_point": "b015_val_bit_04_main",
+      "answer_files_sha256": "3c2528098eb5132b2d750e2aaddeb6d7f96c2db23558368d8a4dc9358ab6fe94",
+      "answer_c_sha256": {
+        "main.c": "f804752a19624a443896abc9ea8f735a648c6f11e7a1ad3a25ab23282a6f40c6"
+      },
+      "bound_source_sha256": {
+        "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a",
+        "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+      },
+      "runtime_library_sources": [
+        {
+          "source_path": "lib/bit_lib/bit_lib.c",
+          "source_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+          "compile_returncode": 0,
+          "compile_stderr": ""
+        }
+      ],
+      "compile_command": [
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wno-unused-parameter",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/flipper_format",
+        "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/applications/services",
+        "-include",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks/original/001_b015_val_bit_04/main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks/original/001_b015_val_bit_04/host_main.c",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks/original/compiled_libraries/scale_bit_lib_field_serialization/lib__bit_lib__bit_lib.c.o",
+        "-Wl,-dead_strip",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/reusable_runner_checks/original/001_b015_val_bit_04/candidate"
+      ],
+      "compile_returncode": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "status_counts": {
+    "passed": 1,
+    "runtime_failed": 0,
+    "timeout": 0,
+    "compile_failed": 0,
+    "compile_timeout": 0,
+    "unsupported": 0,
+    "invalid_input": 0
+  }
+}

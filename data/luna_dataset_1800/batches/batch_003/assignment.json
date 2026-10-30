@@ -1,0 +1,355 @@
+{
+  "batch_id": "luna_1800_batch003",
+  "families": [
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_01",
+      "family": "scale_crc32_calculation",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_crc_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_02",
+      "family": "scale_crc32_calculation",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_crc_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_03",
+      "family": "scale_crc32_calculation",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_crc_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_04",
+      "family": "scale_crc32_calculation",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_crc_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_05",
+      "family": "scale_crc32_calculation",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_crc_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_01",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_hex_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_02",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_hex_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_03",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_hex_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_04",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_hex_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_05",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_hex_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_hex_06",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_hex_06.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_mtx_01",
+      "family": "train_family_furi_mutex_synchronization",
+      "split": "train",
+      "sources": [
+        "furi/core/mutex.c",
+        "furi/core/mutex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_mtx_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_mtx_02",
+      "family": "train_family_furi_mutex_synchronization",
+      "split": "train",
+      "sources": [
+        "furi/core/mutex.c",
+        "furi/core/mutex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_mtx_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_mtx_03",
+      "family": "train_family_furi_mutex_synchronization",
+      "split": "train",
+      "sources": [
+        "furi/core/mutex.c",
+        "furi/core/mutex.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_mtx_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_01",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_str_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_03",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_str_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_04",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_str_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_05",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_str_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_str_06",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_str_06.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_01",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_var_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_02",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_var_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_03",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_var_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_04",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_var_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_05",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_var_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_var_06",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Repair the compiler failure in `b001_var_06.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup."
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_01",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.c",
+        "furi/core/semaphore.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_01. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The count accessor is called without its semaphore instance. Restore the required handle argument; retain the post-operation count assertion."
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_02",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.c",
+        "furi/core/semaphore.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_02. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The acquire call omits its required timeout parameter. Restore the zero-tick argument so the existing deterministic check remains nonblocking."
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_03",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.c",
+        "furi/core/semaphore.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_03. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The release call supplies a timeout argument that the SDK function does not accept. Correct the call to the exported one-argument signature."
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_04",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.c",
+        "furi/core/semaphore.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_04. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The source includes a nonexistent SDK header path. Restore the supported umbrella header so the app\u2019s Furi types and APIs are declared."
+    },
+    {
+      "candidate_id": "b003_val_repair_b001_val_semaphore_05",
+      "family": "v2_furi_semaphore_capacity",
+      "split": "validation",
+      "sources": [
+        "furi/core/semaphore.c",
+        "furi/core/semaphore.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_05. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The failed-acquire assertion names a nonexistent status constant. Use the SDK resource error returned for a zero-time acquire on an empty semaphore."
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_01",
+      "family": "v2_furi_event_flag_lifecycle",
+      "split": "test",
+      "sources": [
+        "furi/core/event_flag.c",
+        "furi/core/event_flag.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_01. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: Use a flag option constant that is not exported by the SDK. Replace it with the intended default wait-any option while keeping the zero-time behavior."
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_02",
+      "family": "v2_furi_event_flag_lifecycle",
+      "split": "test",
+      "sources": [
+        "furi/core/event_flag.c",
+        "furi/core/event_flag.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_02. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The event-flag wait call omits the required timeout argument. Restore the explicit zero timeout so the failed partial-mask check stays deterministic."
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_03",
+      "family": "v2_furi_event_flag_lifecycle",
+      "split": "test",
+      "sources": [
+        "furi/core/event_flag.c",
+        "furi/core/event_flag.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_03. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The local variable uses a nonexistent pluralized handle type. Use the exact public opaque type returned by the allocator."
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_05",
+      "family": "v2_furi_event_flag_lifecycle",
+      "split": "test",
+      "sources": [
+        "furi/core/event_flag.c",
+        "furi/core/event_flag.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_05. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The wait invocation omits the timeout parameter required by the public API. Restore zero timeout while preserving default wait-any behavior."
+    },
+    {
+      "candidate_id": "b003_test_repair_b001_test_eventflag_06",
+      "family": "v2_furi_event_flag_lifecycle",
+      "split": "test",
+      "sources": [
+        "furi/core/event_flag.c",
+        "furi/core/event_flag.h"
+      ],
+      "behavior": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_06. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The clear function is called with an extra timeout argument; the SDK clear operation accepts only the instance and mask. Correct the call without changing the snapshot assertions."
+    }
+  ]
+}

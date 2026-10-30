@@ -1,0 +1,8 @@
+App(
+    appid="b073_rate_limit_aggregation",
+    name="Rate Limited Event Summary",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b073_rate_limit_aggregation_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

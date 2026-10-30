@@ -1,0 +1,36 @@
+{
+  "variant": "original",
+  "candidate_id": "b015_val_bit_04",
+  "candidate_source_file": "data/luna_dataset_1800/batches/batch_015/holdout_candidates.jsonl",
+  "exact_c_sha256": "f804752a19624a443896abc9ea8f735a648c6f11e7a1ad3a25ab23282a6f40c6",
+  "answer_files_sha256": "3c2528098eb5132b2d750e2aaddeb6d7f96c2db23558368d8a4dc9358ab6fe94",
+  "source_sha256_hashes": {
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a",
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+  },
+  "bit_lib_c_sha256": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+  "compile_command": [
+    "clang",
+    "-std=c11",
+    "-O0",
+    "-g",
+    "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include",
+    "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/deps/mlib",
+    "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware",
+    "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/furi",
+    "-I/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib",
+    "-include",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/include/core/common_defines.h",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/bit04_arbitration/original/exact_main.c",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/bit04_arbitration/original/wrapper.c",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/Momentum-Firmware/lib/bit_lib/bit_lib.c",
+    "-o",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/bit04_arbitration/original/exact_candidate"
+  ],
+  "compile_returncode": 0,
+  "compile_stderr": "",
+  "run_returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "status": "passed"
+}

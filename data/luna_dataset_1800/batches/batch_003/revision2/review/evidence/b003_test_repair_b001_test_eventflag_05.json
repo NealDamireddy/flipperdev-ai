@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "829d0206deac2a5b775979663f555561c355a07663d6ef2f5a4619bd84ac5e48",
+    "main.c": "8573c787a4fda651f26569ad8ea0599d66f43ae063f09c7c7b35dd9012981230"
+  },
+  "answer_sha256": "becbbe0530027701a3a167c23b2bc3772fce0179594ac2ae1d8a8ac2d82a0393",
+  "assignment": {
+    "family": "v2_furi_event_flag_lifecycle",
+    "registry_split": "test",
+    "sources": [
+      "furi/core/event_flag.c",
+      "furi/core/event_flag.h"
+    ],
+    "split": "test"
+  },
+  "candidate_id": "b003_test_repair_b001_test_eventflag_05",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_event_flag_wait(f,a|b,0U)' replaces 'furi_event_flag_wait(f,a|b,0U,0U)' in main.c; the rest of the app is unchanged.",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "becbbe0530027701a3a167c23b2bc3772fce0179594ac2ae1d8a8ac2d82a0393",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_test_eventflag_05",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/event_flag.c",
+      "furi/core/event_flag.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_test_repair_b001_test_eventflag_05.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_test_repair_b001_test_eventflag_05/fresh_build.json",
+        "sha256": "f4f9d7c19bed9b512ae53b350cb0986b6828cf71b195f085dbf9f055da7773f3"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_test_repair_b001_test_eventflag_05/fresh_build.stdout.log",
+        "sha256": "9420fd18519d1c894fa44711d808904ba7ff172ac21ce6651dfb0ae55c1bf37a"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_test_repair_b001_test_eventflag_05/verification_evidence.json",
+        "sha256": "8dcd3da9a0c644e91baea09bc9fae4ea2082438b1939d3a26edfb583ec7ad082"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "56b1bf0027b8b488a926edcfc71f1da4d66bffff5af12b32082da2d427ea7b61"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_event_flag_wait(f,a|b,0U)' replaces 'furi_event_flag_wait(f,a|b,0U,0U)' in main.c; the rest of the app is unchanged.",
+    "broken_input_has_manifest": true,
+    "changed_file": "main.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "5b46f3683734ae291ced7f4042408a82b29b5b3c6991ad36fc7850713597474b",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "bc457682c77453a6d69737394108e577e57c7daf22c10fe5502c0b824f417cfe",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The wait invocation omits the timeout parameter required by the public API. Restore zero timeout while preserving default wait-any behavior.",
+    "transformation_description": "Introduced one compiler-level signature defect in the complete accepted parent app: 'furi_event_flag_wait(f,a|b,0U)' replaces 'furi_event_flag_wait(f,a|b,0U,0U)' in main.c; the rest of the app is unchanged.",
+    "unified_diff_broken_to_parent": "--- initial_broken/main.c\n+++ corrected/main.c\n@@ -3,5 +3,5 @@\n int32_t b001_test_eventflag_05_main(void* context) {\n     UNUSED(context);\n-    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t got=furi_event_flag_wait(f,a|b,0U); furi_check((got&(a|b))==(a|b)); furi_check(furi_event_flag_get(f)==c); furi_event_flag_free(f);\n+    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t got=furi_event_flag_wait(f,a|b,0U,0U); furi_check((got&(a|b))==(a|b)); furi_check(furi_event_flag_get(f)==c); furi_event_flag_free(f);\n     return 0;\n }\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_05\",\n    name=\"Event Flag 5 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_05_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_05_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t got=furi_event_flag_wait(f,a|b,0U,0U); furi_check((got&(a|b))==(a|b)); furi_check(furi_event_flag_get(f)==c); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_05\",\n    name=\"Event Flag 5 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_05_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_05_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t got=furi_event_flag_wait(f,a|b,0U); furi_check((got&(a|b))==(a|b)); furi_check(furi_event_flag_get(f)==c); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_05. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The wait invocation omits the timeout parameter required by the public API. Restore zero timeout while preserving default wait-any behavior.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/event_flag.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.c",
+        "sha256": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/event_flag.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.h",
+        "sha256": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+      "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f"
+    }
+  },
+  "verdict": "accepted"
+}

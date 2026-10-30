@@ -1,0 +1,41 @@
+{
+  "scope": "Exact pure protocol reducers extracted from candidate C; no Thread, MessageQueue, or RTOS execution simulated.",
+  "compiler": "cc -std=c11 -Wall -Wextra -Werror",
+  "runs": [
+    {
+      "candidate_id": "b087_train_worker_retry_budget",
+      "exit_code": 0,
+      "source_sha256": "80d9ccf6e3b0ba0f0dbd4948bd555740f79fde3d7c74fcb4372c1c07ca90dbbb",
+      "binary_sha256": "cc1d65c9a0c5946b23d15d03ca75b842972f70b8c24827a1deda53cdf72dd709",
+      "scope": "exact pure reducer/state functions extracted from answer C; no FuriThread/FuriMessageQueue/RTOS execution"
+    },
+    {
+      "candidate_id": "b087_train_worker_buffer_slot_return",
+      "exit_code": 0,
+      "source_sha256": "9bb21f70e81e910ca87c501bd89c82fcb23c328979384c2fa8060eee5d0828ab",
+      "binary_sha256": "d76802a91db248b7f1b313cbdb12cba19ce82f5b7db8979e0d587ec671b015de",
+      "scope": "exact pure reducer/state functions extracted from answer C; no FuriThread/FuriMessageQueue/RTOS execution"
+    },
+    {
+      "candidate_id": "b087_train_worker_job_fanin_poison_per_worker",
+      "exit_code": 0,
+      "source_sha256": "eba0a751d73eeff2bb7a532d0b5607a6dcd141f1f8c592fdd1db942022767c94",
+      "binary_sha256": "2dddfd55efb25fceebbe42f45b0b3fa4d180ce49af8cd8d3468a85e37a5977f4",
+      "scope": "exact pure reducer/state functions extracted from answer C; no FuriThread/FuriMessageQueue/RTOS execution"
+    },
+    {
+      "candidate_id": "b089_train_worker_drain_close_accounting",
+      "exit_code": 0,
+      "source_sha256": "c900473d5a00d940117a3eb807767f365b232b1b0c5375239ee71d3f6e83fa85",
+      "binary_sha256": "df0c77926250c25c19c6a49e6d42a069937d5516c06b010e777606fac9d26a74",
+      "scope": "exact pure reducer/state functions extracted from answer C; no FuriThread/FuriMessageQueue/RTOS execution"
+    },
+    {
+      "candidate_id": "b089_train_worker_prepare_abort_commit",
+      "exit_code": 0,
+      "source_sha256": "4170acb04a0acc9d124477df1a3696473129d991fbfbd38451a1e3ae45691e01",
+      "binary_sha256": "d61e374409723a49e44d6065977e22c34f5a1cbdd53e4ad810289a84909d1068",
+      "scope": "exact pure reducer/state functions extracted from answer C; no FuriThread/FuriMessageQueue/RTOS execution"
+    }
+  ]
+}

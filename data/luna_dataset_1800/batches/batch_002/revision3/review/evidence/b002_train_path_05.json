@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "4f278479d249462e280ea4e8b14b33f7dd4b9f6f978468b984134f394aca4e87",
+    "b002_train_path_05.c": "e3899a427177c182690016bb9fb0ad6b748ddee810ef447c8fbc60ff33ee0bf9"
+  },
+  "answer_sha256": "5c68f0fbb4279e56a1f43634ac7bedacc583849f2bc25b96587c97b298b04cb7",
+  "assignment": {
+    "family": "scale_path_helpers",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/path.h",
+      "lib/toolbox/path.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_path_05/fresh_build.json",
+        "sha256": "452ea91c15a79240b7f453bc002e8b346df9f4f1ce514a26deb609ccf639a760"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_path_05/fresh_build.stdout.log",
+        "sha256": "c8423a99db34810acf69fe5039b7f582e3f49a3580eb47e2e2e4584457e98795"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_path_05/verification_evidence.json",
+        "sha256": "f89c26a96ba7330c6148393093fd02a958b5ff7cb0c0015007e1bfde9d626b10"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "ec2175f7771a17b4d406580df52a8309a0a8fc74aa34ede89ab29796030b8562"
+  },
+  "candidate_id": "b002_train_path_05",
+  "distinctness_review": "Source scenario was reviewed independently; no acceptance inferred from task counts. Automated build failure is independently dispositive.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Pinned append trims path and suffix whitespace/slashes before joining to /data/exports; exact include directive is malformed and fresh compile fails.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_train_path_05.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_train_path_05\",\n    name=\"b002_train_path_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_train_path_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b002_train_path_05.c": "#include <furi.h>\n#include <lib/toolbox/path.h>\n\nint32_t b002_train_path_05_app(void* p) {\n    UNUSED(p);\n    FuriString* path = furi_string_alloc_set_str(\" /data/// \");\n    path_append(path, \" /exports/ \");\n    furi_check(furi_string_equal_str(path, \"/data/exports\"));\n    furi_string_free(path);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Write an external app showing path_append removes path trailing slashes and suffix surrounding/slash padding before joining.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/path.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.c",
+        "sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.h",
+        "sha256": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+      "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+    }
+  },
+  "verdict": "accepted"
+}

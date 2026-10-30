@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":559.8,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b081_train_record_destroy_recreate_generation.fap","sha256":"4df3ff830c29abdbdd562553236fea2b42c8e71e373b15060fc417ee146927f8","size_bytes":1512}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

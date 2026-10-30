@@ -1,0 +1,65 @@
+{
+  "batch_id": "batch_030",
+  "families": [
+    {
+      "behavior": "Build a three-scene settings flow with a home screen, editable profile, and summary. After the user changes a field, the first Back event must clear the dirty marker and remain on the editor; the next Back should leave the editor for home. Keep the edited draft value available in the editor state and verify callback entry/exit counts.",
+      "candidate_id": "b030_train_scene_dirty_back_guard",
+      "family": "gui_scene_manager_state_transitions",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a capture and review flow for a multi-field inventory record. The capture scene stores the number of fields completed as its scene state, then opens review. Back from review must return to capture without resetting that count; after resuming, a custom “submit” event should move to the receipt scene. Verify the exact current scene and state at each point.",
+      "candidate_id": "b030_train_scene_capture_draft_restore",
+      "family": "gui_scene_manager_state_transitions",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an export workflow with a home scene, target-selection scene, and completion scene. The active target-selection scene should consume only custom event 72 as a successful export request and route to completion. Event 73 and Back should remain unconsumed there. Confirm that an event sent after routing is handled by the completion scene and never mutates the selection scene.",
+      "candidate_id": "b030_train_scene_event_route",
+      "family": "gui_scene_manager_state_transitions",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a transfer flow with dashboard, source selection, authentication, and progress scenes. After reaching progress, recovery should search the prior stack using priority [source selection, dashboard], return to the first matching checkpoint in that priority list, and leave the source-selection state intact. Also verify that a search for a scene absent from the remaining history returns false without changing the current scene.",
+      "candidate_id": "b030_train_scene_recovery_priority",
+      "family": "gui_scene_manager_state_transitions",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a maintenance workflow with a persistent dashboard, device scan, result review, and report scene. Once the report is ready, switch to a fresh scan scene while retaining the original dashboard as the only Back destination. Confirm that the scan and review entries were removed, dashboard state survives, and Back returns to dashboard.",
+      "candidate_id": "b030_train_scene_dashboard_return",
+      "family": "gui_scene_manager_state_transitions",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an account setup flow with welcome, credentials, optional avatar, and confirmation scenes. If avatar setup is skipped, search back to credentials and discard only the optional avatar scene. Verify credentials remain earlier in history, the confirmation state is not entered, and a subsequent Back returns to welcome.",
+      "candidate_id": "b030_train_scene_cancel_stage_fallback",
+      "family": "gui_scene_manager_state_transitions",
+      "sources": [
+        "applications/services/gui/scene_manager.h",
+        "applications/services/gui/scene_manager.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

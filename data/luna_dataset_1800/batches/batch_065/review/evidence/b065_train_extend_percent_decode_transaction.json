@@ -1,0 +1,36 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b065_csv_percent_pairs_r6/report.json",
+    "sha256": "2c0a35b64c39a824032233c7649193623c73cf848c7dfbc371db817de97d7b36",
+    "status": "passed"
+  },
+  "answer_sha256": "eb8707441175c259aa52ca97bfa41d18341ffc359c2f5c1c550aa10bf0f4571d",
+  "candidate_id": "b065_train_extend_percent_decode_transaction",
+  "device_runtime_claim": false,
+  "independent_review": "The decoder accepts only ASCII hex triplets, leaves plus literal, rejects malformed triplets, NUL and output >63 bytes, and commits to FuriString only after full decode. Existing snapshots/checksum are preserved. Fresh SDK and exact parent/extension pinned-source host runs passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b065_train_extend_percent_decode_transaction/fresh_build.json",
+    "sha256": "6ae5e5dabab77df965f2c2bdf52ff8029b54618d370cc65713ad63fa6ec386c6",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/str_buffer.c": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+    "lib/toolbox/str_buffer.h": "7ef9e89631616eb067173f527f52cebb60b149f8b2d214d521558366f304b8b8"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/crc32_calc.c": "60d709a364fd07532a151e769622b23389667e53",
+    "lib/toolbox/crc32_calc.h": "9455ade5c74c953d300581d50f1774a00aecd420",
+    "lib/toolbox/str_buffer.c": "a46a3f27b46af27515aca8f27f663130a511db71",
+    "lib/toolbox/str_buffer.h": "9623065c8def22af0b44a68dae6d5efc7e04d1dd"
+  },
+  "verdict": "accepted"
+}

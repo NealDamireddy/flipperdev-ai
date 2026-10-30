@@ -1,0 +1,6 @@
+App(
+    appid="b009_val_telemetry_03",
+    name="Telemetry Drift Monitor",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_val_telemetry_03_main",
+)

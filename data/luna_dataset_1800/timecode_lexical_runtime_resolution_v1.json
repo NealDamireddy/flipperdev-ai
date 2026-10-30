@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "candidate_id": "b022_train_strint_03",
+  "resolution": "removed_from_quarantine_after_corrected_answer_passed_fresh_SDK_independent_review_and_independent_host_audit",
+  "old_answer_sha256": "c070ca743f9e2685becba6edcfb6cdb73b0520859137a9ee5e246945368644f7",
+  "new_answer_sha256": "6007a4a2d7ea62aafcb1ff67f46372fad0279a7643a1398c4d74383cc792e288",
+  "prior_quarantine_entry": {
+    "candidate_id": "b022_train_strint_03",
+    "reason": "Runtime audit found the accepted strict HH:MM:SS parser checks field byte-span length only; pinned strint accepts leading plus/space, so inputs such as +1:02:03 are accepted despite the strict two-digit contract. Temporary exact-source host assertion failed. See hash-bound audit.",
+    "evidence_path": "timecode_lexical_runtime_audit_v1.json",
+    "evidence_sha256": "418611683aa4a98024d22fca664bd1d6cca6cb895de6f2bea6f24a651514e411"
+  },
+  "prior_failure": {
+    "audit_path": "timecode_lexical_runtime_audit_v1.json",
+    "audit_sha256": "418611683aa4a98024d22fca664bd1d6cca6cb895de6f2bea6f24a651514e411",
+    "host_report_path": "host_oracle_trial/b022_strint03_lexical_audit/report.json",
+    "host_report_sha256": "a9e3395f8bb3e1efd5c5f817378c06b36c4b79a7b7dcacc03aac05c54e9a693b",
+    "status": "runtime_failed",
+    "stderr": "Assertion failed: (!parse_time(\"+1:02:03\", &elapsed)), function b022_train_strint_03_app, file main.c, line 31.\n"
+  },
+  "corrected_pass": {
+    "release_path": "batches/batch_022/revision3/run/release",
+    "review_receipt_path": "batches/batch_022/revision3/reviews.jsonl",
+    "review_receipt_sha256": "876604d0002cb6ddaa988ea76a8a438990db89b62df3006e64b995c2fbe665fa",
+    "review_evidence_path": "batches/batch_022/revision3/review/evidence/b022_train_strint_03.json",
+    "review_evidence_sha256": "ca9e78b17502c9f8f17f9fe1f82cf1eb811b8ef14de9f93d3efcc2b44dbcb763",
+    "host_report_path": "host_oracle_trial/batch_022_revision3_review/report.json",
+    "host_report_sha256": "d3eea1098dfc30d6dd39e652898b399ed0a55a08863e3afc9fd3089c209b7c0a",
+    "host_answer_files_sha256": "6007a4a2d7ea62aafcb1ff67f46372fad0279a7643a1398c4d74383cc792e288",
+    "host_status": "passed",
+    "fresh_sdk_accepted": true,
+    "answer_sha256": "6007a4a2d7ea62aafcb1ff67f46372fad0279a7643a1398c4d74383cc792e288"
+  },
+  "independent_lexical_clause_audit": {
+    "report_path": "host_oracle_trial/b022_strint03_clause_audit/report.json",
+    "report_sha256": "0f9a9f02d759e6cfdd22ebc278e7bc53c6abd2667100e4ba797097851c5d0a29",
+    "status": "passed",
+    "covers": "plus, minus, and leading whitespace in each field; empty/progressively short input; output preservation after invalid inputs"
+  },
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  }
+}

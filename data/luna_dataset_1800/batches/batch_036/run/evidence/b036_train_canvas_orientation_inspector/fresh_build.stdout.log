@@ -1,0 +1,16 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_orientation_inspector/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_orientation_inspector/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_orientation_inspector/workspace/main.c: In function 'draw_view':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_orientation_inspector/workspace/main.c:29:53: error: '%u' directive output may be truncated writing between 1 and 5 bytes into a region of size between 3 and 15 [-Werror=format-truncation=]
+   29 |     snprintf(line,sizeof(line),"%u    %u     %u     %u",counts[InputKeyUp],counts[InputKeyDown],counts[InputKeyLeft],counts[InputKeyRight]); canvas_draw_str(canvas,2,54,line);
+      |                                                     ^~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_orientation_inspector/workspace/main.c:29:32: note: directive argument in the range [0, 65535]
+   29 |     snprintf(line,sizeof(line),"%u    %u     %u     %u",counts[InputKeyUp],counts[InputKeyDown],counts[InputKeyLeft],counts[InputKeyRight]); canvas_draw_str(canvas,2,54,line);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_036/run/evidence/b036_train_canvas_orientation_inspector/workspace/main.c:29:5: note: 'snprintf' output between 19 and 35 bytes into a destination of size 32
+   29 |     snprintf(line,sizeof(line),"%u    %u     %u     %u",counts[InputKeyUp],counts[InputKeyDown],counts[InputKeyLeft],counts[InputKeyRight]); canvas_draw_str(canvas,2,54,line);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b036_train_canvas_orientation_inspector/main.o] Error 1

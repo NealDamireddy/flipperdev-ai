@@ -1,0 +1,241 @@
+{
+  "purpose": "Actual pinned pure-library host run for eligible accepted TRAIN candidates from export_curated_017_r3; evidence only, not acceptance.",
+  "input_path": "data/luna_dataset_1800/export_curated_017_r3/train.jsonl",
+  "input_sha256": "ee9d5201524ee915ef9e0f59f968aca80b75b19b16b8b4a159d96bc396f1535b",
+  "output_report": "report.json",
+  "output_report_sha256": "ad97138e93f95dff5e6540791ba0d4a62f3e1368f0d1099c42ab1781c5eaa52a",
+  "runner_path": "data/luna_dataset_1800/host_oracle_trial/run_memory_candidates.py",
+  "runner_sha256": "b0a8eb41030a467b1f994bc6400ba28ef36e1c984332f88e3a04a47d9a56caa3",
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "firmware_license": "GPL-3.0",
+  "firmware_license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "mlib_commit": "62c8ac3e5d4a7a4f8757328e7a80286fde2686b6",
+  "mlib_license": "BSD-2-Clause",
+  "mlib_license_sha256": "a50f0b2377140f8444d0b430305556adbfdf5794b1887a4f087c66f2da1bfb65",
+  "host": "macOS arm64",
+  "run_timeout_seconds": 5,
+  "statuses": {
+    "passed": 124,
+    "runtime_failed": 2,
+    "timeout": 0,
+    "compile_failed": 0,
+    "compile_timeout": 0,
+    "unsupported": 76,
+    "invalid_input": 0
+  },
+  "per_family": {
+    "gui_button_menu_actions": {
+      "unsupported": 8
+    },
+    "gui_byte_input_buffer_editing": {
+      "unsupported": 7
+    },
+    "gui_popup_feedback_lifecycle": {
+      "unsupported": 4
+    },
+    "gui_submenu_selection": {
+      "unsupported": 8
+    },
+    "gui_text_input_validation": {
+      "unsupported": 9
+    },
+    "gui_variable_item_settings": {
+      "unsupported": 9
+    },
+    "gui_widget_composition": {
+      "unsupported": 8
+    },
+    "scale_argument_parsing": {
+      "passed": 18,
+      "runtime_failed": 1
+    },
+    "scale_crc32_calculation": {
+      "passed": 6
+    },
+    "scale_hex_conversion": {
+      "passed": 23
+    },
+    "scale_message_queue": {
+      "unsupported": 17
+    },
+    "scale_path_helpers": {
+      "passed": 18
+    },
+    "scale_string_integer": {
+      "passed": 18
+    },
+    "scale_varint_encoding": {
+      "passed": 18
+    },
+    "train_family_furi_mutex_synchronization": {
+      "unsupported": 6
+    },
+    "v2_furi_string_builder": {
+      "passed": 23,
+      "runtime_failed": 1
+    }
+  },
+  "runtime_failure_ids": [
+    "b004_train_str_04",
+    "b005_train_args_01"
+  ],
+  "unsupported_ids": [
+    "b001_train_mtx_01",
+    "b001_train_mtx_02",
+    "b001_train_mtx_03",
+    "b002_train_mq_01",
+    "b002_train_mq_02",
+    "b002_train_mq_03",
+    "b002_train_mq_04",
+    "b002_train_mq_05",
+    "b002_train_mq_06",
+    "b003_train_repair_b001_train_mtx_01",
+    "b003_train_repair_b001_train_mtx_02",
+    "b003_train_repair_b001_train_mtx_03",
+    "b004_train_mq_01",
+    "b004_train_mq_02",
+    "b004_train_mq_03",
+    "b004_train_mq_04",
+    "b005_train_mq_01",
+    "b005_train_mq_02",
+    "b005_train_mq_03",
+    "b005_train_mq_04",
+    "b006_train_mq_01",
+    "b006_train_mq_02",
+    "b006_train_mq_03",
+    "b008_train_buttonmenu_01",
+    "b008_train_buttonmenu_02",
+    "b008_train_buttonmenu_03",
+    "b008_train_byteinput_01",
+    "b008_train_byteinput_02",
+    "b008_train_popup_01",
+    "b008_train_popup_02",
+    "b008_train_popup_03",
+    "b008_train_submenu_01",
+    "b008_train_submenu_02",
+    "b008_train_submenu_03",
+    "b008_train_textinput_01",
+    "b008_train_textinput_02",
+    "b008_train_textinput_03",
+    "b008_train_varitem_01",
+    "b008_train_varitem_02",
+    "b008_train_varitem_03",
+    "b008_train_widget_01",
+    "b008_train_widget_02",
+    "b008_train_widget_03",
+    "b010_train_buttonmenu_01",
+    "b010_train_buttonmenu_02",
+    "b010_train_buttonmenu_03",
+    "b010_train_byteinput_01",
+    "b010_train_byteinput_02",
+    "b010_train_byteinput_03",
+    "b010_train_popup_02",
+    "b010_train_submenu_01",
+    "b010_train_submenu_02",
+    "b010_train_submenu_03",
+    "b010_train_textinput_01",
+    "b010_train_textinput_02",
+    "b010_train_textinput_03",
+    "b010_train_varitem_01",
+    "b010_train_varitem_02",
+    "b010_train_varitem_03",
+    "b010_train_widget_01",
+    "b010_train_widget_02",
+    "b010_train_widget_03",
+    "b012_train_repair_b008_train_buttonmenu_01",
+    "b012_train_repair_b008_train_buttonmenu_02",
+    "b012_train_repair_b008_train_byteinput_01",
+    "b012_train_repair_b008_train_byteinput_02",
+    "b012_train_repair_b008_train_submenu_01",
+    "b012_train_repair_b008_train_submenu_02",
+    "b012_train_repair_b008_train_textinput_01",
+    "b012_train_repair_b008_train_textinput_02",
+    "b012_train_repair_b008_train_textinput_03",
+    "b012_train_repair_b008_train_varitem_01",
+    "b012_train_repair_b008_train_varitem_02",
+    "b012_train_repair_b008_train_varitem_03",
+    "b012_train_repair_b008_train_widget_01",
+    "b012_train_repair_b008_train_widget_03"
+  ],
+  "runtime_library_sources": [
+    {
+      "path": "furi/core/string.c",
+      "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "git_blob_sha": "804445e22d9b856c92a09993b71aef42193fba42",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/args.c",
+      "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "git_blob_sha": "f6a1cfda57fac49a1bc354ef2b3eec434682685d",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/crc32_calc.c",
+      "sha256": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+      "git_blob_sha": "60d709a364fd07532a151e769622b23389667e53",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/hex.c",
+      "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+      "git_blob_sha": "4b5bd30d3896ca31923368d6234cc79ea11faaf5",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/path.c",
+      "sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+      "git_blob_sha": "4fdb18cec9fa2f3721ce53db2342d1323b784dfb",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/str_buffer.c",
+      "sha256": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+      "git_blob_sha": "a46a3f27b46af27515aca8f27f663130a511db71",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/strint.c",
+      "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "git_blob_sha": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    },
+    {
+      "path": "lib/toolbox/varint.c",
+      "sha256": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+      "git_blob_sha": "79777c4ba5818300cbe15b3a6fcb8469c2c057b3",
+      "license": "GPL-3.0",
+      "license_basis": "repository_LICENSE"
+    }
+  ],
+  "host_only_shims": [
+    {
+      "path": "include/core/check.h",
+      "sha256": "7d133a8ef1066374f8572daf6a1ce5f8ec0be412f0b7e8e81f567ffc4adcf343"
+    },
+    {
+      "path": "include/core/common_defines.h",
+      "sha256": "28138511ddbbc0c4b1ad17d3a37facd4ec73b829a605c14ec8ba5d004089e30c"
+    },
+    {
+      "path": "include/furi.h",
+      "sha256": "98cfc33997808c2ba3bfaa32db7588ec76e4e292cb8fc0e4c12d2a310f6aa7fb"
+    },
+    {
+      "path": "include/storage/storage.h",
+      "sha256": "df887d9e01012a2596177ba157c87ee46b4283bc1f5e8c78be0652a3e40c029d"
+    }
+  ],
+  "limits": [
+    "Actual pinned pure-library C implementations were linked; no behavior of GUI, RTOS, HAL, mutex, queue, or filesystem services was emulated.",
+    "A passing host execution is limited to this concrete app and host platform; it does not establish firmware SDK compilation or device behavior.",
+    "Unsupported rows were not compiled or executed."
+  ]
+}

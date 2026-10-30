@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "18b0c939614674418f8e260636d90f52aaaec1ed5268b4011507af02107d167a",
+  "candidate_id": "b090_train_canvas_undoable_timeline_segments",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build and independent exact-C model-fragment checks pass. Splits retain positive durations and conserve the 60-tick sum; stable IDs are allocated only on successful splits. Adjacent reorder moves the selected item; merge uses the successor or predecessor rule and preserves sum. The saved snapshot includes count, selection, and next ID, is consumed once, and no-op capacity/duration/boundary actions do not create undo records. Fixed scenario and boundary checks passed. Draw uses zero-timeout bounded snapshot and releases before Canvas calls; GUI runtime not tested.",
+  "model_fragment_reproduction": {
+    "report_path": "../../../../host_oracle_trial/gui_model_support/run10/report.json",
+    "report_sha256": "a6ffd24a11abf1dbd52f09946d6655d82427e3adfd827acd63cde35824549b13"
+  },
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b090_train_canvas_undoable_timeline_segments/fresh_build.json",
+    "sha256": "f82388079381ea496088ee2a58f65e0bbd5a284ec91aff7ac0a14d930fb41b59",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

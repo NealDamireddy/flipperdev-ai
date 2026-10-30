@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "8526cb36e2537dfb4d36abce9c07c9dd36f0d1c0ad895d4bc4ba13fe4615646d",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_args_02.json"
+  },
+  "candidate_id": "b006_train_args_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h"
+    ]
+  },
+  "independent_semantic_review": "Dispatcher consumes only operation token first; ERASE matches neither allowed command, and the numeric remainder remains unconsumed/unacted upon. This is a deterministic unsupported-command branch.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+  },
+  "verdict": "accepted"
+}

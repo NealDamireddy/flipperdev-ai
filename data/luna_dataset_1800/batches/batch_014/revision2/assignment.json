@@ -1,0 +1,159 @@
+{
+  "batch_id": "batch_014_revision2",
+  "families": [
+    {
+      "candidate_id": "b014_test_format_01",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Allocate a string-backed FlipperFormat object, write a C-string header and a string field, rewind, then read and verify the file type, version, and following field. Free the FlipperFormat and FuriString output buffer. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_02",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write two string records to an in-memory FlipperFormat stream. Rewind, read the first record into a FuriString output buffer, and verify the full value including its internal spaces before reading the second record. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_03",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write an extension key before a known key. In strict mode, show that reading the later key from the beginning fails because the earlier key would be skipped; after rewind, read the first key and then the later key sequentially. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_04",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Create a memory-backed record stream with a future-version field preceding a field understood by an older reader. With default non-strict mode, read the known field by key and verify its value despite the unknown prefix. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_05",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write a comment, an empty line, and then a string field to a string-backed FlipperFormat stream. Rewind, look up and read the field, and verify the comment and blank line do not hide it. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_06",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write two string records with the same key but different values. Rewind and read that key twice; verify the first read returns the first occurrence and the next read, starting at the current cursor, returns the later occurrence. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_07",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write two repeated `Tag` keys, update the matching key with the C-string update API, rewind, and read the repeated key twice. Verify the first occurrence changed and the second occurrence remains intact. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_08",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write a four-element bool array to an in-memory FlipperFormat record. Verify get_value_count reports four and read_bool reconstructs the exact true/false sequence. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_09",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write a three-element float array using exact simple binary fractions, verify the selected key has three values, read the array back, and check each element. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_10",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write and read an initial string record, explicitly seek to the end, append a second record, then rewind and read both records in sequence. Verify neither record was overwritten. Return main.c and application.fam."
+    },
+    {
+      "candidate_id": "b014_test_format_11",
+      "family": "scale_flipper_format_memory_records",
+      "split": "test",
+      "sources": [
+        "lib/flipper_format/flipper_format.h",
+        "lib/flipper_format/flipper_format.c",
+        "lib/flipper_format/flipper_format_i.h",
+        "lib/flipper_format/flipper_format_stream.h",
+        "lib/flipper_format/flipper_format_stream.c",
+        "lib/flipper_format/flipper_format_stream_i.h"
+      ],
+      "behavior": "Write one string record, attempt to read an absent key and verify failure, then rewind and successfully read the existing key into the same FuriString buffer. Return main.c and application.fam."
+    }
+  ]
+}

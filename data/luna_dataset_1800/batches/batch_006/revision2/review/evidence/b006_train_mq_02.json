@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "aa00912b4d21095e596bc351da4491766189bc1a456c93d4f96e31f2e6764a57",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_mq_02.json"
+  },
+  "candidate_id": "b006_train_mq_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/message_queue.c",
+      "furi/core/message_queue.h"
+    ]
+  },
+  "independent_semantic_review": "Capacity-two queue accepts two items; third zero-time put reports resource error. Reset clears staged records; count=0 and space=2 establish all-or-nothing visibility; queue freed.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68"
+  },
+  "verdict": "accepted"
+}

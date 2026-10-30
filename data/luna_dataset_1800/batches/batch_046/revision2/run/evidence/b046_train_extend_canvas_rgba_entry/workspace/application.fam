@@ -1,0 +1,8 @@
+App(
+    appid="b036_train_canvas_hex_entry",
+    name="b036_train_canvas_hex_entry",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b036_train_canvas_hex_entry_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

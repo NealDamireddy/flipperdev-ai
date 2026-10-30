@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "23755ae8b2e204a4255fb8e00f54b2d3a2df6d0c80c766fe2bade07e26d1b1eb",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_train_var_02.json"
+  },
+  "candidate_id": "b006_train_var_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ]
+  },
+  "independent_semantic_review": "Each varint payload is framed with its own varint byte-length; decoder bounds each payload by declared length, checks consumed bytes/value, and ends exactly at stream boundary.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+    "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+  },
+  "verdict": "accepted"
+}

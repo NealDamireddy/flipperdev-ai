@@ -1,0 +1,109 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "ee786e4c807618bf0ace51414e92b97fa9e831d921a352cf16af62edc8c5d8f1",
+    "main.c": "770cc6d1dd299f27dd64d54a27f84a07872712fb21e6f31ab8c4efe0a605514a"
+  },
+  "answer_sha256": "e681ae5acbdfbcd54d5d04dd000d7639e15ed32ec489e06a732c3be9b3345ecf",
+  "assignment": {
+    "family": "v2_furi_semaphore_capacity",
+    "registry_split": "validation",
+    "sources": [
+      "furi/core/semaphore.c",
+      "furi/core/semaphore.h"
+    ],
+    "split": "validation"
+  },
+  "candidate_id": "b003_val_repair_b001_val_semaphore_05",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Introduced one compiler-level enum defect in the complete accepted parent app: 'FuriStatusErrorEmpty' replaces 'FuriStatusErrorResource' in main.c; the rest of the app is unchanged.",
+  "limitations": "The build was not executed as a FAP and does not establish runtime/device behavior. Pinned manifest license evidence is not blanket legal clearance.",
+  "parent_answer_sha256": "e681ae5acbdfbcd54d5d04dd000d7639e15ed32ec489e06a732c3be9b3345ecf",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_val_semaphore_05",
+  "parent_release_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "checked": "Compared the broken API name/signature/type/header/enum with the pinned declaration and source, then verified the parent’s corrected call and preserved assertions/resource teardown.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/semaphore.c",
+      "furi/core/semaphore.h"
+    ]
+  },
+  "prior_exact_answer_review_reference": "data/luna_dataset_1800/batches/batch_003/review/evidence/b003_val_repair_b001_val_semaphore_05.json",
+  "reason": "Accepted: the initial broken app fails the pinned compiler gate with at least one compiler error; the exact corrected answer matches the accepted parent, passes the fresh build and API/source-level review, and changes only the named compiler defect.",
+  "repair_gate_review": {
+    "api_compatibility_clean": true,
+    "automated_accepted": true,
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_val_repair_b001_val_semaphore_05/fresh_build.json",
+        "sha256": "aa94273cb6290006e08795b052f3061db2ba61710c4448ccd245c48d692fd570"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_val_repair_b001_val_semaphore_05/fresh_build.stdout.log",
+        "sha256": "2769b309dd6f848106f99348ff2107171c24a0ed727cd5214a375a063e504c42"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/revision2/run/evidence/b003_val_repair_b001_val_semaphore_05/verification_evidence.json",
+        "sha256": "39c0a40badeed14f694ca9318031da6f5444350712876e9df1493dd2b3f455e4"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_state_verified": true,
+    "license_verified": true,
+    "provenance_verified": true,
+    "resource_diagnostics_passed": true,
+    "verification_record_sha256": "7b3ee5bcbf45faacc39796dc8af43e16ab874285cc271686b43ce6cad9d139f9"
+  },
+  "repair_input_review": {
+    "actual_sdk_defect_reviewed": "Introduced one compiler-level enum defect in the complete accepted parent app: 'FuriStatusErrorEmpty' replaces 'FuriStatusErrorResource' in main.c; the rest of the app is unchanged.",
+    "broken_input_has_manifest": true,
+    "changed_file": "main.c",
+    "chatml_assistant_includes_all_corrected_files": true,
+    "chatml_assistant_sha256": "72616f0e052cc75753428dfe9810d503caac4f5716ee7bc0aebc99093a2b1a3c",
+    "chatml_user_includes_all_broken_files": true,
+    "chatml_user_sha256": "6b99c4310af03c328fefd6a2498cf466b405df81bec3c8c3af24c0618937b6be",
+    "other_files_identical_to_parent": true,
+    "repair_rationale": "The failed-acquire assertion names a nonexistent status constant. Use the SDK resource error returned for a zero-time acquire on an empty semaphore.",
+    "transformation_description": "Introduced one compiler-level enum defect in the complete accepted parent app: 'FuriStatusErrorEmpty' replaces 'FuriStatusErrorResource' in main.c; the rest of the app is unchanged.",
+    "unified_diff_broken_to_parent": "--- initial_broken/main.c\n+++ corrected/main.c\n@@ -3,5 +3,5 @@\n int32_t b001_val_semaphore_05_main(void* context) {\n     UNUSED(context);\n-    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusErrorEmpty); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_semaphore_free(s);\n+    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusErrorResource); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_semaphore_free(s);\n     return 0;\n }\n"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_05\",\n    name=\"Semaphore 5 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_05_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_val_semaphore_05_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusErrorResource); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_05\",\n    name=\"Semaphore 5 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_05_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_val_semaphore_05_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusErrorEmpty); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_05. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The failed-acquire assertion names a nonexistent status constant. Use the SDK resource error returned for a zero-time acquire on an empty semaphore.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/semaphore.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.c",
+        "sha256": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/semaphore.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.h",
+        "sha256": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+      "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41"
+    }
+  },
+  "verdict": "accepted"
+}

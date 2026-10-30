@@ -1,0 +1,33 @@
+{
+  "answer_sha256": "aa96dbce290c1e0203b120998326e1ba47addc374ed434e761e8131295383fa7",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b005_train_mq_04.json"
+  },
+  "candidate_id": "b005_train_mq_04",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/message_queue.c",
+      "furi/core/message_queue.h",
+      "furi/core/mutex.c",
+      "furi/core/mutex.h",
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h"
+    ]
+  },
+  "independent_semantic_review": "Independent review passed: parser reports success for valid numeric prefix `2` and leaves `x` as the first unconsumed byte; app checks that exact malformed suffix, resets pending queue entry under lock, then verifies empty/full capacity state.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/mutex.c": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+    "furi/core/mutex.h": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "verdict": "accepted"
+}

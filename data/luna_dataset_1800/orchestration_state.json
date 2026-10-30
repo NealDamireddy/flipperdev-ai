@@ -1,0 +1,72 @@
+{
+  "objective": "Continue to 1800 independently accepted examples; no batch approval pauses, no Qwen generation, no repetitive filler.",
+  "progress_authority": "progress.json",
+  "count_at_checkpoint": 558,
+  "current_export_at_checkpoint": "export_auto_71db1e0bd5af53fa",
+  "primary_reviewer": "/root/luna_production_review",
+  "reviewer_ownership": [
+    "sole SDK build runner",
+    "independent acceptance receipts",
+    "sole queue publish and progress.json writer"
+  ],
+  "authors": {
+    "/root/luna_production_train": {
+      "session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+      "active_and_reserved_batches": [
+        "087 immutable corrections",
+        "091",
+        "093"
+      ],
+      "scope": "TRAIN finite protocols: fix SDK enum collision and lifecycle diagnostics without relaxing verifier; then distinct idempotency/credits/priority/checkpoint/quota workflows with exact reducer tests."
+    },
+    "/root/luna_production_holdout": {
+      "session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+      "active_and_reserved_batches": [
+        "092",
+        "094"
+      ],
+      "scope": "TRAIN GUI/model workflows: hierarchy browser, filtered multi-select, bounded packing, cycle-safe graph editor, document editing, distinct raster operations. Exact-C model checks, nonblocking draw snapshots, independent SDK/source review."
+    }
+  },
+  "model_identity_evidence": "native_session_identity_audit_038.json",
+  "technical_rules": [
+    "Pinned Momentum checkout is read-only. No core frozen pipeline edits.",
+    "Use .venv/bin/python; system Python lacks tree_sitter_c.",
+    "Never stage live author files; require ready manifest SHA.",
+    "Current selected releases, not original candidate files, are truth for parent answers.",
+    "No hardware, GUI, or RTOS runtime claims from SDK/source reviews.",
+    "Actual host execution uses pinned libraries, not implementation mocks.",
+    "Reject renamed constants/labels/format-only variants.",
+    "Keep prior failed inputs, reports, reviews and exports immutable."
+  ],
+  "timer_correction": "train_expansion_round3_review_v2.json supersedes original Timer/IconAnimation synchronous-stop claims. Timer stop enqueues; free deletes+flushes. Timer family now narrowly registered with explicit app-thread flush/context-lifetime contracts. IconAnimation remains unregistered.",
+  "maintenance": "All56 selected ViewHolder setup-order rows corrected and source-order audited; evidence viewholder_back_callback_order_audit_v1.json. Repair parents and original compiler failures preserved. No count increases.",
+  "last_reproduction_check": "lead_reproducibility_534.json: reversed release order and immutable registry snapshot reproduced selected export byte-for-byte.",
+  "maintenance_selected_releases": [
+    "batches/batch_008/revision5/run/release",
+    "batches/batch_010/revision4/run/release",
+    "batches/batch_012/revision3/run/release",
+    "batches/batch_018/revision3/run/release",
+    "batches/batch_031/revision3/run/release"
+  ],
+  "heatshrink_runtime_resolution": "batches/batch_047/heatshrink_runtime_supplement_v1.json binds exact selected answer to independently reproduced actual codec runtime; historical unavailable reports preserved. Host ABI pack adaptation disclosed.",
+  "event_loop_constraints": "event_loop_expansion_review_v2.json and registry are authoritative. Once excluded due unsubscribe-before-current-item UAF; owner-thread queue/loop timer management only, coalesced Edge notifications, no held-out subscription targets.",
+  "handoff_wakeup_rule": "Every finished immutable ready handoff MUST call collaboration.followup_task to /root/luna_production_review. send_message alone does not wake a completed reviewer. Root should check live agent status at natural queue checkpoints.",
+  "known_host_support": {
+    "general": "host_oracle_trial/run_memory_candidates.py",
+    "simple_array": "host_oracle_trial/scene_manager_support/run_arrays_regression.py",
+    "infrared": "host_oracle_trial/infrared_support/run_probe.py plus batch-specific exact-app probes",
+    "heatshrink": "host_oracle_trial/heatshrink_support_047; reusable runner assigned to holdout after053. Actual dependencies recovered outside firmware.",
+    "gui_model": "host_oracle_trial/gui_model_support/run_models.py --output NEW_DIRECTORY; author owns canonical runner. Exact extracted C model fragments and pinned input enums only; no GUI/RTOS simulation. Hash-bound reports and supplements preserve source/SDK limits."
+  },
+  "postpublication_evidence_audit": "Required after every publication; root independently revalidated current558-row export with lead_evidence_audit_558.json.",
+  "independent_diversity_audit": "duplicate_answer_context_audit_v1.json:52original/repair pairs same split, no unrelated duplicates; retainwithgroupedmetrics; avoidnew exact-parent targets.",
+  "previous_goal_turn_classification": "progress: 540 to 558 accepted; exact-C GUI model harness added and independently rerun; incorrect B086 rejection corrected with preserved history; coverage index created.",
+  "lead_evidence_audit": "lead_evidence_audit_558.json",
+  "new_record_family": "train_app_owned_record_lifecycle registeredTRAIN afterlead+independentreview. See train_record_api_eligibility_v1.json. B0813rowsaccepted. No systemrecords, concurrentregistrymutation, unmatchedleases, orinternalinit.",
+  "deferred_family": "MJS:67/70NEEDS_REVIEW;GPLv2-or-commercial notice, no GPL3 grant established. See mjs_train_family_review_v1.json. Do notregister/author orrelaxlicenseallowlist.",
+  "draw_callback_audit": "canvas_draw_callback_scan_v1.json:13selectedCanvas/ViewPort rows,14callbacks,noFuriWaitForever acquireindraw; corrected080/082zero-timeoutsnapshot. Sourceinspectiononly.",
+  "review_correction": "B086 original list prompt/code were correct: repeated insert-after-selection keeps selection fixed, yielding descending46..41; six Downs select41. Reviewer misread shift, corrected rejection after exact-C execution. See b086_virtual_list_review_correction_supplement_v1.json and lead_b086_insert_order/report.json.",
+  "gui_evidence_supplement": "gui_model_fragment_supplement_v2.json supersedes prior handwritten model expectations where inconsistent; B084 preflight count18 was wrong, selected prompt/code and exact-C count15 correct. No candidate defect.",
+  "coverage_inventory": "coverage_index_553.json has 50 family counts and truncated task briefs; it is not authoritative for later releases or full semantics."
+}

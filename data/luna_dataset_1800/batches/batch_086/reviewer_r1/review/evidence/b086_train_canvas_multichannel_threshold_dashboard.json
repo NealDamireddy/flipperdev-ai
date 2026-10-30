@@ -1,0 +1,26 @@
+{
+  "answer_sha256": "672aab908a6e9e5106801a569fde2ced1924e9d0f10c0b91b44532bea8d0e2a4",
+  "candidate_id": "b086_train_canvas_multichannel_threshold_dashboard",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build passes. Three channel pages retain independent low/high thresholds and focus; navigation only changes page; reset changes only the current page. Each adjustment clamps to [0,100] while maintaining low <= high-5, and the scripted Temp changes and Pressure preservation match the code. Display arithmetic is bounded to the 0..100 scale. Draw copies bounded page/threshold/focus state under zero-timeout mutex and releases before drawing; input is copied to a nonblocking queue. No GUI runtime or sensor claim.",
+  "prior_callback_pattern_audit": "../../../../canvas_draw_callback_scan_v1.json",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b086_train_canvas_multichannel_threshold_dashboard/fresh_build.json",
+    "sha256": "f18c23344e79f2d0f4feaa103610b17a55fa8bd7d56b24576bd151715dc6b908",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

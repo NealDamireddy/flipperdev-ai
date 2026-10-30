@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "04715c9bd2583f3f168aed3fb6e07d5ad206f32ea9f661e29bf57480b334cd56",
+    "b001_hex_02.c": "89278d5530c3d3b8c246ced96bae8f0e15a3b1e1d8d6edb0dc3bb52b9d846b79"
+  },
+  "answer_sha256": "4c702f0e960d688c4a026d5562504deaac0d6a09f9e0d17622b0e31649233145",
+  "assignment": {
+    "family": "scale_hex_conversion",
+    "sources": [
+      "lib/toolbox/hex.h",
+      "lib/toolbox/hex.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_hex_02/fresh_build.json",
+        "sha256": "dd66135fd9fff03a87580f3f74f2af8a6e53de319bb9788bc29fe2451501e4ba"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_hex_02/fresh_build.stdout.log",
+        "sha256": "6e20a5eb75dbedad482e7565d6414fefeda7cbf7ab04e518746fbfff511ef76c"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_hex_02/verification_evidence.json",
+        "sha256": "27e8029adf469b158dc505ff2c73702bdc35bf9ebea6f109dc3a5fe7bbd3e26c"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "922f212d2d24d653fffaaab5aa8bbec78e2b171978360a7394b755078c13a338"
+  },
+  "candidate_id": "b001_train_hex_02",
+  "distinctness_review": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "Parser validates both nibbles before writing; invalid G leaves initialized output 0x5A unchanged.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_hex_02\",\n    name=\"b001_hex_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_hex_02.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_02_app(void* p) {\n    UNUSED(p);\n    uint8_t value = 0x5AU;\n    furi_check(!hex_char_to_uint8('G', '1', &value));\n    furi_check(value == 0x5AU);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create an app that checks invalid hex characters are rejected and leaves a previously initialized output unchanged for a failed pair.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "lib/toolbox/hex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+    }
+  },
+  "verdict": "accepted"
+}

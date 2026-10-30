@@ -1,0 +1,21 @@
+{
+  "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+  "candidate_main_sha256": "e61f30921fe8706bcc6ee181f49aa2784b29661804606d4e854cb2777e4e8485",
+  "model_source_sha256": "19491b6cd9fe967ccd3b737e6e943e4794f68748bd0febcb45e49c60329cb1aa",
+  "insert_function_exact_match": true,
+  "compile_command": [
+    "clang",
+    "-std=gnu11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O0",
+    "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_virtual_list.c",
+    "-o",
+    "data/luna_dataset_1800/host_oracle_trial/gui_model_support/lead_b086_insert_order/probe"
+  ],
+  "compile_exit_code": 0,
+  "run_exit_code": 0,
+  "result": "Original descending insertion sequence and ID41 selection confirmed. Prior rejection was review error.",
+  "limits": "Actual extracted model execution only, no GUI or RTOS execution."
+}

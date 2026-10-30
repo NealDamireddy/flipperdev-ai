@@ -1,0 +1,8 @@
+App(
+    appid="b060_train_gpio_whitelisted_profile",
+    name="b060_train_gpio_whitelisted_profile",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b060_train_gpio_whitelisted_profile_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

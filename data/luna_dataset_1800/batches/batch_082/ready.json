@@ -1,0 +1,12 @@
+{
+  "batch": "082",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_082/train_candidates.jsonl",
+  "candidate_sha256": "4a4a5b3d7daa3cf25ffad8f265dfe714017c68add8d03fcbcbbd4872def87334",
+  "candidate_count": 1,
+  "author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "split": "train",
+  "task_family": "gui_canvas_viewport_interaction",
+  "schema_validation": "RawCandidateSeed.model_validate passed using repository .venv/bin/python (1 row)",
+  "fresh_sdk_source_review": "pending independent review",
+  "scope_note": "Panning 16x12 tile map with clipped cursor, blocked-cell rejection, and local waypoint erase"
+}

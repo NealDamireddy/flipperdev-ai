@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "assignment": "../data/synthetic_batch_v2/assignment.json",
+  "generation": {
+    "mode": "replay",
+    "candidates": "../data/synthetic_batch_v2/candidates_revision2.jsonl"
+  },
+  "reviews": "../data/dataset_pipeline_pilot/reviews.jsonl",
+  "prior_exports": [
+    "../data/synthetic_pilot_v1/export"
+  ],
+  "firmware_pin": "firmware_pin.yaml"
+}

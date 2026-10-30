@@ -1,0 +1,20 @@
+{
+  "status": "ready_for_independent_review",
+  "revision": 3,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_021/train_candidates_revision3.jsonl",
+  "candidate_file_sha256": "4a3a77c76b0f08f4e34710ded7aef0fff1b71ab144ac5eba4db8414489ef1465",
+  "candidate_count": 2,
+  "candidate_ids": [
+    "b021_train_repair_b004_train_str_04",
+    "b021_train_repair_b005_train_args_01"
+  ],
+  "generator_session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "report": "train_generation_revision3.md",
+  "evidence": "train_scratch/revision3_evidence.json",
+  "runtime_results": {
+    "b021_train_repair_b004_train_str_04_original_broken": "runtime_failed",
+    "b021_train_repair_b004_train_str_04_corrected": "passed",
+    "b021_train_repair_b005_train_args_01_original_broken": "runtime_failed",
+    "b021_train_repair_b005_train_args_01_corrected": "passed"
+  }
+}

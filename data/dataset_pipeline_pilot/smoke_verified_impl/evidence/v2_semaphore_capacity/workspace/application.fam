@@ -1,0 +1,6 @@
+App(
+    appid="v2_semaphore_capacity",
+    name="Semaphore Capacity Check",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="semaphore_capacity_main",
+)

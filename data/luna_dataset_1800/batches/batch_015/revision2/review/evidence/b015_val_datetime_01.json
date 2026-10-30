@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b015_val_datetime_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "032b48fa786896b391c1e8ebf860f023a397926e265f79588ac438a772f57171",
+  "verdict": "accepted",
+  "independent_findings": "Answer files are byte-identical to the prior independently reviewed row. Prior semantic finding: Pinned datetime_validate_datetime checks component ranges but not month-specific day counts; it accepts Feb 30, 2025. datetime_datetime_to_timestamp treats it arithmetically as day 60 from Jan 1, and timestamp conversion normalizes to Mar 2 at 12:00. The row explicitly disclaims full calendar validation and asserts the source boundary.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_015 revision2. Compilation does not exercise assertions.",
+  "source_binding": {
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752",
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+  },
+  "limitations": [
+    "Source review and SDK compilation only; no firmware device or hardware execution was performed."
+  ]
+}

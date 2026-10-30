@@ -1,0 +1,19 @@
+{
+  "actual_pinned_library_host_run": {
+    "library_behavior_mocked": false,
+    "limitation": "Only Furi assertions and FURI_BIT are shimmed; device execution is not claimed.",
+    "report_path": "../../../../host_oracle_trial/scale_validation_043/report.json",
+    "report_sha256": "64e1777b055b4709602ccc0a91baf4f1580c1ca708285fc35f88355053f6b143",
+    "status": "passed"
+  },
+  "answer_sha256": "7d4925ff061a3535a5792a660e5e3e311657e567d23d0050d151bf807eb6f1ba",
+  "candidate_id": "b043_val_bitbuffer_01",
+  "fresh_sdk_build": "passed",
+  "independent_semantic_review": "The pinned BitBuffer decoder preserves source parity metadata across index 7/8 boundary. The app remaps those flags to destination indices 0/1 via bit_buffer_set_byte_with_parity and verifies the independent 18-bit serialization fixture D2 D8 02. Both buffers are reset/freed; exact pinned-library host run and fresh SDK build passed. No device runtime claim.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "verdict": "accepted"
+}

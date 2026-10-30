@@ -1,0 +1,41 @@
+{
+  "answer_sha256": "08f9f9e0b127449ea9a35b406ebc69004234f5a512a6ef79d7735427f29e09ec",
+  "candidate_id": "b008_train_widget_02",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "c7ce5da2bfbc2447eef22fe3c9251a25e376fef664ea09af8f4bb83b0cc8ce2f"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_review": "Compared exact staged files against the selected accepted source in export_auto_f0951642958a89fa: only the Back callback, holder attach, and view exposure call order changed. No control flow, API use, cleanup, or task behavior changed. This fixes the documented brief window where Back could arrive after view activation before a Back callback was registered. Fresh SDK compilation passed. Prior independent semantic review for this ID remains applicable because the diff is setup order only; no GUI runtime claim.",
+  "limitations": "Fresh SDK and source review only; no interactive GUI/device runtime executed.",
+  "reviewed_prompt": "Build a waiting panel, reset its elements, and replace it with a completion panel before attaching the view. Free the widget only after the host detaches it.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_scope": "Compared with selected published revision3 code; revision4 changes only callback registration/attach/view exposure order in the 20 previously accepted apps.",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/widget.c": "c7a162201a76aa50dd02fae472ac97cd7c8c2ac0bc3dfe7224616ec0036691df",
+    "applications/services/gui/modules/widget.h": "3c5d7acfeac53d3b2d167a3f2e44d4ab90b93c064ec57a2c527dcd9941de8aa8",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/gui.c",
+    "applications/services/gui/gui.h",
+    "applications/services/gui/modules/widget.c",
+    "applications/services/gui/modules/widget.h",
+    "applications/services/gui/view_holder.c",
+    "applications/services/gui/view_holder.h",
+    "furi/core/record.c",
+    "furi/core/record.h",
+    "furi/core/thread.c",
+    "furi/core/thread.h"
+  ],
+  "verdict": "accepted"
+}

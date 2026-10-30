@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_hex_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create a color utility app that decodes exactly three RGB bytes from six hex digits, calculates the channel spread, and emits the canonical uppercase hex text. Verify `3A7FC2` yields channels 58/127/194 and spread 136.",
+  "scenario": "RGB color canonicalization and spread",
+  "answer_sha256": "66381ab3975b28463a73dec2269419be068cf0042e63548b7a255fb2902fc6c5",
+  "source_paths": [
+    "lib/toolbox/hex.c",
+    "lib/toolbox/hex.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are manifest-bound GPL-3.0 entries.",
+  "independent_review": "Accepted: exact six-character RGB input is decoded into three channels, spread is computed as max minus min (194 - 58 = 136), and output is explicitly NUL-terminated because the encoder writes characters only. It exercises a color-derived metric rather than the held-out color API behavior.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "42929e605ba14a9789ba35a832da43b792e4425cd8fbafbe22c1ea064f56c726"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_review/report.json",
+    "report_sha256": "1c21daf0f729f64f14bd31ed77225efb26b101273ebaca3e1e38b3485c42b56e",
+    "answer_files_sha256": "66381ab3975b28463a73dec2269419be068cf0042e63548b7a255fb2902fc6c5",
+    "exit_code": 0
+  },
+  "limitations": "SDK compilation and host execution validate the fixed memory fixture only; no device behavior is claimed."
+}

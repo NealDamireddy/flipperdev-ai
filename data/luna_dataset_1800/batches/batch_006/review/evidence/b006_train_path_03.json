@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_train_path_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_path_helpers",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/path.c",
+      "lib/toolbox/path.h"
+    ]
+  },
+  "answer_sha256": "480fa20115a4a5184442cc8d5633844b5e6adfe00828ee06ae6c0fdeb5d4f669",
+  "answer_file_sha256": {
+    "application.fam": "2170bd61817a7a21fa9f9b2679c4e6c03fea97aeb8f233b207ddf28bd54679c3",
+    "b006_train_path_03.c": "cc96a094e8157d99cb7ffc15e92c878ba7d4a8d66b91e8301e4c87dce3f74cef"
+  },
+  "reviewed_prompt": "Create an app that appends category and leaf components to a root, then verifies the final parent and extensionless stem for an index key.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_train_path_03\",\n    name=\"b006_train_path_03 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_train_path_03_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b006_train_path_03.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/path.h>\n\nint32_t b006_train_path_03_app(void* context) {\n    UNUSED(context);\nFuriString* p=furi_string_alloc_set_str(\"/ext/logs\"); FuriString* dir=furi_string_alloc(); FuriString* stem=furi_string_alloc();\n    path_append(p,\"daily\"); path_append(p,\"run-01.txt\"); furi_check(furi_string_equal_str(p,\"/ext/logs/daily/run-01.txt\"));\n    path_extract_dirname(furi_string_get_cstr(p),dir); path_extract_filename_no_ext(furi_string_get_cstr(p),stem);\n    furi_check(furi_string_equal_str(dir,\"/ext/logs/daily\") && furi_string_equal_str(stem,\"run-01\"));\n    furi_string_free(stem); furi_string_free(dir); furi_string_free(p);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Two append calls produce the expected accumulated path; dirname and filename-without-extension extract the parent and stem. The helper differs from B005’s extension/basename extraction and checks a distinct no-extension operation.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+      "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.c",
+        "sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/path.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/path.h",
+        "sha256": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "b289e94dd15ca8f4e5f2eb178601c2d298fca1bc7f318516eb2fcc9c1bf1c9ae",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/fresh_build.json",
+        "sha256": "6c2e0a37c640b3fd2e1c6ad9e73d09c7c927fde7fa26cde01264f55414bb741f"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/fresh_build.stdout.log",
+        "sha256": "be7a51cb40d10ac349ac9a04dcc272b6af2dbc4a50f9c2da59a8de9658db48d4"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/verification_evidence.json",
+        "sha256": "f2bf6c328e06bbe1ad99fe6bbb5b57050185479f707d957647f565fd268fc426"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/workspace/.vscode/compile_commands.json",
+        "sha256": "f0c9a29f0b964f0ba6507e580e80c3d237147b475ce92895d53710c642934bf0"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/workspace/application.fam",
+        "sha256": "2170bd61817a7a21fa9f9b2679c4e6c03fea97aeb8f233b207ddf28bd54679c3"
+      },
+      "workspace/b006_train_path_03.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/workspace/b006_train_path_03.c",
+        "sha256": "cc96a094e8157d99cb7ffc15e92c878ba7d4a8d66b91e8301e4c87dce3f74cef"
+      },
+      "workspace/dist/b006_train_path_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/workspace/dist/b006_train_path_03.fap",
+        "sha256": "0d292b3956af2d35f687c14808fd9d7dc17ea6ffe09f0c4c3923da91ec9a937b"
+      },
+      "workspace/dist/debug/b006_train_path_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_train_path_03/workspace/dist/debug/b006_train_path_03_d.elf",
+        "sha256": "d0b8d4c95f9600d47de9a5c664b696f8e9cb3b52262d717473ef05be795f35f2"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "Two append calls produce the expected accumulated path; dirname and filename-without-extension extract the parent and stem. The helper differs from B005’s extension/basename extraction and checks a distinct no-extension operation."
+}

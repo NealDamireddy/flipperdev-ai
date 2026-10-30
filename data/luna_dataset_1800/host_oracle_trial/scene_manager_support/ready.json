@@ -1,0 +1,16 @@
+{
+  "status": "ready_for_reviewer_and_new_family_use",
+  "runner": "data/luna_dataset_1800/host_oracle_trial/run_memory_candidates.py",
+  "runner_sha256": "5ee76f5c8be2b5c46771f1ca1b04552c433c4467216ad9b7f7166a46460f56a2",
+  "probe_report": "scene_manager_support/probe_run/report.json",
+  "probe_status": "passed",
+  "probe_report_sha256": "e835624c432be32a7ff31702c545d9cde177be04b9db821ac888d0d3c83e40aa",
+  "regression_summary": {
+    "batch022r2": "8 passed",
+    "batch024 FuriString": "1 passed",
+    "batch024 SimpleArray": "4 passed",
+    "GUI placeholder": "unsupported as intended"
+  },
+  "evidence": "scene_manager_support/evidence.json",
+  "README": "README.md"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b016_train_adc_04",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "f41442721829cb5c12f7515eeee17e778940c7b1ab90b2c57c6be4da67d1974e",
+  "verdict": "accepted",
+  "independent_findings": "One handle and one configuration use about 40 microseconds sampling, satisfying both the temperature (5 microsecond) and VBAT (12 microsecond) minima. Each channel has a separate raw sample and its matching converter; the handle is released after both.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_016.",
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_adc.h": "41788d45cb01cfbc560c095afd31fc8489ab7ed04b22e3abbb996c8767adf630",
+    "targets/f7/furi_hal/furi_hal_adc.c": "b0f5f5b8b03e4f422040cf8adaea664d676de99a75582e4af573eebebd7c42a7"
+  },
+  "corpus_novelty_check": "Compared assigned source paths and task behavior against prior frozen batch assignments/exports; no prior assignment uses these service-family source paths or duplicates these specific getter/conversion/diagnostic behaviors. These rows add HAL telemetry, ADC channel conversion, and non-time RTC diagnostic behavior rather than rephrasing prior toolkit/UI/format tasks.",
+  "runtime_limits": [
+    "No physical measurements or device values are asserted. No HAL hardware operation was executed or mocked; review covers source contracts, lifecycle, units, and compile/provenance only."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_035/train_candidates_revision2.jsonl",
+  "sha256": "4350c682ad11de38e941e5f078dc0db74bdca1d5a09f3b4491ccee407568c830",
+  "revision": 2,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 4,
+  "changed_candidate_ids": [
+    "b035_train_stack_04"
+  ],
+  "validation": {
+    "unchanged_rows_01_03": "exact JSON object equality verified",
+    "row04_complete_fam_and_c": "present",
+    "provenance_and_source_bindings": "retained",
+    "author_sdk_build": "not_run",
+    "independent_review_and_fresh_build": "pending"
+  },
+  "answer_hash_diff": {
+    "candidate_id": "b035_train_stack_04",
+    "main.c_before_sha256": "8cc6d5f94cb939c3ff4a36cd7814ebbdfd5206372dd9a29b703dd66a8841ccd9",
+    "main.c_after_sha256": "2c1f0d4caf2537f0123214d8b37fd74b611c8f402384bd3781ab2b4ada561833",
+    "application.fam_before_sha256": "fdd756ee9db5efffb489e62484ef85edd5a79c98750761165e669691d62034c5",
+    "application.fam_after_sha256": "fdd756ee9db5efffb489e62484ef85edd5a79c98750761165e669691d62034c5"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "app_workspace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/revision2/verification/run_20261029T081642Z/workspaces/v2_event_flag_lifecycle/positive",
+  "candidate_id": "v2_event_flag_lifecycle",
+  "compile_success": true,
+  "diagnostics": [],
+  "fap_artifacts": [
+    {
+      "rel_path": "dist/v2_event_flag_lifecycle.fap",
+      "sha256": "2b380976ba9b3ff6d000846859086f1ab1c17d150a8cb7845126681e8ff05eaa",
+      "size_bytes": 1228
+    }
+  ],
+  "fresh_workspace": true,
+  "pin_version": 1,
+  "returncode": 0,
+  "run_finished_utc": "2026-10-29T08:17:28.123157+00:00",
+  "run_started_utc": "2026-10-29T08:17:27.856699+00:00",
+  "sdk_api_version": "87.1",
+  "sdk_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "sdk_zip_actual_sha256": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1",
+  "sdk_zip_expected_sha256": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1",
+  "source_sha256_before_build": {
+    "application.fam": "16aac290fd85bda52817f36e135a9f3ad5a2a92ebdb1426f5abe760174fdcb62",
+    "main.c": "3242573f1381b034d74ad7a19e9a70560aa532743668f50d8d29bf7dee210f9b"
+  },
+  "stderr_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/revision2/verification/run_20261029T081642Z/logs/event_flag_revision2.stderr.log",
+  "stdout_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/revision2/verification/run_20261029T081642Z/logs/event_flag_revision2.stdout.log"
+}

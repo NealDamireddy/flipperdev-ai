@@ -1,0 +1,8 @@
+App(
+    appid="b035_train_stack_04",
+    name="b035_train_stack_04 ViewStack Workflow",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b035_train_stack_04_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

@@ -1,0 +1,6 @@
+App(
+    appid="b014_test_format_03",
+    name="Format Strict Mode Requires Sequential Key",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b014_test_format_03_main",
+)

@@ -1,0 +1,8 @@
+App(
+    appid="b082_train_canvas_panning_waypoint_map",
+    name="Panning Waypoint Map",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b082_train_canvas_panning_waypoint_map_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

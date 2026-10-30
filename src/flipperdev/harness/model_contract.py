@@ -341,6 +341,22 @@ class OllamaNativeAdapter(ModelAdapter):
                 return self._parse_response(raw, elapsed_ms, attempt)
             except TimeoutError as exc:
                 last_err = exc
+            except urllib.error.HTTPError as exc:
+                last_err = exc
+                err_body = ""
+                try:
+                    err_body = exc.read().decode("utf-8", errors="replace")
+                except Exception:
+                    err_body = str(exc)
+                if "XML syntax error" in err_body or "invalid tool call" in err_body.lower():
+                    return ModelTurnResponse(
+                        provider_name="ollama",
+                        model_id=self._model_name,
+                        termination_reason=TerminationReason.INVALID_TOOL_CALL_FORMAT,
+                        latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
+                        retries_used=attempt,
+                        error_detail=f"HTTP {exc.code}: {err_body}",
+                    )
             except urllib.error.URLError as exc:
                 last_err = exc
                 if isinstance(exc.reason, TimeoutError):

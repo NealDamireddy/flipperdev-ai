@@ -1,0 +1,8 @@
+App(
+    appid="b084_train_canvas_byte_window_transactional_editor",
+    name="Byte Window Editor",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b084_train_canvas_byte_window_editor_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

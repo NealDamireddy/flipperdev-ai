@@ -1,0 +1,6 @@
+App(
+    appid="b006_val_bit_05",
+    name="Bit Buffer 5",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b006_val_bit_05_main",
+)

@@ -1,0 +1,263 @@
+{
+  "milestone": "Milestone 5 \u2014 Pilot Dry-Run Pipeline",
+  "created_at_utc": "2026-10-29T07:41:19.640028+00:00",
+  "firmware_pin": {
+    "pin_version": 1,
+    "momentum_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "sdk_api_version": "87.1"
+  },
+  "held_out_families_enforced": [
+    "eval_family_furi_stream_buffer",
+    "eval_family_gui_dialog_ex",
+    "eval_family_notification_vibro_led",
+    "eval_family_storage_dir_walk_repair",
+    "eval_family_storage_file_io",
+    "m1_smoke_example_view_dispatcher",
+    "m3_demo_periodic_tick_and_stopwatch"
+  ],
+  "totals": {
+    "total_candidates": 12,
+    "accepted_count": 7,
+    "rejected_count": 5,
+    "acceptance_rate": 0.5833,
+    "ufbt_compiled_accepted_count": 6
+  },
+  "accepted_by_bucket": {
+    "A": 3,
+    "B": 2,
+    "C": 2
+  },
+  "accepted_by_task_category": {
+    "compiler_error_repair": 1,
+    "furi_hal_api_usage": 2,
+    "native_app_synthesis": 2,
+    "subghz_or_js_sdk": 2
+  },
+  "rejection_reason_breakdown": {
+    "CODE_TRUNCATION_MARKER_DETECTED": 1,
+    "EVAL_FAMILY_CONTAMINATION": 1,
+    "EVAL_PATH_CONTAMINATION": 2,
+    "EVAL_SYMBOL_CONTAMINATION": 1,
+    "PRIVATE_SDK_API_USED": 1,
+    "PROVENANCE_VERIFICATION_FAILED": 1,
+    "RESOURCE_LIFECYCLE_ERROR": 1,
+    "UFBT_BUILD_FAILED": 1,
+    "UNAPPROVED_LICENSE": 1,
+    "UNVERIFIED_EXTERNAL_DISCOVERY_LEAD": 1
+  },
+  "accepted_candidates_summary": [
+    {
+      "candidate_id": "acc_01_bucket_a_thermo_app",
+      "bucket": "A",
+      "task_category": "native_app_synthesis",
+      "task_family": "train_family_onewire_thermo_app",
+      "source_paths": [
+        "applications/examples/example_thermo/application.fam",
+        "applications/examples/example_thermo/example_thermo.c",
+        "applications/examples/example_thermo/README.md"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": true,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/example_thermo.fap",
+          "size_bytes": 6268,
+          "sha256": "878aa705b3e08a3456e483b58a153d8fc5dc131b4832af8a0bd7bd12985aedab"
+        }
+      ],
+      "deduplication_hash": "90a739bd84ddf38da187ac66437e190ca69c92bd793b5b87549eff87e7718629"
+    },
+    {
+      "candidate_id": "acc_02_bucket_a_view_holder_app",
+      "bucket": "A",
+      "task_category": "native_app_synthesis",
+      "task_family": "train_family_view_holder_textbox_app",
+      "source_paths": [
+        "applications/examples/example_view_holder/application.fam",
+        "applications/examples/example_view_holder/example_view_holder.c"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": true,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/example_view_holder.fap",
+          "size_bytes": 2068,
+          "sha256": "676d1462cb241d40d558681c1c269139a5b0b0e7d6a9ee673abdc47b2ebd62e0"
+        }
+      ],
+      "deduplication_hash": "b259544f3dab35071da8dcb604e75a87b76ce31858e576b198b46ecea1901d1f"
+    },
+    {
+      "candidate_id": "acc_03_bucket_a_event_loop_timer_repair",
+      "bucket": "A",
+      "task_category": "compiler_error_repair",
+      "task_family": "train_family_event_loop_timer_repair",
+      "source_paths": [
+        "applications/examples/example_event_loop/application.fam",
+        "applications/examples/example_event_loop/example_event_loop_timer.c"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": true,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/example_event_loop_timer.fap",
+          "size_bytes": 1832,
+          "sha256": "a2c92464e52b80fbfc0937e62090ea304531d3e810068c48bea461aeaee36919"
+        }
+      ],
+      "deduplication_hash": "1c07870940842a34daca9b2ee3bd92e32f155ed64c1a43f8bf616140111e0b46"
+    },
+    {
+      "candidate_id": "acc_04_bucket_b_furi_mutex_api",
+      "bucket": "B",
+      "task_category": "furi_hal_api_usage",
+      "task_family": "train_family_furi_mutex_synchronization",
+      "source_paths": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c",
+        "applications/examples/example_event_loop/example_event_loop_mutex.c"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": true,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/furi_mutex_verify.fap",
+          "size_bytes": 1196,
+          "sha256": "7b3ab8354d334762b46e3f2bf4235396e39f83c1decc2034c7b0bfd70151a6bd"
+        }
+      ],
+      "deduplication_hash": "7b77376f61527deabcd995add76c1172dd34f61c8bcd52bb7d84f890427db9bd"
+    },
+    {
+      "candidate_id": "acc_05_bucket_b_furi_hal_random_api",
+      "bucket": "B",
+      "task_category": "furi_hal_api_usage",
+      "task_family": "train_family_furi_hal_random_rng",
+      "source_paths": [
+        "targets/furi_hal_include/furi_hal_random.h",
+        "targets/f7/furi_hal/furi_hal_random.c"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": true,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/furi_hal_random_verify.fap",
+          "size_bytes": 868,
+          "sha256": "c239681dae9659decb0e10e2d5cc5d5f95db7b3bc78c9a6e914e3abe176376d4"
+        }
+      ],
+      "deduplication_hash": "0e0cd98a3eda07bde6e319966d66ff7d6d37104705855d5272880dc5a88ae7ec"
+    },
+    {
+      "candidate_id": "acc_06_bucket_c_subghz_princeton",
+      "bucket": "C",
+      "task_category": "subghz_or_js_sdk",
+      "task_family": "train_family_subghz_princeton_protocol",
+      "source_paths": [
+        "lib/subghz/protocols/princeton.h",
+        "lib/subghz/protocols/princeton.c",
+        "lib/subghz/receiver.h",
+        "lib/subghz/environment.h",
+        "lib/subghz/subghz_protocol_registry.h"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": true,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/subghz_princeton_verify.fap",
+          "size_bytes": 1668,
+          "sha256": "fe651704ddcef06ed572a13b7f2730c5a987dc011631eeec589d4d93f571edf6"
+        }
+      ],
+      "deduplication_hash": "f6427d5f1ebc40c3a9bc4f279b78527f05999bf5bcded50aa6213c25526ab1cc"
+    },
+    {
+      "candidate_id": "acc_07_bucket_c_js_sdk_notify_delay",
+      "bucket": "C",
+      "task_category": "subghz_or_js_sdk",
+      "task_family": "train_family_js_sdk_builtin_delay_notify",
+      "source_paths": [
+        "applications/system/js_app/examples/apps/Scripts/Examples/delay.js",
+        "applications/system/js_app/examples/apps/Scripts/Examples/notify.js",
+        "documentation/js/js_builtin.md",
+        "documentation/js/js_notification.md"
+      ],
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license": "GPL-3.0",
+      "ufbt_build_ran": false,
+      "ufbt_build_succeeded": true,
+      "fap_artifacts": [],
+      "deduplication_hash": "b6e08a1780282edf83dbd793fef7f2ee389bcc2f9ffa7bef12c6905abafd9e88"
+    }
+  ],
+  "rejected_candidates_summary": [
+    {
+      "candidate_id": "rej_01_eval_family_leak",
+      "bucket": "A",
+      "task_category": "native_app_synthesis",
+      "task_family": "eval_family_notification_vibro_led",
+      "origin_type": "pinned_corpus",
+      "rejection_reasons": [
+        "EVAL_FAMILY_CONTAMINATION: task_family='eval_family_notification_vibro_led' is a reserved held-out family",
+        "EVAL_PATH_CONTAMINATION: source_path='applications/services/notification/notification_messages.h' overlaps reserved path 'applications/services/notification/notification_messages.h' (eval_family_notification_vibro_led)",
+        "EVAL_PATH_CONTAMINATION: source_path='applications/services/notification/notification.h' overlaps reserved path 'applications/services/notification/notification.h' (eval_family_notification_vibro_led)",
+        "EVAL_SYMBOL_CONTAMINATION: symbols ['notification_message_block', 'sequence_single_vibro'] overlap reserved family eval_family_notification_vibro_led"
+      ]
+    },
+    {
+      "candidate_id": "rej_02_truncated_code",
+      "bucket": "A",
+      "task_category": "native_app_synthesis",
+      "task_family": "train_family_truncated_example",
+      "origin_type": "pinned_corpus",
+      "rejection_reasons": [
+        "CODE_TRUNCATION_MARKER_DETECTED: found truncation patterns ['// ...', 'rest of implementation']"
+      ]
+    },
+    {
+      "candidate_id": "rej_03_private_sdk_api",
+      "bucket": "B",
+      "task_category": "furi_hal_api_usage",
+      "task_family": "train_family_private_storage_api",
+      "origin_type": "pinned_corpus",
+      "rejection_reasons": [
+        "PRIVATE_SDK_API_USED: private unexported SDK symbols called: ['storage_dir_rewind']",
+        "UFBT_BUILD_FAILED: returncode=2, error_count=0"
+      ]
+    },
+    {
+      "candidate_id": "rej_04_resource_leak_and_draw_delay",
+      "bucket": "A",
+      "task_category": "native_app_synthesis",
+      "task_family": "train_family_buggy_draw_delay_and_leak",
+      "origin_type": "pinned_corpus",
+      "rejection_reasons": [
+        "RESOURCE_LIFECYCLE_ERROR: 2 finding(s) across rules ['FZ_RES_001', 'FZ_RES_003']"
+      ]
+    },
+    {
+      "candidate_id": "rej_05_unverified_online_lead",
+      "bucket": "C",
+      "task_category": "subghz_or_js_sdk",
+      "task_family": "train_family_unpinned_external_script",
+      "origin_type": "external_discovery_lead",
+      "rejection_reasons": [
+        "UNVERIFIED_EXTERNAL_DISCOVERY_LEAD: origin_type='external_discovery_lead' is not allowed directly in training data",
+        "PROVENANCE_VERIFICATION_FAILED: repo/commit mismatch (https://github.com/example-unpinned/flipper-scripts@HEAD_UNPINNED)",
+        "UNAPPROVED_LICENSE: license='UNLICENSED' does not match manifest or approved allowlist ['Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'GPL-3.0', 'ISC', 'MIT']"
+      ]
+    }
+  ]
+}

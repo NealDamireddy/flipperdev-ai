@@ -1,0 +1,32 @@
+{
+  "candidate_id": "b045_test_ir_replace_01",
+  "verdict": "accepted",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "064a2361705e261a5f4a907dcc957dc4fb0e148dcd1199b2d9cfc5fa7f2ec429",
+  "source_binding": {
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c": "1a3e45d8ca9f43835bacbb65f272da4b0c47da8a4c5da9609eecd286c17b35d0",
+    "lib/infrared/encoder_decoder/common/infrared_common_encoder.c": "b9e831d608687232c82d3cdf89f35b54bcca403321e6507e032d6e4b65583940",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h": "dc8111e7f6086a6e162da9a46f481a2e28befa7b26f429256336c1cd076d70bd",
+    "lib/infrared/encoder_decoder/infrared.c": "2dd4bae08c4ad16ad56d8a9f73f06314a7820307109cd5000052c2324c056de8",
+    "lib/infrared/encoder_decoder/infrared.h": "d8595a63723328b70a8c8ec9df66ddd457a7eaffedd0449562bfad01f244c590",
+    "lib/infrared/encoder_decoder/infrared_i.h": "ae6792edfd404f310a1572172cee87d25bf898d7e8d5e037c6768cda56cc5e25",
+    "lib/infrared/encoder_decoder/nec/infrared_decoder_nec.c": "ae3bd780e20871a7b9f0898919ec04b9679a8acf8f8a120eed016db067e995b2",
+    "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c": "2fb7d4362bede4a7fb071b205cf5c54fdbaa53fb25c9fc303fc9d39f335b842b",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c": "3ec2509a924fc50eb4a7788756f77dbaf254269dd3c29ecf57fb57869c58aebd",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h": "58b48623c37be79a09a78e0a5b360842f183d6790b9fff096b26377c8a9c39c0",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h": "d5148713a4473e75064395356293d1023df489e1b186c800573be3faf0ae630c",
+    "lib/infrared/encoder_decoder/sirc/infrared_decoder_sirc.c": "797e054dcf08df14c284126044fc248819adb9416b5f2929425af5a357f6dec1",
+    "lib/infrared/encoder_decoder/sirc/infrared_encoder_sirc.c": "10f0d8158dc823750b20b6f03564cfa6a3485d564025776f2db18233b3e3cefe",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c": "6e9b21c64e40043d141b7828ecb8e9586b2a1ee975e4840301c8965cdd55586b",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h": "2b0faca5d915b5284e9a8e5bb8cb9ac455375e1a72f22d8970ba734fa19c696a",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h": "2985bee1bc74f40f4a2b784ba3f6231dd6ea20f32b42c5aff8c0d941004e0ae6"
+  },
+  "sdk_verification_sha256": "1a14388b8a5347236f5ccc698e89e36be710ffc9a2cb49a3e08b61c2fd5e6520",
+  "sdk_evidence_sha256": "4256cd08428a5ebe3002074e86634d363b5c30364e9962333d43f0afb5ae40c8",
+  "actual_source_host_report_path": "../../../../host_oracle_trial/infrared_support_045/report.json",
+  "actual_source_host_report_sha256": "006699de19c4739848f6d424b57a8398bc0cfc794472eb863e4d42d4e5c0facf",
+  "review_findings": [
+    "The code consumes four events from a partial NEC trace, resets the same encoder to a fixed 12-bit SIRC record, and checks the full 26-event SIRC trace plus final Done status against independently enumerated timing values. This differs from B037\u2019s reset-after-truncated-decoder and its completed-frame encoder reset.",
+    "Pinned encoder/decoder behavior and GPL-3.0 source binding match candidate source paths/hashes. No capture/transmit/HAL/storage calls. Fresh SDK build and lifecycle diagnostics passed. No device or hardware runtime is claimed."
+  ]
+}

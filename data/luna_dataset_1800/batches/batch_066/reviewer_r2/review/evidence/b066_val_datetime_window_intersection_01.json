@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/batch066_validation/run_revision2/report.json",
+    "sha256": "1c68242a781cdc841f918fa2f008561999e5a5efad9d8dd6adc895e6e5591713",
+    "status": "passed"
+  },
+  "answer_sha256": "b623347578fa418107e6cfd91feb4672f24427010774908993bb8fe7a790d237",
+  "candidate_id": "b066_val_datetime_window_intersection_01",
+  "device_runtime_claim": false,
+  "independent_review": "Interval intersection endpoint inclusivity logic is correct for disjoint half-open adjacency, included singleton overlap, and UINT32_MAX singleton without arithmetic. DateTime conversion supplies fixed June endpoints. Fresh SDK and exact pinned-source host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b066_val_datetime_window_intersection_01/fresh_build.json",
+    "sha256": "ec1c5d5d55b312dbfbfddc56deb49858ed27f82bd6d3d505725ba1dcfe29cfac",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "source_git_blobs": {
+    "lib/datetime/datetime.c": "4429312628d3e6016722175e10f5d45f2b3e6373",
+    "lib/datetime/datetime.h": "1dabf72408e4423dfa77a0cb216d330590f02f46"
+  },
+  "verdict": "accepted"
+}

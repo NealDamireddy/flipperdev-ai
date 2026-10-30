@@ -1,0 +1,1123 @@
+{
+  "proposal_version": 1,
+  "status": "scout_proposal_only_not_registered_or_authored",
+  "scope": "Evaluate ordinary external sensor/peripheral app TRAIN families supported by the pinned F7 public HAL. No answers/candidates are included.",
+  "identity_and_method": {
+    "generator_model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "actual_CODEX_THREAD_ID": "01a18a9f-798a-7460-b472-11947d2ade5a",
+    "inspection": "Read-only inspection of pinned Momentum headers/implementations, F7 API export oracle, installed pinned SDK headers, corpus JSONL manifest, current family registry, existing batch candidate source paths, accepted export source paths, and frozen held-out benchmark. No firmware edits, builds, hardware execution, external model calls, or registration.",
+    "pinned_repo": "Momentum-Firmware",
+    "pinned_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "sdk_api_version": "87.1",
+    "sdk_target": "f7"
+  },
+  "oracle_and_policy_checks": {
+    "api_symbols_path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+    "api_symbols_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+    "installed_sdk_oracle_matches_pin": true,
+    "installed_sdk_headers_checked": "Every proposed API header exists and its SHA-256 matches the pinned source header.",
+    "manifest_path": "data/corpus/manifest.jsonl",
+    "manifest_source_count": 2604,
+    "manifest_source_validation": "All selected source entries are authoritative_pinned, commit d3f89dfe2ef6b01839201598e9be1590cba80322, GPL-3.0.",
+    "registry_families_checked": 33,
+    "registry_file_sha256": "95a8a1d850858b737626d81c3a97135e0035712730b99bb14db6d198c54120e4",
+    "prior_accepted_exports_checked": [
+      "data/luna_dataset_1800/export_curated_017/train.jsonl",
+      "data/synthetic_pilot_v1/export/train.jsonl",
+      "data/synthetic_batch_v2/revision2/export/train.jsonl"
+    ],
+    "prior_batch_candidate_path_scan": "All candidate JSONL files under data/luna_dataset_1800/batches were scanned for exact source-path intersections.",
+    "held_out_benchmark_path": "src/flipperdev/evaluation/held_out_benchmark.py",
+    "held_out_families_checked": [
+      "eval_family_notification_vibro_led",
+      "eval_family_storage_file_io",
+      "eval_family_furi_stream_buffer",
+      "eval_family_gui_dialog_ex",
+      "eval_family_storage_dir_walk_repair",
+      "m1_smoke_example_view_dispatcher",
+      "m3_demo_periodic_tick_and_stopwatch"
+    ],
+    "held_out_reserved_path_count": 12,
+    "held_out_reserved_symbol_count": 21
+  },
+  "proposed_families": [
+    {
+      "family": "train_hal_external_i2c_peripheral_io",
+      "title": "External I2C peripheral transactions",
+      "proposed_split": "train",
+      "recommendation": "strong_candidate",
+      "source_paths": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "source_provenance": [
+        {
+          "source_path": "targets/furi_hal_include/furi_hal_i2c.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/furi_hal_include/furi_hal_i2c.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "fe9f0949c95b495592fdfd98943c7b2ae51164a7",
+          "sha256": "a8f11e1a2b1380e10b738eafdbcf1230c97aa857fadb9432cd321fa238efe695",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_i2c_config.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_i2c_config.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "28bd09a0a23e4dadc3ebdfb279e94bbd8e8f76c8",
+          "sha256": "13a297f1f010973b98ea7c168ebb790b4bd35ea47013822df86bc7fdb2adffdd",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_i2c_types.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_i2c_types.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "0a35137b0666496d1556bcd058de2ec7ef53c697",
+          "sha256": "622e88490f0c7aa52b9360c09dc04daddad5301ec3fea0c9441eb0c023dac867",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_i2c.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_i2c.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "7eb9b492800d45645d43eb56097d4244d145d127",
+          "sha256": "3d6847956e7cdae6984615a0e6234488eddb64db88649b0cb4b7b48c9f9c133a",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_i2c_config.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_i2c_config.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "b10c53d32a710b665ced5ff40c670ac1308d001c",
+          "sha256": "8ce21ac18dea2df9edb47619611f77815fb401e0c46f1c23b15e7f21455e4123",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        }
+      ],
+      "sdk_export_availability": {
+        "oracle_path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+        "oracle_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "oracle_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "sdk_oracle_copy_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "headers": [
+          {
+            "path": "targets/furi_hal_include/furi_hal_i2c.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_i2c_config.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_i2c_types.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          }
+        ],
+        "exported_symbols": [
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "furi_hal_i2c_handle_external",
+            "return": "const FuriHalI2cBusHandle",
+            "args": ""
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_acquire",
+            "return": "void",
+            "args": "const FuriHalI2cBusHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_release",
+            "return": "void",
+            "args": "const FuriHalI2cBusHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_is_device_ready",
+            "return": "_Bool",
+            "args": "const FuriHalI2cBusHandle*, uint8_t, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_read_reg_8",
+            "return": "_Bool",
+            "args": "const FuriHalI2cBusHandle*, uint8_t, uint8_t, uint8_t*, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_read_reg_16",
+            "return": "_Bool",
+            "args": "const FuriHalI2cBusHandle*, uint8_t, uint8_t, uint16_t*, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_read_mem",
+            "return": "_Bool",
+            "args": "const FuriHalI2cBusHandle*, uint8_t, uint8_t, uint8_t*, size_t, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_trx",
+            "return": "_Bool",
+            "args": "const FuriHalI2cBusHandle*, uint8_t, const uint8_t*, size_t, uint8_t*, size_t, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_i2c_write_reg_8",
+            "return": "_Bool",
+            "args": "const FuriHalI2cBusHandle*, uint8_t, uint8_t, uint8_t, uint32_t"
+          }
+        ],
+        "header_inline_helpers": []
+      },
+      "scope": "Use the exported `furi_hal_i2c_handle_external` on the external connector (PC0 SCL / PC1 SDA, configured 100 kHz). Each app owns one bounded transaction scope: acquire once, perform known-address transfers, release on every exit. Prefer read-only sensor/identity tasks; writes only for an explicit reversible configuration workflow with readback.",
+      "use_case_cards": [
+        {
+          "behavior": "For a user-specified 7-bit sensor address, check readiness and read its documented 8-bit identity register. Report not-ready and transfer failure separately from an ID byte; do not sweep the address space or assert the attached sensor identity."
+        },
+        {
+          "behavior": "Read a fixed documented register block into a capacity-checked buffer, decode two adjacent big-endian sample words with signedness stated by the device contract, and retain raw bytes next to decoded fields. Reject false transfer before reading the buffer."
+        },
+        {
+          "behavior": "Issue a caller-defined short command and obtain a fixed-size response through `furi_hal_i2c_trx`; validate response length/status before decoding a packed sensor status record. Keep the bus acquired only for this one request/response."
+        },
+        {
+          "behavior": "Implement an explicit apply flow for one reversible sensor mode register: read and retain its original value, write the user-selected mode only after apply selection, read back, and report match/mismatch while releasing the bus on each error path."
+        },
+        {
+          "behavior": "Read a 16-bit register into a typed output using `furi_hal_i2c_read_reg_16`, then compare it against a separately read 8-bit status field without conflating the values, failures, or timeout paths."
+        }
+      ],
+      "runtime_and_ownership_constraints": [
+        "Bus transactions are hardware dependent; no physical response, sensor identity, or measured value is a deterministic expected result.",
+        "Never use the internal power I2C handle for a user peripheral. Avoid bus-wide address scanning; use an address explicitly supplied by the task.",
+        "Handle each boolean return before consuming caller buffers; use finite timeouts and always release an acquired bus before returning.",
+        "Avoid long bus holds, repeated polling without a bound, and assumptions that a failed read zeroes or preserves the output buffer."
+      ],
+      "collision_checks": {
+        "family_already_registered": false,
+        "registered_source_path_overlap": [],
+        "prior_batch_candidate_path_overlap": [],
+        "prior_export_path_overlap": [],
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": []
+      }
+    },
+    {
+      "family": "train_hal_external_spi_peripheral_io",
+      "title": "External SPI peripheral transactions",
+      "proposed_split": "train",
+      "recommendation": "strong_candidate",
+      "source_paths": [
+        "targets/furi_hal_include/furi_hal_spi.h",
+        "targets/f7/furi_hal/furi_hal_spi_config.h",
+        "targets/f7/furi_hal/furi_hal_spi_types.h",
+        "targets/f7/furi_hal/furi_hal_spi.c",
+        "targets/f7/furi_hal/furi_hal_spi_config.c",
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "source_provenance": [
+        {
+          "source_path": "targets/furi_hal_include/furi_hal_spi.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/furi_hal_include/furi_hal_spi.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "41f3abdaa5be65100ef64dc483989de90708243b",
+          "sha256": "d4eb8bf6129adef4bf107aa8efd5146182a09875a4deb83392f766e5c9e51a87",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_spi_config.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_spi_config.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "58d45157b045ed374c6727cb5ae8ccc756b10759",
+          "sha256": "8aaf9d2ce3f6207ce6f142c22c5016381b3c565174d33b2c0da15eb2efa7631c",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_spi_types.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_spi_types.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "9bf138ac0c84664c99833c4f76e2713d44124541",
+          "sha256": "d368e5cd8b32a33358d7d78093236604bfbd33d684dbdb98cee8f200ae74cb6e",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_spi.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_spi.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "9997d278d4024788490e3831d20d1076b91dc595",
+          "sha256": "5f4f1c8630cc1fb2ac7e9dc121d3a057a81d517c6ebcd22d5dc4afefb1a9c7db",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_spi_config.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_spi_config.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "1ec5188a76e32e60822a6165cda833a0d7158296",
+          "sha256": "6a2c38853c69baae7783c402eb5bb7abf629a8ef883e9e6cd22cdb84ac33cf27",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_gpio.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_gpio.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "9e78872bbc6d0bae806a87d22aae42ed02665bb1",
+          "sha256": "ec3a79fb7f13dca7a296d20ff492134cba322a42f11c1bed360ded197864578c",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "3e8501b86aabd3c29fc4a0417aadb6a35f5daa97",
+          "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "a6ba0b083c1a5ef3e121a0b947227446722b505b",
+          "sha256": "71dfd2f6b9ee75fd12968b8cfe8184c99b70253fea9e42e05cff29c4c05a6200",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        }
+      ],
+      "sdk_export_availability": {
+        "oracle_path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+        "oracle_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "oracle_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "sdk_oracle_copy_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "headers": [
+          {
+            "path": "targets/furi_hal_include/furi_hal_spi.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_spi_config.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_spi_types.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_gpio.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_resources.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          }
+        ],
+        "exported_symbols": [
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "furi_hal_spi_bus_handle_external",
+            "return": "const FuriHalSpiBusHandle",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "furi_hal_spi_bus_handle_external_extra",
+            "return": "const FuriHalSpiBusHandle",
+            "args": ""
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_bus_handle_init",
+            "return": "void",
+            "args": "const FuriHalSpiBusHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_bus_handle_deinit",
+            "return": "void",
+            "args": "const FuriHalSpiBusHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_acquire",
+            "return": "void",
+            "args": "const FuriHalSpiBusHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_release",
+            "return": "void",
+            "args": "const FuriHalSpiBusHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_bus_tx",
+            "return": "_Bool",
+            "args": "const FuriHalSpiBusHandle*, const uint8_t*, size_t, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_bus_rx",
+            "return": "_Bool",
+            "args": "const FuriHalSpiBusHandle*, uint8_t*, size_t, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_spi_bus_trx",
+            "return": "_Bool",
+            "args": "const FuriHalSpiBusHandle*, const uint8_t*, uint8_t*, size_t, uint32_t"
+          }
+        ],
+        "header_inline_helpers": []
+      },
+      "scope": "Use only the exported external handles `furi_hal_spi_bus_handle_external` (PA4 software CS) or `_external_extra` (PC3 CS), on the shared radio/NFC SPI bus at its documented external preset. Initialize/deinitialize the chosen handle and acquire/release around each short frame; use the API-owned CS transition instead of directly toggling CS.",
+      "use_case_cards": [
+        {
+          "behavior": "Perform a bounded command/response exchange for a specified SPI sensor using equal-capacity TX/RX buffers; interpret status and data only after a successful transfer, and preserve the received raw frame for diagnostics."
+        },
+        {
+          "behavior": "Read a fixed-length sensor sample using a command phase followed by a response phase while one handle acquisition keeps the selected external device active; validate a returned status byte before decoding two sample fields."
+        },
+        {
+          "behavior": "Compare two caller-selected external chip-select endpoints sequentially: initialize one handle, exchange one small identity frame, release/deinitialize it, then repeat with the other handle, keeping results and endpoint IDs distinct."
+        },
+        {
+          "behavior": "Read a peripheral documented status register repeatedly for a small fixed number of attempts and stop at the first ready state; release after every attempt and return an explicit exhausted/not-ready outcome."
+        },
+        {
+          "behavior": "Send a documented reversible configuration frame, read back the affected setting, and compare it to the staged value; never interpret the bus transfer boolean alone as proof that the peripheral accepted the setting."
+        }
+      ],
+      "runtime_and_ownership_constraints": [
+        "SPI transfer timeout is present in exported signatures, but the pinned implementation marks timeout unused in its transfer-end helper; do not rely on it as a hard recovery bound for a wedged peripheral. Keep fixed frames short.",
+        "Acquire/release brackets the SPI bus and insomnia state; release on every path. The external handles share a bus with other firmware users.",
+        "Handle initialization/deinitialization controls shared expansion pins; do not combine an active handle with direct GPIO/PWM use of those same pins.",
+        "No RF device, RF protocol, NFC protocol, or radio configuration tasks belong in this family; do not use internal radio/NFC handles."
+      ],
+      "collision_checks": {
+        "family_already_registered": false,
+        "registered_source_path_overlap": [],
+        "prior_batch_candidate_path_overlap": [],
+        "prior_export_path_overlap": [],
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": []
+      }
+    },
+    {
+      "family": "train_hal_controlled_uart_peripheral_io",
+      "title": "Leased UART peripheral I/O",
+      "proposed_split": "train",
+      "recommendation": "strong_candidate",
+      "source_paths": [
+        "targets/f7/furi_hal/furi_hal_serial_control.h",
+        "targets/f7/furi_hal/furi_hal_serial_control.c",
+        "targets/f7/furi_hal/furi_hal_serial.h",
+        "targets/f7/furi_hal/furi_hal_serial.c",
+        "targets/f7/furi_hal/furi_hal_serial_types.h",
+        "targets/f7/furi_hal/furi_hal_serial_types_i.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "source_provenance": [
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_serial_control.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_serial_control.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "463f431815e3be2a6a39602d613a06ea303da36b",
+          "sha256": "454b4b4da5832c8fe9f731b706312c6988fdaf0d62d03aa75c74aee768e84faa",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_serial_control.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_serial_control.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "241716107602dd77676bf397c5c06f6468e81214",
+          "sha256": "9aa8ae1e54b2e4d2dc596b2c39d1fd05a485b80aac73a125d4e5597927a28e63",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_serial.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_serial.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "ca8860a60fca817cfe3cf5ce2b1e21e736ffddf2",
+          "sha256": "dbb5ecb3eb7b423589037526ea4b666f1bbaefdebee22b0ecf639e0a77da9511",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_serial.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_serial.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "e5c30a278702d51e121794126487665e1e33e863",
+          "sha256": "46f800c422692d48d27bb957fb87fcf82aa4f213d56ce3e72d8664878c7b3092",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_serial_types.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_serial_types.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "a427765dd7cba1377a29b4318ea9f73f21dc1fc6",
+          "sha256": "4e8df7adcc451c052c374889e965df32fcc2c4a62b369053709be778065ad52b",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_serial_types_i.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_serial_types_i.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "9528e35eb0f5cf1416c00fb35181557b97d12856",
+          "sha256": "767232197d11a39c70d84ef409f44046d2f705c82a9a61d1d4f6cf6e358c578d",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "3e8501b86aabd3c29fc4a0417aadb6a35f5daa97",
+          "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "a6ba0b083c1a5ef3e121a0b947227446722b505b",
+          "sha256": "71dfd2f6b9ee75fd12968b8cfe8184c99b70253fea9e42e05cff29c4c05a6200",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        }
+      ],
+      "sdk_export_availability": {
+        "oracle_path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+        "oracle_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "oracle_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "sdk_oracle_copy_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "headers": [
+          {
+            "path": "targets/f7/furi_hal/furi_hal_serial_control.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_serial.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_serial_types.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_resources.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          }
+        ],
+        "exported_symbols": [
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_control_acquire",
+            "return": "FuriHalSerialHandle*",
+            "args": "FuriHalSerialId"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_control_release",
+            "return": "void",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_control_is_busy",
+            "return": "_Bool",
+            "args": "FuriHalSerialId"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_init",
+            "return": "void",
+            "args": "FuriHalSerialHandle*, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_deinit",
+            "return": "void",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_is_baud_rate_supported",
+            "return": "_Bool",
+            "args": "FuriHalSerialHandle*, uint32_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_configure_framing",
+            "return": "void",
+            "args": "FuriHalSerialHandle*, FuriHalSerialDataBits, FuriHalSerialParity, FuriHalSerialStopBits"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_tx",
+            "return": "void",
+            "args": "FuriHalSerialHandle*, const uint8_t*, size_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_tx_wait_complete",
+            "return": "void",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_async_rx_start",
+            "return": "void",
+            "args": "FuriHalSerialHandle*, FuriHalSerialAsyncRxCallback, void*, _Bool"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_async_rx_stop",
+            "return": "void",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_async_rx_available",
+            "return": "_Bool",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_async_rx",
+            "return": "uint8_t",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_dma_rx_start",
+            "return": "void",
+            "args": "FuriHalSerialHandle*, FuriHalSerialDmaRxCallback, void*, _Bool"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_dma_rx_stop",
+            "return": "void",
+            "args": "FuriHalSerialHandle*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_serial_dma_rx",
+            "return": "size_t",
+            "args": "FuriHalSerialHandle*, uint8_t*, size_t"
+          }
+        ],
+        "header_inline_helpers": []
+      },
+      "scope": "Use the public serial-control lease for `FuriHalSerialIdUsart` or `FuriHalSerialIdLpuart`; if acquisition returns NULL, report busy and leave logging/expansion configuration untouched. Configure a supported baud and framing, use bounded request or receive work, stop any RX callback before releasing the lease, and let control release deinitialize/restore shared UART ownership.",
+      "use_case_cards": [
+        {
+          "behavior": "Select a serial framing profile only after `furi_hal_serial_is_baud_rate_supported` accepts its baud, configure data bits/parity/stop bits as one profile, transmit a bounded initialization request, and wait for physical TX completion before releasing the UART lease."
+        },
+        {
+          "behavior": "Receive one fixed-length sensor frame through the async callback, copy bytes into a caller-owned bounded buffer while in callback context, signal the app thread using a primitive confirmed ISR-safe from the pinned Furi API, then validate length/checksum on the thread."
+        },
+        {
+          "behavior": "Receive one DMA-delivered response using the callback event and `data_len`, call `furi_hal_serial_dma_rx` only within that callback into a capacity-bounded caller buffer, stop RX on completion/error, and distinguish framing/overrun/noise errors from payload results."
+        },
+        {
+          "behavior": "Attempt a one-request/one-response exchange with an explicit busy-acquire branch and a bounded receive deadline; use static context that outlives callbacks and do not treat the absence of a response as a successful empty reply."
+        },
+        {
+          "behavior": "Validate a compact line-oriented sensor message with a bounded parser after callback capture: require a terminator, reject overlong lines, and preserve separate raw and parsed fields without using FuriStreamBuffer."
+        }
+      ],
+      "runtime_and_ownership_constraints": [
+        "Async and DMA RX callbacks run in interrupt context. No allocation, blocking waits, logging/UI formatting, or unbounded parsing in callbacks; prove the chosen wakeup operation is ISR-safe before authoring a callback-driven task.",
+        "The serial control API arbitrates the UART against system logging and expansion detection. Handle NULL acquisition and release exactly once after RX stop; do not reconfigure logging or expansion callbacks.",
+        "Baud support is exported as 9,600 to 4,000,000 inclusive in the pinned implementation; still validate framing enums and the chosen UART actual electrical contract.",
+        "Do not reuse the UART echo app / FuriStreamBuffer workflow or claim a fixed peer response without a hardware-independent fixture."
+      ],
+      "collision_checks": {
+        "family_already_registered": false,
+        "registered_source_path_overlap": [],
+        "prior_batch_candidate_path_overlap": [],
+        "prior_export_path_overlap": [],
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": []
+      }
+    },
+    {
+      "family": "train_hal_expansion_gpio_input_debounce",
+      "title": "Expansion GPIO input and debounce",
+      "proposed_split": "train",
+      "recommendation": "candidate_with_runtime_guardrails",
+      "source_paths": [
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_gpio.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "source_provenance": [
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_gpio.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_gpio.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "9e78872bbc6d0bae806a87d22aae42ed02665bb1",
+          "sha256": "ec3a79fb7f13dca7a296d20ff492134cba322a42f11c1bed360ded197864578c",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_gpio.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_gpio.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "0104dd8989083cc71b1ae496f248aa71240fcb46",
+          "sha256": "15fe91a11d5b262341a69869a1e232630fd7d0d142d4866428f34c1adcffc181",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "3e8501b86aabd3c29fc4a0417aadb6a35f5daa97",
+          "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "a6ba0b083c1a5ef3e121a0b947227446722b505b",
+          "sha256": "71dfd2f6b9ee75fd12968b8cfe8184c99b70253fea9e42e05cff29c4c05a6200",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        }
+      ],
+      "sdk_export_availability": {
+        "oracle_path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+        "oracle_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "oracle_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "sdk_oracle_copy_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "headers": [
+          {
+            "path": "targets/f7/furi_hal/furi_hal_gpio.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_resources.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          }
+        ],
+        "exported_symbols": [
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_gpio_init_simple",
+            "return": "void",
+            "args": "const GpioPin*, const GpioMode"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_gpio_init",
+            "return": "void",
+            "args": "const GpioPin*, const GpioMode, const GpioPull, const GpioSpeed"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_gpio_add_int_callback",
+            "return": "void",
+            "args": "const GpioPin*, GpioExtiCallback, void*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_gpio_enable_int_callback",
+            "return": "void",
+            "args": "const GpioPin*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_gpio_disable_int_callback",
+            "return": "void",
+            "args": "const GpioPin*"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_gpio_remove_int_callback",
+            "return": "void",
+            "args": "const GpioPin*"
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pc0",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pc1",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pc3",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pb2",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pb3",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pa4",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pa6",
+            "return": "const GpioPin",
+            "args": ""
+          },
+          {
+            "entry": "Variable",
+            "status": "+",
+            "name": "gpio_ext_pa7",
+            "return": "const GpioPin",
+            "args": ""
+          }
+        ],
+        "header_inline_helpers": [
+          {
+            "name": "furi_hal_gpio_read",
+            "signature": "static inline bool furi_hal_gpio_read(const GpioPin* gpio)",
+            "evidence": "Definition in exported targets/f7/furi_hal/furi_hal_gpio.h; inline helper is not a standalone Function row in api_symbols.csv."
+          },
+          {
+            "name": "furi_hal_gpio_write",
+            "signature": "static inline void furi_hal_gpio_write(const GpioPin* gpio, const bool state)",
+            "evidence": "Definition in exported targets/f7/furi_hal/furi_hal_gpio.h; inline helper is not a standalone Function row in api_symbols.csv."
+          }
+        ]
+      },
+      "scope": "Restrict to the exported `gpio_ext_*` expansion pins (not internal buttons, RF, display, USB, or power pins). Use GPIO input mode and `furi_hal_gpio_read` for bounded polling/debounce. The HAL has no per-pin ownership lease; each app must document exclusive user ownership, avoid a pin active in I2C/SPI/UART/PWM/ADC, and restore the pin to analog mode on teardown.",
+      "use_case_cards": [
+        {
+          "behavior": "Debounce one active-low user switch with a pull-up by requiring a fixed number of consecutive equal samples before publishing a press/release transition; report stable state changes, not every raw edge."
+        },
+        {
+          "behavior": "Sample two independent expansion inputs and debounce each with its own counter/state, then emit a new interlock pair only when both stable states are known; do not conflate a transient sample with an accepted pair."
+        },
+        {
+          "behavior": "Count low-to-high pulses during a fixed polling window with a saturating counter and bounded sample interval, then report both raw sample count and accepted debounced transitions."
+        },
+        {
+          "behavior": "Wait a finite number of samples for a sensor data-ready pin to remain asserted for a required stable interval, then return ready or timeout separately; never spin forever or infer sensor data from the pin alone."
+        },
+        {
+          "behavior": "Detect a stable two-position selector using two pull-configured inputs and reject impossible simultaneous states; restore both pins even when the sample window times out."
+        }
+      ],
+      "runtime_and_ownership_constraints": [
+        "Only the exported expansion GPIO constants are in scope. Do not invent generic pin mappings or use direct register addresses outside the public pin abstraction.",
+        "Debounce tasks should use bounded sampling and context-appropriate delays. IRQ callbacks are shared global state per pin and run in interrupt context; defer interrupt-based scenarios until exclusivity and ISR-safe signaling are independently verified.",
+        "Keep ADC, I2C, SPI, UART, PWM, and GPIO ownership disjoint for any physical expansion pin at a given time. Do not access the internal power I2C or system GPIOs.",
+        "No expected electrical levels or observed physical switch states are deterministic without attached hardware."
+      ],
+      "collision_checks": {
+        "family_already_registered": false,
+        "registered_source_path_overlap": [],
+        "prior_batch_candidate_path_overlap": [],
+        "prior_export_path_overlap": [],
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": []
+      }
+    },
+    {
+      "family": "train_hal_expansion_pwm_output",
+      "title": "Expansion PWM output control",
+      "proposed_split": "train",
+      "recommendation": "conditional_narrow_candidate",
+      "source_paths": [
+        "targets/f7/furi_hal/furi_hal_pwm.h",
+        "targets/f7/furi_hal/furi_hal_pwm.c",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "source_provenance": [
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_pwm.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_pwm.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "30a5467d2382ea9ff4721ae5b37770f159fe17e6",
+          "sha256": "c6fda16b14122ca82231d5d41bf6bd2e3599738b4f3190e2b02c5d2613775b82",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_pwm.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_pwm.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "4828cefbb9f37ea294ffa44690e77a7c3f2d53c0",
+          "sha256": "f8603309c01f7615841573ccf6118c338d20d3bc3fc535fa984288a8de333e2b",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.h",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.h",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "3e8501b86aabd3c29fc4a0417aadb6a35f5daa97",
+          "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        },
+        {
+          "source_path": "targets/f7/furi_hal/furi_hal_resources.c",
+          "source_url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/targets/f7/furi_hal/furi_hal_resources.c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "git_blob_sha": "a6ba0b083c1a5ef3e121a0b947227446722b505b",
+          "sha256": "71dfd2f6b9ee75fd12968b8cfe8184c99b70253fea9e42e05cff29c4c05a6200",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "validation_status": "authoritative_pinned"
+        }
+      ],
+      "sdk_export_availability": {
+        "oracle_path": "Momentum-Firmware/targets/f7/api_symbols.csv",
+        "oracle_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "oracle_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+        "sdk_oracle_copy_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f",
+        "headers": [
+          {
+            "path": "targets/f7/furi_hal/furi_hal_pwm.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          },
+          {
+            "path": "targets/f7/furi_hal/furi_hal_resources.h",
+            "oracle_status": "+",
+            "sdk_header_present": true,
+            "sdk_sha256_matches_pinned_source": true
+          }
+        ],
+        "exported_symbols": [
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_pwm_start",
+            "return": "void",
+            "args": "FuriHalPwmOutputId, uint32_t, uint8_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_pwm_set_params",
+            "return": "void",
+            "args": "FuriHalPwmOutputId, uint32_t, uint8_t"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_pwm_is_running",
+            "return": "_Bool",
+            "args": "FuriHalPwmOutputId"
+          },
+          {
+            "entry": "Function",
+            "status": "+",
+            "name": "furi_hal_pwm_stop",
+            "return": "void",
+            "args": "FuriHalPwmOutputId"
+          }
+        ],
+        "header_inline_helpers": []
+      },
+      "scope": "Limit to exported PWM outputs `FuriHalPwmOutputIdTim1PA7` and `FuriHalPwmOutputIdLptim2PA4`, which drive expansion pins PA7 and PA4. Require app-side checks for nonzero frequency and duty 0..100; refuse to take over a channel already running, and stop only a channel this app started.",
+      "use_case_cards": [
+        {
+          "behavior": "Implement a start/update/stop lifecycle for one caller-selected output channel, preserving an already-running channel untouched and checking `is_running` after start and stop without assuming a physical waveform was measured."
+        },
+        {
+          "behavior": "Translate a staged two-state user setting into a bounded duty cycle on an owned channel; validate every computed percentage before `set_params`, and stop the output on cancel or app teardown."
+        },
+        {
+          "behavior": "Generate a finite, bounded sequence of frequency/duty pairs on one owned output, update parameters only while that same app owns the running channel, and always stop it after the final step or cancellation."
+        },
+        {
+          "behavior": "Switch an app-owned output from PA7 to PA4 sequentially: stop the first channel before starting the second, retain separate channel state, and do not drive both pins if either was already active."
+        },
+        {
+          "behavior": "Build a reversible preview workflow in which an output is started only after explicit enable, parameter changes are bounded, and Back always stops the channel instead of leaving a background waveform active."
+        }
+      ],
+      "runtime_and_ownership_constraints": [
+        "PWM implementation asserts `freq > 0`, but does not validate duty <=100 and can derive unusable timer periods for extreme rates; author-side frequency bounds need an independently reviewed target-safe range, not just nonzero checking.",
+        "The HAL offers no channel lease. `start` and `stop` reconfigure shared PA7/PA4 pins; never stop a channel not started by this app, and do not overlap these pins with SPI external CS or GPIO/ADC use.",
+        "Task runs can affect attached loads. No motor, speaker, LED, or sensor response is guaranteed by the API; keep hardware-specific prompts explicit and all sequences finite.",
+        "Use a `started_here` flag and one cleanup path so early errors, cancellation, and normal completion all stop only the owned output."
+      ],
+      "collision_checks": {
+        "family_already_registered": false,
+        "registered_source_path_overlap": [],
+        "prior_batch_candidate_path_overlap": [],
+        "prior_export_path_overlap": [],
+        "benchmark_reserved_path_overlap": [],
+        "benchmark_reserved_symbol_overlap": []
+      }
+    }
+  ],
+  "group_relationships": {
+    "source_path_intersections_between_proposals": [
+      "targets/f7/furi_hal/furi_hal_resources.h and .c are shared context for external pin mapping across GPIO, PWM, SPI, and UART. This overlap is same proposed TRAIN split; keep each task focused on one HAL operation group.",
+      "GPIO and PWM can target the same PA4/PA7 pins used by the external SPI handle. Candidate tasks must not combine simultaneous ownership or start/stop another group’s pin."
+    ],
+    "existing_related_train_groups": [
+      "service_adc_sampling_conversion: separate ADC sampling/conversion source paths, though some external pins expose ADC channels. Do not fold ADC conversion tasks into GPIO/PWM families.",
+      "service_power_readonly_telemetry: separate battery/power telemetry; do not use internal power I2C handle."
+    ],
+    "unsupported_or_deferred": [
+      "No generic USB CDC app UART family is proposed; the verified APIs are UART handles controlled by serial_control and route to hardware serial pins.",
+      "No application-level I2C/SPI scan family: broad bus probing has hardware-dependent side effects and does not yield deterministic test oracles.",
+      "Interrupt-driven GPIO event/debounce tasks are deferred until exclusive per-pin ownership and safe ISR signaling are independently reviewed; polling debounce remains a supported narrow scope."
+    ]
+  },
+  "eligible_family_count": 5,
+  "recommendation_summary": "I2C and SPI have the clearest bounded peripheral transaction workflows; leased UART also has distinct transport/framing/receive behavior but needs careful ISR handling. GPIO polling input/debounce is supported with explicit expansion-pin exclusivity. PWM is supported but narrow and physically stateful; keep conditional until target-safe frequency limits and output ownership can be independently reviewed.",
+  "limitations": [
+    "API export/header evidence does not prove hardware is attached, electrically safe, or observable in a deterministic host test.",
+    "This is a proposal only; all family IDs/splits/use cases require independent reviewer approval.",
+    "No firmware files were changed and no SDK build or hardware execution was performed."
+  ]
+}

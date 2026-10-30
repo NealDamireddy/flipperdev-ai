@@ -1,0 +1,8 @@
+App(
+    appid="b032_train_pretty_truncation_cap",
+    name="b032_train_pretty_truncation_cap",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b032_train_pretty_truncation_cap_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

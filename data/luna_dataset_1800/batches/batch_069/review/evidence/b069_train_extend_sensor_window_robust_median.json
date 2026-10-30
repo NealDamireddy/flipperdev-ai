@@ -1,0 +1,32 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b069_array_pairs_r2/report.json",
+    "sha256": "5ccc96605394620c26e79db73b518326b10f1d4a40213e29740ecf295018bb66",
+    "status": "passed"
+  },
+  "answer_sha256": "9b30c077d1cc19b89d1895a7177e4349abc6caa9d1eb56d21596f8ff73813d07",
+  "candidate_id": "b069_train_extend_sensor_window_robust_median",
+  "device_runtime_claim": false,
+  "independent_review": "The median helper copies at most eight samples to local storage, sorts there, and reports doubled median to retain half units for even windows. It uses strict `distance > deadband`; tests catch 250 but not 14 with median 13 and 50-unit threshold, while preserving source count. Parent min/max/mean checks remain. Fresh SDK and exact parent/extension SimpleArray host pair passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b069_train_extend_sensor_window_robust_median/fresh_build.json",
+    "sha256": "b9d6b0c0544d85dae10808707ee60f28d22526bf4e7a012ac46b9c666ec6de49",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/simple_array.c": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a",
+    "lib/toolbox/simple_array.h": "6a06cd0e00fa41acef1a24dbba8ddaf325a915dab75428c0ee4edaff606535c0"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/simple_array.c": "af20444dfe95fb31ba20457029a82fc12ac301ce",
+    "lib/toolbox/simple_array.h": "a608db08d876fd089448dd57bf52bbe0af3eac50"
+  },
+  "verdict": "accepted"
+}

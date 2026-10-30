@@ -175,7 +175,8 @@ def check_candidate_against_held_out_families(
                     )
         if referenced_symbols:
             overlap = sorted(set(referenced_symbols) & set(meta.get("reserved_symbols", [])))
-            if overlap and len(overlap) >= 2:
+            has_app_entry_symbol = any(sym.endswith("_app") for sym in overlap)
+            if overlap and (len(overlap) >= 2 or has_app_entry_symbol):
                 reasons.append(
                     f"EVAL_SYMBOL_CONTAMINATION: symbols {overlap} overlap reserved family {fam_id}"
                 )

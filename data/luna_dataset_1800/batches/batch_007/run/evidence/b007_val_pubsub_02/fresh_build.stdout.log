@@ -1,0 +1,12 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_02/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_02/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_02/workspace/main.c:7:13: error: 'pub_xor' defined but not used [-Werror=unused-function]
+    7 | static void pub_xor(const void* message, void* context) { *(uint32_t*)context ^= *(const uint32_t*)message; }
+      |             ^~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_02/workspace/main.c:6:13: error: 'pub_add' defined but not used [-Werror=unused-function]
+    6 | static void pub_add(const void* message, void* context) { *(uint32_t*)context += *(const uint32_t*)message; }
+      |             ^~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_val_pubsub_02/main.o] Error 1

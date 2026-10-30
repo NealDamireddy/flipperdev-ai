@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "12105c72b18a31851648912735942e8f9bdabbb4fe6918205b99607c70c04289",
+    "b001_mtx_03.c": "f231cf44de8f492bfcaa9a57365cb552dababdde62da630b73520346491eaddf"
+  },
+  "answer_sha256": "e2973db946dc322188606ad19318b89a7a4ec2f44a2cefc1e5ec7851f9df762d",
+  "assignment": {
+    "family": "train_family_furi_mutex_synchronization",
+    "sources": [
+      "furi/core/mutex.h",
+      "furi/core/mutex.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_03/fresh_build.json",
+        "sha256": "f8af356a09a700cf96879efc6315a2a667c3634579467a371823503e722a95ac"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_03/fresh_build.stdout.log",
+        "sha256": "9eb9596f1a2e41467ff0351454cbba1d75f5f9b66365a180e4faa8b34cb04446"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_train_mtx_03/verification_evidence.json",
+        "sha256": "d8958020df9862a9d71b45a4fc3d9fd54f9f370cf4b8c4178eb6886a8df4af46"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "fa11e669705f700e5342376db26316604d0a6361638a1c355ca596d9e0a36720"
+  },
+  "candidate_id": "b001_train_mtx_03",
+  "distinctness_review": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "After one of two recursive releases the owner remains current thread; after outer release owner is null; free occurs unlocked.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Independent prompt and exact-code review passed against the assigned pinned APIs, including ownership/lifetime, source attribution, split and distinctness checks.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_mtx_03\",\n    name=\"b001_mtx_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_mtx_03.c": "#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_03_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursive);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == furi_thread_get_current_id());\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == NULL);\n    furi_mutex_free(m);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Build an app checking that recursive owner identity remains set through the inner release and clears after the outer release.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/mutex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.c",
+        "sha256": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/mutex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.h",
+        "sha256": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/mutex.c": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+      "furi/core/mutex.h": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1"
+    }
+  },
+  "verdict": "accepted"
+}

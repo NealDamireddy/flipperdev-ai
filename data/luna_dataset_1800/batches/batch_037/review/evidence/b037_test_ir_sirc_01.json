@@ -1,0 +1,53 @@
+{
+  "actual_source_app_run": {
+    "candidate_result": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_review/b037_test_ir_sirc_01/result.json",
+    "candidate_result_sha256": "074412cffaec4f761909eb62f03cebd79f388b821560208f655f30b7403053a6",
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_review/report.json",
+    "report_sha256": "a7110998c0f084db7642aaf98007b376a46871d536398819dfb67c5a5a3caa31",
+    "scope": "Exact candidate app C compiled and run with all actual pinned encoder_decoder sources; platform assertions only mapped to host assert and common macros supplied.",
+    "status": "passed"
+  },
+  "answer_sha256": "b19e410dffa0ca598438ea1a74e95f34cff6ca8574491c78141575ef84ef346b",
+  "candidate_id": "b037_test_ir_sirc_01",
+  "fresh_sdk_gate": {
+    "accepted": false,
+    "failure_reason": [
+      "UFBT_BUILD_FAILED: returncode=2, error_count=2",
+      "FRESH_RETAINED_BUILD_FAILED"
+    ],
+    "verification_record_sha256": "c3606fdb339b7fc5f6eac21dd2b68d59028165507ae1225e6e1847d1cfaf6933"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_fixture_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_support/report.json",
+    "report_sha256": "21164daab9927600a35a5675f4cc153389847d3b952c1fca20f7281d4adc701d",
+    "scope": "Independent public timing fixtures and fixed expected protocol/messages; no encode-to-decode self-roundtrip as sole oracle."
+  },
+  "independent_review": "Source and behavior review found the codec semantics correct. The exact app also passed an actual pinned-source host run. However, the required fresh SDK build fails on unused static helper functions inherited from the shared scaffold; acceptance is withheld pending an immutable compile-clean revision.",
+  "limitations": "Actual pinned codec source and candidate apps ran on macOS host. No SDK target hardware, IR transmission, capture, receiver, or device integration was exercised.",
+  "reviewed_prompt": "Implement an offline SIRC timing-record validator for one fixed 12-bit synthetic frame. Feed the locally supplied timing intervals through infrared_decode and require that no complete message is returned during the final bit timing. After the fixture's frame-ending idle timeout, call infrared_check_decoder_ready, copy the returned message before any other handler call, and check protocol SIRC, address 5, command 0x2A, repeat=false. Return nonzero if completion is reported too early, check-ready yields nothing, or the fields disagree. Do not infer SIRC repeats; the pinned decoder reports repeat=false because SIRC repeat detection is unspecified.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c": "1a3e45d8ca9f43835bacbb65f272da4b0c47da8a4c5da9609eecd286c17b35d0",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h": "dc8111e7f6086a6e162da9a46f481a2e28befa7b26f429256336c1cd076d70bd",
+    "lib/infrared/encoder_decoder/infrared.c": "2dd4bae08c4ad16ad56d8a9f73f06314a7820307109cd5000052c2324c056de8",
+    "lib/infrared/encoder_decoder/infrared.h": "d8595a63723328b70a8c8ec9df66ddd457a7eaffedd0449562bfad01f244c590",
+    "lib/infrared/encoder_decoder/sirc/infrared_decoder_sirc.c": "797e054dcf08df14c284126044fc248819adb9416b5f2929425af5a357f6dec1",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c": "6e9b21c64e40043d141b7828ecb8e9586b2a1ee975e4840301c8965cdd55586b",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h": "2b0faca5d915b5284e9a8e5bb8cb9ac455375e1a72f22d8970ba734fa19c696a",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h": "2985bee1bc74f40f4a2b784ba3f6231dd6ea20f32b42c5aff8c0d941004e0ae6"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate bound source files use GPL-3.0.",
+  "source_paths": [
+    "lib/infrared/encoder_decoder/infrared.h",
+    "lib/infrared/encoder_decoder/infrared.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_decoder.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.c",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc.h",
+    "lib/infrared/encoder_decoder/sirc/infrared_protocol_sirc_i.h",
+    "lib/infrared/encoder_decoder/sirc/infrared_decoder_sirc.c"
+  ],
+  "verdict": "rejected"
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_strint_03",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Create an app that converts strict ASCII HH:MM:SS timecodes to elapsed seconds. Each field must contain exactly two ASCII digits; reject signs, whitespace, extra digits, trailing text, and minute or second values above 59. Invalid input must leave the prior result unchanged.",
+  "scenario": "validated timecode conversion",
+  "answer_sha256": "6007a4a2d7ea62aafcb1ff67f46372fad0279a7643a1398c4d74383cc792e288",
+  "source_paths": [
+    "lib/toolbox/strint.c",
+    "lib/toolbox/strint.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; assigned files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: the revision checks both bytes of every component are ASCII digits before conversion, then confirms exact delimiter/end and minute/second range; only then is the output committed. I independently extended the exact implementation with tests for plus/minus and whitespace in each component, empty/short inputs, and output preservation; all passed against the pinned host library. This corrects the prior quarantined row.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "dc1be44cbc412732552fa463027494e49d21b0c5ef6c7f06885e999ca6b2334f"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_revision3_review/report.json",
+    "report_sha256": "d3eea1098dfc30d6dd39e652898b399ed0a55a08863e3afc9fd3089c209b7c0a",
+    "answer_files_sha256": "6007a4a2d7ea62aafcb1ff67f46372fad0279a7643a1398c4d74383cc792e288",
+    "exit_code": 0
+  },
+  "additional_lexical_boundary_audit": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/b022_strint03_clause_audit/report.json",
+    "report_sha256": "0f9a9f02d759e6cfdd22ebc278e7bc53c6abd2667100e4ba797097851c5d0a29",
+    "audit_input_path": "data/luna_dataset_1800/host_oracle_trial/b022_strint03_clause_audit.candidates.jsonl",
+    "audit_input_sha256": "f2a9ae16075c5e8c4804c4eaf52a0ff9bc1d3b13702f3f3224aa534e1367f32a",
+    "answer_files_sha256": "037116392b208ad4e04701bd5086a6ab7e68652821e77f7c720d519792ab74ab",
+    "cases": [
+      "plus in each of hours/minutes/seconds",
+      "minus in each of hours/minutes/seconds",
+      "leading whitespace in each component",
+      "empty and progressively short strings",
+      "unchanged output after each rejection"
+    ]
+  },
+  "limitations": "Host execution validates fixed memory fixtures against pinned library source only; no device behavior is claimed."
+}

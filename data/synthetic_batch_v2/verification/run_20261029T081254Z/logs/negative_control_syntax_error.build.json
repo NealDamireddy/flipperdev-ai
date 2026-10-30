@@ -1,0 +1,43 @@
+{
+  "app_workspace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error",
+  "candidate_id": "negative_control_syntax_error",
+  "compile_success": false,
+  "control_passed": true,
+  "diagnostics": [
+    {
+      "column": 5,
+      "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c",
+      "line": 4,
+      "message": "unknown type name 'this'",
+      "severity": "error",
+      "warning_flag": null
+    },
+    {
+      "column": 13,
+      "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c",
+      "line": 4,
+      "message": "expected '=', ',', ';', 'asm' or '__attribute__' before 'a'",
+      "severity": "error",
+      "warning_flag": null
+    },
+    {
+      "column": 30,
+      "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/negative_control_syntax_error/main.c",
+      "line": 3,
+      "message": "unused parameter 'p'",
+      "severity": "error",
+      "warning_flag": "-Werror=unused-parameter"
+    }
+  ],
+  "expected_compile_success": false,
+  "fap_paths": [],
+  "returncode": 2,
+  "run_finished_utc": "2026-10-29T08:13:57.880604+00:00",
+  "run_started_utc": "2026-10-29T08:13:57.461488+00:00",
+  "source_sha256_before_build": {
+    "application.fam": "4d23ba8b9a341ebf7c8fa03af63d88bfa589a956bc23a8abdc5f7fa5210a8346",
+    "main.c": "f08e70eb9f27213b0c1a4b524962b7164b9e7e66431830295311ab36c57e1fd6"
+  },
+  "stderr_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/negative_control_syntax_error.stderr.log",
+  "stdout_log": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/logs/negative_control_syntax_error.stdout.log"
+}

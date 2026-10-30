@@ -1,0 +1,97 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "054e44a5c743dbabdf093e7a52edf66cab4f0a501692ca770611149b060aaa0d",
+    "b001_mtx_01.c": "b5cf49b7f7c3894ab03702969991d25285c27c6a1179d2def4a631696a8a9f47"
+  },
+  "answer_sha256": "4be5690b998e73087ccd477783a877978808f13436aebcae000b153ac904cec5",
+  "assignment": {
+    "family": "train_family_furi_mutex_synchronization",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/mutex.c",
+      "furi/core/mutex.h"
+    ],
+    "split": "train"
+  },
+  "candidate_id": "b003_train_repair_b001_train_mtx_01",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "undefined mutex type enumerator",
+  "limitations": "A successful build is compile evidence only; the FAP was not executed. Pinned manifest license attribution is evidence, not blanket legal clearance.",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_train_mtx_01",
+  "parent_exact_answer_sha256": "4be5690b998e73087ccd477783a877978808f13436aebcae000b153ac904cec5",
+  "parent_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "check": "Compared the exact incorrect symbol/signature/type/header against the pinned public declaration and checked the corrected call against the accepted parent exact answer.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/mutex.c",
+      "furi/core/mutex.h"
+    ]
+  },
+  "reason": "Rejected by the required automated repair gate: initial_broken_files contains only the .c file and omits application.fam, so the isolated UFBT attempt succeeds with zero compiler errors instead of proving the broken app fails. The code-level defect is real, but acceptance requires the broken-input gate; no files were repaired.",
+  "repair_gate_review": {
+    "automated_accepted": false,
+    "automated_rejection_reasons": [
+      "REPAIR_INITIAL_STATE_NOT_BROKEN: initial_broken_files unexpectedly succeeded ufbt build"
+    ],
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_mtx_01/fresh_build.json",
+        "sha256": "9652ae4f22785887c5a7cdcbd5c56a98d1a9aa71305e42fbb5a3d90873aa5e6c"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_mtx_01/fresh_build.stdout.log",
+        "sha256": "63694a14083b698bf6429119fbe8821be8c80beb5f9065e6e39ccc2d8f2e1abc"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_train_repair_b001_train_mtx_01/verification_evidence.json",
+        "sha256": "1999631da0db105c2e4709b67428f3ad06f1ccf4a6275a634443acc020d1c407"
+      }
+    },
+    "initial_broken_error_count": 0,
+    "initial_broken_includes_application_fam": false,
+    "initial_broken_state_verified": false,
+    "initial_gate_interpretation": "The broken-source test used an isolated temporary directory. Without an application manifest, UFBT returned success with zero compiler errors; this does not prove the broken app builds or fails.",
+    "verification_record_sha256": "4bb2d0d552ec422149c38cd2713808e53a34697eca3072705af218aa34aecdc5"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_mtx_01\",\n    name=\"b001_mtx_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b001_mtx_01.c": "#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_01_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursive);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == furi_thread_get_current_id());\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == NULL);\n    furi_mutex_free(m);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "b001_mtx_01.c": "#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_01_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursiveLock);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == furi_thread_get_current_id());\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == NULL);\n    furi_mutex_free(m);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler failure in `b001_mtx_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.",
+  "reviewed_repair_rationale": "The broken source passes undefined mutex type enumerator at the marked call/site. Replace it with the exact exported API/constant already used by the verified answer. This restores the original intended checks while preserving every existing allocation, release, and return path. The broken-to-correct change is limited to that one compiler issue.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/mutex.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.c",
+        "sha256": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/mutex.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/mutex.h",
+        "sha256": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/mutex.c": "39fad4b53c2c4918bf83f5b145628b07976c9e19fadf12be1bdc912cf01ffe6d",
+      "furi/core/mutex.h": "47163f81e661e02dd74177b89ce236259b93547c003eef92865fec1d8f8715a1"
+    }
+  },
+  "transformation_description": "undefined mutex type enumerator",
+  "verdict": "rejected"
+}

@@ -1,0 +1,9 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_037/run/evidence/b037_test_ir_encode_01/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_037/run/evidence/b037_test_ir_encode_01/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_037/run/evidence/b037_test_ir_encode_01/workspace/main.c:36:15: error: 'build_sirc_trace' defined but not used [-Werror=unused-function]
+   36 | static size_t build_sirc_trace(Timing* trace) {
+      |               ^~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_encode_01/main.o] Error 1

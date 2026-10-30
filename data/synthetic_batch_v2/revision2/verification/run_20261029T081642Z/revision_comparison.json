@@ -1,0 +1,39 @@
+{
+  "candidate_ids": [
+    "v2_event_flag_lifecycle",
+    "v2_semaphore_capacity",
+    "v2_string_builder"
+  ],
+  "changed_candidate_ids": [
+    "v2_event_flag_lifecycle"
+  ],
+  "changed_source_hashes": {
+    "application.fam": "16aac290fd85bda52817f36e135a9f3ad5a2a92ebdb1426f5abe760174fdcb62",
+    "main.c": "3242573f1381b034d74ad7a19e9a70560aa532743668f50d8d29bf7dee210f9b"
+  },
+  "corrected_candidate_accepted": true,
+  "corrected_candidate_rejection_reasons": [],
+  "fresh_build_success": true,
+  "initial_accepted_count": 2,
+  "initial_input": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/candidates.jsonl",
+  "initial_input_sha256": "f681b6573b9590c45a6773411a55f439370b73ac919257570795c253c96bcaaa",
+  "initial_rejected_count": 1,
+  "reused_prior_accepted_ids": [
+    "v2_string_builder",
+    "v2_semaphore_capacity"
+  ],
+  "revision2_input": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/candidates_revision2.jsonl",
+  "revision2_input_sha256": "8719065ba49eb8133249606b36ac878d6069a4d4f4be172138bf60ada1e2ce2d",
+  "run_finished_utc": "2026-10-29T08:17:28.153774+00:00",
+  "run_started_utc": "2026-10-29T08:17:26.878074+00:00",
+  "strict_cross_batch_duplicates_or_overlaps": [],
+  "strict_heldout_hits": {
+    "family_ids": [],
+    "paths": [],
+    "symbols": []
+  },
+  "unchanged_candidates_byte_equivalent_objects": [
+    "v2_string_builder",
+    "v2_semaphore_capacity"
+  ]
+}

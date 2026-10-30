@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":557.3,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b032_train_property_variadic_types.fap","sha256":"5dee8dd0ce190ce29de3f3c81389be47bedd6cf1fd6d6a95ed0d4aa9498b3b99","size_bytes":1816}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

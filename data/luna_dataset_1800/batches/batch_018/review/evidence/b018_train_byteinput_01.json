@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b018_train_byteinput_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "6979f95509f4d8fa987f21b1775d3c67b5ee2b47267d20dd34bc4a34b1529e95",
+  "verdict": "rejected",
+  "independent_findings": "This is substantially the same as B010 byteinput_01: a fixed-length versioned record validates magic/version on Save and restores the original on Back. Changing record width and adding a route-ID bound is not substantive novelty; the dirty field is set but never read.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification was run in batch_018. See the candidate verification record; only SDK-passing, independently accepted rows can enter release.",
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/byte_input.c": "835e9a6fe7b9f92cb2357c3d723fd89480f47e586ecc0983eab78fc421fcb196",
+    "applications/services/gui/modules/byte_input.h": "e0d42024ce5f0eaa65cdcc515f8bbfa87990e6e0c814511593f4dfcd54b965b8",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "corpus_comparison": "Reviewed assigned GUI module source and behavior against prior GUI releases, especially B010 and B008. Similarities/novelty are described explicitly in the finding; candidate ID/source-family difference alone is not treated as novelty.",
+  "runtime_limits": [
+    "GUI/Widget behavior is unsupported by the pure-library host gate and was not host-mocked. Review covers pinned source APIs, callback behavior, ownership, and compile/provenance; no display/input runtime was exercised."
+  ]
+}

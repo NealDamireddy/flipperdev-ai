@@ -1,0 +1,17 @@
+{
+  "batch_id": "batch_080",
+  "families": [
+    {
+      "behavior": "Build a direct ViewPort rolling signal plot from a fixed in-memory two-channel fixture (no sensor or hardware input). Each short OK appends the next fixture sample to a 12-entry circular history; after the thirteenth sample the oldest entry must be overwritten while count remains 12 and chronological rendering begins at the new oldest entry. Left/Right switches the displayed channel without altering history. Up and Down select one of three vertical scales, clamped at either end. Short Back clears the history and restarts the fixture cursor; long Back exits. Draw axes and connected sample points from a consistent state snapshot. Copy input events into a nonblocking queue and update model state on the app thread; do not call ViewPort methods from callbacks or while holding the state mutex. Initialize callbacks/state before GUI attachment and detach/free in safe order. State the expected ring sequence after 13 OK events and verify clearing and scale clamping in the model logic.",
+      "candidate_id": "b080_train_canvas_rolling_signal_plot",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "answer_sha256": "b7ebd20938238c34fe6c5509001e69c4ef33424c850abf08c228dea5603243c9",
+  "candidate_id": "b034_train_extend_utf8_label_pagination",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "5dc944410597414a9a883729657d21e825e9eb8caa120c5e56280cea9757bde2"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b034_utf8_pair/report.json",
+    "report_sha256": "b82e9318078875dd187d3f5243482acaf86dfd8745f0164949c8f9e9d98bafd3",
+    "scope": "Exact candidate answer against actual pinned library implementations; array candidate uses pinned SimpleArray and FuriString with calloc only to reproduce pinned zero-filling allocator.",
+    "status": "passed"
+  },
+  "independent_review": "The candidate preserves the selected parent truncation behavior and adds byte-offset pagination that rejects an offset inside a multibyte character and incomplete UTF-8 while preserving outputs. Its page sequence verifies both byte offsets and reconstruction. Parent ID and full base files match the selected accepted release. Fresh SDK and actual pinned FuriString UTF-8 host run passed.",
+  "limitations": "Feature-extension compile and pure-library runtime verified; no physical device or GUI execution.",
+  "parent_answer_sha256": "68135c1a1f1f73c59e6399ed13db7b19f12d017fa9bd11b989d47324659057a3",
+  "parent_candidate_id": "b024_train_string_01",
+  "parent_matches_selected_release": true,
+  "reviewed_prompt": "Extend the accepted device-label truncator with UTF-8 pagination by byte offset. Preserve its existing six-codepoint truncation and incomplete-sequence rollback checks. Add a page iterator that returns at most three complete codepoints per page, reports the next byte offset and whether more data remains, and rejects offsets inside a multibyte sequence without changing the page or offset. For `Al\u00e1rm-49`, verify pages `Al\u00e1`, `rm-`, and `49` at byte offsets 4, 7, and 9, and verify concatenating all pages reconstructs the original label.\n\nPreserve the existing app and all of its current behavior. Extend the complete files below; retain their app ID, entry point, source family, and cleanup. Return the complete corrected `application.fam` and C file.\n\n### `application.fam`\n```python\nApp(\n    appid=\"b024_train_string_01\",\n    name=\"b024_train_string_01 Workflow\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b024_train_string_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n\n```\n### `main.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nstatic bool label_prefix(const FuriString* input, size_t limit, FuriString* output) {\n    FuriStringUTF8State state = FuriStringUTF8StateStarting;\n    FuriStringUnicodeValue value = 0U;\n    size_t chars = 0U, prefix_bytes = 0U;\n    size_t n = furi_string_size(input);\n    for(size_t i = 0; i < n; i++) {\n        furi_string_utf8_decode(furi_string_get_char(input, i), &state, &value);\n        if(state == FuriStringUTF8StateError) return false;\n        if(state == FuriStringUTF8StateStarting) {\n            chars++;\n            if(chars <= limit) prefix_bytes = i + 1U;\n        }\n    }\n    if(state != FuriStringUTF8StateStarting) return false;\n    if(chars <= limit) { furi_string_set((FuriString*)output, (FuriString*)input); return true; }\n    furi_string_set_n((FuriString*)output, input, 0U, prefix_bytes);\n    furi_string_utf8_push((FuriString*)output, 0x2026U);\n    return true;\n}\n\nint32_t b024_train_string_01_app(void* p) {\n    UNUSED(p);\n    FuriString* source = furi_string_alloc_set_str(\"Al\u00e1rm-49\");\n    FuriString* result = furi_string_alloc_set_str(\"prior\");\n    furi_check(label_prefix(source, 6U, result));\n    furi_check(furi_string_equal_str(result, \"Al\u00e1rm-\u2026\"));\n    furi_check(furi_string_utf8_length(result) == 7U);\n    const char incomplete_bytes[] = {'A', (char)0xC3, '\\0'};\n    furi_string_set_str(source, incomplete_bytes);\n    furi_check(!label_prefix(source, 6U, result));\n    furi_check(furi_string_equal_str(result, \"Al\u00e1rm-\u2026\"));\n    furi_string_free(result); furi_string_free(source);\n    return 0;\n}\n\n```",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound candidate files use GPL-3.0.",
+  "source_paths": [
+    "furi/core/string.c",
+    "furi/core/string.h"
+  ],
+  "verdict": "accepted"
+}

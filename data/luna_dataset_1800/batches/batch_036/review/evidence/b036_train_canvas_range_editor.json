@@ -1,0 +1,30 @@
+{
+  "answer_sha256": "0749e43b32526c310129b49ac3d6314944749396007d3ff11915bfa54c719aa0",
+  "candidate_id": "b036_train_canvas_range_editor",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "failure_reasons": [],
+    "verification_record_sha256": "6683f8f2b3de109fda52dfee710527b6b65f0e68143b97a742483eeb230bde5e"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_review": "Each endpoint adjustment clamps to [0,100] while preserving the five-point gap. OK updates the saved pair together; short Back restores both saved values when dirty; long Back exits. Drawing uses a Canvas-derived rail and synchronized snapshot. Fresh SDK passed; no GUI runtime claim.",
+  "limitations": "Fresh SDK and pinned-source code review only; no physical display or GUI interaction run.",
+  "reviewed_prompt": "Build a direct Canvas range editor for low and high alert thresholds in [0,100], with a required five-point gap. Left and Right select the endpoint, Up and Down adjust in steps of five while respecting bounds, OK commits both values, and short Back rolls back uncommitted edits. Draw the interval and active handle; long Back exits. Preserve all values in synchronized state and use no viewport method from a GUI callback.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/canvas.c",
+    "applications/services/gui/canvas.h",
+    "applications/services/gui/view_port.c",
+    "applications/services/gui/view_port.h"
+  ],
+  "source_semantics": "Pinned ViewPort source reviewed: orientation remapping applies to hardware sequence source, draw callback executes under viewport lock, and GUI remove/free requires gui pointer cleared; candidate callbacks queue only and app thread unlocks before redraw.",
+  "verdict": "accepted"
+}

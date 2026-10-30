@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_074",
+  "families": [
+    {
+      "behavior": "Create a complete standalone external Flipper app that classifies five fixed synthetic RGB palette swatches using the pinned rgb2hsv conversion. Treat value 0 or saturation below 64 as Neutral; otherwise compare hue to circular anchors Red=0, Green=85, Blue=171, using the smaller distance around the 0..255 hue circle. Assign the nearest anchor only when its distance is at most 12; otherwise assign Other. Classify {200,0,20}, {20,200,0}, {20,0,200}, {80,80,80}, and {200,100,0}, then verify the fixed labels Red, Green, Blue, Neutral, Other respectively. The wraparound red swatch is expected to classify as Red. Return full application.fam and int32_t C entrypoint; do not use hardware or GUI.",
+      "candidate_id": "b074_test_color_palette_classifier_01",
+      "family": "scale_color_conversion",
+      "sources": [
+        "lib/toolbox/colors.h",
+        "lib/toolbox/colors.c"
+      ],
+      "split": "test"
+    }
+  ]
+}

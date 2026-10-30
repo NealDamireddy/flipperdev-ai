@@ -1,0 +1,8 @@
+App(
+    appid="b087_train_worker_buffer_slot_return",
+    name="b087_train_worker_buffer_slot_return Worker Protocol",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b087_train_worker_buffer_slot_return_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

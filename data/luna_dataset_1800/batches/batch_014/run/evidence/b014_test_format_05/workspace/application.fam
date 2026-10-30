@@ -1,0 +1,6 @@
+App(
+    appid="b014_test_format_05",
+    name="Format Comment And Blank Line Transparent To Key Search",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b014_test_format_05_main",
+)

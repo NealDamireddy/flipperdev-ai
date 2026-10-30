@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_087",
+  "families": [
+    {
+      "behavior": "Create a complete external app with one finite worker and one-slot request/reply queues. Request 40 attempt 0 returns a deterministic transient error and attempt 1 succeeds with value 58. Give it a one-retry budget; commit only on success. Request 41 has retry budget two but attempt 0 returns a permanent error, so do not retry it. Correlate every reply by request ID and attempt. Include pure reducer checks for stale attempts, transient retry, success, and permanent failure. Use app-thread request/response handshakes, configure while stopped, keep queues/context through join, and avoid timing or timeout assumptions.",
+      "candidate_id": "b087_train_worker_retry_budget",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app with an app-owned two-slot byte buffer pool and one finite worker. Submit slots 0 and 1 with generation 1 via a bounded request queue; the worker reads the named slot and returns its ID, generation, and checksum. The app collects by slot ID, rejects duplicate submission and stale-generation return, and releases each slot only after a matching return. Then modify/reuse slot 0 at generation 2, verify its new checksum, send STOP, receive STOP_ACK, join, and tear down. Include pure ownership-state checks for claim, duplicate claim, stale return, valid return, and reuse. Keep pool/context/queues alive until join; no mutex, timeout, RTOS mock, or device claim.",
+      "candidate_id": "b087_train_worker_buffer_slot_return",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app with two finite workers, each on its own two-slot command queue containing one fixed job and one STOP marker. Both publish tagged results and STOP_ACK events to a bounded shared output queue. Collect both results by job ID and both acknowledgments by worker ID without assuming arrival order; verify job 40 sums to 11 and job 10 multiplies to 24. Include a pure reducer check feeding events in reverse order and rejecting a duplicate result. Join both stopped workers before freeing their contexts and queues. Configure callbacks/contexts before start; no timing assumptions or synchronization APIs besides Thread and MessageQueue.",
+      "candidate_id": "b087_train_worker_job_fanin_poison_per_worker",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

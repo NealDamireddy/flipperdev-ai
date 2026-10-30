@@ -1,0 +1,95 @@
+{
+  "batch_id": "batch_020",
+  "families": [
+    {
+      "behavior": "Write a complete external app for this explicit bench fixture: an external 7-bit I2C sensor is connected through the public external bus handle at address 0x48; its register pointer is one byte, and it tolerates the HAL’s STOP after pointer TX followed by a new START for RX. Registers 0x20 and 0x21 are a signed big-endian two’s-complement Q8.8 temperature; register 0x22 is status. Read exactly these three bytes with a finite timeout, release the external bus on every path, and decode/log fields only when the full transfer reports success. Do not assert any fixed live sensor reading or scan addresses. Return complete application.fam and main.c.",
+      "candidate_id": "b020_train_i2c_01",
+      "family": "train_hal_external_i2c_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit fixture: a reversible external sensor at right-justified 7-bit address 0x2A has one fully writable 8-bit operating-mode register at 0x10. Any byte can be read back, and writing the saved byte restores the previous mode. Read and retain the current mode, request mode 0x03, read it back, and treat mismatch or transfer failure as failure; best-effort restore and verify the saved byte if a write was attempted but apply was not verified. Use only the external I2C handle, finite timeouts, no bus scan, and release on every exit. Do not claim a fixed live initial mode. Return complete application.fam and main.c.",
+      "candidate_id": "b020_train_i2c_02",
+      "family": "train_hal_external_i2c_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_i2c.h",
+        "targets/f7/furi_hal/furi_hal_i2c_config.h",
+        "targets/f7/furi_hal/furi_hal_i2c_types.h",
+        "targets/f7/furi_hal/furi_hal_i2c.c",
+        "targets/f7/furi_hal/furi_hal_i2c_config.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit SPI fixture: a mode-0, MSB-first sensor is connected to `furi_hal_spi_bus_handle_external`, whose pinned preset is 2 MHz and whose API-owned CS is PA4. Its protocol is one four-byte transaction: TX byte 0 is READ_SAMPLE opcode 0x91; TX bytes 1..3 are zero dummy clocks; RX byte 0 is ignored, RX byte 1 bit 0 is DATA_READY, and RX bytes 2..3 are a signed big-endian 16-bit sample. Initialize/deinitialize the external handle symmetrically, acquire/release around this one short frame, and use only the handle to control CS. Check transfer success before examining RX; decode sample only if transfer succeeded and DATA_READY is set. Do not assert an expected live sample or claim the timeout can recover a stuck transaction. Return complete application.fam and main.c.",
+      "candidate_id": "b020_train_spi_01",
+      "family": "train_hal_external_spi_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_spi.h",
+        "targets/f7/furi_hal/furi_hal_spi_config.h",
+        "targets/f7/furi_hal/furi_hal_spi_types.h",
+        "targets/f7/furi_hal/furi_hal_spi.c",
+        "targets/f7/furi_hal/furi_hal_spi_config.c",
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit SPI fixture: a mode-0, MSB-first 2 MHz peripheral uses `furi_hal_spi_bus_handle_external_extra` (API-owned CS on PC3). Its read protocol requires TX `[0x03, 0x24]` followed immediately by two zero dummy bytes while CS remains asserted; the two RX bytes are a big-endian unsigned counter. Initialize/deinitialize the external-extra handle symmetrically. Acquire once before TX, keep the same acquisition across TX and RX so the handle keeps CS asserted, check the TX result before issuing RX, check RX result before decoding, then release/deinitialize on every branch. Use a fixed two-byte response and finite API timeout argument, but make no hard-timeout recovery claim or fixed live counter assertion. Return complete application.fam and main.c.",
+      "candidate_id": "b020_train_spi_02",
+      "family": "train_hal_external_spi_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_spi.h",
+        "targets/f7/furi_hal/furi_hal_spi_config.h",
+        "targets/f7/furi_hal/furi_hal_spi_types.h",
+        "targets/f7/furi_hal/furi_hal_spi.c",
+        "targets/f7/furi_hal/furi_hal_spi_config.c",
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit TX-only fixture: an external sensor command endpoint is connected to `FuriHalSerialIdUsart` and accepts 115200 baud, 8 data bits, no parity, one stop bit. It accepts a seven-byte request `[0xA5, opcode=0x31, payload_len=3, node_id, sample_count_hi, sample_count_lo, xor]`, where XOR is over the preceding six bytes. Send node_id 0x12 and sample_count 8. Acquire through `furi_hal_serial_control_acquire`; treat NULL as busy and return without touching logging/expansion configuration. Check baud support, initialize/configure, transmit the exact frame, wait for TX completion, and release the control lease on all acquired paths. TX completion does not prove the sensor applied the request; do not use RX or assert a response. Return complete application.fam and main.c.",
+      "candidate_id": "b020_train_uart_01",
+      "family": "train_hal_controlled_uart_peripheral_io",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_serial_control.h",
+        "targets/f7/furi_hal/furi_hal_serial_control.c",
+        "targets/f7/furi_hal/furi_hal_serial.h",
+        "targets/f7/furi_hal/furi_hal_serial.c",
+        "targets/f7/furi_hal/furi_hal_serial_types.h",
+        "targets/f7/furi_hal/furi_hal_serial_types_i.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit TX-only fixture: an external sensor logger on `FuriHalSerialIdUsart` accepts ASCII `SET,RATE,<period_ms>,COUNT,<count>\\r\\n` at 115200 8N1; valid period is 10..5000 ms and count is 1..64. Format a request for period 250 ms and count 8 into a fixed 32-byte buffer; reject invalid fields or `snprintf` truncation before acquiring the UART. Then acquire the control lease, handle NULL as busy, check baud support, initialize/configure 8N1, transmit only the formatted bytes (not the NUL), wait for TX completion, and release on every acquired path. Do not receive or claim the logger accepted the configuration. Return complete application.fam and main.c.",
+      "candidate_id": "b020_train_uart_02",
+      "family": "train_hal_controlled_uart_peripheral_io",
+      "sources": [
+        "targets/f7/furi_hal/furi_hal_serial_control.h",
+        "targets/f7/furi_hal/furi_hal_serial_control.c",
+        "targets/f7/furi_hal/furi_hal_serial.h",
+        "targets/f7/furi_hal/furi_hal_serial.c",
+        "targets/f7/furi_hal/furi_hal_serial_types.h",
+        "targets/f7/furi_hal/furi_hal_serial_types_i.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

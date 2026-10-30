@@ -1,0 +1,34 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_083/train_candidates.jsonl",
+  "sha256": "cc89c13734c13bd865eba95b8cf9a1944bb20a31f0ac3b3e28f3a84827cdab08",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 3,
+  "split": "train",
+  "families": {
+    "train_thread_worker_lifecycle": 3
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 3/3",
+    "unique_candidate_ids": "passed 3/3 against selected TRAIN and batch peer rows",
+    "source_bindings": "exact registered TRAIN Thread + MessageQueue source set; hashes match selected accepted sources",
+    "pure_protocol_model_tests": "passed 3/3 exact extracted reducers/helpers; no RTOS/queue/thread behavior simulated",
+    "model_report": "data/luna_dataset_1800/host_oracle_trial/b083_b085_protocol_models/report.json",
+    "model_report_sha256": "317171e93979a0321e54d0a1467d87efb9285aedd2ac3ae44311bb12f9ed5d64",
+    "firmware_sdk_build": "not run; independent reviewer owns fresh SDK build",
+    "independent_source_lifecycle_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_d508846a0db09974",
+    "accepted": 544,
+    "manifest_sha256": "e1a35f9a24d81b37e8081780c36c9862e67676985eaed1dd1fc259a3510185c6",
+    "family_registry_sha256": "592453c6ac7436165845069d3ec15721d144c5f3d08768efa101945e511aa2eb"
+  }
+}

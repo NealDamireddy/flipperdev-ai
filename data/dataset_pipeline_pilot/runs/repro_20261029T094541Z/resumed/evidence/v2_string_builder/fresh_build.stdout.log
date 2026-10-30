@@ -1,0 +1,8 @@
+SDK is missing scripts distribution!
+You might be trying to use an SDK in an outdated format.
+You can clean up current state with `ufbt clean --purge`.
+Run `ufbt update -h` for more information on SDK installation.
+
+02:45:43.849 [I] Deploying SDK for f7
+02:45:43.849 [I] Fetching version info for UpdateChannel.RELEASE from https://update.flipperzero.one/firmware/directory.json
+02:45:43.855 [E] Failed to run operation: <urlopen error [Errno 8] nodename nor servname provided, or not known>. See --verbose for details

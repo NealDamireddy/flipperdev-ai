@@ -1,0 +1,18 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c: In function 'b005_train_args_01_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c:8:53: error: 'ext' undeclared (first use in this function); did you mean 'exp'?
+    8 |     FuriString* args = furi_string_alloc_set_str(""/ext/daily logs/run.csv" 250ms");
+      |                                                     ^~~
+      |                                                     exp
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c:8:53: note: each undeclared identifier is reported only once for each function it appears in
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c:8:57: error: 'daily' undeclared (first use in this function)
+    8 |     FuriString* args = furi_string_alloc_set_str(""/ext/daily logs/run.csv" 250ms");
+      |                                                         ^~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_01/workspace/b005_train_args_01.c:8:62: error: expected ')' before 'logs'
+    8 |     FuriString* args = furi_string_alloc_set_str(""/ext/daily logs/run.csv" 250ms");
+      |                                                 ~            ^~~~~
+      |                                                              )
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b005_train_args_01/b005_train_args_01.o] Error 1

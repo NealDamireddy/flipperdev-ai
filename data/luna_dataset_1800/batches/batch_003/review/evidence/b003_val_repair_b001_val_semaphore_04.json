@@ -1,0 +1,96 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "7eef16729abe8b7f317729ec572b3942f9ee7abc8f03357a4b36ab2c7a4184c7",
+    "main.c": "0daff3e3eaa9b1081b618fea7046c8642e3c9597aa6abcfb79b4cefc944f7f94"
+  },
+  "answer_sha256": "fd0908cfb72e81045b0b92d47e5acf179bf3a6e5f6f7c509664df65b7cb0cc07",
+  "assignment": {
+    "family": "v2_furi_semaphore_capacity",
+    "registry_split": "validation",
+    "sources": [
+      "furi/core/semaphore.c",
+      "furi/core/semaphore.h"
+    ],
+    "split": "validation"
+  },
+  "candidate_id": "b003_val_repair_b001_val_semaphore_04",
+  "corrected_answer_matches_parent_exactly": true,
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Introduced one compiler-level header defect in the complete accepted parent app: '#include <furi/core/semaphores.h>' replaces '#include <furi.h>' in main.c; the rest of the app is unchanged.",
+  "limitations": "A successful build is compile evidence only; the FAP was not executed. Pinned manifest license attribution is evidence, not blanket legal clearance.",
+  "parent_automated_acceptance": true,
+  "parent_candidate_id": "b001_val_semaphore_04",
+  "parent_exact_answer_sha256": "fd0908cfb72e81045b0b92d47e5acf179bf3a6e5f6f7c509664df65b7cb0cc07",
+  "parent_review_verdict": "accepted",
+  "pinned_api_review_basis": {
+    "check": "Compared the exact incorrect symbol/signature/type/header against the pinned public declaration and checked the corrected call against the accepted parent exact answer.",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "paths": [
+      "furi/core/semaphore.c",
+      "furi/core/semaphore.h"
+    ]
+  },
+  "reason": "Independent repair review passed: the parent-linked broken app fails the pinned build, the exact repaired app passes, and the fix corrects the named SDK API defect while preserving parent behavior and cleanup.",
+  "repair_gate_review": {
+    "automated_accepted": true,
+    "automated_rejection_reasons": [],
+    "corrected_build_succeeded": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_val_repair_b001_val_semaphore_04/fresh_build.json",
+        "sha256": "28219792da3a022768040458a32629d033043c36d88e98e168b6146757113a15"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_val_repair_b001_val_semaphore_04/fresh_build.stdout.log",
+        "sha256": "60c470f186adba0bf41f59703067b6437193f8b5ca64cdd40455413d55d347b7"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_003/run/evidence/b003_val_repair_b001_val_semaphore_04/verification_evidence.json",
+        "sha256": "7d5338e3eda291bcc1655c34742218f026f46f5f07c2c2437812c72668419379"
+      }
+    },
+    "initial_broken_error_count": 1,
+    "initial_broken_includes_application_fam": true,
+    "initial_broken_state_verified": true,
+    "initial_gate_interpretation": "The broken-source test used an isolated temporary directory. Without an application manifest, UFBT returned success with zero compiler errors; this does not prove the broken app builds or fails.",
+    "verification_record_sha256": "092b6123e8c32a944e2f447c5f42e15103dc0d186c1be2217f12fecabbda5080"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_04\",\n    name=\"Semaphore 4 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_04_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_val_semaphore_04_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(3U,3U); furi_check(s); furi_check(furi_semaphore_get_count(s)==3U); furi_check(furi_semaphore_get_space(s)==0U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_initial_broken_files": {
+    "application.fam": "App(\n    appid=\"b001_val_semaphore_04\",\n    name=\"Semaphore 4 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_04_main\",\n)\n",
+    "main.c": "#include <furi/core/semaphores.h>\n\nint32_t b001_val_semaphore_04_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(3U,3U); furi_check(s); furi_check(furi_semaphore_get_count(s)==3U); furi_check(furi_semaphore_get_space(s)==0U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_04. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The source includes a nonexistent SDK header path. Restore the supported umbrella header so the app’s Furi types and APIs are declared.",
+  "reviewed_repair_rationale": "The source includes a nonexistent SDK header path. Restore the supported umbrella header so the app’s Furi types and APIs are declared.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/semaphore.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.c",
+        "sha256": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/semaphore.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/semaphore.h",
+        "sha256": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907",
+      "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41"
+    }
+  },
+  "transformation_description": "Introduced one compiler-level header defect in the complete accepted parent app: '#include <furi/core/semaphores.h>' replaces '#include <furi.h>' in main.c; the rest of the app is unchanged.",
+  "verdict": "accepted"
+}

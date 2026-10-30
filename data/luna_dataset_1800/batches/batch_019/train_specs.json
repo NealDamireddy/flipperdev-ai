@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "batch": "batch_019",
+  "status": "draft_for_root_review",
+  "scope": {
+    "split": "train",
+    "pure_memory_only": true,
+    "code_authored": false,
+    "registry_changed": false,
+    "pinned_repo": "Momentum-Firmware",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "authoring_provenance_for_later_code": {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "method": "native_agent_authored",
+      "session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c"
+    },
+    "diversity_reference": "data/luna_dataset_1800/diversity_audit_v1.json; accepted prompt/code review of data/luna_dataset_1800/export_curated_017_r3/train.jsonl"
+  },
+  "task_specs": [
+    {
+      "candidate_id": "b019_train_spec_01",
+      "title": "Atomic batch update of an in-memory settings table",
+      "target_families": [
+        "scale_argument_parsing",
+        "scale_string_integer",
+        "v2_furi_string_builder"
+      ],
+      "source_paths": [
+        "lib/toolbox/args.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/strint.h",
+        "lib/toolbox/strint.c",
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "closest_prior_ids": [
+        "b006_train_args_01",
+        "b006_train_args_02",
+        "b006_train_strint_03",
+        "b006_train_str_02"
+      ],
+      "substantive_behavior_delta": "Prior examples parse one command/report, whitelist a single command, reject duplicate numeric IDs, or mutate a copied string. This card applies a sequence of assignments to a fixed settings table with last-write-wins semantics and makes publication atomic across the entire command batch; a late overflow must discard all earlier staged changes.",
+      "task_prompt_draft": "Create a standalone memory-only app that applies a compact batch of settings commands to an existing three-slot signed configuration. Slots are explicitly zero-based: slot 0 maps to values[0], slot 1 to values[1], and slot 2 to values[2]. Start with live values [11, -2, 7] and published text \"0=11;1=-2;2=7\". Parse the command stream `SET 1 25 SET 2 -3 SET 1 31` token by token: operation must be SET, slot must be an exact decimal integer from 0 through 2, and value must be an exact signed int32 decimal. Stage all edits separately; repeated slot assignments use the final assignment. Publish the complete updated table and its canonical text only after every token is valid. Then process `SET 0 9 SET 2 2147483648`; report overflow and retain both the previously committed table and published text unchanged. Return the final table, canonical text, and parse outcome for both batches.",
+      "inputs": {
+        "initial_live_table": [
+          11,
+          -2,
+          7
+        ],
+        "valid_batch": "SET 1 25 SET 2 -3 SET 1 31",
+        "invalid_batch": "SET 0 9 SET 2 2147483648"
+      },
+      "outputs": {
+        "after_valid_batch": {
+          "live_table": [
+            11,
+            31,
+            -3
+          ],
+          "canonical_text": "0=11;1=31;2=-3",
+          "status": "committed"
+        },
+        "after_invalid_batch": {
+          "live_table": [
+            11,
+            31,
+            -3
+          ],
+          "canonical_text": "0=11;1=31;2=-3",
+          "status": "overflow_rejected"
+        }
+      },
+      "error_paths": [
+        "Reject unknown operations, missing fields, extra trailing tokens, non-decimal slot/value text, out-of-range slot indices, and strint overflow.",
+        "On any error, discard the scratch table and scratch rendering; leave the live table and published FuriString unchanged."
+      ],
+      "test_oracle": "Treat slot numbers as zero-based. Assert exact committed table/text after the valid batch: SET 1 changes the middle value, SET 2 changes the final value, and the repeated SET 1 leaves the middle value at 31. Assert the later overflow is StrintParseOverflowError and that the table plus published text remain exactly [11,31,-3] and \"0=11;1=31;2=-3\".",
+      "bounds": {
+        "slots": 3,
+        "assignments_per_batch_max": 4,
+        "token_length_max": 16,
+        "signed_value_type": "int32_t"
+      },
+      "memory_and_api_constraints": [
+        "No GUI, filesystem, HAL, RTOS, networking, or global configuration writes.",
+        "Use a separate scratch table and scratch FuriString; swap or copy into published state only after full parse success.",
+        "Base-10 parsing must consume each entire numeric token; do not accept numeric prefixes followed by junk."
+      ]
+    },
+    {
+      "candidate_id": "b019_train_spec_02",
+      "title": "CRC-gated varint journal stream with unknown-record skipping",
+      "target_families": [
+        "scale_varint_encoding",
+        "scale_crc32_calculation"
+      ],
+      "source_paths": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "closest_prior_ids": [
+        "b005_train_var_01",
+        "b005_train_hex_02",
+        "b006_train_var_02",
+        "b001_train_crc_03"
+      ],
+      "substantive_behavior_delta": "Prior examples cover one payload with length and CRC, parsing expected CRC from hex, chained CRC chunks, or multiple length-prefixed varints. This card parses typed records with both sequence and length varints, verifies an independent per-record CRC fixture, skips a valid unknown type, and prevents a corrupted known record from changing committed output.",
+      "task_prompt_draft": "Create a standalone memory-only parser for a byte stream of at most three records. Wire format is one type byte, an unsigned uint32 sequence varint, an unsigned uint32 payload-length varint, that many payload bytes, then the four-byte little-endian CRC-32/ISO-HDLC of all preceding bytes in that record (initial CRC argument 0 to crc32_calc_buffer). Each varint is terminated and at most five bytes; payload length is at most eight. Parse these exact concatenated fixtures: valid known record `31 AC 02 03 41 42 43 D9 86 11 C9`; valid unknown type `E0 02 02 10 20 B5 C2 3C F2`; and a corrupted copy of the first record with its final CRC byte changed from C9 to C8. Commit only CRC-valid known type 0x31 records; CRC-valid unknown types are counted and skipped; CRC-invalid records are rejected without changing committed records. Return the final cursor and counts.",
+      "inputs": {
+        "wire_format": "type:u8 | sequence:u32-varint | payload_length:u32-varint | payload[payload_length] | crc32_le[4]",
+        "valid_known_frame_hex": "31 AC 02 03 41 42 43 D9 86 11 C9",
+        "valid_unknown_frame_hex": "E0 02 02 10 20 BE 1E D7 36",
+        "corrupt_known_frame_hex": "31 AC 02 03 41 42 43 D9 86 11 C8",
+        "crc_reference": "CRC-32/ISO-HDLC over prefix bytes 31 AC 02 03 41 42 43 is 0xC91186D9; stored little-endian as D9 86 11 C9. Over E0 02 02 10 20 it is 0x36D71EBE, stored little-endian as BE 1E D7 36."
+      },
+      "outputs": {
+        "valid_known_record": {
+          "type": "0x31",
+          "sequence": 300,
+          "payload_length": 3,
+          "payload_hex": "41 42 43"
+        },
+        "stream_result": {
+          "committed_known_records": 1,
+          "skipped_valid_unknown_records": 1,
+          "rejected_crc_records": 1,
+          "final_cursor": 31
+        },
+        "last_committed_record_unchanged_after_corruption": true
+      },
+      "error_paths": [
+        "Reject a record with CRC mismatch and do not append or replace any committed record.",
+        "Do not invoke varint unpack beyond available bytes: bounds-check each encoded varint terminator within five bytes before calling the SDK decoder.",
+        "Reject payload lengths above eight and stop with an explicit malformed-stream status if the complete declared payload or four-byte CRC is unavailable."
+      ],
+      "test_oracle": "Compare parsed type, sequence 300, payload bytes 41 42 43, valid-unknown count, CRC rejection count, and final offset 31 against the fixed wire fixtures. The CRC bytes are independently specified constants, not computed by the same encoder under test.",
+      "bounds": {
+        "max_records": 3,
+        "max_payload_bytes": 8,
+        "max_varint_bytes": 5,
+        "max_stream_bytes": 96
+      },
+      "memory_and_api_constraints": [
+        "Use only byte arrays and the public varint/CRC buffer APIs.",
+        "Never call crc32_calc_file or any storage/file API.",
+        "No self-encode/self-decode equality as the sole oracle."
+      ]
+    },
+    {
+      "candidate_id": "b019_train_spec_03",
+      "title": "Atomic in-memory export-name allocation with collision suffixes",
+      "target_families": [
+        "scale_path_helpers"
+      ],
+      "source_paths": [
+        "lib/toolbox/path.h",
+        "lib/toolbox/path.c"
+      ],
+      "supporting_dependencies": [
+        {
+          "dependency": "FuriString",
+          "target_family_assignment": null,
+          "role": "path helper output and scratch string storage only",
+          "source_paths": [
+            "furi/core/string.h",
+            "furi/core/string.c"
+          ]
+        }
+      ],
+      "closest_prior_ids": [
+        "b006_train_path_01",
+        "b006_train_path_03",
+        "b002_train_path_05",
+        "b004_train_path_02"
+      ],
+      "substantive_behavior_delta": "Prior tasks extract one path, append one suffix, or check a bounded extension. This card allocates a deterministic batch of distinct export names against an in-memory reserved-name set, inserts collision suffixes before the final extension, and atomically rejects a batch containing a non-ASCII leaf.",
+      "task_prompt_draft": "Create a standalone memory-only export-name planner for requests `incoming/release.v2.txt`, `incoming/release.v2.txt`, and `incoming/archive.tar.gz`, writing beneath `/memory/export/`. The in-memory reserved leaf names are `release.v2.txt`, `release.v2~1.txt`, and `archive.tar.gz`. For each request, require an ASCII-safe leaf and an extension, preserve the base name and final extension, and choose the smallest unused `~N` suffix inserted immediately before that final extension; names selected earlier in the current batch become reserved for later requests. Construct output paths with the path helpers and publish the entire list only if every request is valid. Then try a second batch containing `incoming/café.txt`; reject it and retain the previously published list.",
+      "inputs": {
+        "destination": "/memory/export/",
+        "reserved_leaf_names": [
+          "release.v2.txt",
+          "release.v2~1.txt",
+          "archive.tar.gz"
+        ],
+        "requested_paths": [
+          "incoming/release.v2.txt",
+          "incoming/release.v2.txt",
+          "incoming/archive.tar.gz"
+        ],
+        "invalid_batch": [
+          "incoming/next.txt",
+          "incoming/café.txt"
+        ]
+      },
+      "outputs": {
+        "valid_batch_paths": [
+          "/memory/export/release.v2~2.txt",
+          "/memory/export/release.v2~3.txt",
+          "/memory/export/archive.tar~1.gz"
+        ],
+        "invalid_batch_status": "rejected_non_ascii",
+        "published_paths_after_invalid_batch": [
+          "/memory/export/release.v2~2.txt",
+          "/memory/export/release.v2~3.txt",
+          "/memory/export/archive.tar~1.gz"
+        ]
+      },
+      "error_paths": [
+        "Reject a request if path_contains_only_ascii is false, if no final extension exists, or if its leaf is empty.",
+        "Do not publish a partial set of names when any request fails validation."
+      ],
+      "test_oracle": "Assert all three exact paths, including that only the last extension is treated as the extension in archive.tar.gz. Assert that the non-ASCII batch leaves the complete prior published path list unchanged.",
+      "bounds": {
+        "requests_per_batch_max": 4,
+        "reserved_names_max": 8,
+        "suffix_search_max": 32,
+        "path_length_max": 96
+      },
+      "memory_and_api_constraints": [
+        "All reserved names are supplied in memory; no file existence probes or filesystem calls.",
+        "No directory traversal, storage, GUI, HAL, or RTOS APIs.",
+        "Use the path APIs for leaf/extension extraction, ASCII checking, and path composition; any string support remains incidental plumbing."
+      ]
+    }
+  ],
+  "shortfall_note": "Three high-confidence cards are proposed. I did not force five: the accepted training inventory already has close examples for command-line field validation, length-prefixed varint streams with CRC, path normalization/joining, and batch commit-after-validation. These three cards add explicit transactional state, independent multi-record CRC fixtures with unknown-type behavior, or a multi-item collision allocator, rather than numeric or label substitutions.",
+  "source_bindings": {
+    "furi/core/string.c": {
+      "git_blob_sha": "804445e22d9b856c92a09993b71aef42193fba42",
+      "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "license": "GPL-3.0"
+    },
+    "furi/core/string.h": {
+      "git_blob_sha": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+      "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/args.c": {
+      "git_blob_sha": "f6a1cfda57fac49a1bc354ef2b3eec434682685d",
+      "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/args.h": {
+      "git_blob_sha": "fecf335997b9e8a48c6de111dbce243070a62fa6",
+      "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/crc32_calc.c": {
+      "git_blob_sha": "60d709a364fd07532a151e769622b23389667e53",
+      "sha256": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/crc32_calc.h": {
+      "git_blob_sha": "9455ade5c74c953d300581d50f1774a00aecd420",
+      "sha256": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/path.c": {
+      "git_blob_sha": "4fdb18cec9fa2f3721ce53db2342d1323b784dfb",
+      "sha256": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/path.h": {
+      "git_blob_sha": "6296cfb3fa89a9457e7240c867416121590db688",
+      "sha256": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/strint.c": {
+      "git_blob_sha": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+      "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/strint.h": {
+      "git_blob_sha": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c",
+      "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/varint.c": {
+      "git_blob_sha": "79777c4ba5818300cbe15b3a6fcb8469c2c057b3",
+      "sha256": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+      "license": "GPL-3.0"
+    },
+    "lib/toolbox/varint.h": {
+      "git_blob_sha": "997c4d9d8bc372c481bf9de86c3e0b7d098d8f33",
+      "sha256": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7",
+      "license": "GPL-3.0"
+    }
+  },
+  "lead_correction_notes": [
+    "Card 1 now states the zero-based slot mapping explicitly and fixes both valid and rollback oracles to [11, 31, -3] / \"0=11;1=31;2=-3\".",
+    "Card 2 fixes the independent CRC for the unknown frame to zlib CRC-32 value 0x36D71EBE and little-endian bytes BE 1E D7 36. Known-frame CRC and final stream offset remain unchanged."
+  ]
+}

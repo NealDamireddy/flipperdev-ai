@@ -1,0 +1,8 @@
+App(
+    appid="b060_train_gpio_two_pin_mode_selector",
+    name="b060_train_gpio_two_pin_mode_selector",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b060_train_gpio_two_pin_mode_selector_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

@@ -1,0 +1,34 @@
+{
+  "candidate_id": "b058_train_speaker_profile_transaction",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "verdict": "accepted",
+  "answer_sha256": "1e641c6c6e716adece2548af192c62d1f508be306f84023b40d855ee19f4ba97",
+  "source_binding": {
+    "targets/f7/furi_hal/furi_hal_speaker.c": "546e6bbc40b5b7ea3475ac57eeb573c8bd69dc3f5a7f0038181bc1455f2aeef1",
+    "targets/furi_hal_include/furi_hal_speaker.h": "b69871d9c05bcd6bd776708669423252719d20fc6051b501cdadf3f225b7002d"
+  },
+  "source_git_blob_binding": {
+    "targets/f7/furi_hal/furi_hal_speaker.c": "65b517b9eebc610dbc4cb1bfaaec2d3ecdada257",
+    "targets/furi_hal_include/furi_hal_speaker.h": "825a44e04edb1d2acb32045ad87544b6d5dd7049"
+  },
+  "source_repo": "Momentum-Firmware",
+  "source_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "license": "GPL-3.0",
+  "independent_source_semantic_review": {
+    "finding": "Range conjunction is NaN/Inf-safe and profile assignment occurs only after both values validate, preserving both fields on invalid update. The valid profile is retained if acquisition fails; successful lease path stops/releases.",
+    "clock_arithmetic": "Pinned F7 clock source defines early 4MHz, HSI 16MHz, HSE 32MHz and normal PLL 64MHz. Speaker formula converts (SystemCoreClock/500/frequency)-1 to uint32 before clamping. For 20..8000Hz this raw value is between 0 and 6399 over those clock states, so it is nonnegative and uint32-representable.",
+    "finite_value_validation": "Range conjunctions (x >= lower && x <= upper) fail for NaN and infinities. Volume range [0,1]; frequency range [20,8000].",
+    "ownership_contract": "Acquire only from task context; false acquire means no start/set_volume/stop/release. Successful acquire establishes mutex ownership; methods require ownership and release requires current ownership, stops timer, restores pin mode and releases hardware/power resources. Every successful path releases.",
+    "limits": "Fresh SDK compile and pinned-source review only. Speaker HAL uses physical timer/GPIO; no host simulation or device runtime, acoustic output, measured pitch/volume, or timing claim."
+  },
+  "automated_fresh_sdk": {
+    "accepted": true,
+    "ufbt_build_succeeded": true,
+    "compiler_error_count": 0,
+    "resource_finding_count": 0,
+    "fap_artifact_hashes": [
+      "b5575d3e08cb7b4fe82b8e30d9e51577c560fdfaf1ebead0be4873cdd8692c1c"
+    ]
+  },
+  "novelty_review": "Within-batch workflows differ: contention fallback with pending-alert state; complete cue preflight before a single lease; atomic two-field profile replacement before lease; explicit zero-volume stop followed by start-to-resume. No prior selected speaker-target example was present at review."
+}

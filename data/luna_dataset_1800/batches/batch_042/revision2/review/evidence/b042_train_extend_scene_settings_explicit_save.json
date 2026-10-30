@@ -1,0 +1,18 @@
+{
+  "answer_sha256": "f6541026d0ac353f9819a86de4b5fce28091bb30c038c27ef61a6560fa1d03bd",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b042_train_extend_scene_settings_explicit_save",
+  "current_selected_parent_export": "export_auto_feb000e0a68f0ac2",
+  "fresh_sdk_build": "passed",
+  "host_scope_limit": "Host execution covers actual pinned SceneManager only; GUI, ViewStack, RTOS, and device behavior were not simulated or claimed.",
+  "independent_review": "Current selected parent code and FAM are preserved. Custom event 73 commits draft 9 to a distinct saved slot, clears dirty state and opens Summary. A later dirty draft 10 is cleared on Back while saved value 9 persists, before the next Back exits Edit. Actual pinned SceneManager host pair passed; no GUI runtime claim.",
+  "paired_actual_pinned_scenemanager_host_report_sha256": "c04f75b32a31d44ef82ffd9744448c2247990406be52659813944fc425be9c5b",
+  "parent_candidate_id": "b030_train_scene_dirty_back_guard",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "applications/services/gui/scene_manager.c": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+    "applications/services/gui/scene_manager.h": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "accepted"
+}

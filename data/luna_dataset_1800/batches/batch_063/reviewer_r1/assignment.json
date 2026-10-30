@@ -1,0 +1,15 @@
+{
+  "batch_id": "batch_063",
+  "families": [
+    {
+      "behavior": "Extend the accepted strict IPv4 parser into a transactional CIDR network planner. Preserve the parent’s strict dotted-decimal IPv4 behavior. Parse `<IPv4>/<prefix>` with exactly one slash and an unsigned ASCII decimal prefix from 0 through 32; reject signs, whitespace, suffixes, extra separators, and invalid IPv4 without changing the previous plan. Compute address, mask, network, and broadcast. Verify `192.168.1.7/24` gives mask `0xFFFFFF00`, network `0xC0A80100`, broadcast `0xC0A801FF`, and membership includes both subnet endpoints but excludes `192.168.2.0`. Cover `/31` and `/32` as exact bit-prefix networks, and `/0` as the full address space. Include invalid `/33`, missing/extra slash, malformed prefix, and invalid address with prior-plan preservation. Return complete files.",
+      "candidate_id": "b063_train_extend_ipv4_cidr_planner",
+      "family": "scale_string_integer",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

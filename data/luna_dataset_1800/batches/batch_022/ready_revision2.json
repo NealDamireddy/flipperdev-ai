@@ -1,0 +1,21 @@
+{
+  "status": "ready_for_independent_review",
+  "revision": 2,
+  "candidate_file": "data/luna_dataset_1800/batches/batch_022/train_candidates_revision2.jsonl",
+  "candidate_file_sha256": "904a30f52cd91d525d8699e61f674514b268198a857f08f15900825390dfb433",
+  "candidate_count": 8,
+  "candidate_ids": [
+    "b022_train_strint_01",
+    "b022_train_strint_02",
+    "b022_train_strint_03",
+    "b022_train_args_01",
+    "b022_train_hex_01",
+    "b022_train_hex_02",
+    "b022_train_hex_03",
+    "b022_train_var_01"
+  ],
+  "generator_session_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "report": "train_generation_revision2.md",
+  "host_report": "train_scratch/ipv4_strict_host_r2/report.json",
+  "host_report_sha256": "bade033ff34211d6cb2a6e2641cf3e29be4d2d704492bd15fe95d83ce9a1eb08"
+}

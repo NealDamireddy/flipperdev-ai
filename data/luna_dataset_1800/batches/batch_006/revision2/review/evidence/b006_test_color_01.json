@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "76e90da2a00fb1fe9bbe82e3946c419bf17eca4aee2f2fb0a7ce3c68e81f9277",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_test_color_01.json"
+  },
+  "candidate_id": "b006_test_color_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ]
+  },
+  "independent_semantic_review": "Hue 129 gives region 3 with zero remainder; fixed-point q truncates to 199, so output is {0,199,200}. This is a distinct hue-region branch.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+  },
+  "verdict": "accepted"
+}

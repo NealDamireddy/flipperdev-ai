@@ -1,0 +1,8 @@
+App(
+    appid="b066_val_bitbuffer_nibble_patch_01",
+    name="b066_val_bitbuffer_nibble_patch_01 Bounded Bit Record",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b066_val_bitbuffer_nibble_patch_01_app",
+    stack_size=3072,
+    fap_category="Examples",
+)

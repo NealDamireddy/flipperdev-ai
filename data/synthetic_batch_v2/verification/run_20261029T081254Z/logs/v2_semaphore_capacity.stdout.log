@@ -1,0 +1,6 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_semaphore_capacity/positive/dist/v2_semaphore_capacity.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_semaphore_capacity/positive/dist/debug/v2_semaphore_capacity_d.elf
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/synthetic_batch_v2/verification/run_20261029T081254Z/workspaces/v2_semaphore_capacity/positive/.vscode/compile_commands.json
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/v2_semaphore_capacity.fap
+		Target: 7, API: 87.1

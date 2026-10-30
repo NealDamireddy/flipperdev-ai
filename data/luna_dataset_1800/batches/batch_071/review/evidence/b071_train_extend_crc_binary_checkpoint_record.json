@@ -1,0 +1,36 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b071_crc_checkpoint_pair_r4/report.json",
+    "sha256": "d604d04941a3e19ca9ce3ab5caaf34f92edcef44111057b5041c81f8172a5b1b",
+    "status": "passed"
+  },
+  "answer_sha256": "b7cb410b874a126e09bc2cd160cf1f62e6fa16e73c002060c1a5b0d950bb985e",
+  "candidate_id": "b071_train_extend_crc_binary_checkpoint_record",
+  "device_runtime_claim": false,
+  "independent_review": "Independent zlib oracle verifies checkpoint `0xF29FBD8B` and whole/continued CRC `0x74003908` over explicit binary lengths including NUL bytes. This exercises continuation equivalence with fixed known outputs, not self-comparison alone. Fresh SDK and exact parent/extension host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b071_train_extend_crc_binary_checkpoint_record/fresh_build.json",
+    "sha256": "737d7774c4946942c79c744456c5d1e75e8dc216858117cfeda15d0f927aef79",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/str_buffer.c": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+    "lib/toolbox/str_buffer.h": "7ef9e89631616eb067173f527f52cebb60b149f8b2d214d521558366f304b8b8"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/crc32_calc.c": "60d709a364fd07532a151e769622b23389667e53",
+    "lib/toolbox/crc32_calc.h": "9455ade5c74c953d300581d50f1774a00aecd420",
+    "lib/toolbox/str_buffer.c": "a46a3f27b46af27515aca8f27f663130a511db71",
+    "lib/toolbox/str_buffer.h": "9623065c8def22af0b44a68dae6d5efc7e04d1dd"
+  },
+  "verdict": "accepted"
+}

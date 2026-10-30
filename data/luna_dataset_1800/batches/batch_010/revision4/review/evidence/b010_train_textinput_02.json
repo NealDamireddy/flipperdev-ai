@@ -1,0 +1,24 @@
+{
+  "answer_sha256": "3ee02d69e5d9b763469e90eeffcba0ed9e68572afdd2d25971d269ef904596de",
+  "candidate_id": "b010_train_textinput_02",
+  "diff": "--- \n+++ \n@@ -21,9 +21,9 @@\n static uint32_t display_until_event(View* view, FuriThreadId* thread_id) {\n     Gui* gui = furi_record_open(RECORD_GUI);\n     ViewHolder* holder = view_holder_alloc();\n+    view_holder_set_back_callback(holder, back_callback, thread_id);\n     view_holder_attach_to_gui(holder, gui);\n     view_holder_set_view(holder, view);\n-    view_holder_set_back_callback(holder, back_callback, thread_id);\n     uint32_t flags = furi_thread_flags_wait(\n         APP_EVENT_BACK | APP_EVENT_CALLBACK, FuriFlagWaitAny, FuriWaitForever);\n     furi_check((flags & FuriFlagError) == 0U);",
+  "diff_source_file": "b010_train_textinput_02.c",
+  "fresh_sdk_build": "passed",
+  "gui_runtime": "not run; no GUI runtime claim.",
+  "previous_selected_answer_sha256": "695a9c39766d9db2d8fe97fe56ee3afd138e269d3710c2717d879097ef80e689",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_review": "Prior independent source/behavior review is still applicable because this immutable revision changes only registration/attach/exposure ordering.",
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/text_input.c": "04a9cf0c78cbb5152d4d68bb05ad524bec7102ebe0a50fbdaed08146cda1b30f",
+    "applications/services/gui/modules/text_input.h": "e4bf636cfa1f3d12b49b1797d8cc8b9b60a9a1f8d1abef4634f90b4c0f0a97df",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "verdict": "accepted"
+}

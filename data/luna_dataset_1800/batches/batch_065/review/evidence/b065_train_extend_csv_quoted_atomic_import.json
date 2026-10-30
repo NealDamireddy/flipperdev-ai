@@ -1,0 +1,32 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b065_csv_percent_pairs_r6/report.json",
+    "sha256": "2c0a35b64c39a824032233c7649193623c73cf848c7dfbc371db817de97d7b36",
+    "status": "passed"
+  },
+  "answer_sha256": "4a34feb024715c8ae3130faa49bf7af5aac897d008c2972e688aaf5aab819c7d",
+  "candidate_id": "b065_train_extend_csv_quoted_atomic_import",
+  "device_runtime_claim": false,
+  "independent_review": "The parser handles quoted commas and doubled quotes, rejects malformed quoting/column/length cases, stages all field buffers before sequential output commits, and tests output preservation for listed failures. Parent output behavior remains in the answer. Fresh SDK and exact parent/extension pinned-source host runs passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b065_train_extend_csv_quoted_atomic_import/fresh_build.json",
+    "sha256": "23ded99c0b7b55b9e2f8b5cd45f8dbf8e19455c7050c411ad3469099c1315a02",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

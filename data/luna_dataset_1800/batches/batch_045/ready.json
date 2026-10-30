@@ -1,0 +1,27 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_045/holdout_candidates.jsonl",
+  "sha256": "4a9c05350e18862dca46927b4239cba3ffc74c6f623057586e9b72176109bdfc",
+  "revision": 1,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 2,
+  "split": "test",
+  "families": {
+    "scale_offline_infrared_encoder_decoder": 2
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_project_venv": "passed 2/2",
+    "manifest_license/blob/source_SHA256": "passed for all seed paths",
+    "actual_pinned_library_host_compile_run": "2/2 passed",
+    "firmware_sdk_build": "not run",
+    "independent_review": "pending"
+  },
+  "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/infrared_support_045/report.json",
+  "host_oracle_report_sha256": "006699de19c4739848f6d424b57a8398bc0cfc794472eb863e4d42d4e5c0facf"
+}

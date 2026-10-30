@@ -1,0 +1,35 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_052/train_candidates.jsonl",
+  "sha256": "9e9ca0538611194d2b266cdeae4fda1147b6718b88bafc52a87a411638c8d0d2",
+  "revision": 1,
+  "author_id": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "candidate_count": 1,
+  "split": "train",
+  "families": {
+    "toolbox_pretty_hex_dump": 1
+  },
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "target": "f7",
+    "sdk_api": "87.1"
+  },
+  "validation": {
+    "RawCandidateSeed_schema": "passed 1/1",
+    "parent_acceptance_and_exact_base_files": "passed 1/1 against latest selected export",
+    "source_hashes_and_license": "passed",
+    "actual_pinned_source_host_pairs": "passed 2/2; parent and extension each compiled and exited 0",
+    "host_pair_input_sha256": "262055458442ece8d8131788aed23c7fbd85edd2b6e715038561c1a45641ad39",
+    "host_oracle_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/b052_pretty_pair_r2/report.json",
+    "host_oracle_report_sha256": "37de9bd658ae6f676820aaf93f467e95bcc0599da29515a3b0adcd6c57efbeef",
+    "firmware_sdk_build": "not run; independent reviewer owns build",
+    "independent_review": "pending"
+  },
+  "selection_snapshot": {
+    "export": "export_auto_05852dbe776ff640",
+    "accepted": 478,
+    "manifest_sha256": "2a73a895c952f7a0089ef0625a75ff4ca420ef989e913dba63ada8664e91038d",
+    "family_registry_sha256": "a28e9b967c3a87b2fd9c96b9dc11d5ecfbd4a8120672d999a08711b9e5d18724"
+  }
+}

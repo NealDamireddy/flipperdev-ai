@@ -1,0 +1,10 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_03/workspace/b005_train_args_03.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_03/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_03/workspace/b005_train_args_03.c: In function 'b005_train_args_03_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_03/workspace/b005_train_args_03.c:7:69: error: expected ')' before 'fast'
+    7 |     FuriString* args = furi_string_alloc_set_str("--count 5 --mode "fast scan" --mystery");
+      |                                                 ~                   ^~~~
+      |                                                                     )
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b005_train_args_03/b005_train_args_03.o] Error 1

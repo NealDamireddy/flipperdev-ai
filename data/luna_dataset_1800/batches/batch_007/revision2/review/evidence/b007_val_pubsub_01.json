@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "6c3d9c75f3245ef2443eb2f5be928b460aace03c79f6801b80b052b6e709cb13",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_val_pubsub_01/fresh_build.stdout.log",
+        "sha256": "0a4725b830c0729c46a043f272f5d98526d5f094d137f02ab4bba2c609e985b9"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_val_pubsub_01.json"
+  },
+  "candidate_id": "b007_val_pubsub_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/pubsub.h",
+      "furi/core/pubsub.c"
+    ]
+  },
+  "independent_semantic_review": "Independent revision2 review passed: Two synchronous publishes visit both subscribers under the PubSub mutex; callbacks only mutate independent sums. 0x35+0x0F=0x44 and 0x35^0x0F=0x3A; subscriptions are both removed before free.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/pubsub.c": "1579ebcf1d5dfb0cce7d5f21d155db45c0ee973c91c6b7d2dd882334cce34551",
+    "furi/core/pubsub.h": "329e2155d854043b79e699f7a6744a33c3b3713665d8d67ef5d12158df21435e"
+  },
+  "verdict": "accepted"
+}

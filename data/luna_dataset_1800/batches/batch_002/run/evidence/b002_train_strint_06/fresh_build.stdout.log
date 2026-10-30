@@ -1,0 +1,16 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_strint_06/workspace/b002_train_strint_06.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_strint_06/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_strint_06/workspace/b002_train_strint_06.c:2:10: error: #include expects "FILENAME" or <FILENAME>
+    2 | #include #include <limits.h>
+      |          ^
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_strint_06/workspace/b002_train_strint_06.c: In function 'b002_train_strint_06_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_strint_06/workspace/b002_train_strint_06.c:5:5: error: implicit declaration of function 'UNUSED' [-Werror=implicit-function-declaration]
+    5 |     UNUSED(p);
+      |     ^~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_strint_06/workspace/b002_train_strint_06.c:8:5: error: implicit declaration of function 'furi_check' [-Werror=implicit-function-declaration]
+    8 |     furi_check(strint_to_uint32(input, &end, &value, 10U) == StrintParseOverflowError);
+      |     ^~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_train_strint_06/b002_train_strint_06.o] Error 1

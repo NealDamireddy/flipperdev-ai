@@ -1,0 +1,25 @@
+{
+  "batch_id": "batch_068",
+  "families": [
+    {
+      "behavior": "Create an offline framed Heatshrink record reader. Compress the fixed 64-byte repeated record with the pinned codec, then place a two-byte big-endian uncompressed length before the raw codec bytes (skip the codec’s four-byte wrapper). Stream raw input in chunks of at most three bytes into a bounded staging sink. Publish only when decoding succeeds and the actual output length matches the frame declaration. Verify the valid frame yields the exact fixed payload; then declare length 65 for the 64-byte payload and verify the previously published bytes and length remain unchanged. Also reject a declaration above the 96-byte output bound before publishing. Do not use files or hardware.",
+      "candidate_id": "b068_test_heatshrink_framed_size_gate_01",
+      "family": "scale_heatshrink_compression",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Test the buffered Heatshrink decoder’s output-capacity boundary with a fixed repeated 64-byte record. Compress it with the pinned codec, decode successfully with exactly 64 output bytes, and verify the fixed payload. Then retry through a private staging buffer with capacity 63; require the decoder to reject the undersized output space and verify the previously published record and size remain unchanged. Do not claim that decoder scratch bytes are rolled back; only app publication is transactional. Use no files or hardware.",
+      "candidate_id": "b068_test_heatshrink_buffered_capacity_gate_01",
+      "family": "scale_heatshrink_compression",
+      "sources": [
+        "lib/toolbox/compress.h",
+        "lib/toolbox/compress.c"
+      ],
+      "split": "test"
+    }
+  ]
+}

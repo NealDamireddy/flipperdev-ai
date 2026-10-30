@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":598.0,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b086_train_canvas_multichannel_threshold_dashboard.fap","sha256":"c22d192b272907ba213c7d7f0c53447e09d2f2c2fc1fa4aeda7a5e8f6fabe67a","size_bytes":4152}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

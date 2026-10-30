@@ -1,0 +1,1001 @@
+{
+  "schema_version": 1,
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "review_date": "2026-10-29",
+  "scope": "Read-only source/API/license/split eligibility screen for new native Luna TRAIN families; registry registration and candidate acceptance remain separate.",
+  "pinned_source": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "target": "f7",
+    "sdk_api": "87.1",
+    "license": "GPL-3.0",
+    "source_manifest": "data/corpus/manifest.jsonl",
+    "manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "api_symbols_csv": "Momentum-Firmware/targets/f7/api_symbols.csv",
+    "api_symbols_sha256": "a2bdb9893ba57ac6ccc4eae2e66ab201fa84f48508347f4c52685cfb3c3a8d4f"
+  },
+  "corpus_validation": {
+    "all_sources_authoritative_pinned": true,
+    "all_sources_GPL_3_0": true,
+    "all_header_functions_found_in_api_csv_exported": true,
+    "export_comparison": [
+      "data/luna_dataset_1800/export_auto_87185e39dda0964d",
+      "data/synthetic_pilot_v1/export",
+      "data/synthetic_batch_v2/revision2/export"
+    ],
+    "split_observation": "source_info contains actual exact-path occurrence by train/validation/test across the latest selected export and both legacy exports, and any current registry family assignment. Proposed families must remain TRAIN and must not reuse a path found in validation or test."
+  },
+  "groups": {
+    "number_input": {
+      "recommendation": "eligible_with_constraints",
+      "suggested_family": "gui_number_input_bounded_commit",
+      "contracts": [
+        "Set non-null result callback before exposing the view; keep callback context alive through callback and teardown.",
+        "Require min <= max and current within range; API argument order is current, min, max (implementation clamps using max then min).",
+        "Result callback fires on save/Enter, and the save value is range checked; this is not a continuous update callback.",
+        "Keep ranges away from INT32_MIN sign toggling, whose implementation multiplies by -1."
+      ],
+      "boundary": "Train target is bounded integer entry and commit flow. Do not target date/time validation.",
+      "source_info": {
+        "applications/services/gui/modules/number_input.h": {
+          "exists": true,
+          "working_tree_sha256": "2ff0a4cdd4d242b962ce7ba4658a065aac361463b273b4a526e46eccb5e4e823",
+          "pinned_sha256": "2ff0a4cdd4d242b962ce7ba4658a065aac361463b273b4a526e46eccb5e4e823",
+          "git_blob_sha": "80e631e9bd399fa6b5b12c9732ee8522fab2afb8",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "number_input_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": ""
+            },
+            {
+              "name": "number_input_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "NumberInput*"
+            },
+            {
+              "name": "number_input_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "NumberInput*"
+            },
+            {
+              "name": "number_input_set_result_callback",
+              "status": "+",
+              "kind": "Function",
+              "params": "NumberInput*, NumberInputCallback, void*, int32_t, int32_t, int32_t"
+            },
+            {
+              "name": "number_input_set_header_text",
+              "status": "+",
+              "kind": "Function",
+              "params": "NumberInput*, const char*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/modules/number_input.c": {
+          "exists": true,
+          "working_tree_sha256": "1aa767341ac76c281d268fec4d59e7a543c5f6abd992edf625f5ae3319af6cff",
+          "pinned_sha256": "1aa767341ac76c281d268fec4d59e7a543c5f6abd992edf625f5ae3319af6cff",
+          "git_blob_sha": "ec801d2dc5046aa6b8f1b056780cff7bf4dbe009",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "button_panel": {
+      "recommendation": "exclude_pending_pinned_source_fix",
+      "contracts": [
+        "In button_panel_reserve, the row init loop is `for(size_t i = 0; i > model->reserve_y; ++i)`, so it never initializes rows. Reserve only allocates capacity, while later safe_get/item operations expect initialized arrays.",
+        "ButtonPanelModel dimensions and `button_panel_get_item` coordinate order also require explicit row/column verification after any source correction."
+      ],
+      "boundary": "Do not register or write tasks against current pinned reserve/add behavior.",
+      "source_info": {
+        "applications/services/gui/modules/button_panel.h": {
+          "exists": true,
+          "working_tree_sha256": "e775e8670a3b26b71e7993acd80f0ac4e7efe0b310a59458bf97b69db1a4863e",
+          "pinned_sha256": "e775e8670a3b26b71e7993acd80f0ac4e7efe0b310a59458bf97b69db1a4863e",
+          "git_blob_sha": "b0ba32d35ca494ba988085620ddd4ef332bea4f3",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "button_panel_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": ""
+            },
+            {
+              "name": "button_panel_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*"
+            },
+            {
+              "name": "button_panel_reset",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*"
+            },
+            {
+              "name": "button_panel_add_item",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*, uint32_t, uint16_t, uint16_t, uint16_t, uint16_t, const Icon*, const Icon*, ButtonItemCallback, void*"
+            },
+            {
+              "name": "button_panel_reserve",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*, size_t, size_t"
+            },
+            {
+              "name": "button_panel_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*"
+            },
+            {
+              "name": "button_panel_add_label",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*, uint16_t, uint16_t, Font, const char*"
+            },
+            {
+              "name": "button_panel_add_icon",
+              "status": "+",
+              "kind": "Function",
+              "params": "ButtonPanel*, uint16_t, uint16_t, const Icon*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/modules/button_panel.c": {
+          "exists": true,
+          "working_tree_sha256": "13cf89113f8f496975b06d62a1113c5873c72e9ee76252b31a76c6b1e09072cc",
+          "pinned_sha256": "13cf89113f8f496975b06d62a1113c5873c72e9ee76252b31a76c6b1e09072cc",
+          "git_blob_sha": "c718649b1a584a32b1ef0e8b2de7bf034f0da11a",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "menu": {
+      "recommendation": "exclude_as_separate_family_now",
+      "contracts": [
+        "Menu offers icon-backed indexed selection, callbacks, selected-item get/set and reset. Those behaviors substantially overlap registered gui_submenu_selection."
+      ],
+      "boundary": "A separate family would need a distinct behavior beyond item selection and restored selection; visual style alone is insufficient.",
+      "source_info": {
+        "applications/services/gui/modules/menu.h": {
+          "exists": true,
+          "working_tree_sha256": "e8d4bccdfc212d0fc25485f13f654ac0dff90dbf1eab7fe968c4a7a29d2c8a8e",
+          "pinned_sha256": "e8d4bccdfc212d0fc25485f13f654ac0dff90dbf1eab7fe968c4a7a29d2c8a8e",
+          "git_blob_sha": "453c3f371aae683bc066902fd3f493616751ee05",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "menu_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": ""
+            },
+            {
+              "name": "menu_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "Menu*"
+            },
+            {
+              "name": "menu_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "Menu*"
+            },
+            {
+              "name": "menu_add_item",
+              "status": "+",
+              "kind": "Function",
+              "params": "Menu*, const char*, const Icon*, uint32_t, MenuItemCallback, void*"
+            },
+            {
+              "name": "menu_reset",
+              "status": "+",
+              "kind": "Function",
+              "params": "Menu*"
+            },
+            {
+              "name": "menu_get_selected_item",
+              "status": "+",
+              "kind": "Function",
+              "params": "Menu*"
+            },
+            {
+              "name": "menu_set_selected_item",
+              "status": "+",
+              "kind": "Function",
+              "params": "Menu*, uint32_t"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/modules/menu.c": {
+          "exists": true,
+          "working_tree_sha256": "1d74c56f2bd5784ceb601af83ee31e0b7beda018f106975f845b6d00ec0b768a",
+          "pinned_sha256": "1d74c56f2bd5784ceb601af83ee31e0b7beda018f106975f845b6d00ec0b768a",
+          "git_blob_sha": "153de3e39628ef7e4baf2d3e092204dee5c6e7c0",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "scene_manager": {
+      "recommendation": "eligible",
+      "suggested_family": "gui_scene_manager_state_transitions",
+      "contracts": [
+        "SceneManagerHandlers is retained by pointer; handlers, arrays and context must outlive manager.",
+        "Validate scene IDs against scene_num; initialize a scene before current-state reads.",
+        "scene_manager_stop invokes current on_exit but leaves stack and state intact, so repeated stop may invoke it again.",
+        "search_and_switch_to_another_scene keeps the first stack entry and pushes the requested scene; it does not clear the whole history.",
+        "Test on_enter/on_exit/on_event state transitions and consumption; keep DialogEx and the reserved example_view_dispatcher fixture out of target behavior."
+      ],
+      "boundary": "General ViewDispatcher wiring may be incidental; primary target must be SceneManager transition/state semantics.",
+      "source_info": {
+        "applications/services/gui/scene_manager.h": {
+          "exists": true,
+          "working_tree_sha256": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58",
+          "pinned_sha256": "d16c5b17d5f2b3d2bca9f993241085af27e4e4953d30b6290772607e8babbe58",
+          "git_blob_sha": "8dad92aac8f198caf3d61e89ca4ecb9b65cebe10",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "scene_manager_set_scene_state",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*, uint32_t, uint32_t"
+            },
+            {
+              "name": "scene_manager_get_scene_state",
+              "status": "+",
+              "kind": "Function",
+              "params": "const SceneManager*, uint32_t"
+            },
+            {
+              "name": "scene_manager_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": "const SceneManagerHandlers*, void*"
+            },
+            {
+              "name": "scene_manager_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*"
+            },
+            {
+              "name": "scene_manager_handle_custom_event",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*, uint32_t"
+            },
+            {
+              "name": "scene_manager_handle_back_event",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*"
+            },
+            {
+              "name": "scene_manager_handle_tick_event",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*"
+            },
+            {
+              "name": "scene_manager_next_scene",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*, uint32_t"
+            },
+            {
+              "name": "scene_manager_previous_scene",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*"
+            },
+            {
+              "name": "scene_manager_has_previous_scene",
+              "status": "+",
+              "kind": "Function",
+              "params": "const SceneManager*, uint32_t"
+            },
+            {
+              "name": "scene_manager_search_and_switch_to_previous_scene",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*, uint32_t"
+            },
+            {
+              "name": "scene_manager_search_and_switch_to_previous_scene_one_of",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*, const uint32_t*, size_t"
+            },
+            {
+              "name": "scene_manager_search_and_switch_to_another_scene",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*, uint32_t"
+            },
+            {
+              "name": "scene_manager_get_current_scene",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*"
+            },
+            {
+              "name": "scene_manager_stop",
+              "status": "+",
+              "kind": "Function",
+              "params": "SceneManager*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/scene_manager.c": {
+          "exists": true,
+          "working_tree_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "pinned_sha256": "975b8466b28318328a64871fd9f9d02a750e1a14efc6af61ec5695bd860cfc33",
+          "git_blob_sha": "47d16800741b64a0c05d79e6bdcee29f4129c55e",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "view_stack": {
+      "recommendation": "eligible_conditional",
+      "suggested_family": "gui_view_stack_input_composition",
+      "contracts": [
+        "Stack holds at most three child Views.",
+        "Children cannot also be attached to ViewDispatcher or ViewHolder simultaneously.",
+        "Add/remove invoke child enter/exit and rebind/detach update callback/context.",
+        "ViewStack does not own child Views; remove/detach them and free child views separately.",
+        "Drawing visits layers bottom-up; input and ASCII dispatch top-down until consumed."
+      ],
+      "boundary": "Target overlay composition, input propagation or callback lifecycle, not dispatcher plumbing.",
+      "source_info": {
+        "applications/services/gui/view_stack.h": {
+          "exists": true,
+          "working_tree_sha256": "5035fb05910995b09e176ae5cab0845b3776a09c3059cb242806e18a7450d8a3",
+          "pinned_sha256": "5035fb05910995b09e176ae5cab0845b3776a09c3059cb242806e18a7450d8a3",
+          "git_blob_sha": "5cfcbc5abb1ddd2ee7222711b8f075b199d6c946",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "view_stack_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": ""
+            },
+            {
+              "name": "view_stack_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "ViewStack*"
+            },
+            {
+              "name": "view_stack_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "ViewStack*"
+            },
+            {
+              "name": "view_stack_add_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "ViewStack*, View*"
+            },
+            {
+              "name": "view_stack_remove_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "ViewStack*, View*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/view_stack.c": {
+          "exists": true,
+          "working_tree_sha256": "ab5813112a11bd3d903633a705b2480642b3714dc7676c10255537e6415ba44e",
+          "pinned_sha256": "ab5813112a11bd3d903633a705b2480642b3714dc7676c10255537e6415ba44e",
+          "git_blob_sha": "6c3685ac68e1c09a12e4c8c145e583844dc990b3",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "loading": {
+      "recommendation": "supporting_dependency_only",
+      "contracts": [
+        "Loading exposes alloc/free/get_view; its view consumes all input and icon animation starts/stops on enter/exit.",
+        "It has no completion/result model, so standalone tasks are shallow lifecycle smokes."
+      ],
+      "boundary": "May support a substantive SceneManager/ViewStack workflow only.",
+      "source_info": {
+        "applications/services/gui/modules/loading.h": {
+          "exists": true,
+          "working_tree_sha256": "18990b33aac3653e1f73ba7c2174aeb3875f0816a601ff1638e0c9991fbe710a",
+          "pinned_sha256": "18990b33aac3653e1f73ba7c2174aeb3875f0816a601ff1638e0c9991fbe710a",
+          "git_blob_sha": "12eac00d5a82d56e00199f3acf27174937ca097e",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "loading_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": ""
+            },
+            {
+              "name": "loading_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "Loading*"
+            },
+            {
+              "name": "loading_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "Loading*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/modules/loading.c": {
+          "exists": true,
+          "working_tree_sha256": "7cf3f2005404d3b45dd37ca8dae006ed32c590334051d4dbecbee4744fdc7a6e",
+          "pinned_sha256": "7cf3f2005404d3b45dd37ca8dae006ed32c590334051d4dbecbee4744fdc7a6e",
+          "git_blob_sha": "7ef4ba8f3fa5299e11dc9aead327aecc8b4c1d76",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "pretty_format": {
+      "recommendation": "eligible",
+      "suggested_family": "toolbox_pretty_hex_dump",
+      "contracts": [
+        "num_places must be > 0; implementation divides by it with no guard.",
+        "Bound num_places and data_size; implementation displays at most 256 bytes.",
+        "data must be non-null even when data_size is zero.",
+        "Function appends to initialized result FuriString; reset first if replacing."
+      ],
+      "boundary": "Target canonical aligned hex/ASCII layout, distinct from generic uppercase byte-pair formatting in scale_hex_conversion.",
+      "source_info": {
+        "lib/toolbox/pretty_format.h": {
+          "exists": true,
+          "working_tree_sha256": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e",
+          "pinned_sha256": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e",
+          "git_blob_sha": "fcd500fc6f4bfef6f63814b64cc8991dade66e26",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "pretty_format_bytes_hex_canonical",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriString*, size_t, const char*, const uint8_t*, size_t"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "lib/toolbox/pretty_format.c": {
+          "exists": true,
+          "working_tree_sha256": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+          "pinned_sha256": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+          "git_blob_sha": "496738c4d8a70dfeb48c8ff9e838fd6e93cbe109",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "property": {
+      "recommendation": "eligible",
+      "suggested_family": "toolbox_property_emission",
+      "contracts": [
+        "Initialize key and value FuriStrings and set a non-null output callback.",
+        "Callback receives borrowed pointers into reusable key/value buffers; copy to retain across calls.",
+        "nparts and variadic key/value types must exactly match; with NULL fmt the value is a C string, otherwise arguments follow printf format.",
+        "Callback executes synchronously."
+      ],
+      "boundary": "Target hierarchical key/value property emission; FuriString is a support dependency, not primary behavior.",
+      "source_info": {
+        "lib/toolbox/property.h": {
+          "exists": true,
+          "working_tree_sha256": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f",
+          "pinned_sha256": "ffa5d8bd9b21793bd9ccf760547e4eea1ef338592d1a8d5553b34b5e8167473f",
+          "git_blob_sha": "524d8ff16052562095d19fdaeb7fc61b06760382",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "property_value_out",
+              "status": "+",
+              "kind": "Function",
+              "params": "PropertyValueContext*, const char*, unsigned int, ..."
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "lib/toolbox/property.c": {
+          "exists": true,
+          "working_tree_sha256": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+          "pinned_sha256": "6a3bec29e494e376812d06382fb86e79ac52f8243111f595a1d11853e2a8e380",
+          "git_blob_sha": "900948b454fd972f685425b567872890f6584b4f",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "pulse_joiner": {
+      "recommendation": "eligible_narrow_scope",
+      "suggested_family": "toolbox_offline_pulse_joining",
+      "contracts": [
+        "Use deterministic offline pulse arrays only, with no RF/GPIO/timer/hardware claims.",
+        "First negative pulse is omitted; fixtures should start high. Pop only after push reports ready.",
+        "Internal pulse times and aggregate sums use uint16_t; bound each sample and total.",
+        "Bound pushes to six-slot internal storage and free the joiner."
+      ],
+      "boundary": "Narrow offline normalization, separate from Manchester encoding and peripheral capture.",
+      "source_info": {
+        "lib/toolbox/pulse_joiner.h": {
+          "exists": true,
+          "working_tree_sha256": "9ad29680e569ad8c5f46d3d7842e2a751f3c59f7ce6a3fd545541b0aae21a0ba",
+          "pinned_sha256": "9ad29680e569ad8c5f46d3d7842e2a751f3c59f7ce6a3fd545541b0aae21a0ba",
+          "git_blob_sha": "b4b7d2d9f1964378a1733526d03e0d4d1efbcdf6",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "lib/toolbox/pulse_joiner.c": {
+          "exists": true,
+          "working_tree_sha256": "6ab539ea43c829112f84f713433fd7371976598ffe1d072f74259bb3895484c7",
+          "pinned_sha256": "6ab539ea43c829112f84f713433fd7371976598ffe1d072f74259bb3895484c7",
+          "git_blob_sha": "dcacb1f9814d1adb941aa6ae3d5d2e07a8978e99",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "md5_calc": {
+      "recommendation": "exclude_storage_file_scope",
+      "contracts": [
+        "API is file/path and Storage oriented, not a pure in-memory checksum target."
+      ],
+      "boundary": "Conflicts with held-out storage/file I/O behavior.",
+      "source_info": {
+        "lib/toolbox/md5_calc.h": {
+          "exists": true,
+          "working_tree_sha256": "39fcf7d76a610581a26edf28d561afb6fa2b6ddf0ea19ae4a1bf3edbba0bb4cd",
+          "pinned_sha256": "39fcf7d76a610581a26edf28d561afb6fa2b6ddf0ea19ae4a1bf3edbba0bb4cd",
+          "git_blob_sha": "cf82e37181c86e268258fb4dd08b347c3f6df35a",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "md5_calc_file",
+              "status": "+",
+              "kind": "Function",
+              "params": "File*, const char*, unsigned char[16], FS_Error*"
+            },
+            {
+              "name": "md5_string_calc_file",
+              "status": "+",
+              "kind": "Function",
+              "params": "File*, const char*, FuriString*, FS_Error*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "lib/toolbox/md5_calc.c": {
+          "exists": true,
+          "working_tree_sha256": "a7a824a3081a0bdc71cd50a1daf5c82b761a9bc64bb42829d75fdeabeb5bafae",
+          "pinned_sha256": "a7a824a3081a0bdc71cd50a1daf5c82b761a9bc64bb42829d75fdeabeb5bafae",
+          "git_blob_sha": "f70f2361e1e8346f4af52cf7e840879e8b232de4",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "buffer_stream": {
+      "recommendation": "exclude_reserved",
+      "contracts": [
+        "Exact source path and API are reserved by eval_family_furi_stream_buffer."
+      ],
+      "boundary": "Do not use reserved API or source.",
+      "source_info": {
+        "furi/core/stream_buffer.h": {
+          "exists": true,
+          "working_tree_sha256": "c38d84a906894d9997f2acf070157ef7232739f151315d2d05a37395644cbcef",
+          "pinned_sha256": "c38d84a906894d9997f2acf070157ef7232739f151315d2d05a37395644cbcef",
+          "git_blob_sha": "deca813c7e24ea5171a260c13f2afd0c9db7b4ac",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "furi_stream_buffer_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": "size_t, size_t"
+            },
+            {
+              "name": "furi_stream_buffer_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            },
+            {
+              "name": "furi_stream_set_trigger_level",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*, size_t"
+            },
+            {
+              "name": "furi_stream_get_trigger_level",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            },
+            {
+              "name": "furi_stream_buffer_send",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*, const void*, size_t, uint32_t"
+            },
+            {
+              "name": "furi_stream_buffer_receive",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*, void*, size_t, uint32_t"
+            },
+            {
+              "name": "furi_stream_buffer_bytes_available",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            },
+            {
+              "name": "furi_stream_buffer_spaces_available",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            },
+            {
+              "name": "furi_stream_buffer_is_full",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            },
+            {
+              "name": "furi_stream_buffer_is_empty",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            },
+            {
+              "name": "furi_stream_buffer_reset",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriStreamBuffer*"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "furi/core/stream_buffer.c": {
+          "exists": true,
+          "working_tree_sha256": "3704b38d4d01e4236ca655b3e521188c505252039714c96dfa335cc5453002fc",
+          "pinned_sha256": "3704b38d4d01e4236ca655b3e521188c505252039714c96dfa335cc5453002fc",
+          "git_blob_sha": "902ec931c33bc7c0fc7aab8c997b75313910a384",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "date_time_input": {
+      "recommendation": "exclude_validation_split_overlap",
+      "contracts": [
+        "Input behavior overlaps validation split scale_datetime_calendar_conversion."
+      ],
+      "boundary": "Do not register in TRAIN.",
+      "source_info": {
+        "applications/services/gui/modules/date_time_input.h": {
+          "exists": true,
+          "working_tree_sha256": "deeeeb390b70b9e827ffd47e3f176c4fd64e9ca6e00ad6557ea27b4e228a8c0f",
+          "pinned_sha256": "deeeeb390b70b9e827ffd47e3f176c4fd64e9ca6e00ad6557ea27b4e228a8c0f",
+          "git_blob_sha": "1c8cdd779041c90982ad504c0cbe67b3a0abc24d",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "date_time_input_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": ""
+            },
+            {
+              "name": "date_time_input_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "DateTimeInput*"
+            },
+            {
+              "name": "date_time_input_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "DateTimeInput*"
+            },
+            {
+              "name": "date_time_input_set_result_callback",
+              "status": "+",
+              "kind": "Function",
+              "params": "DateTimeInput*, DateTimeChangedCallback, DateTimeDoneCallback, void*, DateTime*"
+            },
+            {
+              "name": "date_time_input_set_editable_fields",
+              "status": "+",
+              "kind": "Function",
+              "params": "DateTimeInput*, _Bool, _Bool, _Bool, _Bool, _Bool, _Bool"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/modules/date_time_input.c": {
+          "exists": true,
+          "working_tree_sha256": "c76b1cbb0055db3c0a33ea3b32896e558cb7e91b918d1b6435aa60906df10560",
+          "pinned_sha256": "c76b1cbb0055db3c0a33ea3b32896e558cb7e91b918d1b6435aa60906df10560",
+          "git_blob_sha": "be64ed1655d8376a0685be4b276d09d085de163c",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    },
+    "file_browser": {
+      "recommendation": "exclude_storage_file_scope",
+      "contracts": [
+        "GUI module is built around file selection/storage interaction."
+      ],
+      "boundary": "Conflicts with held-out storage/file behaviors.",
+      "source_info": {
+        "applications/services/gui/modules/file_browser.h": {
+          "exists": true,
+          "working_tree_sha256": "97775bca506989578e9a44047444bd1f03de1b12ae85baca3919ef0bcd8adb03",
+          "pinned_sha256": "97775bca506989578e9a44047444bd1f03de1b12ae85baca3919ef0bcd8adb03",
+          "git_blob_sha": "5c09e90311a807b779913c6dbd98a2e2b25237df",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [
+            {
+              "name": "file_browser_alloc",
+              "status": "+",
+              "kind": "Function",
+              "params": "FuriString*"
+            },
+            {
+              "name": "file_browser_free",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*"
+            },
+            {
+              "name": "file_browser_get_view",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*"
+            },
+            {
+              "name": "file_browser_configure",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*, const char*, const char*, _Bool, _Bool, const Icon*, _Bool"
+            },
+            {
+              "name": "file_browser_start",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*, FuriString*"
+            },
+            {
+              "name": "file_browser_stop",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*"
+            },
+            {
+              "name": "file_browser_set_callback",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*, FileBrowserCallback, void*"
+            },
+            {
+              "name": "file_browser_set_item_callback",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*, FileBrowserLoadItemCallback, void*"
+            },
+            {
+              "name": "file_browser_set_select_right",
+              "status": "+",
+              "kind": "Function",
+              "params": "FileBrowser*, _Bool"
+            }
+          ],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        },
+        "applications/services/gui/modules/file_browser.c": {
+          "exists": true,
+          "working_tree_sha256": "e191ecb5f071bc9f0158c970936a69b62843f94807f817ecfd037cc3fdebc274",
+          "pinned_sha256": "e191ecb5f071bc9f0158c970936a69b62843f94807f817ecfd037cc3fdebc274",
+          "git_blob_sha": "c41c4206f2568e865eaf76cf9229b465bf381b5e",
+          "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+          "validation_status": "authoritative_pinned",
+          "license": "GPL-3.0",
+          "license_basis": "repository_LICENSE",
+          "exported_header_symbols": [],
+          "current_registry_usage": [],
+          "selected_and_legacy_usage_by_split": {}
+        }
+      }
+    }
+  },
+  "benchmark_exclusions": {
+    "eval_family_storage_file_io": [
+      "applications/examples/example_apps_data",
+      "applications/examples/example_apps_assets",
+      "FSOM_CREATE_ALWAYS",
+      "FSAM_WRITE",
+      "storage_file_write"
+    ],
+    "eval_family_furi_stream_buffer": [
+      "furi/core/stream_buffer.h",
+      "furi/core/stream_buffer.c",
+      "furi_stream_buffer_alloc",
+      "furi_stream_buffer_send",
+      "furi_stream_buffer_receive",
+      "furi_stream_buffer_free"
+    ],
+    "eval_family_gui_dialog_ex": [
+      "applications/services/gui/modules/dialog_ex.h",
+      "applications/services/gui/modules/dialog_ex.c",
+      "dialog_ex_alloc",
+      "dialog_ex_set_header",
+      "dialog_ex_set_left_button_text",
+      "dialog_ex_set_right_button_text",
+      "dialog_ex_free"
+    ],
+    "m1_smoke_example_view_dispatcher": [
+      "applications/examples/example_view_dispatcher",
+      "example_view_dispatcher_app"
+    ],
+    "scale_datetime_calendar_conversion": [
+      "lib/datetime/datetime.h",
+      "lib/datetime/datetime.c",
+      "date-time validation semantics"
+    ]
+  },
+  "recommendation_order": [
+    "scene_manager",
+    "number_input",
+    "pretty_format",
+    "property",
+    "view_stack",
+    "pulse_joiner"
+  ],
+  "source_lifecycle_limitations": "GUI candidates can receive source and SDK compile review but no GUI hardware/runtime claim. Parent may choose exact groups/sources and split assignment before generation."
+}

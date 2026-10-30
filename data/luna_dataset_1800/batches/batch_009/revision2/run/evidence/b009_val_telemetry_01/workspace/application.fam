@@ -1,0 +1,6 @@
+App(
+    appid="b009_val_telemetry_01",
+    name="Telemetry Sample Gate",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b009_val_telemetry_01_main",
+)

@@ -1,0 +1,52 @@
+{
+  "answer_sha256": "c6a9b3bd5b39a541fcc1df5f887cae6b1f4259ef8ec7b6a816e52b159358e8f2",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b005_train_args_01.json"
+  },
+  "candidate_id": "b005_train_args_01",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h",
+      "lib/toolbox/path.c",
+      "lib/toolbox/path.h"
+    ]
+  },
+  "independent_semantic_review": "The quoted-path parser extracts the embedded-space path and consumes the quoted token. The extension check uses the extracted `.csv` path. args_read_string_and_trim(args, duration_text) consumes the duration token and the following furi_string_empty(args) tests the now-empty remainder. args_read_duration converts duration_text to 250 ms without mutating that input. All four allocated FuriStrings are freed. The exact answer passed the pinned-source host execution gate and a fresh SDK build.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+    "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+    "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+  },
+  "verdict": "accepted",
+  "answer_file_sha256": {
+    "application.fam": "8267e1b90449af6fa2d8d421010c91be3928d690c69d90c1530131c0ae3b3f15",
+    "b005_train_args_01.c": "54f7dbeb43490cdf80e9a2bc0770216a00925c86b0e8590388dea909dab1cce2"
+  },
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_01_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_args_01.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/path.h>\n\nint32_t b005_train_args_01_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"\\\"/ext/daily logs/run.csv\\\" 250ms\");\n    FuriString* path = furi_string_alloc();\n    FuriString* ext = furi_string_alloc();\n    uint32_t delay_ms = 0U;\n    FuriString* duration_text = furi_string_alloc();\n    furi_check(args_read_probably_quoted_string_and_trim(args, path));\n    furi_check(path_contains_only_ascii(furi_string_get_cstr(path)));\n    path_extract_ext_str(path, ext);\n    furi_check(furi_string_equal_str(ext, \".csv\"));\n    furi_check(args_read_string_and_trim(args, duration_text));\n    furi_check(furi_string_empty(args));\n    furi_check(args_read_duration(duration_text, &delay_ms, NULL));\n    furi_check(delay_ms == 250U);\n    furi_string_free(duration_text); furi_string_free(ext); furi_string_free(path); furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create a complete external app that parses a quoted output path followed by a duration, then validates the path extension and converted milliseconds.",
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "aca3e4aa11256953e8298bb668444dad626f0b539e869d218754cd3c86a6f346",
+    "verification_evidence_files": {},
+    "host_report": "data/luna_dataset_1800/host_oracle_trial/corrected_runtime/b005_train_args_01_r3/report.json",
+    "host_report_sha256": "477539c2d9fb3739c7fe804ec37e2caa92aa5d048ddd9875c5810d93e7c3dd87",
+    "host_status": "passed",
+    "host_answer_files_sha256": "c6a9b3bd5b39a541fcc1df5f887cae6b1f4259ef8ec7b6a816e52b159358e8f2"
+  },
+  "reason": "Accepted after independent semantic, lifecycle, source-binding, prior-batch distinctness, fresh SDK and exact pinned-source host-runtime review."
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b011_val_bit_02",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "ef968e82e872a061cf64e5d0bd388a6aff714c272f28d55808990ef4f3c3c036",
+  "verdict": "accepted",
+  "independent_findings": "Answer files are byte-identical to revision 2, whose independent semantic review remains applicable. Prior finding: Pinned `bit_lib_get_bits_16` reads the unaligned 3-bit tail through `bit_lib_get_bits(data, position+8, length-8)`, whose unaligned branch reads `data[position/8+1]`. Four allocated bytes safely cover this read; MSB-first bits at offset 3 length 11 yield 0x58E. No out-of-bounds claim is made.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_011 revision3. Compilation is not sufficient evidence for cursor semantics.",
+  "source_binding": {
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a",
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+  },
+  "cursor_oracle": "data/luna_dataset_1800/host_oracle_trial/logs/build_and_run.log",
+  "limitations": [
+    "The host oracle is a focused run of pinned parser/stream code with a limited host-only FuriString shim; it proves only the exercised cursor/count behavior. No device firmware runtime was exercised."
+  ]
+}

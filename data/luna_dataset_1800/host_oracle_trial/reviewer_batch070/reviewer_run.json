@@ -1,0 +1,10 @@
+{
+  "candidate_c_sha256": "94a1506922daf2341e9e390bee833debe872515506ddf1b2a430b0da2f7ed8fc",
+  "candidate_id": "b070_val_bitbuffer_flag_unstuff_01",
+  "compile_status": "passed",
+  "method": "independent clang -Wall -Wextra -Werror compile/execution of exact C source against pinned BitBuffer implementation with assertion-only shim",
+  "result_code": 0,
+  "run_status": "passed",
+  "source_path": "Momentum-Firmware/lib/toolbox/bit_buffer.c",
+  "source_sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+}

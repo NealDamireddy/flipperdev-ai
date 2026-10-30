@@ -1,0 +1,35 @@
+{
+  "batch_id": "batch_049",
+  "families": [
+    {
+      "behavior": "Verify a nine-byte imported check-vector record with the public BitLib CRC-8 routine using polynomial 0x07, initial value 0x00, non-reflected input and output, and xorout 0x00. The independent standard check value for ASCII `123456789` is 0xF4. Publish the bytes only when the supplied checksum matches; then submit the same vector with checksum 0xF5 and require rejection without changing the previously published bytes or validity flag. This is a local checksum-validation exercise, not an external bus transaction.",
+      "candidate_id": "b049_val_bitlib_crc8_atomic_01",
+      "family": "scale_bit_lib_field_serialization",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Implement a parser for the fixed six-byte local frame {6C,21,D2,A5,D1,81}. Verify the first four bytes with CRC-16/ARC parameters: polynomial 0x8005, init 0, reflected input/output, xorout 0. First check the independent `123456789` vector result 0xBB3D; the fixed frame’s independently derived CRC is 0x81D1 and is stored little-endian as D1 81. Only after checksum validation, reverse the two-byte wire word D2A5 with bit_lib_reverse_16_fast and decode logical word A54B into channel A, flags 5, reading 4B. Corrupt one trailer bit and reject without modifying the previously published record. Do not use a CRC-32 routine.",
+      "candidate_id": "b049_val_bitlib_crc16_wire_01",
+      "family": "scale_bit_lib_field_serialization",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Parse four fixed 32-bit telemetry words, each carrying a separate even-parity bit: A5A55A5A/0, A5A55A5B/1, 13579BDF/0, and 2468ACE0/0. Use bit_lib_test_parity_32 to compute the parity bit required to make each word even. Confirm one even-popcount word yields parity bit 0 and one odd-popcount word yields parity bit 1; also check the complementary BitLibParityOdd results. Publish the four words only if all parity bits match. Toggle the third input parity bit and verify the rejected snapshot leaves the last published four-word array unchanged. Do not pass Always0 or Always1 to this function.",
+      "candidate_id": "b049_val_bitlib_parity32_snapshot_01",
+      "family": "scale_bit_lib_field_serialization",
+      "sources": [
+        "lib/bit_lib/bit_lib.h",
+        "lib/bit_lib/bit_lib.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

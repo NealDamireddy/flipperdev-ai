@@ -1,0 +1,43 @@
+{
+  "batch_id": "batch_065",
+  "families": [
+    {
+      "behavior": "Extend the accepted semicolon telemetry utility with a bounded three-column CSV importer. Preserve all parent single-record checks. Parse exactly three nonempty fields; support commas inside quoted fields and doubled quotes (`\"\"`) inside a quoted field. Reject quotes inside unquoted fields, unterminated quotes, characters after a closing quote, empty fields, excess columns and overlong fields. Stage all three results and update the three existing FuriString outputs only after the whole row validates. Verify `\"fan, left\",42,\"ready, stable\"` and `\"fan\"\"mode\",3,started`, then test every rejection leaves all three prior output strings intact. Do not treat backslash as a CSV escape.",
+      "candidate_id": "b065_train_extend_csv_quoted_atomic_import",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Extend the accepted status-log app with a transactional percent decoder for a configuration value. Preserve the parent formatted snapshots and checksum. Decode `%HH` pairs using ASCII hexadecimal and leave literal `+` as plus (this is URI component decoding, not form decoding). Reject an incomplete triplet, nonhex digit, decoded NUL, or output exceeding 63 bytes; on any error retain the prior FuriString value. Verify `name%3Dflipper%20zero+ok` becomes `name=flipper zero+ok`, and reject `%`, `%A`, `%2G`, `%00`, and an embedded `%00` after valid output bytes.",
+      "candidate_id": "b065_train_extend_percent_decode_transaction",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/str_buffer.c",
+        "lib/toolbox/str_buffer.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Extend the accepted SimpleArray owned-record snapshot app with stable deduplication by record label. Preserve the parent's deep-copy snapshot checks. Load these five records in order: `TEMP=42`, `VOLT=3300`, `TEMP=99`, `RSSI=-54`, `VOLT=5000`. Return the indices of the first occurrence of each distinct label in encounter order and verify they are `[0,1,3]`, retaining the first values 42, 3300, and -54. Do not mutate or compact the source SimpleArray; prove its count remains five and both later duplicate records remain present. The comparison key is the complete label string. Use only the existing SimpleArray public API and proper owned-string teardown.",
+      "candidate_id": "b065_train_extend_array_stable_first_record_dedup",
+      "family": "scale_simple_array",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/simple_array.c",
+        "lib/toolbox/simple_array.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

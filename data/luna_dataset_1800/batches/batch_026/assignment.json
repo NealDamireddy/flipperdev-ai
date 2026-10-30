@@ -1,0 +1,25 @@
+{
+  "batch_id": "batch_026",
+  "families": [
+    {
+      "behavior": "Create a complete app validating a user-editable device profile name. Accept up to twelve complete UTF-8 codepoints, reject ASCII control characters and incomplete or invalid UTF-8, and preserve the previous label when validation fails.",
+      "candidate_id": "b026_train_str_01",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a small sensor-status app that formats a probe number and signed temperature, appends the Unicode degree sign using FuriString’s UTF-8 API, and verifies the displayed text in both codepoints and bytes.",
+      "candidate_id": "b026_train_str_02",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

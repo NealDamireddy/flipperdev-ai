@@ -1,0 +1,29 @@
+{
+  "candidate_id": "b031_train_repair_b008_train_submenu_03",
+  "parent_candidate_id": "b008_train_submenu_03",
+  "verdict": "accepted",
+  "answer_sha256": "10bab5a40fccdd1c1a7b4b213e081862a54584d109b61c153f9677b8036338d5",
+  "automated_verification_sha256": "1ac37935f336d0f6e4e0750dd235f48f5e20f371b64ae07245c02dc496c23b59",
+  "initial_broken_files_sha256": "73db5068a4c899c8f4ad02fa37b5f3159d89fe13a6df9d89a82f48d757d098c3",
+  "fresh_build_evidence_sha256": "2a8c544bf4926e20a71e7936480c352b56157cd7b57c0f0879131bffbdea6d6b",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "findings": [
+    "The full initial broken app is present in the prompt and initial_broken_files; the verifier independently confirms it fails with 1 compiler error(s).",
+    "Corrected app freshly builds with zero compiler errors and zero resource-lifecycle findings.",
+    "Corrected FAM/C answer is byte-identical to the currently selected accepted parent b008_train_submenu_03.",
+    "The fix addresses the named compile defect only: public API declaration/source binding; behavior and cleanup remain parent code. This is a distinct broken input, not a new-program duplicate.",
+    "Code/source review: StrBuffer app owns cloned ALPHA/BETA tokens across scratch resets, clears clones before freeing scratch; Args/hex app binds public Args API while preserving parsing, CRC comparison, and cleanup; Submenu app binds the exported ordinary callback required by its existing extended-item use. No device/UI runtime behavior is claimed."
+  ],
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/submenu.c": "cb8d82dbd802782ac3a2d864d03b4b14abcb8e474b159dba0520bb0872ee02e4",
+    "applications/services/gui/modules/submenu.h": "b1fbd439d50ed49d36ece4fcb0e4ba24dab655cc9d9d41b322df52f950c30032",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  }
+}

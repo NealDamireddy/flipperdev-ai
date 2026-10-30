@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "f8e0571ae7a41e229b03946d372f73c58b83224e9272858d3e69b70ae42ada3e",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b005_train_str_03.json"
+  },
+  "candidate_id": "b005_train_str_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/str_buffer.c",
+      "lib/toolbox/str_buffer.h"
+    ]
+  },
+  "independent_semantic_review": "Independent review passed after adding the exported StrBuffer header. Clones own ALPHA and BETA independently of scratch reset/reuse, the two-clone state is checked, clones are bulk-freed, and scratch is freed.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/str_buffer.c": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+    "lib/toolbox/str_buffer.h": "7ef9e89631616eb067173f527f52cebb60b149f8b2d214d521558366f304b8b8"
+  },
+  "verdict": "accepted"
+}

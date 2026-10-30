@@ -1,0 +1,31 @@
+{
+  "batch_id": "batch_025",
+  "families": [
+    {
+      "behavior": "Create a complete external app that uses a four-item FuriMessageQueue to feed a bounded sample reassembler. The input events arrive in FIFO order with (sequence,value) pairs (2,200), (1,100), (3,300), and (2,999). Start with next_sequence 1. Retain at most one event exactly one sequence ahead; when the missing event arrives, commit it and then the retained event in sequence order. Ignore an event whose sequence is older than next_sequence, and do not replace an already retained future event. Validate committed records are exactly (1,100), (2,200), (3,300), total 600, and no pending event remains. Check every queue status and free the queue on all exits; no timing or thread scheduling assumptions.",
+      "candidate_id": "b025_train_mq_01",
+      "family": "scale_message_queue",
+      "sources": [
+        "furi/core/message_queue.h",
+        "furi/core/message_queue.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete external app for this explicit SPI fixture: a mode-0, MSB-first peripheral is connected to `furi_hal_spi_bus_handle_external_extra` at the pinned 2 MHz preset, using its API-owned CS on PC3. A six-byte frame begins with command 0xB2 and five zero dummy bytes. The full-duplex RX byte 0 overlaps the command and is ignored; response bytes RX[1..3] are version plus a signed big-endian 16-bit calibration offset; RX[4..5] hold a big-endian CRC-16/CCITT-FALSE over RX[1..3] (poly 0x1021, init 0xFFFF, no reflection, xorout 0). Initialize/deinitialize the handle symmetrically, acquire/release around one fixed frame, and check transfer status before examining RX. Validate the CRC before decoding/logging the record fields. Use a finite API timeout argument but do not claim it recovers a stuck transfer or assert any fixed live record value. Return complete application.fam and main.c.",
+      "candidate_id": "b025_train_spi_01",
+      "family": "train_hal_external_spi_peripheral_io",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_spi.h",
+        "targets/f7/furi_hal/furi_hal_spi_config.h",
+        "targets/f7/furi_hal/furi_hal_spi_types.h",
+        "targets/f7/furi_hal/furi_hal_spi.c",
+        "targets/f7/furi_hal/furi_hal_spi_config.c",
+        "targets/f7/furi_hal/furi_hal_gpio.h",
+        "targets/f7/furi_hal/furi_hal_resources.h",
+        "targets/f7/furi_hal/furi_hal_resources.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

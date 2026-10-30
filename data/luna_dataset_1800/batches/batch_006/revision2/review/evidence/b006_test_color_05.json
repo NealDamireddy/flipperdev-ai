@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "8baba0bbde33ae8ba4fc8c12639ce24a3c585476cceab02f86a32a6439fd6f20",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_test_color_05.json"
+  },
+  "candidate_id": "b006_test_color_05",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ]
+  },
+  "independent_semantic_review": "With value zero and nonzero saturation, all fixed-point intermediates and direct value channel are zero; output black.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+  },
+  "verdict": "accepted"
+}

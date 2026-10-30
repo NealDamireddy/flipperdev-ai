@@ -1,0 +1,33 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/reviewer_batch070/reviewer_run.json",
+    "sha256": "90c3c4e56cca1ba0dbef4d08cdc166c6c0682d7d0fc9c3f2749bd3341454b26c",
+    "status": "passed"
+  },
+  "answer_sha256": "4903dbbaf7e8075c99288620f3b9789e4cf23a45a8fc3c2a0a25b31a46e83259",
+  "author_host_report": {
+    "evidence_path": "host_oracle_trial/batch070_bitbuffer/run1/report.json",
+    "sha256": "a0ebb074f86b8ad97c7b9bbb758eb045a095a2262d09213cabbc9dc61beab924",
+    "status": "passed"
+  },
+  "candidate_id": "b070_val_bitbuffer_flag_unstuff_01",
+  "device_runtime_claim": false,
+  "independent_review": "Independent bit trace confirms the 29-bit fixture: flag 7E, four LSB-first length bits 8, payload F8 with one zero stuffed after its run of five ones, then closing 7E. Cursor checks bound every bit read; five-byte allocation supplies the accessor lookahead byte. Both fresh SDK and independent exact pinned-source host compile/run passed; no RF or hardware claim.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b070_val_bitbuffer_flag_unstuff_01/fresh_build.json",
+    "sha256": "711d1c382cfd1996fb6808ff3f602fe7e56354027401ee064aec2b789e6fcb80",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/bit_buffer.c": "e261e80d4fd01acd8f12cbca62ce2a2bf3ae5500",
+    "lib/toolbox/bit_buffer.h": "bd95ec95ce56946cbd585662adb1a0ce7f8ba7f4"
+  },
+  "verdict": "accepted"
+}

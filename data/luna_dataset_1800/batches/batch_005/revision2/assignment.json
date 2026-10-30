@@ -1,0 +1,367 @@
+{
+  "batch_id": "batch_005_revision2",
+  "families": [
+    {
+      "candidate_id": "b005_train_args_01",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/path.c",
+        "lib/toolbox/path.h"
+      ],
+      "behavior": "Create a complete external app that parses a quoted output path followed by a duration, then validates the path extension and converted milliseconds."
+    },
+    {
+      "candidate_id": "b005_train_args_02",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Write an app parsing a command, a base-autodetected sequence number, and a fixed-width hex payload before preparing a compact varint header."
+    },
+    {
+      "candidate_id": "b005_train_args_03",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h"
+      ],
+      "behavior": "Create an app that accepts a count and a quoted mode value but rejects any unconsumed trailing option."
+    },
+    {
+      "candidate_id": "b005_train_args_04",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Build a diagnostic app that scans one input token and records the exact character offset of its first invalid hex digit."
+    },
+    {
+      "candidate_id": "b005_train_args_05",
+      "family": "scale_argument_parsing",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Create an app that reads a maximum-packet-size option, converts its decimal token, rejects a value outside the allowed protocol range, and encodes only an accepted value."
+    },
+    {
+      "candidate_id": "b005_train_strint_01",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Write an external utility that parses a comma-separated signed measurement record and reports its count and sum."
+    },
+    {
+      "candidate_id": "b005_train_strint_02",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Create an app that parses a comma-separated list containing hexadecimal, octal, and binary base-zero integers, then verifies the aggregate."
+    },
+    {
+      "candidate_id": "b005_train_strint_03",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Build a parser app that reads comma-separated uint32 fields and aborts when a later field overflows, preserving the prior complete-field summary."
+    },
+    {
+      "candidate_id": "b005_train_strint_04",
+      "family": "scale_string_integer",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Create an app that parses two signed delimited measurements, packs each into a contiguous signed-varint stream, then decodes them in cursor order."
+    },
+    {
+      "candidate_id": "b005_train_var_01",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Create an app that parses an exact hex payload, writes its length as an unsigned varint, appends bytes, and checks a CRC over the serialized frame."
+    },
+    {
+      "candidate_id": "b005_train_var_02",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Write an app that walks a byte stream of three unsigned varints of different encoded widths and verifies each value and final cursor."
+    },
+    {
+      "candidate_id": "b005_train_var_03",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Create an app serializing a signed sensor value and unsigned sequence as adjacent varints, then verify the encoded bytes and checksum can be consumed exactly."
+    },
+    {
+      "candidate_id": "b005_train_var_04",
+      "family": "scale_varint_encoding",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/varint.c",
+        "lib/toolbox/varint.h"
+      ],
+      "behavior": "Build a small stream-reader check that leaves the cursor unchanged when the available byte has its continuation bit set and cannot complete a varint."
+    },
+    {
+      "candidate_id": "b005_train_mq_01",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/mutex.c",
+        "furi/core/mutex.h",
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Create an app that parses a command and sequence value, commits one typed event while a normal mutex is held, then consumes and validates that event after releasing the lock."
+    },
+    {
+      "candidate_id": "b005_train_mq_02",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/mutex.c",
+        "furi/core/mutex.h"
+      ],
+      "behavior": "Write an external app that stages two validated events in a two-slot queue while holding a mutex, detects a third enqueue failure, then drains the accepted pair in order."
+    },
+    {
+      "candidate_id": "b005_train_mq_03",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/mutex.c",
+        "furi/core/mutex.h",
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Create a transactional command-ingest app that rejects an overflowing sequence field before acquiring the queue lock or enqueueing anything."
+    },
+    {
+      "candidate_id": "b005_train_mq_04",
+      "family": "scale_message_queue",
+      "split": "train",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/mutex.c",
+        "furi/core/mutex.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Build an app that stages one event, detects a malformed second event, resets the queue as a batch rollback while protected by a mutex, and verifies capacity is restored."
+    },
+    {
+      "candidate_id": "b005_train_path_01",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/path.c",
+        "lib/toolbox/path.h"
+      ],
+      "behavior": "Create an app that joins a base directory, month folder, and report filename, then extracts the normalized parent, basename, and extension."
+    },
+    {
+      "candidate_id": "b005_train_path_02",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/path.c",
+        "lib/toolbox/path.h"
+      ],
+      "behavior": "Write a utility that classifies several candidate paths and counts those with ASCII-safe names and a `.txt` extension."
+    },
+    {
+      "candidate_id": "b005_train_path_03",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/path.c",
+        "lib/toolbox/path.h"
+      ],
+      "behavior": "Create an app that parses a quoted relative filename, roots it under an application directory, and checks its final path components."
+    },
+    {
+      "candidate_id": "b005_train_path_04",
+      "family": "scale_path_helpers",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/path.c",
+        "lib/toolbox/path.h"
+      ],
+      "behavior": "Build an app classifying an archive filename in a dotted directory and confirming extension extraction uses the final dot after the final slash."
+    },
+    {
+      "candidate_id": "b005_train_str_01",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/str_buffer.c",
+        "lib/toolbox/str_buffer.h"
+      ],
+      "behavior": "Create an app that builds a formatted status log, stores owned snapshots of successive revisions, and computes a checksum of the final log."
+    },
+    {
+      "candidate_id": "b005_train_str_02",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Write an app that splits one semicolon-delimited telemetry record into name, integer, and status fields, validates the integer, and formats a summary string."
+    },
+    {
+      "candidate_id": "b005_train_str_03",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/str_buffer.c",
+        "lib/toolbox/str_buffer.h"
+      ],
+      "behavior": "Create an app that clones two parsed tokens into a StrBuffer, resets the scratch FuriString between tokens, and verifies both owned values before bulk cleanup."
+    },
+    {
+      "candidate_id": "b005_train_str_04",
+      "family": "v2_furi_string_builder",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h"
+      ],
+      "behavior": "Build a deterministic diagnostic summary from typed fields, then verify its CRC using exactly the FuriString byte length rather than the allocated capacity."
+    },
+    {
+      "candidate_id": "b005_train_hex_01",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Create an app that reads a command payload as byte pairs, validates both bytes, and writes canonical uppercase hex characters."
+    },
+    {
+      "candidate_id": "b005_train_hex_02",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h",
+        "lib/toolbox/args.c",
+        "lib/toolbox/args.h",
+        "lib/toolbox/crc32_calc.c",
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h",
+        "lib/toolbox/strint.c",
+        "lib/toolbox/strint.h"
+      ],
+      "behavior": "Build an app that parses a command containing a two-byte hex payload and expected CRC text, then compares the computed CRC after conversion."
+    },
+    {
+      "candidate_id": "b005_train_hex_03",
+      "family": "scale_hex_conversion",
+      "split": "train",
+      "sources": [
+        "lib/toolbox/hex.c",
+        "lib/toolbox/hex.h"
+      ],
+      "behavior": "Create an app that converts the first rejected nibble position into its containing byte index and high/low nibble position."
+    }
+  ]
+}

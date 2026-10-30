@@ -1,0 +1,6 @@
+App(
+    appid="b007_val_pubsub_04",
+    name="PubSub Contexts",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b007_val_pubsub_04_main",
+)

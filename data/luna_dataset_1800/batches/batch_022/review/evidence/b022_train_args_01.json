@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b022_train_args_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write a complete app that parses required `--name` and `--count` options in either order. Accept a quoted name with spaces, reject duplicates and unknown options, and publish outputs only after the whole command is valid.",
+  "scenario": "order-independent strict options",
+  "answer_sha256": "f64ed44e20806a80149584b15d0f4c955acbd493672b603ee2cd90c0605b6374",
+  "source_paths": [
+    "lib/toolbox/args.c",
+    "lib/toolbox/args.h"
+  ],
+  "source_binding": {
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are manifest-bound GPL-3.0 entries.",
+  "independent_review": "Accepted: stages values locally, accepts both option orders, rejects duplicate/unknown/missing forms and commits outputs only when the entire argument string is consumed. Allocated option/name strings are freed on all paths. The cited args API source matches pinned hashes.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "91a95920bb671508ccc47cec02e3d16e1111633e1838ecfc3640d75e2667c96e"
+  },
+  "independent_host_gate": {
+    "status": "passed",
+    "report_path": "data/luna_dataset_1800/host_oracle_trial/batch_022_review/report.json",
+    "report_sha256": "1c21daf0f729f64f14bd31ed77225efb26b101273ebaca3e1e38b3485c42b56e",
+    "answer_files_sha256": "f64ed44e20806a80149584b15d0f4c955acbd493672b603ee2cd90c0605b6374",
+    "exit_code": 0
+  },
+  "limitations": "SDK compilation and host execution validate the fixed memory fixture only; no device behavior is claimed."
+}

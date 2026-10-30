@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "49ea0bd766079dc9cd3f51424fa2f584387418fda0a358b3b8bbdbd7784ce6a8",
+  "candidate_id": "b032_train_pretty_truncation_cap",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "371b748e205fac5ae5a6362a96ccfc1c1d449bca119c37042d35a644559cf622"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "host_runtime": {
+    "answer_files_sha256": "49ea0bd766079dc9cd3f51424fa2f584387418fda0a358b3b8bbdbd7784ce6a8",
+    "bound_source_sha256": {
+      "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+      "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+    },
+    "report": "../../../../host_oracle_trial/b032_r3_independent/report.json",
+    "report_sha256": "f6809d30b734ec21d156ed74add29b76b908fa3f78ce64724ccb6fa2e309b96d",
+    "runner_sha256": "68ae925da9725612bd1abd4e4ccd84bc0acac076d90c5f443953c4c82664f342",
+    "scope": "Exact candidate against actual pinned PrettyFormat/Property/FuriString implementation; no platform GUI simulation.",
+    "status": "passed"
+  },
+  "independent_review": "The revised case verifies byte index 255 is present and exactly 16 rows/256 cells render at the cap, then verifies a 257-byte input renders only 256, adds the truncation notice, and omits the unique index-256 marker. Independently compared against selected export export_auto_c6725c8af73a6d07 and inspected pinned source branches. Fresh SDK build and actual pinned-library host run passed; compiler/runtime evidence alone does not establish novelty.",
+  "limitations": "Host run covers helper library behavior only, with no device UI or time behavior.",
+  "reviewed_prompt": "Format an input array of 257 bytes whose final byte is a unique `0xA7` marker. Confirm that exactly 256 bytes are shown, the truncation notice is appended, and the marker beyond the cap is absent. Repeat at exactly 256 bytes and verify no truncation notice appears.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/pretty_format.c": "14ffa87fea123ced10d2588b0cf2f0a64123faaaec38ae99475eae18c70a05e2",
+    "lib/toolbox/pretty_format.h": "7bbce3c946b6df740fa94fd3014b075a29ca05b5886874fef2aeb1e7378a094e"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; bound sources are GPL-3.0.",
+  "source_paths": [
+    "lib/toolbox/pretty_format.h",
+    "lib/toolbox/pretty_format.c"
+  ],
+  "verdict": "accepted"
+}

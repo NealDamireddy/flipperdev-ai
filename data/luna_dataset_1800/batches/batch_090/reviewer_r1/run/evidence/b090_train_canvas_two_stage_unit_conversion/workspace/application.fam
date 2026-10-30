@@ -1,0 +1,8 @@
+App(
+    appid="b090_train_canvas_two_stage_unit_conversion",
+    name="Two-Stage Unit Conversion Panel",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b090_train_canvas_two_stage_unit_conversion_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

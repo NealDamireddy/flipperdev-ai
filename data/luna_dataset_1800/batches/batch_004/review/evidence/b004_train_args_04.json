@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_args_04",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/args.h",
+      "lib/toolbox/args.c"
+    ]
+  },
+  "answer_sha256": "244913a9801621e45b0e2e47d11ff4d4e2bbef771466a7ff749103a7fd4270ed",
+  "answer_file_sha256": {
+    "application.fam": "88536406344ad4c18e8b7aa610da7b863dbc8bba45d6da4ed7d1d9dd06487a61",
+    "b004_train_args_04.c": "d3c2fc7da67eb5a608bcd1d5c2265529bc0ee09efcb0eb731d78282c985189b5"
+  },
+  "reviewed_prompt": "Write a duration parser example using an uppercase hour suffix and verify conversion to milliseconds.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_args_04\",\n    name=\"b004_train_args_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_args_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_args_04.c": "#include <furi.h>\n#include <lib/toolbox/args.h>\n\nint32_t b004_train_args_04_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"2H\");\n    uint32_t milliseconds = 0U;\n    furi_check(args_read_duration(args, &milliseconds, NULL));\n    furi_check(milliseconds == 7200000U);\n    furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Duration parser accepts case-insensitive `H`; two hours are 7,200,000 ms; string freed.",
+  "distinctness_review": "Distinct parser contracts cover float exponent/token consumption, empty source preservation, partial writes for malformed later byte pair, case-insensitive duration unit, failure output preservation across distinct invalid classes, and nibble conversion output preservation.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632"
+    },
+    "manifest_records": {
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "6daa81ea5796a9fe1f3870bfef3f5fc3ebad6f3f3c335ba569fd1f08f62e4d47",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/fresh_build.json",
+        "sha256": "2003b4616f81359fe4ba0b5c84ec634b64519add6fcbe401d0617e77bd439a81"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/fresh_build.stdout.log",
+        "sha256": "df246f08c097d40634e926e30ba0b8d4afd89a1f6980124f869c4d148d8dd8b1"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/verification_evidence.json",
+        "sha256": "104fa9d5d1e242111877bbf199e375e1646430e2514b2bf30919d9b1dad1fea2"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/workspace/.vscode/compile_commands.json",
+        "sha256": "6b7718218937d382263f8ba84980e63f0e0728317b5df2cffb13e684f23e43da"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/workspace/application.fam",
+        "sha256": "88536406344ad4c18e8b7aa610da7b863dbc8bba45d6da4ed7d1d9dd06487a61"
+      },
+      "workspace/b004_train_args_04.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/workspace/b004_train_args_04.c",
+        "sha256": "d3c2fc7da67eb5a608bcd1d5c2265529bc0ee09efcb0eb731d78282c985189b5"
+      },
+      "workspace/dist/b004_train_args_04.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/workspace/dist/b004_train_args_04.fap",
+        "sha256": "ab8d1028b6c3bd5398d954ccdeb06d0890ad44384853f3f884ffdcd40b48569b"
+      },
+      "workspace/dist/debug/b004_train_args_04_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_args_04/workspace/dist/debug/b004_train_args_04_d.elf",
+        "sha256": "153fa51045d2375c340a5b0032d431016e38e3ce5fa77840c128f8fa560f57d3"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

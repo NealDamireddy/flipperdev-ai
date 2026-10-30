@@ -1,0 +1,23 @@
+{
+  "changed_candidate_fresh_build_success": true,
+  "changed_candidate_ids": [
+    "v2_event_flag_lifecycle"
+  ],
+  "export_counts": {
+    "test": 1,
+    "train": 1,
+    "validation": 1
+  },
+  "final_accepted_count": 3,
+  "final_instruction_count": 3,
+  "final_rejected_count": 0,
+  "hardware_runtime_claim": false,
+  "initial_accepted_count": 2,
+  "initial_rejected_count": 1,
+  "revision2_input_sha256": "8719065ba49eb8133249606b36ac878d6069a4d4f4be172138bf60ada1e2ce2d",
+  "run_finished_utc": "2026-10-29T08:18:04+00:00",
+  "run_started_utc": "2026-10-29T08:16:42+00:00",
+  "status": "COMPLETE",
+  "strict_cross_batch_scan_passed": true,
+  "strict_heldout_scan_passed": true
+}

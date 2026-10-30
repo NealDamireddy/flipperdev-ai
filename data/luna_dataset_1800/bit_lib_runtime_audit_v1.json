@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "candidate_id": "b015_val_bit_08",
+  "answer_sha256": "4d017da8a08a62450156ddaa1611fbeff0865e1d902a786ac4c294a638c8688e",
+  "prior_independent_review": {
+    "verdict": "accepted",
+    "review_receipt_sha256": "cf7b019a1b34e3eb9e09a7f1362f898c6750fab2e23c2917e397eb7e761b1308",
+    "row_evidence_path": "batches/batch_015/review/evidence/b015_val_bit_08.json",
+    "row_evidence_sha256": "07ba9400e67854f756191974348489abd05dbb3610a964c55c1e3c65005cd3f5"
+  },
+  "host_runtime_evidence": {
+    "report_path": "host_oracle_trial/accepted_apps/report.json",
+    "report_sha256": "9f2c18d2d5b6186156bfb5b2099399d837f4f281ea2ade432e732cc06cd475e4",
+    "candidate_run_path": "host_oracle_trial/accepted_apps/b015_val_bit_08/run.json",
+    "candidate_run_sha256": "cc0440179fc61131e3ce36e175665aba1d7df3d5c4dab13bea3dc6c02f14063c",
+    "summary_path": "host_oracle_trial/logs/accepted_memory_apps_summary.txt",
+    "summary_sha256": "1347c172162aba552240c0986aae4cf69c6ec0ab6fdd6a5284a74c793f80c4d0",
+    "status": "runtime_failed",
+    "returncode": -6,
+    "stderr": "Assertion failed: (bit_lib_get_bits(frame, 3U, 10U) == 0x38DU), function b015_val_bit_08_main, file main.c, line 10.\n",
+    "c_answer_sha256": "6138584ba870436cf349d48a126437d35a26f3b5bafec343d59d3d6162909237",
+    "runtime_library_sha256": {
+      "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6"
+    }
+  },
+  "finding": "The exact accepted answer terminated with assertion failure at bit_lib_get_bits(frame, 3U, 10U) == 0x38D. The function returns uint8_t and is documented for up-to-eight-bit extraction; a 10-bit value must use bit_lib_get_bits_16 or assemble smaller reads. The runtime report is an actual host execution of the pinned bit_lib sources and establishes this assertion failure for the exact answer hash. This does not claim firmware device runtime."
+}

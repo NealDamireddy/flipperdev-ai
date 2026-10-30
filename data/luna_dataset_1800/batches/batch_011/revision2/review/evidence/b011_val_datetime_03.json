@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b011_val_datetime_03",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "c1f0259bc137dfc4ec841e41ccd942c639d6df19e757ef6466010b064422e600",
+  "verdict": "accepted",
+  "independent_findings": "The pinned UTC timestamp conversion round-trips leap day 2024-02-29 23:59:58 and weekday 4. Source formula maps Monday=1; the fields and source-defined weekday are checked. No local timezone claim.",
+  "automated_gate": "Fresh pinned SDK/provenance/license/resource/split checks passed in the staged revision2 run. Compilation did not determine the independent semantic verdict.",
+  "source_binding": {
+    "lib/datetime/datetime.c": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a",
+    "lib/datetime/datetime.h": "b250f9e689fa7c0256adbbb3e6d64da5bb467f0a2433ce2439226bcb9d48d752"
+  },
+  "limitations": [
+    "Source review and compilation only; no runtime/device behavior was exercised. These are data/helper tests and do not claim Flipper UI behavior."
+  ]
+}

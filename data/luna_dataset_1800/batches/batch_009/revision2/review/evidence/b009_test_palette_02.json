@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "e8c74b30cf44294bf206dbfe3ce0b6d908a16d07c47f39db6dff2433e6a922bc",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b009_test_palette_02/fresh_build.stdout.log",
+        "sha256": "894a9999af03256c811534db221f9665967287275468f9252878205a64a9579e"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b009_test_palette_02.json"
+  },
+  "candidate_id": "b009_test_palette_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "furi/core/event_flag.h",
+      "furi/core/event_flag.c",
+      "lib/toolbox/colors.h",
+      "lib/toolbox/colors.c"
+    ]
+  },
+  "independent_semantic_review": "WaitAny default-clear returns the pre-clear state snapshot containing PROFILE|SAMPLE|UI_ACTIVE, then clears only requested matched bits leaving UI_ACTIVE. Pinned rgb2hsv for (40,200,100) yields (101,204,200); hsvcmp matches.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+    "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+  },
+  "verdict": "accepted"
+}

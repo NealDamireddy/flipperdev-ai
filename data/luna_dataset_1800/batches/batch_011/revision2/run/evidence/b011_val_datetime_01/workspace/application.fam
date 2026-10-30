@@ -1,0 +1,6 @@
+App(
+    appid="b011_val_datetime_01",
+    name="Datetime Case 1",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b011_val_datetime_01_main",
+)

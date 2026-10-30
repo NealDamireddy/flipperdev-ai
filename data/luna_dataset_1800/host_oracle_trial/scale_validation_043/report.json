@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Compile/run batch043 app answers against actual pinned BitBuffer/DateTime implementation; host assertion/FURI_BIT shims only.",
+  "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "platform": "macOS host",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "library_behavior_mocked": false,
+  "results": [
+    {
+      "id": "b043_val_bitbuffer_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "candidate_c_sha256": "7e4dcdf7f4b6f1c38a2a54b467d346b5cac91b25fb2c4bb9b02407265cff7d45",
+      "pinned_implementation_sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    {
+      "id": "b043_val_datetime_01",
+      "compile": "passed",
+      "run": "passed",
+      "run_returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "candidate_c_sha256": "61776d34cd488d398913a89a02d2525578279aa7348013d962cd52b5efbc9a19",
+      "pinned_implementation_sha256": "02a22f826595c3c8d0abe52a74f7294c326079b1e7232a456700d682a0fd598a"
+    }
+  ],
+  "all_passed": true
+}

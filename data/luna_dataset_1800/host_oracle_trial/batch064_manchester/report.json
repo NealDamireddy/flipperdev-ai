@@ -1,0 +1,62 @@
+{
+  "batch": "064",
+  "candidate_path": "data/luna_dataset_1800/batches/batch_064/candidates.jsonl",
+  "candidate_sha256": "0feaf93b5734099b5148dbdab014c78af60a6c669c8c9e4297270af0df877339",
+  "license": {
+    "name": "GPL-3.0",
+    "path": "Momentum-Firmware/LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "method": "Each exact application entrypoint compiled and ran in a separate host process against pinned manchester_decoder.c; no decoder behavior was substituted.",
+  "compiler": "Apple clang 17.0.0",
+  "flags": [
+    "-std=c11",
+    "-O0",
+    "-g"
+  ],
+  "timeout_seconds": 10,
+  "support_adapter": "host_oracle_trial/batch064_manchester/include/furi.h supplies only host furi_check/UNUSED/runtime assertions.",
+  "candidates": [
+    {
+      "candidate_id": "b064_test_manchester_decode_trace_01",
+      "main_c_sha256": "11664938f14afabb7c9706c846b3f52e721a88f39f0465b2373b94394e581795",
+      "source_sha256": {
+        "lib/toolbox/manchester_encoder.h": "975b455e98a04e4dc190c845ab8d06c484c8fdbfe3a4128d74019bd2fd564eb9",
+        "lib/toolbox/manchester_encoder.c": "6eb9e9898aa37ac1ecc1d35f9c9481c5a4d9494204fa35521a20c6b470424f6b",
+        "lib/toolbox/manchester_decoder.h": "1e2b90b61c3d715a7a624947f5a4368b2b4261f321c09b5dab144863b44e8f83",
+        "lib/toolbox/manchester_decoder.c": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb"
+      },
+      "source_git_blobs": {
+        "lib/toolbox/manchester_encoder.h": "57ea8fb455d4f9332f85986fba8e5778d6460336",
+        "lib/toolbox/manchester_encoder.c": "239e5325012231b79dd8ae1090381a3a740ea4d0",
+        "lib/toolbox/manchester_decoder.h": "4fb6dbc6402a9c3d38dd1d25c9d8a8d15f979c59",
+        "lib/toolbox/manchester_decoder.c": "853c8bc1510857f4cb1945db9f9fda5cd9e102f2"
+      },
+      "compile_command": "clang -std=c11 -O0 -g -Idata/luna_dataset_1800/host_oracle_trial/batch064_manchester/include -IMomentum-Firmware -IMomentum-Firmware/lib b064_test_manchester_decode_trace_01.c runner.c Momentum-Firmware/lib/toolbox/manchester_decoder.c -o b064_test_manchester_decode_trace_01 && ./b064_test_manchester_decode_trace_01",
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "fixed_expected_behavior": "Trace: Mid1 + ShortHigh -> Start1/no bit; ShortLow -> Mid1/true; LongHigh -> Mid0/false; LongLow -> Mid1/true; LongHigh -> Mid0/false."
+    },
+    {
+      "candidate_id": "b064_test_manchester_invalid_transition_recovery_01",
+      "main_c_sha256": "9aaf366e826e86d2f5d886fa4b8f625c3f2e38c6fc0b40b1014ed87f8ccb5204",
+      "source_sha256": {
+        "lib/toolbox/manchester_encoder.h": "975b455e98a04e4dc190c845ab8d06c484c8fdbfe3a4128d74019bd2fd564eb9",
+        "lib/toolbox/manchester_encoder.c": "6eb9e9898aa37ac1ecc1d35f9c9481c5a4d9494204fa35521a20c6b470424f6b",
+        "lib/toolbox/manchester_decoder.h": "1e2b90b61c3d715a7a624947f5a4368b2b4261f321c09b5dab144863b44e8f83",
+        "lib/toolbox/manchester_decoder.c": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb"
+      },
+      "source_git_blobs": {
+        "lib/toolbox/manchester_encoder.h": "57ea8fb455d4f9332f85986fba8e5778d6460336",
+        "lib/toolbox/manchester_encoder.c": "239e5325012231b79dd8ae1090381a3a740ea4d0",
+        "lib/toolbox/manchester_decoder.h": "4fb6dbc6402a9c3d38dd1d25c9d8a8d15f979c59",
+        "lib/toolbox/manchester_decoder.c": "853c8bc1510857f4cb1945db9f9fda5cd9e102f2"
+      },
+      "compile_command": "clang -std=c11 -O0 -g -Idata/luna_dataset_1800/host_oracle_trial/batch064_manchester/include -IMomentum-Firmware -IMomentum-Firmware/lib b064_test_manchester_invalid_transition_recovery_01.c runner.c Momentum-Firmware/lib/toolbox/manchester_decoder.c -o b064_test_manchester_invalid_transition_recovery_01 && ./b064_test_manchester_invalid_transition_recovery_01",
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "fixed_expected_behavior": "From Mid1, LongHigh emits false and enters Mid0; repeating LongHigh is a same-state transition, emits nothing, preserves the bool output, and resets to Mid1; a subsequent LongHigh again emits false into Mid0."
+    }
+  ],
+  "runtime_caveat": "Actual pinned-source host evidence only; no SDK/device runtime claim. Fresh SDK build/source review remains independent."
+}

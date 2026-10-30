@@ -1,0 +1,76 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "d87c6d0554fdaf010300fb33a133c54d92a6ba71fe46a95c3b384515549b46c5",
+    "main.c": "dfbc7e2fd6bda7fc81d85f0b7fa4fb2452dc59fd796e95d2a65a00a884badfe6"
+  },
+  "answer_sha256": "c2c555d227c4458c386d87e6a2ecba825639f50c00edac8c0ecfd050efa124fd",
+  "assignment": {
+    "family": "v2_furi_event_flag_lifecycle",
+    "sources": [
+      "furi/core/event_flag.h",
+      "furi/core/event_flag.c"
+    ],
+    "split": "test"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_test_eventflag_04/fresh_build.json",
+        "sha256": "6c4d4894ebac26334ea4fd9c0942e0519dc0cae2919935abf8b8b7e4aaa38165"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_test_eventflag_04/fresh_build.stdout.log",
+        "sha256": "252fca1f09479311fa79333a6606a8bf7450187c7433ab68de401b48d15dc34c"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_001/run/evidence/b001_test_eventflag_04/verification_evidence.json",
+        "sha256": "68e82b3ca4a1279da7b3df324dd4709873cdec0cf3adec5e9bd2d5a2cf359853"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "5152b90ec95c0c4f2c2a5b9030c8bded4cb907a9fbcbee3f19b44ffb74a69ff2"
+  },
+  "candidate_id": "b001_test_eventflag_04",
+  "distinctness_review": "Duplicates the prior v2 event-flag lifecycle task’s clear-mask behavior: clear returns the pre-clear flags and the getter shows unrelated bits remain. Different masks and an extra final clear are not a distinct scenario.",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_semantic_review": "Valid API behavior, but duplicates prior v2 clear pre-snapshot and unrelated-bit-preservation scenario with mask changes; reject.",
+  "limitations": "Compilation and static source review do not execute the FAP or establish runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound sources are GPL-3.0 and authoritative_pinned"
+  },
+  "reason": "Duplicates the prior v2 event-flag lifecycle task’s clear-mask behavior: clear returns the pre-clear flags and the getter shows unrelated bits remain. Different masks and an extra final clear are not a distinct scenario.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b001_test_eventflag_04\",\n    name=\"Event Flag 4 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_04_main\",\n)\n",
+    "main.c": "#include <furi.h>\n\nint32_t b001_test_eventflag_04_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<2U,b=1U<<5U,c=1U<<7U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t before=furi_event_flag_clear(f,a|b); furi_check(before==(a|b|c)); furi_check(furi_event_flag_get(f)==c); before=furi_event_flag_clear(f,c); furi_check(before==c); furi_check(furi_event_flag_get(f)==0U); furi_event_flag_free(f);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set bits 2, 5, and 7. Clear bits 2 and 5; require clear() returns the entire pre-clear bitset, then verify get() returns only bit 7. Clear bit 7 and verify the object is empty; free. Return complete main.c and application.fam.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/event_flag.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.c",
+        "sha256": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/event_flag.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/event_flag.h",
+        "sha256": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+      "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f"
+    }
+  },
+  "verdict": "rejected"
+}

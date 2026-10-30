@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":725.01,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b072_val_datetime_business_day_holiday_walk_01.fap","sha256":"192029a3080b857d4d70ecc03e54d8df99f5b2f4edc25202807682cff7519543","size_bytes":1432}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

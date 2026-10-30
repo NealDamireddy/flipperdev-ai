@@ -1,0 +1,16 @@
+{
+  "actual_source_host_report": "host_oracle_trial/b034_parser_padding_fix_r1/report.json",
+  "actual_source_host_report_sha256": "31589ce9f509f8e958ae473049be5e24e73527df48a9bcac4fb2c0a576a8cf6a",
+  "candidate_id": "b034_train_extend_strint_record_offsets",
+  "finding_resolution": "Immutable revision3 replaces the padded ParsedRecord memcmp in expect_parse_failure with field-wise checks of name, reading, and status.",
+  "new_answer_sha256": "96d076dc68b72c53378c6e8068725f4e12f6d2f8597082cf49230301f1467025",
+  "old_answer_sha256": "f8a1598d75fb65109823c6427e6aa63fb20bc0b828f19524b0ba34c43e39d19f",
+  "old_quarantine": "quarantine_v10.json",
+  "old_quarantine_sha256": "1bfb2a4b2fafdaa4baf5769217b6515354927e491b55cde6b57c712e1ecdbdc1",
+  "review_receipt": "batches/batch_034/reviewer_r3/review/evidence/b034_train_extend_strint_record_offsets.json",
+  "review_receipt_sha256": "5b13923bd091e5f43e1c4f9517592a35876e894d966b776a07759d9e174b70cf",
+  "revision_candidate_path": "batches/batch_034/train_candidates_revision3.jsonl",
+  "revision_candidate_sha256": "a701ca1339e82f8cf2f8353ae90ee638e2d21f65a6bfc4575821840ced29cbab",
+  "schema_version": 1,
+  "status": "resolved after fresh SDK and exact-source host gates; restoring corrected answer only when replacement release is published"
+}

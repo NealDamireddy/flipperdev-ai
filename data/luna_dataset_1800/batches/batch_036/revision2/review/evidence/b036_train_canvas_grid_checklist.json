@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "780096c3b2f771b96021e0085420794be47df9904f7bb1a2aa7a12f737bcc4ea",
+  "candidate_id": "b036_train_canvas_grid_checklist",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "d0ad5a7791883bd434bf01d96d21bd8bf6731c7562794e3478d3d9a45387c537"
+  },
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_review": "4x3 movement clamps at grid edges, each of 12 items toggles independently, short Back clears, and long Back exits. Callbacks queue copied events without blocking or calling ViewPort methods; app thread updates state under its mutex then releases it before redraw. Draw uses a try-lock snapshot and viewport removal precedes context cleanup.",
+  "limitations": "Fresh SDK and pinned-source review only; no device display/input runtime was executed. Three compiler-failing rows from revision1 were corrected in this immutable revision.",
+  "reviewed_prompt": "Build an interactive 4-by-3 parts checklist using a direct ViewPort and Canvas. Arrow events move the selected cell but clamp at grid edges; OK toggles that cell's checked state; short Back clears the checklist and long Back exits. Draw the selected cell and all checked cells from synchronized app state. Process the keys delivered by ViewPort after its configured horizontal-orientation mapping; do not claim which raw physical key a device reports. Register callbacks and initialize state before GUI attachment, and remove the viewport before freeing callback state.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files use GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/canvas.c",
+    "applications/services/gui/canvas.h",
+    "applications/services/gui/view_port.c",
+    "applications/services/gui/view_port.h"
+  ],
+  "source_semantics": "Reviewed against pinned ViewPort and Canvas source; GUI callbacks do not update app state or invoke viewport methods, and cleanup removes viewport before freeing the app-state context.",
+  "verdict": "accepted"
+}

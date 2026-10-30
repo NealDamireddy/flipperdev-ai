@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "test": 3,
+    "train": 12,
+    "validation": 3
+  },
+  "family_assignments": {
+    "train_family_event_loop_timer_repair": [
+      "train"
+    ],
+    "train_family_furi_hal_random_rng": [
+      "validation"
+    ],
+    "train_family_furi_mutex_synchronization": [
+      "train"
+    ],
+    "train_family_onewire_thermo_app": [
+      "train"
+    ],
+    "train_family_subghz_princeton_protocol": [
+      "test"
+    ],
+    "train_family_view_holder_textbox_app": [
+      "train"
+    ]
+  },
+  "format": "flipperdev_synthetic_dataset_v1",
+  "input_paths": {
+    "instructions": "data/synthetic_pilot_v1/instructions.jsonl",
+    "parents": "data/pilot_dry_run/accepted.jsonl"
+  },
+  "input_sha256": {
+    "instructions": "2f62f0d4d379246886cf004f829d63572eeec08c9de9d166bb760273d9751db1",
+    "parents": "12f68a35ba377860c93eccc8aa2ad970fd84769be6d1e6411222b3037e44ff94"
+  },
+  "limitations": [
+    "Verification is inherited from the accepted parent; exported instructions and messages were not freshly compiled.",
+    "Duplicate detection covers normalized identical instructions and answer text with C comments/whitespace removed; semantic or AST near-duplicates are not detected.",
+    "Held-out checks use the repository blocklist and identifier scan, which cannot establish full semantic non-contamination."
+  ],
+  "output_sha256": {
+    "test.jsonl": "48b30f47723f18b7298a52528e0e40b5da1ef228462c63f23bd0e8960067c400",
+    "train.jsonl": "11b538cbb198bb18fc4d5a5959c2274b2fa5bd25651feb04112b99b9d9c2d778",
+    "validation.jsonl": "776a95d1169c7fe0be690b6382c8c46b2b7669a844b52206425c9c015cec5dde"
+  }
+}

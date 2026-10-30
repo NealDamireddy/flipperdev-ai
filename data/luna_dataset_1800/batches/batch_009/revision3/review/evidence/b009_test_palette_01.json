@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b009_test_palette_01",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "bd95245f51dbe34528d682c4331d6db57b063508335c174944fb2414f11bdbba",
+  "verdict": "accepted",
+  "independent_findings": "Exact answer files are unchanged from revision2 and answer digest matches the independently reviewed revision2 code. Rechecked source math, resource teardown and callback non-reentry from the prior independent review.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split gates passed in revision3; source review remains separate from compilation.",
+  "source_binding": {
+    "furi/core/event_flag.c": "b9173decfa5e219abb6635c80d0417245ae1b120dbcac3fd80e372b9f1d13f0d",
+    "furi/core/event_flag.h": "232eb64ed62088070f0031627f4ad78d749d25c6fa3fbcf9ca9e42926084a20f",
+    "lib/toolbox/colors.c": "bf3cb36890bdd0a5602549ec47d7e86d512b5bfe5f19416467ca861b61ddecb6",
+    "lib/toolbox/colors.h": "c073e8c20225693d2f4ed44289ae7dbefda92942750b8e5a8b404e67bcdb3b6d"
+  },
+  "limitations": [
+    "Compilation/source review only; no runtime or device behavior was exercised."
+  ]
+}

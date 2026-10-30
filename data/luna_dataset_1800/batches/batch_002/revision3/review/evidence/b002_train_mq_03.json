@@ -1,0 +1,79 @@
+{
+  "answer_file_sha256": {
+    "application.fam": "81b1ae22bcfbaa947fe2017dc507fd143592e1fc9d9df4508c03fb1774f0c304",
+    "b002_train_mq_03.c": "27e7f174840b19a3656a553d8c36f30ee8889f90999f32a52c00e57e4b00ba74"
+  },
+  "answer_sha256": "7112ff102354dc224a85495b3331ad6360ae641a994114290b0640a18810be61",
+  "assignment": {
+    "family": "scale_message_queue",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/message_queue.h",
+      "furi/core/message_queue.c"
+    ],
+    "split": "train"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_mq_03/fresh_build.json",
+        "sha256": "cbcb21673b870f46dc5a3730a0b9263235728b923427c755f6fa36524855ecbd"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_mq_03/fresh_build.stdout.log",
+        "sha256": "aa34edaa9d758b247b67aa86679e1cb2d165cc2d245e640c5b18bec39fbe6c2c"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_002/revision3/run/evidence/b002_train_mq_03/verification_evidence.json",
+        "sha256": "41d2e700e2c1a6f0b5a2deb3debf0761a3ce06c7dcde679ad142733a8ca4c84c"
+      }
+    },
+    "rejection_reasons": [],
+    "verification_record_sha256": "f8b2763a2c62d9f95471239e1fbe4342a1bd782316bf3fd8e6a1dd0d36079f59"
+  },
+  "candidate_id": "b002_train_mq_03",
+  "distinctness_review": "Source scenario was reviewed independently; no acceptance inferred from task counts. Automated build failure is independently dispositive.",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "independent_semantic_review": "A one-slot full queue should return FuriStatusErrorResource on zero-time put and preserve first item; exact include directive is malformed and fresh compile fails.",
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; all bound files are authoritative_pinned and GPL-3.0"
+  },
+  "prior_semantic_review_reference": "data/luna_dataset_1800/batches/batch_002/revision2/review/evidence/b002_train_mq_03.json",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and distinctness checks; automated fresh compilation passes.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b002_train_mq_03\",\n    name=\"b002_train_mq_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b002_train_mq_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b002_train_mq_03.c": "#include <furi.h>\n#include <furi/core/message_queue.h>\n\nint32_t b002_train_mq_03_app(void* p) {\n    UNUSED(p);\n    FuriMessageQueue* q = furi_message_queue_alloc(1U, sizeof(uint8_t));\n    uint8_t first = 7U, second = 9U, got = 0U;\n    furi_check(furi_message_queue_put(q, &first, 0U) == FuriStatusOk);\n    furi_check(furi_message_queue_put(q, &second, 0U) == FuriStatusErrorResource);\n    furi_check(furi_message_queue_get_count(q) == 1U);\n    furi_check(furi_message_queue_get_space(q) == 0U);\n    furi_check(furi_message_queue_get(q, &got, 0U) == FuriStatusOk && got == first);\n    furi_message_queue_free(q);\n    return 0;\n}\n"
+  },
+  "reviewed_prompt": "Create an app with a one-slot message queue and assert a second zero-timeout put reports resource exhaustion while preserving the queued item.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "revision_delta": "For the six strint candidates, revision 3 adds <furi.h> to declare UNUSED and furi_check; the tested parsing code and task behavior remain unchanged. Other 30 candidates are unchanged from revision 2.",
+  "schema_version": 1,
+  "source_review": {
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "manifest_records": {
+      "furi/core/message_queue.c": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.c",
+        "sha256": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/message_queue.h": {
+        "license": "GPL-3.0",
+        "record_id": "momentum@d3f89dfe:furi/core/message_queue.h",
+        "sha256": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa",
+    "repository": "Momentum-Firmware",
+    "source_binding": {
+      "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+      "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68"
+    }
+  },
+  "verdict": "accepted"
+}

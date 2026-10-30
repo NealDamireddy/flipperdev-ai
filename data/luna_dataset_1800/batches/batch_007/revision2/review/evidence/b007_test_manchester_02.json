@@ -1,0 +1,36 @@
+{
+  "answer_sha256": "863fc664de39710ebef8bd8ee0133dea37dee3fac6a3eb5c99d8d1bcc610203f",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_test_manchester_02/fresh_build.stdout.log",
+        "sha256": "2966a8c66ac46f613777060bd6b28923558448186f73408c0b65c011697ce9e4"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_test_manchester_02.json"
+  },
+  "candidate_id": "b007_test_manchester_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/manchester_encoder.h",
+      "lib/toolbox/manchester_encoder.c",
+      "lib/toolbox/manchester_decoder.h",
+      "lib/toolbox/manchester_decoder.c"
+    ]
+  },
+  "independent_semantic_review": "After first true bit, state is step 1 with prev=true. Advancing true emits `(1<<1)+1`, enum ShortHigh, sets step 2 and returns false. This matches the distinction between enum result and completion boolean.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/manchester_decoder.c": "6e92e462c9c5c2363c86555cc932771063c7650739255f6fa79916596a1af2cb",
+    "lib/toolbox/manchester_decoder.h": "1e2b90b61c3d715a7a624947f5a4368b2b4261f321c09b5dab144863b44e8f83",
+    "lib/toolbox/manchester_encoder.c": "6eb9e9898aa37ac1ecc1d35f9c9481c5a4d9494204fa35521a20c6b470424f6b",
+    "lib/toolbox/manchester_encoder.h": "975b455e98a04e4dc190c845ab8d06c484c8fdbfe3a4128d74019bd2fd564eb9"
+  },
+  "verdict": "accepted"
+}

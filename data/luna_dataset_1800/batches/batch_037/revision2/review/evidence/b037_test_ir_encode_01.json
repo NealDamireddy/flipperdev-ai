@@ -1,0 +1,49 @@
+{
+  "actual_source_app_run": {
+    "candidate_result": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_revision2/b037_test_ir_encode_01/result.json",
+    "candidate_result_sha256": "53c92fbea6af0029272c7a17a11e5e69e583190e39a94ae4269dc19ef1836250",
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_candidate_apps_revision2/report.json",
+    "report_sha256": "f0d0fdeefa2a483aee03b988e305f464ce78a5f8b3b2dcd6033694838934dd1e",
+    "scope": "Exact revision2 app C compiled/run with every actual pinned encoder_decoder source and host assertion/common macro shims.",
+    "status": "passed"
+  },
+  "answer_sha256": "3193b1c3276af7ecdf02675911cdb49bbeff29aa3685732419c51d982c32cbf5",
+  "candidate_id": "b037_test_ir_encode_01",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "262a00af86fd24481b4e26ca58803da99be7629ee8a071de4e31de1129194c3f"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_fixture_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/infrared_support/report.json",
+    "report_sha256": "21164daab9927600a35a5675f4cc153389847d3b952c1fca20f7281d4adc701d",
+    "scope": "Independent fixed timing and expected-message fixtures, no encoder-to-decoder roundtrip as sole oracle."
+  },
+  "independent_review": "Drains the public NEC encoder exactly through first Done and compares every level/duration with fixed format-derived NEC timings, including complement bytes and final mark. Does not use the decoder as oracle or call transport APIs.",
+  "limitations": "Actual pinned codec and exact app code ran on macOS host; no physical device, transmission, capture, or receiver integration.",
+  "reviewed_prompt": "Create a bounded offline waveform preview for one synthetic NEC record: address 0x10, command 0x5A, non-repeat. Drain infrared_encode into a local trace and stop at the first InfraredStatusDone. Compare every level and duration with the independent standard-format fixture: initial low idle 110000 us; header mark/space 9000/4500 us; 560 us marks; 0 spaces 560 us; 1 spaces 1690 us; address and command followed by their complements, least-significant bit first; and a final 560 us mark. Return nonzero on any mismatch. Do not call a transmit, worker, or HAL API, and do not validate by decoding the generated output.",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/infrared/encoder_decoder/common/infrared_common_encoder.c": "b9e831d608687232c82d3cdf89f35b54bcca403321e6507e032d6e4b65583940",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h": "dc8111e7f6086a6e162da9a46f481a2e28befa7b26f429256336c1cd076d70bd",
+    "lib/infrared/encoder_decoder/infrared.c": "2dd4bae08c4ad16ad56d8a9f73f06314a7820307109cd5000052c2324c056de8",
+    "lib/infrared/encoder_decoder/infrared.h": "d8595a63723328b70a8c8ec9df66ddd457a7eaffedd0449562bfad01f244c590",
+    "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c": "2fb7d4362bede4a7fb071b205cf5c54fdbaa53fb25c9fc303fc9d39f335b842b",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c": "3ec2509a924fc50eb4a7788756f77dbaf254269dd3c29ecf57fb57869c58aebd",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h": "58b48623c37be79a09a78e0a5b360842f183d6790b9fff096b26377c8a9c39c0",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h": "d5148713a4473e75064395356293d1023df489e1b186c800573be3faf0ae630c"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; candidate bound source files use GPL-3.0.",
+  "source_paths": [
+    "lib/infrared/encoder_decoder/infrared.h",
+    "lib/infrared/encoder_decoder/infrared.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_encoder.c",
+    "lib/infrared/encoder_decoder/common/infrared_common_i.h",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.c",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec.h",
+    "lib/infrared/encoder_decoder/nec/infrared_protocol_nec_i.h",
+    "lib/infrared/encoder_decoder/nec/infrared_encoder_nec.c"
+  ],
+  "verdict": "accepted"
+}

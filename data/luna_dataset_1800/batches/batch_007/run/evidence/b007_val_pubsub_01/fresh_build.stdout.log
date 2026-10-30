@@ -1,0 +1,9 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_01/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_01/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_007/run/evidence/b007_val_pubsub_01/workspace/main.c:5:13: error: 'pub_record' defined but not used [-Werror=unused-function]
+    5 | static void pub_record(const void* message, void* context) { PubLog* log = context; log->count++; log->value = *(const uint32_t*)message; }
+      |             ^~~~~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_val_pubsub_01/main.o] Error 1

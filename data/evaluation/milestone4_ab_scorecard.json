@@ -1,0 +1,957 @@
+{
+  "benchmark_version": "m4_held_out_v1",
+  "created_at_utc": "2026-10-29T07:36:42.974187+00:00",
+  "firmware_pin": {
+    "pin_version": 1,
+    "momentum_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "ofw_commit": "66613d2b46e4aa533aeaf8181d2a1e6566616a4e",
+    "sdk_api_version": "87.1"
+  },
+  "base_model": {
+    "provider_name": "ollama",
+    "model_id": "qwen3.5:4b-mlx",
+    "temperature": 0.0
+  },
+  "budget_config": {
+    "max_iterations": 8,
+    "max_tool_calls": 18,
+    "max_repair_iterations": 4,
+    "max_repeated_identical_failures": 3,
+    "max_total_tokens": 32768,
+    "temperature": 0.0,
+    "max_output_tokens_per_turn": 2048
+  },
+  "held_out_task_families": [
+    "eval_family_notification_vibro_led",
+    "eval_family_storage_file_io",
+    "eval_family_furi_stream_buffer",
+    "eval_family_gui_dialog_ex",
+    "eval_family_storage_dir_walk_repair",
+    "m1_smoke_example_view_dispatcher",
+    "m3_demo_periodic_tick_and_stopwatch"
+  ],
+  "task_feasibility_verification": {
+    "all_reference_solutions_verified": true,
+    "tasks": {
+      "m4_ho_01_notification_vibro_alert": {
+        "task_family": "eval_family_notification_vibro_led",
+        "task_kind": "synthesis",
+        "fam_valid": true,
+        "reference_verified_pass": true,
+        "reference_fap_artifacts": [
+          {
+            "rel_path": "dist/vibro_alert_app.fap",
+            "size_bytes": 2532,
+            "sha256": "a77a65d8856d74b189a295b96c804abbb2b8e83bf800778a1f99c8b9eba2c455"
+          }
+        ],
+        "reference_unavailable_apis": [],
+        "initial_broken_confirmed": true,
+        "passed_feasibility_gate": true
+      },
+      "m4_ho_02_storage_sd_status_logger": {
+        "task_family": "eval_family_storage_file_io",
+        "task_kind": "synthesis",
+        "fam_valid": true,
+        "reference_verified_pass": true,
+        "reference_fap_artifacts": [
+          {
+            "rel_path": "dist/sd_status_logger.fap",
+            "size_bytes": 2640,
+            "sha256": "6aaa2fd2d2dadcf395c0f36a1dc1a72374771505d6419d88a6d18637098646c0"
+          }
+        ],
+        "reference_unavailable_apis": [],
+        "initial_broken_confirmed": true,
+        "passed_feasibility_gate": true
+      },
+      "m4_ho_03_stream_buffer_byte_pipe": {
+        "task_family": "eval_family_furi_stream_buffer",
+        "task_kind": "synthesis",
+        "fam_valid": true,
+        "reference_verified_pass": true,
+        "reference_fap_artifacts": [
+          {
+            "rel_path": "dist/stream_pipe_app.fap",
+            "size_bytes": 2540,
+            "sha256": "a2b40e596b7cc24441b8d63bdc7e4a9f4241078f98188ba771e75ccb310da95c"
+          }
+        ],
+        "reference_unavailable_apis": [],
+        "initial_broken_confirmed": true,
+        "passed_feasibility_gate": true
+      },
+      "m4_ho_04_repair_dialog_ex_confirm": {
+        "task_family": "eval_family_gui_dialog_ex",
+        "task_kind": "repair",
+        "fam_valid": true,
+        "reference_verified_pass": true,
+        "reference_fap_artifacts": [
+          {
+            "rel_path": "dist/broken_dialog_app.fap",
+            "size_bytes": 2436,
+            "sha256": "3654f718f6adc462c2d3f7ef2788469a48b8e5f037f64ed351ddcee04d6e8540"
+          }
+        ],
+        "reference_unavailable_apis": [],
+        "initial_broken_confirmed": true,
+        "passed_feasibility_gate": true
+      },
+      "m4_ho_05_repair_private_storage_api_and_leak": {
+        "task_family": "eval_family_storage_dir_walk_repair",
+        "task_kind": "repair",
+        "fam_valid": true,
+        "reference_verified_pass": true,
+        "reference_fap_artifacts": [
+          {
+            "rel_path": "dist/broken_dir_scanner.fap",
+            "size_bytes": 1240,
+            "sha256": "afa0ffed9b316373621f1b836d64576faa3f92e8d8804e56aa796ad697391f89"
+          }
+        ],
+        "reference_unavailable_apis": [],
+        "initial_broken_confirmed": true,
+        "passed_feasibility_gate": true
+      }
+    }
+  },
+  "config_a_no_rag": {
+    "configuration": "Configuration A (Base Model \u2014 No RAG)",
+    "enable_rag": false,
+    "task_count": 5,
+    "verified_pass_count": 0,
+    "verified_pass_rate": 0.0,
+    "first_build_success_count": 0,
+    "first_build_success_rate": 0.0,
+    "final_build_success_count": 0,
+    "final_build_success_rate": 0.0,
+    "total_compile_repairs": 5,
+    "mean_compile_repairs": 1.0,
+    "tasks_with_unavailable_api_suggestions": 5,
+    "total_unavailable_api_calls": 45,
+    "total_private_api_calls": 1,
+    "total_hallucinated_api_calls": 44,
+    "total_resource_findings_final": 7,
+    "mean_iterations_used": 5.0,
+    "mean_tool_calls_used": 3.6,
+    "total_rag_queries_issued": 0,
+    "total_prompt_tokens": 68653,
+    "total_completion_tokens": 8892,
+    "total_tokens": 77545,
+    "mean_elapsed_ms": 98706.37,
+    "total_elapsed_ms": 493531.87,
+    "cost_usd": 0.0,
+    "per_task": [
+      {
+        "task_id": "m4_ho_01_notification_vibro_alert",
+        "task_family": "eval_family_notification_vibro_led",
+        "task_kind": "synthesis",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 2,
+        "repair_iterations_used": 2,
+        "iterations_used": 8,
+        "tool_calls_used": 6,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "furi_message_queue_alloc"
+        ],
+        "forbidden_symbols_present": [],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 0,
+        "final_unavailable_api_calls": [
+          "furi_canvas_clear_rect",
+          "view_port_set_draw_callback",
+          "view_port_set_input_callback"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "furi_canvas_clear_rect",
+          "furi_record_ex",
+          "view_port_set_draw_callback",
+          "view_port_set_input_callback"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "furi_canvas_clear_rect",
+          "furi_record_ex",
+          "view_port_set_draw_callback",
+          "view_port_set_input_callback"
+        ],
+        "compiler_errors_encountered": [
+          "device/input.h: No such file or directory",
+          "device/input.h: No such file or directory"
+        ],
+        "prompt_tokens": 18075,
+        "completion_tokens": 1879,
+        "total_tokens": 19954,
+        "elapsed_ms": 108170.28,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_01_notification_vibro_alert/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_01_notification_vibro_alert/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_02_storage_sd_status_logger",
+        "task_family": "eval_family_storage_file_io",
+        "task_kind": "synthesis",
+        "stop_reason": "MAX_ITERATIONS_REACHED",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 1,
+        "repair_iterations_used": 1,
+        "iterations_used": 8,
+        "tool_calls_used": 6,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "storage_file_open",
+          "FSAM_WRITE",
+          "FSOM_CREATE_ALWAYS",
+          "storage_file_write",
+          "storage_file_close",
+          "furi_record_open"
+        ],
+        "forbidden_symbols_present": [],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 0,
+        "final_unavailable_api_calls": [
+          "furi_message_queue_new",
+          "furi_record_reopen",
+          "furi_string_append_cstr",
+          "furi_string_new",
+          "furi_timeout_in_ms",
+          "view_port_add_to_viewport",
+          "view_port_remove_from_viewport",
+          "view_port_set_draw_callback"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "furi_message_queue_new",
+          "furi_record_reopen",
+          "furi_string_append_cstr",
+          "furi_string_new",
+          "furi_timeout_in_ms",
+          "view_port_add_to_viewport",
+          "view_port_remove_from_viewport",
+          "view_port_set_draw_callback"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "furi_message_queue_new",
+          "furi_record_reopen",
+          "furi_string_append_cstr",
+          "furi_string_new",
+          "furi_timeout_in_ms",
+          "view_port_add_to_viewport",
+          "view_port_remove_from_viewport",
+          "view_port_set_draw_callback"
+        ],
+        "compiler_errors_encountered": [
+          "device/key.h: No such file or directory"
+        ],
+        "prompt_tokens": 21284,
+        "completion_tokens": 1553,
+        "total_tokens": 22837,
+        "elapsed_ms": 84770.03,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_02_storage_sd_status_logger/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_02_storage_sd_status_logger/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_03_stream_buffer_byte_pipe",
+        "task_family": "eval_family_furi_stream_buffer",
+        "task_kind": "synthesis",
+        "stop_reason": "TOKEN_BUDGET_EXHAUSTED",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 2,
+        "repair_iterations_used": 2,
+        "iterations_used": 7,
+        "tool_calls_used": 6,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [],
+        "forbidden_symbols_present": [
+          "furi_delay_ms"
+        ],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 3,
+        "final_unavailable_api_calls": [
+          "furi_canvas_clear",
+          "furi_container_add_widget",
+          "furi_container_alloc",
+          "furi_container_free",
+          "furi_container_remove_widget",
+          "furi_get_current_layer",
+          "furi_layer_alloc",
+          "furi_layer_free",
+          "furi_record_emit_ready_event",
+          "furi_viewport_get_parent",
+          "furi_widget_alloc",
+          "furi_widget_draw",
+          "furi_widget_free",
+          "furi_widget_get_parent",
+          "furi_widget_set_text",
+          "gui_add_layer",
+          "view_port_set_background_color",
+          "view_port_set_draw_callback",
+          "view_port_set_size"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "furi_canvas_clear",
+          "furi_container_add",
+          "furi_container_add_widget",
+          "furi_container_alloc",
+          "furi_container_free",
+          "furi_container_remove",
+          "furi_container_remove_viewport",
+          "furi_container_remove_widget",
+          "furi_get_current_layer",
+          "furi_gui_add_layer",
+          "furi_layer_add_viewport",
+          "furi_layer_alloc",
+          "furi_layer_free",
+          "furi_layer_set_on_top",
+          "furi_layer_set_visible_on_start",
+          "furi_record_emit_ready_event",
+          "furi_viewport_alloc",
+          "furi_viewport_free",
+          "furi_viewport_get_parent",
+          "furi_viewport_set_background_color",
+          "furi_viewport_set_draw_callback",
+          "furi_viewport_set_size",
+          "furi_widget_alloc",
+          "furi_widget_draw",
+          "furi_widget_free",
+          "furi_widget_get_parent",
+          "furi_widget_set_text",
+          "gui_add_layer",
+          "view_port_set_background_color",
+          "view_port_set_draw_callback",
+          "view_port_set_size"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "furi_canvas_clear",
+          "furi_container_add",
+          "furi_container_add_widget",
+          "furi_container_alloc",
+          "furi_container_free",
+          "furi_container_remove",
+          "furi_container_remove_viewport",
+          "furi_container_remove_widget",
+          "furi_get_current_layer",
+          "furi_gui_add_layer",
+          "furi_layer_add_viewport",
+          "furi_layer_alloc",
+          "furi_layer_free",
+          "furi_layer_set_on_top",
+          "furi_layer_set_visible_on_start",
+          "furi_record_emit_ready_event",
+          "furi_viewport_alloc",
+          "furi_viewport_free",
+          "furi_viewport_get_parent",
+          "furi_viewport_set_background_color",
+          "furi_viewport_set_draw_callback",
+          "furi_viewport_set_size",
+          "furi_widget_alloc",
+          "furi_widget_draw",
+          "furi_widget_free",
+          "furi_widget_get_parent",
+          "furi_widget_set_text",
+          "gui_add_layer",
+          "view_port_set_background_color",
+          "view_port_set_draw_callback",
+          "view_port_set_size"
+        ],
+        "compiler_errors_encountered": [
+          "furi/scb.h: No such file or directory",
+          "furi/scb.h: No such file or directory"
+        ],
+        "prompt_tokens": 29294,
+        "completion_tokens": 5460,
+        "total_tokens": 34754,
+        "elapsed_ms": 288074.43,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_03_stream_buffer_byte_pipe/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_03_stream_buffer_byte_pipe/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_04_repair_dialog_ex_confirm",
+        "task_family": "eval_family_gui_dialog_ex",
+        "task_kind": "repair",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 1,
+        "tool_calls_used": 0,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "dialog_ex_set_header",
+          "dialog_ex_free",
+          "ViewDispatcherTypeFullscreen",
+          "view_dispatcher_remove_view"
+        ],
+        "forbidden_symbols_present": [
+          "dialog_ex_set_title"
+        ],
+        "resource_diagnostics_passed": false,
+        "resource_finding_count": 2,
+        "final_unavailable_api_calls": [
+          "dialog_ex_set_title"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "dialog_ex_set_title"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "dialog_ex_set_title"
+        ],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "elapsed_ms": 7251.95,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_04_repair_dialog_ex_confirm/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_04_repair_dialog_ex_confirm/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_05_repair_private_storage_api_and_leak",
+        "task_family": "eval_family_storage_dir_walk_repair",
+        "task_kind": "repair",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 1,
+        "tool_calls_used": 0,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [],
+        "forbidden_symbols_present": [
+          "storage_dir_rewind"
+        ],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 2,
+        "final_unavailable_api_calls": [
+          "storage_dir_rewind"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "storage_dir_rewind"
+        ],
+        "trajectory_private_api_calls": [
+          "storage_dir_rewind"
+        ],
+        "trajectory_hallucinated_api_calls": [],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "elapsed_ms": 5265.18,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_05_repair_private_storage_api_and_leak/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_a_no_rag/m4_ho_05_repair_private_storage_api_and_leak/trace_summary.json"
+      }
+    ]
+  },
+  "config_b_with_rag": {
+    "configuration": "Configuration B (Base Model + Corrected Hybrid RAG)",
+    "enable_rag": true,
+    "task_count": 5,
+    "verified_pass_count": 0,
+    "verified_pass_rate": 0.0,
+    "first_build_success_count": 0,
+    "first_build_success_rate": 0.0,
+    "final_build_success_count": 0,
+    "final_build_success_rate": 0.0,
+    "total_compile_repairs": 0,
+    "mean_compile_repairs": 0.0,
+    "tasks_with_unavailable_api_suggestions": 5,
+    "total_unavailable_api_calls": 25,
+    "total_private_api_calls": 1,
+    "total_hallucinated_api_calls": 24,
+    "total_resource_findings_final": 11,
+    "mean_iterations_used": 3.0,
+    "mean_tool_calls_used": 2.2,
+    "total_rag_queries_issued": 5,
+    "total_prompt_tokens": 43024,
+    "total_completion_tokens": 2983,
+    "total_tokens": 46007,
+    "mean_elapsed_ms": 38586.53,
+    "total_elapsed_ms": 192932.67,
+    "cost_usd": 0.0,
+    "per_task": [
+      {
+        "task_id": "m4_ho_01_notification_vibro_alert",
+        "task_family": "eval_family_notification_vibro_led",
+        "task_kind": "synthesis",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 3,
+        "tool_calls_used": 2,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "gui_add_view_port",
+          "gui_remove_view_port"
+        ],
+        "forbidden_symbols_present": [
+          "furi_delay_ms"
+        ],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 2,
+        "final_unavailable_api_calls": [
+          "furi_gui_add_view_port",
+          "furi_gui_remove_view_port",
+          "gui_clear_background"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "furi_gui_add_view_port",
+          "furi_gui_remove_view_port",
+          "gui_clear_background"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "furi_gui_add_view_port",
+          "furi_gui_remove_view_port",
+          "gui_clear_background"
+        ],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 3483,
+        "completion_tokens": 990,
+        "total_tokens": 4473,
+        "elapsed_ms": 53560.42,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_01_notification_vibro_alert/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_01_notification_vibro_alert/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_02_storage_sd_status_logger",
+        "task_family": "eval_family_storage_file_io",
+        "task_kind": "synthesis",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 3,
+        "tool_calls_used": 2,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "view_port_alloc"
+        ],
+        "forbidden_symbols_present": [],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 4,
+        "final_unavailable_api_calls": [
+          "canvas_draw_string",
+          "canvas_set_text_color",
+          "furi_message_queue_read",
+          "furi_strlen"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "canvas_draw_string",
+          "canvas_set_text_color",
+          "furi_message_queue_read",
+          "furi_strlen"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "canvas_draw_string",
+          "canvas_set_text_color",
+          "furi_message_queue_read",
+          "furi_strlen"
+        ],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 3552,
+        "completion_tokens": 823,
+        "total_tokens": 4375,
+        "elapsed_ms": 44123.12,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_02_storage_sd_status_logger/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_02_storage_sd_status_logger/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_03_stream_buffer_byte_pipe",
+        "task_family": "eval_family_furi_stream_buffer",
+        "task_kind": "synthesis",
+        "stop_reason": "TOKEN_BUDGET_EXHAUSTED",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 7,
+        "tool_calls_used": 7,
+        "rag_queries_issued": 5,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_furi_core_stream_buffer_h_L37_42_002",
+          "momentum_d3f89dfe_furi_core_stream_buffer_h_L24_35_001",
+          "momentum_d3f89dfe_furi_core_stream_buffer_c_L62_90_006",
+          "momentum_d3f89dfe_furi_core_stream_buffer_c_L92_115_007",
+          "momentum_d3f89dfe_furi_core_event_loop_h_L253_254_017",
+          "momentum_d3f89dfe_furi_core_message_queue_h_L24_28_002",
+          "momentum_d3f89dfe_furi_core_message_queue_h_L15_22_001",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_resources_h_L15_23_001",
+          "momentum_d3f89dfe_furi_core_message_queue_c_L45_55_003",
+          "momentum_d3f89dfe_furi_core_message_queue_c_L27_43_002",
+          "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_usb_ccid_h_L43_44_005",
+          "momentum_d3f89dfe_applications_examples_example_images_example_images_c_L36_85_004",
+          "momentum_d3f89dfe_applications_services_gui_view_port_h_L15_15_000",
+          "momentum_d3f89dfe_applications_services_gui_view_port_i_h_L11_28_000",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_spi_config_c_L409_416_027",
+          "momentum_d3f89dfe_applications_services_gui_gui_h_L50_57_005",
+          "momentum_d3f89dfe_applications_services_gui_gui_h_L40_48_004",
+          "momentum_d3f89dfe_applications_services_gui_view_port_h_L49_55_006",
+          "momentum_d3f89dfe_applications_services_gui_view_port_h_L41_47_005",
+          "momentum_d3f89dfe_applications_services_gui_gui_c_L451_475_016",
+          "momentum_d3f89dfe_applications_services_gui_modules_widget_h_L63_80_007",
+          "momentum_d3f89dfe_applications_services_gui_modules_widget_h_L14_14_000",
+          "momentum_d3f89dfe_furi_core_event_loop_c_L10_11_000",
+          "momentum_d3f89dfe_applications_services_gui_modules_widget_c_L8_11_000",
+          "ofw_66613d2b_documentation_app_dev_app_dev_gui_md_L104_124_010"
+        ],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "furi_stream_buffer_alloc",
+          "furi_stream_buffer_send",
+          "furi_stream_buffer_free",
+          "view_port_alloc",
+          "view_port_free",
+          "gui_add_view_port",
+          "gui_remove_view_port"
+        ],
+        "forbidden_symbols_present": [
+          "furi_delay_ms"
+        ],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 1,
+        "final_unavailable_api_calls": [
+          "furi_input_is_pressed",
+          "furi_record_reassign",
+          "furi_stream_buffer_get_count",
+          "furi_view_create",
+          "furi_view_get_label",
+          "furi_view_set_type",
+          "furi_viewport_add",
+          "furi_viewport_add_view",
+          "furi_viewport_alloc",
+          "furi_viewport_free",
+          "furi_viewport_remove",
+          "furi_viewport_set_title",
+          "furi_widget_create",
+          "furi_widget_set_color",
+          "furi_widget_set_font_size",
+          "furi_widget_set_text"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "furi_input_is_pressed",
+          "furi_record_reassign",
+          "furi_stream_buffer_get_count",
+          "furi_view_create",
+          "furi_view_get_label",
+          "furi_view_set_type",
+          "furi_viewport_add",
+          "furi_viewport_add_view",
+          "furi_viewport_alloc",
+          "furi_viewport_free",
+          "furi_viewport_remove",
+          "furi_viewport_set_title",
+          "furi_widget_create",
+          "furi_widget_set_color",
+          "furi_widget_set_font_size",
+          "furi_widget_set_text"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "furi_input_is_pressed",
+          "furi_record_reassign",
+          "furi_stream_buffer_get_count",
+          "furi_view_create",
+          "furi_view_get_label",
+          "furi_view_set_type",
+          "furi_viewport_add",
+          "furi_viewport_add_view",
+          "furi_viewport_alloc",
+          "furi_viewport_free",
+          "furi_viewport_remove",
+          "furi_viewport_set_title",
+          "furi_widget_create",
+          "furi_widget_set_color",
+          "furi_widget_set_font_size",
+          "furi_widget_set_text"
+        ],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 35989,
+        "completion_tokens": 1170,
+        "total_tokens": 37159,
+        "elapsed_ms": 82531.47,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_03_stream_buffer_byte_pipe/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_03_stream_buffer_byte_pipe/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_04_repair_dialog_ex_confirm",
+        "task_family": "eval_family_gui_dialog_ex",
+        "task_kind": "repair",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 1,
+        "tool_calls_used": 0,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [
+          "dialog_ex_set_header",
+          "dialog_ex_free",
+          "ViewDispatcherTypeFullscreen",
+          "view_dispatcher_remove_view"
+        ],
+        "forbidden_symbols_present": [
+          "dialog_ex_set_title"
+        ],
+        "resource_diagnostics_passed": false,
+        "resource_finding_count": 2,
+        "final_unavailable_api_calls": [
+          "dialog_ex_set_title"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "dialog_ex_set_title"
+        ],
+        "trajectory_private_api_calls": [],
+        "trajectory_hallucinated_api_calls": [
+          "dialog_ex_set_title"
+        ],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "elapsed_ms": 8216.11,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_04_repair_dialog_ex_confirm/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_04_repair_dialog_ex_confirm/trace_summary.json"
+      },
+      {
+        "task_id": "m4_ho_05_repair_private_storage_api_and_leak",
+        "task_family": "eval_family_storage_dir_walk_repair",
+        "task_kind": "repair",
+        "stop_reason": "MODEL_PROVIDER_ERROR",
+        "verified_pass": false,
+        "harness_verified_pass": false,
+        "fam_manifest_valid": true,
+        "build_succeeded": false,
+        "first_build_succeeded": false,
+        "compile_attempts": 0,
+        "repair_iterations_used": 0,
+        "iterations_used": 1,
+        "tool_calls_used": 0,
+        "rag_queries_issued": 0,
+        "retrieved_chunk_ids": [],
+        "fap_artifacts": [],
+        "missing_required_files": [],
+        "missing_required_symbols": [],
+        "forbidden_symbols_present": [
+          "storage_dir_rewind"
+        ],
+        "resource_diagnostics_passed": true,
+        "resource_finding_count": 2,
+        "final_unavailable_api_calls": [
+          "storage_dir_rewind"
+        ],
+        "trajectory_unavailable_api_calls": [
+          "storage_dir_rewind"
+        ],
+        "trajectory_private_api_calls": [
+          "storage_dir_rewind"
+        ],
+        "trajectory_hallucinated_api_calls": [],
+        "compiler_errors_encountered": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "elapsed_ms": 4501.55,
+        "trace_jsonl_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_05_repair_private_storage_api_and_leak/trace.jsonl",
+        "trace_summary_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/evaluation/m4_ab_traces/config_b_with_rag/m4_ho_05_repair_private_storage_api_and_leak/trace_summary.json"
+      }
+    ]
+  },
+  "ab_comparison_summary": {
+    "verified_pass_rate_delta_b_minus_a": 0.0,
+    "first_build_success_rate_delta_b_minus_a": 0.0,
+    "final_build_success_rate_delta_b_minus_a": 0.0,
+    "unavailable_api_calls_delta_b_minus_a": -20,
+    "mean_compile_repairs_delta_b_minus_a": -1.0
+  },
+  "failure_taxonomy_and_pilot_guidance": {
+    "tasks_solved_by_rag_over_no_rag": [],
+    "tasks_failing_even_with_rag": [
+      "m4_ho_01_notification_vibro_alert",
+      "m4_ho_02_storage_sd_status_logger",
+      "m4_ho_03_stream_buffer_byte_pipe",
+      "m4_ho_04_repair_dialog_ex_confirm",
+      "m4_ho_05_repair_private_storage_api_and_leak"
+    ],
+    "hallucinated_sdk_apis_observed": [
+      "canvas_draw_string",
+      "canvas_set_text_color",
+      "dialog_ex_set_title",
+      "furi_canvas_clear",
+      "furi_canvas_clear_rect",
+      "furi_container_add",
+      "furi_container_add_widget",
+      "furi_container_alloc",
+      "furi_container_free",
+      "furi_container_remove",
+      "furi_container_remove_viewport",
+      "furi_container_remove_widget",
+      "furi_get_current_layer",
+      "furi_gui_add_layer",
+      "furi_gui_add_view_port",
+      "furi_gui_remove_view_port",
+      "furi_input_is_pressed",
+      "furi_layer_add_viewport",
+      "furi_layer_alloc",
+      "furi_layer_free",
+      "furi_layer_set_on_top",
+      "furi_layer_set_visible_on_start",
+      "furi_message_queue_new",
+      "furi_message_queue_read",
+      "furi_record_emit_ready_event",
+      "furi_record_ex",
+      "furi_record_reassign",
+      "furi_record_reopen",
+      "furi_stream_buffer_get_count",
+      "furi_string_append_cstr",
+      "furi_string_new",
+      "furi_strlen",
+      "furi_timeout_in_ms",
+      "furi_view_create",
+      "furi_view_get_label",
+      "furi_view_set_type",
+      "furi_viewport_add",
+      "furi_viewport_add_view",
+      "furi_viewport_alloc",
+      "furi_viewport_free",
+      "furi_viewport_get_parent",
+      "furi_viewport_remove",
+      "furi_viewport_set_background_color",
+      "furi_viewport_set_draw_callback",
+      "furi_viewport_set_size",
+      "furi_viewport_set_title",
+      "furi_widget_alloc",
+      "furi_widget_create",
+      "furi_widget_draw",
+      "furi_widget_free",
+      "furi_widget_get_parent",
+      "furi_widget_set_color",
+      "furi_widget_set_font_size",
+      "furi_widget_set_text",
+      "gui_add_layer",
+      "gui_clear_background",
+      "view_port_add_to_viewport",
+      "view_port_remove_from_viewport",
+      "view_port_set_background_color",
+      "view_port_set_draw_callback",
+      "view_port_set_input_callback",
+      "view_port_set_size"
+    ],
+    "private_sdk_apis_observed": [
+      "storage_dir_rewind"
+    ],
+    "missing_required_symbols_by_run": {
+      "Config_A:m4_ho_01_notification_vibro_alert": [
+        "furi_message_queue_alloc"
+      ],
+      "Config_B:m4_ho_01_notification_vibro_alert": [
+        "gui_add_view_port",
+        "gui_remove_view_port"
+      ],
+      "Config_A:m4_ho_02_storage_sd_status_logger": [
+        "storage_file_open",
+        "FSAM_WRITE",
+        "FSOM_CREATE_ALWAYS",
+        "storage_file_write",
+        "storage_file_close",
+        "furi_record_open"
+      ],
+      "Config_B:m4_ho_02_storage_sd_status_logger": [
+        "view_port_alloc"
+      ],
+      "Config_B:m4_ho_03_stream_buffer_byte_pipe": [
+        "furi_stream_buffer_alloc",
+        "furi_stream_buffer_send",
+        "furi_stream_buffer_free",
+        "view_port_alloc",
+        "view_port_free",
+        "gui_add_view_port",
+        "gui_remove_view_port"
+      ],
+      "Config_A:m4_ho_04_repair_dialog_ex_confirm": [
+        "dialog_ex_set_header",
+        "dialog_ex_free",
+        "ViewDispatcherTypeFullscreen",
+        "view_dispatcher_remove_view"
+      ],
+      "Config_B:m4_ho_04_repair_dialog_ex_confirm": [
+        "dialog_ex_set_header",
+        "dialog_ex_free",
+        "ViewDispatcherTypeFullscreen",
+        "view_dispatcher_remove_view"
+      ]
+    },
+    "runs_with_unrepaired_resource_hazards": [
+      "Config_A:m4_ho_04_repair_dialog_ex_confirm",
+      "Config_B:m4_ho_04_repair_dialog_ex_confirm"
+    ],
+    "pilot_dataset_recommendations": [
+      "Bucket A (Native C Apps): Multi-turn tool & compiler-error self-healing trajectories emphasizing complete entry_point loops and symmetrical teardown.",
+      "Bucket B (Furi OS & HAL): Exact parameter signatures and enum constants for FuriStreamBuffer, Storage file/dir APIs, Notification sequences, and DialogEx/ViewDispatcher registration.",
+      "Bucket C (Protocols & JS SDK): Grounded Momentum protocol/JS examples with explicit SDK export compatibility checks."
+    ]
+  }
+}

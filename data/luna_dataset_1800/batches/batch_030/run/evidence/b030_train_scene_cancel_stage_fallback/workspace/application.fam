@@ -1,0 +1,8 @@
+App(
+    appid="b030_train_scene_cancel_stage_fallback",
+    name="b030_train_scene_cancel_stage_fallback",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b030_train_scene_cancel_stage_fallback_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

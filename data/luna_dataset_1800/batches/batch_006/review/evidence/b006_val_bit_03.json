@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b006_val_bit_03",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "assignment": {
+    "family": "scale_bit_buffer",
+    "split": "validation",
+    "registry_split": "validation",
+    "sources": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "answer_sha256": "17ded0aa2b68f52683c9f6a3d2e501d17a54466a96b6a76b4164137aa44e732c",
+  "answer_file_sha256": {
+    "application.fam": "cfd1d06242e222aad65e170a9c385e4630817464d8469dafdcd667c9cca5bedb",
+    "main.c": "2c041c1d267b0c0210ed87b8942eb4a25de0227ed3e441d7c9dd3f9044a3050b"
+  },
+  "reviewed_prompt": "Create an 8-bit destination prefix and a 24-bit source with bytes {0x12,0xA5,0xC3}. Call bit_buffer_append_right(destination, source, 1), where start_index is a byte offset. Verify the destination is 24 bits and contains {0x55,0xA5,0xC3}. Free both. Return main.c and application.fam.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b006_val_bit_03\",\n    name=\"Bit Buffer 3\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b006_val_bit_03_main\",\n)\n",
+    "main.c": "#include <furi.h>\n#include <lib/toolbox/bit_buffer.h>\n\nint32_t b006_val_bit_03_main(void* context) {\n    UNUSED(context);\n    const uint8_t prefix[1] = {0x55U}; const uint8_t suffix_source[3] = {0x12U, 0xA5U, 0xC3U};\n    BitBuffer* dst = bit_buffer_alloc(3U); BitBuffer* src = bit_buffer_alloc(3U); furi_check(dst && src); bit_buffer_reset(dst); bit_buffer_reset(src);\n    bit_buffer_copy_bytes(dst, prefix, 1U); bit_buffer_copy_bytes(src, suffix_source, 3U);\n    bit_buffer_append_right(dst, src, 1U);\n    furi_check(bit_buffer_get_size(dst) == 24U); furi_check(bit_buffer_get_byte(dst, 0U) == 0x55U && bit_buffer_get_byte(dst, 1U) == 0xA5U && bit_buffer_get_byte(dst, 2U) == 0xC3U);\n    bit_buffer_free(src); bit_buffer_free(dst);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "append_right start_index is a byte index; source suffix after byte 0 is A5 C3. Appending to byte-aligned 55 prefix yields 24 bits and exact bytes.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+      "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61"
+    },
+    "manifest_records": {
+      "lib/toolbox/bit_buffer.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.h",
+        "sha256": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/bit_buffer.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/bit_buffer.c",
+        "sha256": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "f95febe0b7d6e0e9c2abebc2a33def6095f2acbb0d9760d72298958f6e2c0784",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/fresh_build.json",
+        "sha256": "11062588f11e0a2938eafaecf61ec2272d65c4d3bb48433df130d34a89cf1504"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/fresh_build.stdout.log",
+        "sha256": "4bbab66e1f3da6e04d3ec45af098a0273d0122aa489b49c490d9782a61aafa70"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/verification_evidence.json",
+        "sha256": "34331058579b0e00aaf7d8a1bdae5595bd563ebdcd8d1ecf3f7ec938f5f213f4"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/workspace/.vscode/compile_commands.json",
+        "sha256": "fab1870d0ecac3a49f2ae34b892d3f829feb9310dfccba1808c672c9557a298c"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/workspace/application.fam",
+        "sha256": "cfd1d06242e222aad65e170a9c385e4630817464d8469dafdcd667c9cca5bedb"
+      },
+      "workspace/dist/b006_val_bit_03.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/workspace/dist/b006_val_bit_03.fap",
+        "sha256": "9ec2d3195f8bdbfb6e63a434ceabd27d4256ba0962f1fa0e1e481e911cbe8f77"
+      },
+      "workspace/dist/debug/b006_val_bit_03_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/workspace/dist/debug/b006_val_bit_03_d.elf",
+        "sha256": "b700b417733c5bbcf318725a3b1842812a68ac5359308779782f05fde26aa7f1"
+      },
+      "workspace/main.c": {
+        "path": "data/luna_dataset_1800/batches/batch_006/run/evidence/b006_val_bit_03/workspace/main.c",
+        "sha256": "2c041c1d267b0c0210ed87b8942eb4a25de0227ed3e441d7c9dd3f9044a3050b"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Fresh compilation and source review do not execute the FAP or prove device/runtime behavior. Manifest GPL-3.0 attribution is evidence, not blanket legal clearance.",
+  "reason": "append_right start_index is a byte index; source suffix after byte 0 is A5 C3. Appending to byte-aligned 55 prefix yields 24 bits and exact bytes."
+}

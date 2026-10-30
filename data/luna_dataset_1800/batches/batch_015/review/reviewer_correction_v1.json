@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "correction": "The prior review of the original B015 `_04` incorrectly treated `bit_lib_add_parity` source position as zero and parity-marker index as absolute rather than relative to the destination offset. Original code used source position 1 (yielding 0x2B) and toggled absolute bit 5 (destination offset 2 plus local marker offset 3), so its assertions were consistent. The original rejection rationale was erroneous. Revision2 changed the expected payload to 0x15 and toggled absolute bit 3 while keeping source position 1 and destination offset 2; those revised assertions are incorrect, so the latest revision remains correctly rejected for the new reasons. Original immutable receipt/release is not edited.",
+  "prior_receipt": {
+    "path": "reviews.jsonl",
+    "candidate_id": "b015_val_bit_04",
+    "answer_sha256": "3c2528098eb5132b2d750e2aaddeb6d7f96c2db23558368d8a4dc9358ab6fe94",
+    "review_sha256": "76ab3322a007b83a0e615edeabbcb8fdb1c529864f3a7a1f492de1335402099e",
+    "evidence_path": "review/evidence/b015_val_bit_04.json",
+    "evidence_sha256": "6c1ec4f6c29a0eee29234f244fce094caaafb8c24c8f558232b6ebce0b20e007",
+    "verdict": "rejected"
+  },
+  "revision2_receipt": {
+    "path": "revision2/reviews.jsonl",
+    "candidate_id": "b015_val_bit_04",
+    "answer_sha256": "52fb9a69b85c4dcdd981c318808a8f3781ce402a6654cd69af6d825cb8208011",
+    "review_sha256": "4f4c0ca41e458226abdad3d98fb37b8b875903cf9b0693c5f095f491009a2557",
+    "evidence_path": "revision2/review/evidence/b015_val_bit_04.json",
+    "evidence_sha256": "bebfd78276d9670dfe019a3e1b8b37e3e05039f64e3abf533ecad4b2765c441d",
+    "verdict": "rejected"
+  }
+}

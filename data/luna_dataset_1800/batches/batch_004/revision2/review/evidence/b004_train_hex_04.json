@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_hex_04",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_hex_conversion",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/hex.h",
+      "lib/toolbox/hex.c"
+    ]
+  },
+  "answer_sha256": "5c36da84869a4924cf373b1e4b3ac1f17cae8bcf28c9dd2cbfc506ad310b504e",
+  "answer_file_sha256": {
+    "application.fam": "3627c28ba5b2742673450d935945790afeaf0a0ae84db3e803d6b90be74a3a94",
+    "b004_train_hex_04.c": "273274d894a8c8524c6d6007de3f371aa405fe6e7bb15a4a4863afce80171161"
+  },
+  "reviewed_prompt": "Check that a two-byte hex parse fails when its second pair is malformed after a valid first pair.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_hex_04\",\n    name=\"b004_train_hex_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_hex_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_hex_04.c": "#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b004_train_hex_04_app(void* p) {\n    UNUSED(p);\n    uint8_t bytes[2] = {0U, 0xEEU};\n    furi_check(!hex_chars_to_uint8(\"12G4\", bytes));\n    furi_check(bytes[0] == 0x12U);\n    furi_check(bytes[1] == 0xEEU);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Array parser stores first complete byte then returns false on malformed second pair, preserving second destination sentinel.",
+  "distinctness_review": "Distinct operations cover nibble conversion, odd trailing nibble behavior, partial nibble encoding, partial array writes on later malformed pair, and uint64 final-pair rejection; earlier examples cover valid pairs, invalid first pair, full arrays, and zero-length encoding.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+      "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74"
+    },
+    "manifest_records": {
+      "lib/toolbox/hex.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.h",
+        "sha256": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/hex.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/hex.c",
+        "sha256": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "67dc393dfe4287af35472425f976ba4363ec05a48744e8f7d03acc2845df3f3e",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/fresh_build.json",
+        "sha256": "d0d23115261222f9b7d5197f1bd7a57f200fa36902120d32c36e602bf206c7b0"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/fresh_build.stdout.log",
+        "sha256": "c06ca85e4d037abd0269feb946e4f823f3577e020e38d90890ddc1df174c59d0"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/verification_evidence.json",
+        "sha256": "da2a0fe557bc9ca2a51ff6dec9a61894425ce3ba64aedf274e44f1bee1a3592b"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/workspace/.vscode/compile_commands.json",
+        "sha256": "87b9b798c1217790fdb2cebece69de9b412123cadbed383a297dbc8159da2fc7"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/workspace/application.fam",
+        "sha256": "3627c28ba5b2742673450d935945790afeaf0a0ae84db3e803d6b90be74a3a94"
+      },
+      "workspace/b004_train_hex_04.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/workspace/b004_train_hex_04.c",
+        "sha256": "273274d894a8c8524c6d6007de3f371aa405fe6e7bb15a4a4863afce80171161"
+      },
+      "workspace/dist/b004_train_hex_04.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/workspace/dist/b004_train_hex_04.fap",
+        "sha256": "5fa1ed70147c3f9f51d2725db9a89c86a1b8ce2d00d385a5fe67831c05763ed6"
+      },
+      "workspace/dist/debug/b004_train_hex_04_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_hex_04/workspace/dist/debug/b004_train_hex_04_d.elf",
+        "sha256": "6d4525d233fea5193edadcd1c81e6b2199cb841492393285b3e713b9e182cbd2"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

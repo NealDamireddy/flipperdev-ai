@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/batch066_validation/run_revision2/report.json",
+    "sha256": "1c68242a781cdc841f918fa2f008561999e5a5efad9d8dd6adc895e6e5591713",
+    "status": "passed"
+  },
+  "answer_sha256": "254e87aee12e1015c1607c1f75d0adb93e41ea669dd4800c2d0c1bea1bf86903",
+  "candidate_id": "b066_val_bitbuffer_nibble_patch_01",
+  "device_runtime_claim": false,
+  "independent_review": "Patch mask changes bits 3\u20136 only, preserves outside bits and logical size, rejects value 16 before writing, and keeps the second byte unchanged. Fresh SDK and exact pinned-source host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b066_val_bitbuffer_nibble_patch_01/fresh_build.json",
+    "sha256": "a61e1532042b72c50ffdc4fc60a1dbd898bc423324bac057baf144e47d386082",
+    "status": "passed"
+  },
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "source_git_blobs": {
+    "lib/toolbox/bit_buffer.c": "e261e80d4fd01acd8f12cbca62ce2a2bf3ae5500",
+    "lib/toolbox/bit_buffer.h": "bd95ec95ce56946cbd585662adb1a0ce7f8ba7f4"
+  },
+  "verdict": "accepted"
+}

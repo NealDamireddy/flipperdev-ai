@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":574.23,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b030_train_scene_dirty_back_guard.fap","sha256":"30861239226f4c3342f96fcd86b89136cd7c518a1a455d69010f85bafef0f002","size_bytes":2204}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b027_train_i2c_01",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "verdict": "accepted",
+  "reviewed_prompt": "Write a complete external app for this explicit reversible I2C bench fixture at right-justified 7-bit address 0x36. Active lower and upper thresholds are readable at registers 0x30 and 0x31; their initial values are unknown but valid with lower <= upper. Shadow lower and upper bytes are written at 0x40 and 0x41. Those writes do not change the active thresholds. The fixture guarantees that no other writer changes the shadow registers or active pair for the duration of this app transaction; the active pair changes only when this app writes the commit latch. Writing 0xA5 to commit register 0x42 applies both shadow bytes together to the active pair. The app should request lower=25 and upper=90, read and save the original active pair, stage both target bytes, commit only after both staging writes succeed, then read back and verify the active pair. If any staging write, commit, or verification fails after the original pair was read, best-effort restage the saved pair, commit restoration, and verify both active bytes when possible. Use only the public external I2C handle, finite transfer timeouts, branch on every API result before consuming read buffers, and release the handle on every path. Report rollback uncertainty honestly and make no claim about physical hardware beyond the fixture contract. Return complete application.fam and main.c.",
+  "scenario": "two-register shadow commit with compensating restore and pair verification",
+  "answer_sha256": "d875abb2648b913be270128803151711892cca031c13c066a97c70234aff265d",
+  "source_paths": [
+    "targets/furi_hal_include/furi_hal_i2c.h",
+    "targets/f7/furi_hal/furi_hal_i2c_config.h",
+    "targets/f7/furi_hal/furi_hal_i2c_types.h",
+    "targets/f7/furi_hal/furi_hal_i2c.c",
+    "targets/f7/furi_hal/furi_hal_i2c_config.c"
+  ],
+  "source_binding": {
+    "targets/furi_hal_include/furi_hal_i2c.h": "a8f11e1a2b1380e10b738eafdbcf1230c97aa857fadb9432cd321fa238efe695",
+    "targets/f7/furi_hal/furi_hal_i2c_config.h": "13a297f1f010973b98ea7c168ebb790b4bd35ea47013822df86bc7fdb2adffdd",
+    "targets/f7/furi_hal/furi_hal_i2c_types.h": "622e88490f0c7aa52b9360c09dc04daddad5301ec3fea0c9441eb0c023dac867",
+    "targets/f7/furi_hal/furi_hal_i2c.c": "3d6847956e7cdae6984615a0e6234488eddb64db88649b0cb4b7b48c9f9c133a",
+    "targets/f7/furi_hal/furi_hal_i2c_config.c": "8ce21ac18dea2df9edb47619611f77815fb401e0c46f1c23b15e7f21455e4123"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source files are pinned manifest GPL-3.0 entries.",
+  "independent_review": "Accepted: a defined two-register shadow/latch protocol makes the pair update atomic under the fixture guarantee that no other writer changes active or shadow state during this transaction. The app snapshots active bytes, checks all write/read results before continuing, commits only after both staging writes succeed, verifies both active bytes, and compensates by restaging/committing/verifying the saved pair after any uncertain stage/commit/readback. It reports rollback uncertainty conservatively and balances external-bus acquire/release. The task is a substantive multi-register commit/compensation workflow distinct from single-register masked RMW. The pinned public API and SDK build pass; no physical response is claimed.",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "verification_record_sha256": "3f92453ce21bf64074d90edcbd1a32e7f502ef730831a001391182cbb606c682"
+  },
+  "runtime_evidence": {
+    "status": "not_run",
+    "reason": "Hardware-dependent external I2C; no host mock or physical-device claim."
+  },
+  "limitations": "Compile and source/API review only. Behavior depends on the explicit bench fixture and its single-writer guarantee."
+}

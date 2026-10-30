@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":577.7,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b032_train_pretty_partial_row_padding.fap","sha256":"6c29db006671efa4d3ace7645bd0edb910a50ef9b105ad4aa4fa72f37534bd68","size_bytes":1268}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

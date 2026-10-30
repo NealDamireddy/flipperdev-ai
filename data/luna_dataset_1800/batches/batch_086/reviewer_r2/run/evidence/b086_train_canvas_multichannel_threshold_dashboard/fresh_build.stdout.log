@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_086/reviewer_r2/run/evidence/b086_train_canvas_multichannel_threshold_dashboard/workspace/main.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_086/reviewer_r2/run/evidence/b086_train_canvas_multichannel_threshold_dashboard/workspace/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b086_train_canvas_multichannel_threshold_dashboard_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b086_train_canvas_multichannel_threshold_dashboard.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_086/reviewer_r2/run/evidence/b086_train_canvas_multichannel_threshold_dashboard/workspace/dist/debug/b086_train_canvas_multichannel_threshold_dashboard_d.elf
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b086_train_canvas_multichannel_threshold_dashboard.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b086_train_canvas_multichannel_threshold_dashboard.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_086/reviewer_r2/run/evidence/b086_train_canvas_multichannel_threshold_dashboard/workspace/dist/b086_train_canvas_multichannel_threshold_dashboard.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b086_train_canvas_multichannel_threshold_dashboard.fap
+		Target: 7, API: 87.1

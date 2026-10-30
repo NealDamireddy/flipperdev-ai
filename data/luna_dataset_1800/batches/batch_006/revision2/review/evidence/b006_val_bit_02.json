@@ -1,0 +1,25 @@
+{
+  "answer_sha256": "652c25db40e1b73be80f94fb28d2e99b18c16d0d1bc785f1a1cbe5ca81bcc743",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "evidence_file": "run/verified/b006_val_bit_02.json"
+  },
+  "candidate_id": "b006_val_bit_02",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/bit_buffer.h",
+      "lib/toolbox/bit_buffer.c"
+    ]
+  },
+  "independent_semantic_review": "bit_buffer_copy copies rounded payload bytes and logical size but does not copy the separate parity array. Source parity true and destination parity false remain distinguishable; capacities cover 13-bit rounded storage.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "verdict": "accepted"
+}

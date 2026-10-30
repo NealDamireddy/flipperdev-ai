@@ -1,0 +1,29 @@
+{
+  "batch_id": "batch_085",
+  "families": [
+    {
+      "behavior": "Create a complete external app that sends a bounded three-record command block to a finite worker. The first command is valid, the second has an unsupported opcode, and the third is valid. The worker must validate and stage the entire block privately before publishing any result. On the invalid second command, publish exactly one terminal error event identifying index 1, return the defined worker error code, and publish no partial result records. The app must receive the error, join the worker, verify the caller’s committed-output sentinels are unchanged, then drain the unconsumed third command and verify both queues are empty before freeing them and the stopped thread. Keep queues and callback context alive through join; no timed scheduling claims or held-out synchronization APIs.",
+      "candidate_id": "b085_train_worker_error_atomic_drain",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that runs one ordinary worker over two fixed three-step jobs and publishes progress plus one final result per job through a one-slot FuriMessageQueue. Progress messages use zero-timeout puts and may be dropped when the queue is full; final messages use FuriWaitForever and must always be delivered. The app consumes messages until it has accepted both unique final job IDs, then joins and verifies totals 24 and 15, the worker return code, and an empty queue. Do not infer completion from progress count, require any particular progress messages to arrive, or assert timing. Include pure reducer checks that accept the two final events even when all progress events are absent, and reject a duplicate final ID. Keep the context and queue alive until join; no synchronization APIs other than Thread and MessageQueue.",
+      "candidate_id": "b085_train_worker_coalesced_progress_final",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

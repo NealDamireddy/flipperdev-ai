@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":704.04,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b087_train_worker_job_fanin_poison_per_worker.fap","sha256":"a5bd9d1dbce74e3138997b393e9e5adb06c788e8e9bdf5820666c9b96bcf6a4d","size_bytes":3080}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

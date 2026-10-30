@@ -1,0 +1,36 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b071_percent_encode_pair_r4/report.json",
+    "sha256": "6ff28f4d3032bb38d22f729097eb72f2115651b8ec773f6da04417f13451fedc",
+    "status": "passed"
+  },
+  "answer_sha256": "cf216b8f6e4d4e3f4cd7db8335a1d4353b0dc8c33e8d9aa87404968fb84af31b",
+  "candidate_id": "b071_train_extend_percent_encode_component",
+  "device_runtime_claim": false,
+  "independent_review": "Encoder uses RFC3986 unreserved ASCII set and uppercase percent octets for all other non-NUL bytes, with staged output and a 192-byte bound. Fixed UTF-8 bytes round-trip through the existing decoder; plus is `%2B`, not form conversion. 64 slashes fit exactly; 65 preserve prior output. Fresh SDK and exact parent/extension host run passed.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b071_train_extend_percent_encode_component/fresh_build.json",
+    "sha256": "acb4b0fa00edb97e42a66806c5acc4cf28cc4e258a65fa2831c927c8b0d63d32",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/str_buffer.c": "9e5de2647e49c3ad4ea1e222628142cded3bd1ee4c18da8ddf509bdb20513234",
+    "lib/toolbox/str_buffer.h": "7ef9e89631616eb067173f527f52cebb60b149f8b2d214d521558366f304b8b8"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/crc32_calc.c": "60d709a364fd07532a151e769622b23389667e53",
+    "lib/toolbox/crc32_calc.h": "9455ade5c74c953d300581d50f1774a00aecd420",
+    "lib/toolbox/str_buffer.c": "a46a3f27b46af27515aca8f27f663130a511db71",
+    "lib/toolbox/str_buffer.h": "9623065c8def22af0b44a68dae6d5efc7e04d1dd"
+  },
+  "verdict": "accepted"
+}

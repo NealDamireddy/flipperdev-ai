@@ -1,0 +1,32 @@
+{
+  "answer_sha256": "63bb98ebd43f97bffe6e7234a8270cf898050ea9ca24428bf0e23f7db4e2470a",
+  "automated_gate": {
+    "accepted": true,
+    "compiler_error_count": 0,
+    "fresh_build_logs": [
+      {
+        "path": "run/evidence/b007_test_version_03/fresh_build.stdout.log",
+        "sha256": "5319427beae722bc70f1d5bf0ab5657634c2d7f51bc71c147a52b84f16312bd1"
+      }
+    ],
+    "rejection_reasons": [],
+    "verified_file": "run/verified/b007_test_version_03.json"
+  },
+  "candidate_id": "b007_test_version_03",
+  "candidate_provenance": {
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license": "GPL-3.0",
+    "source_paths": [
+      "lib/toolbox/version.h",
+      "lib/toolbox/version.c"
+    ]
+  },
+  "independent_semantic_review": "Pinned `version_get_gitbranchnum` ignores its handle and returns literal \"0\". Both assertions match source.",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "source_binding": {
+    "lib/toolbox/version.c": "66b181e277e2b10dcfe0f4277568bb978f7757448d49896f62eb05dc76f8af31",
+    "lib/toolbox/version.h": "f1a588ed04909b272002a9dfe2ba559842b84d4a88550df9b41666276c3924bd"
+  },
+  "verdict": "accepted"
+}

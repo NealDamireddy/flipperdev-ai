@@ -1,0 +1,6 @@
+App(
+    appid="b007_val_float_equal_03",
+    name="Float Near Zero",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b007_val_float_equal_03_main",
+)

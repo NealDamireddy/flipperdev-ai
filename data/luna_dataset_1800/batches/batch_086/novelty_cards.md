@@ -1,0 +1,5 @@
+# B086 card-to-inventory audit
+
+1. **Multichannel dashboard with page-local focus/state** — no exact match. Closest: `b080_train_canvas_rolling_signal_plot` switches the displayed channel and scale, and `b036_train_canvas_range_editor` edits a single low/high interval. This app has three navigable pages with independent thresholds and retained endpoint focus.
+2. **Bounded polygon/point geometry editor** — no exact match. Closest: `b036_train_canvas_grid_checklist` toggles cells, and `b036_train_canvas_trace_inspector` draws connected fixed samples. This app edits vertex coordinates and polygon topology through midpoint insertion/deletion with count and coordinate bounds.
+3. **Virtual-scroll list with stable selection under insertion/deletion** — no exact match. Closest: `b036_train_canvas_scroll_sections` is a static list, while `b048_train_refactor_canvas_scroll_snapshot` preserves a bookmark in a static list. This app mutates ordered stable-ID rows and defines selection identity and scroll-window behavior through changes.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b017_val_semaphore_04",
+  "reviewer_session": "01a1894d-1342-7303-9743-777849a981e8",
+  "answer_sha256": "518f915c82562ea2276de2f7976d6f8fd5653ee4370778bb48d0391205b68ce7",
+  "verdict": "accepted",
+  "independent_findings": "The available binary semaphore protects each shared counter increment. Both worker callbacks complete before the app reads the final total; each return code is checked and each thread is joined/freed before the semaphore is freed. The expected total is 24, independent of scheduling order; no fairness claim is made.",
+  "automated_gate": "Fresh pinned SDK/provenance/resource/split verification passed in batch_017.",
+  "source_binding": {
+    "furi/core/semaphore.h": "1f4f1aa7e488a506d070d732c9d40f108651a14df71da43deb45d8810f480a41",
+    "furi/core/semaphore.c": "bb5ccc1aeba724022ff9413ead0a15f1de3f278a57ce3e1b64f2564438959907"
+  },
+  "supporting_dependency_review": "FuriThread is reviewed as supporting lifecycle plumbing only; semaphore operations are the task target. Pinned thread source says join waits for Stopped and is the required precondition for free; return-code access requires Stopped.",
+  "limitations": [
+    "Source review and compilation only. No target RTOS execution, scheduling timing, fairness, or hardware behavior was tested or claimed. Thread/RTOS happens-before reasoning is limited to the public synchronization protocol and pinned wrapper call ordering."
+  ]
+}

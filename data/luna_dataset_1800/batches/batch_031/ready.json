@@ -1,0 +1,23 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_031/train_candidates.jsonl",
+  "sha256": "be8dc38eccb6da8af3d64b162ab5a5e8eec316d756109e342f847c8cf923ff73",
+  "revision": 1,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 3,
+  "current_selected_export": "export_auto_581fcaa9b960e195",
+  "current_selected_export_manifest_sha256": "48008010879a13cd8bbe1bc135580136f33979c4199406bc28216962b99aef7d",
+  "source_pin": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "sdk_api": "87.1",
+    "target": "f7"
+  },
+  "validation": {
+    "raw_candidate_seed_model": "passed",
+    "correct_answers_byte_match_current_accepted_parents": "passed",
+    "full_original_fam_and_c_inputs": "passed",
+    "archived_original_diagnostics": "present",
+    "pinned_source_sha256_and_git_blob": "passed",
+    "sdk_build": "not_run"
+  }
+}

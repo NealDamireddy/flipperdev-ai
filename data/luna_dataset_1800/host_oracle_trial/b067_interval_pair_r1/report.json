@@ -1,0 +1,27 @@
+{
+  "pinned_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "results": [
+    {
+      "answer_sha256": "d534f44cd53d86cd269c593fab1493955d048defcab0cb675c105e94a615a7b1",
+      "candidate_id": "b024_train_array_04",
+      "compile_returncode": 0,
+      "compile_stderr": "",
+      "exit_code": 0,
+      "status": "passed",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "answer_sha256": "c8e13e6489f4688cd58c69f0abcaa7180d80dc0e70be951c21367868ad931485",
+      "candidate_id": "b067_train_extend_simple_array_half_open_interval_merge",
+      "compile_returncode": 0,
+      "compile_stderr": "",
+      "exit_code": 0,
+      "status": "passed",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "scope": "Exact SimpleArray parent/extension source with zero-fill allocator adapter; pinned SimpleArray implementation is not mocked.",
+  "simple_array_sha256": "b9cf666bf5be9fb9334543af5e06039c52131877373713e7373ab20b3a07730a"
+}

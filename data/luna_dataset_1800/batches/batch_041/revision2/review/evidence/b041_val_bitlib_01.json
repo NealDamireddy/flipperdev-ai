@@ -1,0 +1,19 @@
+{
+  "actual_pinned_library_host_run": {
+    "library_behavior_mocked": false,
+    "limitation": "The host harness uses Furi assertion and FURI_BIT shims only; no device execution is claimed.",
+    "report_path": "../../../../host_oracle_trial/scale_validation_041/report.json",
+    "report_sha256": "73b61e5f8c49aaf44481e7bf3ddd66519526afd9c20586d6337e16a4d27b2f9d",
+    "status": "passed"
+  },
+  "answer_sha256": "a1dad9a386dd658eeeffb59e201b5ae943f42f1d5a5974628fe71e033e22fc8c",
+  "candidate_id": "b041_val_bitlib_01",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/bit_lib/bit_lib.c": "9414b99342456a7b3d3c9f18fb9550e23373d1ee5f2ae160b3ccedd0cec81dd6",
+    "lib/bit_lib/bit_lib.h": "7c76276c5b6e9942fac1e697bfe8d77548baa7cfbca3bec3987a42a7e0c2186a"
+  },
+  "source_contract_review": "The independent packet bits yield slot values 3,17,5,26. Starting at slot 3, the pinned increment/wrap macro visits 3,0,1,2 and returns to 3; storing by slot preserves channel identity and the four padding bits are not read. Actual pinned-source host run and fresh SDK build passed; no device runtime claim.",
+  "verdict": "accepted"
+}

@@ -1,0 +1,1752 @@
+{
+  "audit_type": "selected_export_duplicate_answer_context_audit",
+  "read_only": true,
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "selected_export": {
+    "name": "export_auto_a4d20abf23f4af72",
+    "manifest_sha256": "4bcecdca0d1aa072f545b0aa4f4183e06178f1611e42d7b1040b9d2d3b43f7c2",
+    "accepted": 498,
+    "splits": {
+      "test": 85,
+      "train": 323,
+      "validation": 90
+    },
+    "unique_answer_count": 446
+  },
+  "metrics": {
+    "accepted_rows": 498,
+    "unique_canonical_answers": 446,
+    "shared_answer_groups": 52,
+    "excess_answer_rows": 52,
+    "shared_group_distribution": {
+      "train": 42,
+      "validation": 5,
+      "test": 5
+    },
+    "exact_answer_pair_rows": {
+      "train": 84,
+      "validation": 10,
+      "test": 10
+    },
+    "excess_rows_percent_of_split": {
+      "train": 13.0,
+      "validation": 5.56,
+      "test": 5.88
+    },
+    "repair_type_counts": {
+      "compiler_error_repair": 50,
+      "behavior_runtime_repair": 2
+    },
+    "repair_family_counts": {
+      "scale_crc32_calculation": 3,
+      "scale_hex_conversion": 7,
+      "train_family_furi_mutex_synchronization": 3,
+      "v2_furi_string_builder": 7,
+      "scale_varint_encoding": 6,
+      "scale_argument_parsing": 1,
+      "gui_button_menu_actions": 2,
+      "gui_byte_input_buffer_editing": 2,
+      "gui_submenu_selection": 3,
+      "gui_text_input_validation": 3,
+      "gui_variable_item_settings": 3,
+      "gui_widget_composition": 2,
+      "v2_furi_semaphore_capacity": 5,
+      "v2_furi_event_flag_lifecycle": 5
+    },
+    "repair_input_evidence": {
+      "archived_broken_file_maps": 50,
+      "full_broken_app_embedded_in_prompt": 2
+    },
+    "cross_split_duplicate_groups": 0
+  },
+  "findings": [
+    "All 52 shared-answer groups are exact pairs: one ordinary authoring task and one repair task pointing to that same candidate as its lineage parent. No hash group spans train, validation, and test or crosses split boundaries.",
+    "50 repair pairs are compiler_error_repair rows with archived full broken application.fam and C inputs and a recorded nonzero initial_broken_error_count; each repair is distinct by source-level API mistake or missing include, then restores the exact parent answer.",
+    "Two pairs are behavior repairs: each full broken app and explicit observed assertion failure is embedded in the prompt; initial state is recorded as verified. The prompts preserve the expected behavior and repair a distinct runtime contract.",
+    "The repeated outputs are not unexplained copies. Exact hashes are justified by repair curriculum, but they do overweight certain final code answers, especially in TRAIN (42 duplicate excess rows) and create five paired repair/parent targets within each validation and test split."
+  ],
+  "assessment": {
+    "quarantine_recommendation": "No quarantine recommended from this audit alone. Every repeated answer pair has a materially different, evidenced broken input and a repair objective; no non-repair duplicate groups were found.",
+    "quality_risk": "The 52 extra rows are 10.44% of all selected rows and 13.00% of TRAIN rows. The 10 held-out repair rows repeat exact targets already present in the same held-out split, which may overweight a small set of code outputs in row-weighted metrics even though no cross-split leakage occurs.",
+    "future_guidance": "Avoid generating further simple one-line compiler repairs for already represented parent code unless the failure mode is clearly novel and pedagogically useful. Preserve archived broken inputs and failure evidence for any future exact-answer repair pairs. Consider reporting row-weighted held-out metrics alongside unique-answer or grouped-by-parent metrics."
+  },
+  "answer_groups": [
+    {
+      "answer_sha256": "dd0a8e6047d0bc12812293a7e9cd93388026fb7298ecbe24fbd94a40d34a3794",
+      "split": "test",
+      "parent_candidate_id": "b001_test_eventflag_01",
+      "repair_candidate_id": "b003_test_repair_b001_test_eventflag_01",
+      "task_family": "v2_furi_event_flag_lifecycle",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Allocate event flags and set bits 1 and 4. Perform zero-time wait-any on bits 1 and 2 with default clearing. Require the returned pre-clear flags to include bit 1, then verify bit 1 was consumed while unrelated bit 4 remains. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_01. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: Use a flag option constant that is not exported by the SDK. Replace it with the intended default wait-any option while keeping the zero-time behavior.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_test_eventflag_01\",\n    name=\"Event Flag 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_01_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_test_eventflag_01_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t b1=1U<<1U,b2=1U<<2U,b4=1U",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+          "main.c": "b10453b2cefeeec7f933e7cf62f3bf82beadc700b2cdf26f3672957e9903efe2"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t b1=1U<<1U,b2=1U<<2U,b4=1U<<4U; furi_check(furi_event_flag_set(f,b1|b4)==(b1|b4)); uint32_t got=furi_event_flag_wait(f,b1|b2,FuriFlagWaitAllBits,0U); furi_check((got&(b1|b2))==b1); furi_check(furi_event_flag_get(f)==b4); furi_event_flag_free(f);",
+            "+    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t b1=1U<<1U,b2=1U<<2U,b4=1U<<4U; furi_check(furi_event_flag_set(f,b1|b4)==(b1|b4)); uint32_t got=furi_event_flag_wait(f,b1|b2,0U,0U); furi_check((got&(b1|b2))==b1); furi_check(furi_event_flag_get(f)==b4); furi_event_flag_free(f);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "1930c4507afcfd6977285196e6988e080c6cf7ee90071c831e8fb78daeb32c68",
+      "split": "test",
+      "parent_candidate_id": "b001_test_eventflag_02",
+      "repair_candidate_id": "b003_test_repair_b001_test_eventflag_02",
+      "task_family": "v2_furi_event_flag_lifecycle",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set only bit 3, then zero-time wait-all for bits 3 and 5 with FuriFlagNoClear. Require FuriFlagErrorResource and confirm bit 3 remains set. Set bit 5, repeat the same wait-all and require both bits; free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_02. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The event-flag wait call omits the required timeout argument. Restore the explicit zero timeout so the failed partial-mask check stays deterministic.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_test_eventflag_02\",\n    name=\"Event Flag 2 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_02_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_test_eventflag_02_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<3U,b=1U<<5U; furi_ch",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "c6ee604b3ee6474f3b3474c1b4c54122f07dcb6d87c6655cc61bf89473d445dd",
+          "main.c": "9ee394558928d19c4914245398fe112e510fa63b483913b2dabde7df6b888607"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<3U,b=1U<<5U; furi_check(furi_event_flag_set(f,a)==a); uint32_t got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==a); furi_check(furi_event_flag_set(f,b)==(a|b)); got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U); furi_check(got==(a|b)); furi_check(furi_event_flag_get(f)==(a|b)); furi_event_flag_free(f);",
+            "+    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<3U,b=1U<<5U; furi_check(furi_event_flag_set(f,a)==a); uint32_t got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==a); furi_check(furi_event_flag_set(f,b)==(a|b)); got=furi_event_flag_wait(f,a|b,FuriFlagWaitAll|FuriFlagNoClear,0U); furi_check(got==(a|b)); furi_check(furi_event_flag_get(f)==(a|b)); furi_event_flag_free(f);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "7864c6e376e8de292dc388fc7542295d04bf2f98c620dc39ac49d7453aa51815",
+      "split": "test",
+      "parent_candidate_id": "b001_test_eventflag_03",
+      "repair_candidate_id": "b003_test_repair_b001_test_eventflag_03",
+      "task_family": "v2_furi_event_flag_lifecycle",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Allocate empty flags and perform zero-time wait-any for bits 0 and 6 with FuriFlagNoClear. Require FuriFlagErrorResource and verify the object remains empty; then set bit 6, repeat wait-any, verify bit 6 is returned and retained, and free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_03. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The local variable uses a nonexistent pluralized handle type. Use the exact public opaque type returned by the allocator.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_test_eventflag_03\",\n    name=\"Event Flag 3 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_03_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_test_eventflag_03_main(void* context) {\n    UNUSED(context);\n    FuriEventFlags* f=furi_event_flag_alloc(); furi_check(f); const uint32_t mask=(1U<<0U)|(1U<<6U),hit=1U<<6U; uint32_t got=furi_",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 8,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "6575db18819b153d54b6a40c83e4df066c20436942af7a9a47e50ee8e0474a56",
+          "main.c": "148183b98ca7ca3f388b89cd4e0be9e8c044613aa1de43ac3fd329d3d35678ef"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriEventFlags* f=furi_event_flag_alloc(); furi_check(f); const uint32_t mask=(1U<<0U)|(1U<<6U),hit=1U<<6U; uint32_t got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==0U); furi_check(furi_event_flag_set(f,hit)==hit); got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==hit); furi_check(furi_event_flag_get(f)==hit); furi_event_flag_free(f);",
+            "+    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t mask=(1U<<0U)|(1U<<6U),hit=1U<<6U; uint32_t got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==(uint32_t)FuriFlagErrorResource); furi_check(furi_event_flag_get(f)==0U); furi_check(furi_event_flag_set(f,hit)==hit); got=furi_event_flag_wait(f,mask,FuriFlagNoClear,0U); furi_check(got==hit); furi_check(furi_event_flag_get(f)==hit); furi_event_flag_free(f);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "becbbe0530027701a3a167c23b2bc3772fce0179594ac2ae1d8a8ac2d82a0393",
+      "split": "test",
+      "parent_candidate_id": "b001_test_eventflag_05",
+      "repair_candidate_id": "b003_test_repair_b001_test_eventflag_05",
+      "task_family": "v2_furi_event_flag_lifecycle",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set bits 0, 2, and 6. Wait-all for bits 0 and 2 with default options and zero timeout; require returned flags include the requested pair, then verify those bits were cleared but unrelated bit 6 remains. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_05. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The wait invocation omits the timeout parameter required by the public API. Restore zero timeout while preserving default wait-any behavior.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_test_eventflag_05\",\n    name=\"Event Flag 5 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_05_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_test_eventflag_05_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_ch",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "829d0206deac2a5b775979663f555561c355a07663d6ef2f5a4619bd84ac5e48",
+          "main.c": "63082fbc14dfe48391ba10dfac888f84b5686d997398b85b8539308cd658b718"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t got=furi_event_flag_wait(f,a|b,0U); furi_check((got&(a|b))==(a|b)); furi_check(furi_event_flag_get(f)==c); furi_event_flag_free(f);",
+            "+    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<0U,b=1U<<2U,c=1U<<6U; furi_check(furi_event_flag_set(f,a|b|c)==(a|b|c)); uint32_t got=furi_event_flag_wait(f,a|b,0U,0U); furi_check((got&(a|b))==(a|b)); furi_check(furi_event_flag_get(f)==c); furi_event_flag_free(f);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "a7b1244510002a663c27f186558d21caa306f14d12cb552d2ff833479b1badfb",
+      "split": "test",
+      "parent_candidate_id": "b001_test_eventflag_06",
+      "repair_candidate_id": "b003_test_repair_b001_test_eventflag_06",
+      "task_family": "v2_furi_event_flag_lifecycle",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set bit 1 and then set bit 6. Check each set result is the accumulated resulting flags, confirm get() returns both, clear bit 1 while checking the pre-clear snapshot, then confirm bit 6 remains and free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_test_eventflag_06. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The clear function is called with an extra timeout argument; the SDK clear operation accepts only the instance and mask. Correct the call without changing the snapshot assertions.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_test_eventflag_06\",\n    name=\"Event Flag 6 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_06_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_test_eventflag_06_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint3",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "fd256226f46da053c04f3fc993da1761bbe41dc4fbfb835ad35f549586cf4cbd",
+          "main.c": "86a8bf7296a6ff14d6c236a83132a400d687599c1d663e3f14acab3b02009913"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<1U,b=1U<<6U; furi_check(furi_event_flag_set(f,a)==a); furi_check(furi_event_flag_set(f,b)==(a|b)); furi_check(furi_event_flag_get(f)==(a|b)); uint32_t before=furi_event_flag_clear(f,a,0U); furi_check(before==(a|b)); furi_check(furi_event_flag_get(f)==b); furi_event_flag_free(f);",
+            "+    FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t a=1U<<1U,b=1U<<6U; furi_check(furi_event_flag_set(f,a)==a); furi_check(furi_event_flag_set(f,b)==(a|b)); furi_check(furi_event_flag_get(f)==(a|b)); uint32_t before=furi_event_flag_clear(f,a); furi_check(before==(a|b)); furi_check(furi_event_flag_get(f)==b); furi_event_flag_free(f);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "c779a2d95197fbc30cbf28954d36ab6161def0909899a9bf37df2ab23e62e8e0",
+      "split": "train",
+      "parent_candidate_id": "b008_train_buttonmenu_01",
+      "repair_candidate_id": "b012_train_repair_b008_train_buttonmenu_01",
+      "task_family": "gui_button_menu_actions",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a ButtonMenu with unique callback IDs, select one by ID, and configure common/control button drawing types with static labels.",
+      "repair_prompt": "The pinned SDK build reports a pointer-versus-integer mismatch at `button_menu_set_selected_item` in `b008_train_buttonmenu_01.c`. Repair the complete app files so the setter receives the exported selection value while preserving unique callback IDs and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_buttonmenu_01\",\n    name=\"b008_train_buttonmenu_01 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_buttonmenu_01_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_buttonmenu_01.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/button_menu.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_reco",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_buttonmenu_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "b074bdc51a3eeafe11e54dcdcaf2fccdf296fddabdde9ea6ffdabaf7c1b2876a",
+          "b008_train_buttonmenu_01.c": "67fa4221d2cc6ee8688f173d7fdb7b8be4f26a3e4f0a0c1caaf373429e2822a4"
+        },
+        "changed_lines": {
+          "b008_train_buttonmenu_01.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    button_menu_set_selected_item(menu, &menu);",
+            "+    button_menu_set_selected_item(menu, 202U);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "7930cfcc3a73993288aaf3eed6a3f6eae41d0e05d55af2e614347e2db0f4ec8c",
+      "split": "train",
+      "parent_candidate_id": "b008_train_buttonmenu_02",
+      "repair_candidate_id": "b012_train_repair_b008_train_buttonmenu_02",
+      "task_family": "gui_button_menu_actions",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Build a button menu whose callback stores the selected ID and InputType in a caller-owned context; keep that context alive for the full displayed menu lifetime.",
+      "repair_prompt": "The pinned SDK build reports incompatible argument types in the Apply item registration in `b008_train_buttonmenu_02.c`. Repair the complete app files using the exported `button_menu_add_item` parameter order, preserving the action ID, callback context, and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_buttonmenu_02\",\n    name=\"b008_train_buttonmenu_02 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_buttonmenu_02_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_buttonmenu_02.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/button_menu.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 2,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_buttonmenu_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "868df64be28234ce99d1b6fbd2cab10bf8ac6493de21efd7ea7fdb445d9b5088",
+          "b008_train_buttonmenu_02.c": "193adbea380c1ab58aa892749fb21e8013d01e211734e68e57e30b8a6ba92ad6"
+        },
+        "changed_lines": {
+          "b008_train_buttonmenu_02.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    button_menu_add_item(menu, \"Apply\", button_action, 41, ButtonMenuItemTypeControl, &state);",
+            "+    button_menu_add_item(menu, \"Apply\", 41, button_action, ButtonMenuItemTypeControl, &state);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "a1869e855d8a52835a5eaab49d556e4738261fface5fc586058740edfb7a25d5",
+      "split": "train",
+      "parent_candidate_id": "b008_train_byteinput_01",
+      "repair_candidate_id": "b012_train_repair_b008_train_byteinput_01",
+      "task_family": "gui_byte_input_buffer_editing",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Configure ByteInput over a persistent four-byte settings packet with separate changed and save callbacks, then detach the view before the packet or context leaves scope.",
+      "repair_prompt": "The pinned SDK build reports an incompatible type for the changed callback passed to ByteInput in `b008_train_byteinput_01.c`. Repair the complete app files with the exported callback typedef, keeping save/change handlers distinct and retaining buffer/context lifetime.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_byteinput_01\",\n    name=\"b008_train_byteinput_01 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_byteinput_01_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_byteinput_01.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/byte_input.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_re",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_byteinput_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "0a1cc05e0b31d7e47a76109df70bbae64887d61a11840785881b57bd3dc3a241",
+          "b008_train_byteinput_01.c": "e01abf8781bf0bbab85d653cf45265fdf36d7773498b17536d16377defe15713"
+        },
+        "changed_lines": {
+          "b008_train_byteinput_01.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-static void bytes_changed(ByteEditContext* context) { ByteEditContext* state = context; state->change_count++; }",
+            "+static void bytes_changed(void* context) { ByteEditContext* state = context; state->change_count++; }"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "b455081d40ce823aa96a7c48856df686c17da83bc05390057dbb71bb79e46107",
+      "split": "train",
+      "parent_candidate_id": "b008_train_byteinput_02",
+      "repair_candidate_id": "b012_train_repair_b008_train_byteinput_02",
+      "task_family": "gui_byte_input_buffer_editing",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a byte input with a caller-owned three-byte field array and a selected field count; check the count against array capacity before passing the buffer to the module.",
+      "repair_prompt": "The pinned SDK build reports an incompatible buffer pointer at `byte_input_set_result_callback` in `b008_train_byteinput_02.c`. Repair the complete app files so the caller-owned field array has the type required by ByteInput, preserving the capacity check and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_byteinput_02\",\n    name=\"b008_train_byteinput_02 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_byteinput_02_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_byteinput_02.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/byte_input.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_rec",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_byteinput_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "f10692008f9b249b24930606d00ae622f04007486b10e5ab9b195b05a2d66a36",
+          "b008_train_byteinput_02.c": "01b5a72a76375856f6fa6c9cf2d1f5f9815e61bbd44cabdaf5230c4033620c8b"
+        },
+        "changed_lines": {
+          "b008_train_byteinput_02.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-char fields[3] = {1, 0, 5};",
+            "+uint8_t fields[3] = {1U, 0U, 5U};"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "63e800dda4ba57cf5241b74468dab8f99f12417c3d5ef42b286a3f3b7bb74fbd",
+      "split": "train",
+      "parent_candidate_id": "b008_train_submenu_01",
+      "repair_candidate_id": "b012_train_repair_b008_train_submenu_01",
+      "task_family": "gui_submenu_selection",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an app with three submenu actions using unique callback IDs; select one action, change its label, remove another by ID, then show the remaining submenu.",
+      "repair_prompt": "The pinned SDK build reports an incompatible callback type at the submenu item registration in `b008_train_submenu_01.c`. Repair the complete app files using the exported callback contract, preserving the ID-based menu behavior and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_submenu_01\",\n    name=\"b008_train_submenu_01 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_submenu_01_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_submenu_01.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/submenu.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECORD_GUI);\n    ViewHolder* h",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 3,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_submenu_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "a8477eaf95b1e63d4b457623058d3063de88e33e79c2ff63b9f94abe858f7fc3",
+          "b008_train_submenu_01.c": "4e6c2fd814a02721f2601343ec3e710625cbb552d4c683dcd478e3b34ee9ff2b"
+        },
+        "changed_lines": {
+          "b008_train_submenu_01.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-static void submenu_action(void* context, uint32_t index, InputType type) { UNUSED(context); UNUSED(index); UNUSED(type); }",
+            "+static void submenu_action(void* context, uint32_t index) { UNUSED(context); UNUSED(index); }"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "9fc5cd217f54da508e480b2e5784efea7848074404357b619ec290a08a2c7345",
+      "split": "train",
+      "parent_candidate_id": "b008_train_submenu_02",
+      "repair_candidate_id": "b012_train_repair_b008_train_submenu_02",
+      "task_family": "gui_submenu_selection",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Build a submenu with an explanatory locked item and a separate unlocked action. Keep the callback wired only for selectable actions and leave the locked row\u2019s disabled state to the module.",
+      "repair_prompt": "The pinned SDK build reports argument type mismatches at `submenu_add_lockable_item` in `b008_train_submenu_02.c`. Repair the complete app files using the exported parameter order while preserving the lock explanation, enabled row, and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_submenu_02\",\n    name=\"b008_train_submenu_02 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_submenu_02_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_submenu_02.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/submenu.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECORD_GUI);\n    ViewHolde",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 2,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_submenu_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "4c57c1f0d7d7d18e6ca1ee5808542f906f091aa19a117aa187bd7de777436367",
+          "b008_train_submenu_02.c": "809b85e5515ae89105318a400939df358feb2a6e000fc7fe5fb14d90b63ab0b8"
+        },
+        "changed_lines": {
+          "b008_train_submenu_02.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    submenu_add_lockable_item(menu, \"Premium export\", 71U, submenu_action, true, &action, \"Choose a profile first\");",
+            "+    submenu_add_lockable_item(menu, \"Premium export\", 71U, submenu_action, &action, true, \"Choose a profile first\");"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "10bab5a40fccdd1c1a7b4b213e081862a54584d109b61c153f9677b8036338d5",
+      "split": "train",
+      "parent_candidate_id": "b008_train_submenu_03",
+      "repair_candidate_id": "b031_train_repair_b008_train_submenu_03",
+      "task_family": "gui_submenu_selection",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a submenu item using the extended callback signature and a caller-owned event context. Present the view and retain that context until the host detaches the view.",
+      "repair_prompt": "Repair the archived pinned-SDK compiler failure in `b008_train_submenu_03.c`. The original build reports `'submenu_action' defined but not used [-Werror=unused-function]`. The item is registered with `submenu_add_item_ex`, so remove the unused ordinary callback and retain a callback with the exported extended callback signature `(void* context, InputType type, uint32_t index)`. Record the selected index and input type in the caller-owned context, which must remain alive until the host detaches the view. Preserve the accepted program's thread-flag error handling and return the complete corrected C source and `application.fam`.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_submenu_03\",\n    name=\"b008_train_submenu_03 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_submenu_03_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_submenu_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "4f73f9a33eecb255b5f5ae1750c0e0d9f5b1e8d61ffa721988d11526f87a321c",
+          "b008_train_submenu_03.c": "568eecbfda06467974dfa4c4246045c603c2fe7200e0511740934dd5986c4efc"
+        },
+        "changed_lines": {
+          "b008_train_submenu_03.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "+    furi_check((flags & FuriFlagError) == 0U);",
+            "-static void submenu_action(void* context, uint32_t index) { UNUSED(context); UNUSED(index); }",
+            "-static void submenu_action_ex(void* context, InputType type, uint32_t index) { UNUSED(context); UNUSED(type); UNUSED(index); }",
+            "+typedef struct { uint32_t selected; InputType input; } SubmenuActionContext;",
+            "+static void submenu_action_ex(void* context, InputType type, uint32_t index) { SubmenuActionContext* state = context; state->selected = index; state->input = type; }",
+            "-typedef struct { uint32_t selected; InputType input; } ActionContext;",
+            "-    ActionContext action = {0U, InputTypeMAX};",
+            "+SubmenuActionContext action = {0U, InputTypeMAX};"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "4474a448387edf5076980de0af4efb191b6444e02d7ddf0cab1275e411acd792",
+      "split": "train",
+      "parent_candidate_id": "b008_train_textinput_01",
+      "repair_candidate_id": "b012_train_repair_b008_train_textinput_01",
+      "task_family": "gui_text_input_validation",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Configure a text input with a caller-owned 12-byte destination, minimum length, and result callback; keep the buffer and callback state alive until the view is detached.",
+      "repair_prompt": "The pinned SDK build reports an incompatible result-callback type at `text_input_set_result_callback` in `b008_train_textinput_01.c`. Repair the complete app files with the exported callback signature, preserving the caller-owned buffer and its lifetime.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_textinput_01\",\n    name=\"b008_train_textinput_01 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_textinput_01_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_textinput_01.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/text_input.h>\n#include <string.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = fu",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_textinput_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "d94556cb4ef2383ec9604b7075a2aa09443876c036e2c3a652a13fc64ac769a2",
+          "b008_train_textinput_01.c": "eef08e1226b96ee59b8e968650a4b47cc35a6ed6c815d2c7f22a4a7c8e2b9cb1"
+        },
+        "changed_lines": {
+          "b008_train_textinput_01.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-static void text_result(void* context, size_t result_length) { UNUSED(result_length); ResultContext* state = context; state->calls++; }",
+            "+static void text_result(void* context) { ResultContext* state = context; state->calls++; }"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "60af87f80720ad0d8d4a10492af9d71f21717ba960059725704d504a6185d918",
+      "split": "train",
+      "parent_candidate_id": "b008_train_textinput_02",
+      "repair_candidate_id": "b012_train_repair_b008_train_textinput_02",
+      "task_family": "gui_text_input_validation",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Set a custom four-character uppercase-code validator on TextInput, confirm the configured validator/context pair, and keep the error string and validation context alive for the form.",
+      "repair_prompt": "The pinned SDK build reports a return-type error for the configured validator in `b008_train_textinput_02.c`. Repair the complete app files using the exported validator contract while preserving its accepted/rejected code checks and error text.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_textinput_02\",\n    name=\"b008_train_textinput_02 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_textinput_02_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_textinput_02.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/text_input.h>\n#include <string.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 5,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_textinput_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "3fe5577591aa1e2a48df1451f3687967ba8948c36797005f803763a4518fd523",
+          "b008_train_textinput_02.c": "845f56158f5926fe0bbf642500065f6a8a6736740db3ca135edf73079578a9de"
+        },
+        "changed_lines": {
+          "b008_train_textinput_02.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-static void validate_code(const char* text, FuriString* error, void* context) {",
+            "+static bool validate_code(const char* text, FuriString* error, void* context) {"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "e3c524fad9f94a56b61853ed929bfe39b71f55b99b24ceaf1cc5926f24bc2f1f",
+      "split": "train",
+      "parent_candidate_id": "b008_train_textinput_03",
+      "repair_candidate_id": "b012_train_repair_b008_train_textinput_03",
+      "task_family": "gui_text_input_validation",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Configure TextInput with one result buffer and context, display it, detach it, then reset and bind a second buffer/context before displaying again.",
+      "repair_prompt": "The pinned SDK build reports incompatible argument types at the first TextInput result binding in `b008_train_textinput_03.c`. Repair the complete app files using the exported setter parameter order; preserve the detach/reset/rebind lifecycle and both caller-owned buffers.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_textinput_03\",\n    name=\"b008_train_textinput_03 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_textinput_03_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_textinput_03.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/text_input.h>\n#include <string.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) ",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 2,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_textinput_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "9849c25201c61525844cf394ddc95c71f2312cfe8707674bf4e679532ebcf28e",
+          "b008_train_textinput_03.c": "57109cda0c7a6cdc3d9e530df1ef379f8daa2d818348fefee9b63616d31a2c0c"
+        },
+        "changed_lines": {
+          "b008_train_textinput_03.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    text_input_set_result_callback(input, text_result, &first_state, sizeof(first), first, false);",
+            "+    text_input_set_result_callback(input, text_result, &first_state, first, sizeof(first), false);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "2eec146e6c7990b2b04010cfef2b848a5eb0392fe700435095b330de68386062",
+      "split": "train",
+      "parent_candidate_id": "b008_train_varitem_01",
+      "repair_candidate_id": "b012_train_repair_b008_train_varitem_01",
+      "task_family": "gui_variable_item_settings",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a settings list with three values, select the last value, reduce the range to two, and explicitly clamp the stored index before displaying it.",
+      "repair_prompt": "The pinned SDK build reports that the value-change callback registered for the Rate item has an incompatible type. Repair the complete app files with the exported VariableItemChangeCallback signature; preserve the index-clamp behavior and teardown.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_varitem_01\",\n    name=\"b008_train_varitem_01 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_varitem_01_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_varitem_01.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/variable_item_list.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECORD_GUI)",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_varitem_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "46718f73bdbb07bbfff5dc07bbf41d5e71722a69388b9ec2768ac4b6903f8995",
+          "b008_train_varitem_01.c": "fe468f9dbbe039aa74fe5f44a08990b9bdc4cb6d5f6812e07358674e2c756ef1"
+        },
+        "changed_lines": {
+          "b008_train_varitem_01.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-static void setting_changed(VariableItem* item, uint8_t row_index) { UNUSED(row_index); SettingContext* state = variable_item_get_context(item); state->value = variable_item_get_current_value_index(item); }",
+            "+static void setting_changed(VariableItem* item) { SettingContext* state = variable_item_get_context(item); state->value = variable_item_get_current_value_index(item); }"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "392fc7a0ddede3cf05e94b3311e9ba3b51ab960c2fe57270266277b38630734e",
+      "split": "train",
+      "parent_candidate_id": "b008_train_varitem_02",
+      "repair_candidate_id": "b012_train_repair_b008_train_varitem_02",
+      "task_family": "gui_variable_item_settings",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Configure two rows with distinct setting contexts and the same change callback. Confirm the list retains each context and present the settings view.",
+      "repair_prompt": "The pinned SDK build reports an incompatible pointer argument at the Baud context getter in `b008_train_varitem_02.c`. Repair the complete app files so the context lookup is made on the correct exported item type, preserving the two distinct row contexts.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_varitem_02\",\n    name=\"b008_train_varitem_02 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_varitem_02_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_varitem_02.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/variable_item_list.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECO",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 2,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_varitem_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "fac27d506c4b16f21386b63affb9d82c874549f015c12398829353c6bb5c5e5a",
+          "b008_train_varitem_02.c": "02e428908e218111b8d8d4a30d54eb9695884089230e86b30f9282fcc39eccef"
+        },
+        "changed_lines": {
+          "b008_train_varitem_02.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    furi_check(variable_item_get_context(list) == &baud);",
+            "+    furi_check(variable_item_get_context(baud_item) == &baud);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "75aa267cce36a8c78936ce325650ef2ca409786512cb8bce7047d2c422a005ca",
+      "split": "train",
+      "parent_candidate_id": "b008_train_varitem_03",
+      "repair_candidate_id": "b012_train_repair_b008_train_varitem_03",
+      "task_family": "gui_variable_item_settings",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a setting with two choices, mark it locked with a reason, then unlock it while passing a null reason so the module retains its previous message for future relocking.",
+      "repair_prompt": "The pinned SDK build reports argument type mismatches in the lock-state call in `b008_train_varitem_03.c`. Repair the complete app files using the exported `variable_item_set_locked` parameter types, retaining the lock-message lifecycle and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_varitem_03\",\n    name=\"b008_train_varitem_03 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_varitem_03_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_varitem_03.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/variable_item_list.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECORD_GUI",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_varitem_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "54d73fd082a41696f7d7c1b80dcfd28692fdc4e81e2178443f68e1af0e5c918d",
+          "b008_train_varitem_03.c": "93d246fe055247e17cc6e23f5d8f56e26d39267798f16e7a09a05d25afff0d60"
+        },
+        "changed_lines": {
+          "b008_train_varitem_03.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    variable_item_set_locked(item, \"Requires advanced mode\", true);",
+            "+    variable_item_set_locked(item, true, \"Requires advanced mode\");"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "6803d9449cf14746434600e2e877ccf71b746cb74330913c47096fbd1c87809b",
+      "split": "train",
+      "parent_candidate_id": "b008_train_widget_01",
+      "repair_candidate_id": "b012_train_repair_b008_train_widget_01",
+      "task_family": "gui_widget_composition",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a Widget status panel with a multiline message and an action button whose callback writes to caller-owned state. Detach the view before freeing the widget or callback context.",
+      "repair_prompt": "The pinned SDK build reports that the callback registered by `widget_add_button_element` has an incompatible type in `b008_train_widget_01.c`. Repair the complete app files using the exported ButtonCallback order, preserving the acknowledgment state and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_widget_01\",\n    name=\"b008_train_widget_01 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_widget_01_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_widget_01.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/widget.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECORD_GUI);\n",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_widget_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "009606f181c2f66b333dd4641fa94624239ebc81db68a20526a36a93c38f69a4",
+          "b008_train_widget_01.c": "35c1bcf825fa11dd8d31c3a901a4eb22f120499616abc5f79a227e800c2ac754"
+        },
+        "changed_lines": {
+          "b008_train_widget_01.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-static void widget_action(void* context, GuiButtonType result, InputType input) { bool* acknowledged = context; UNUSED(result); UNUSED(input); *acknowledged = true; }",
+            "+static void widget_action(GuiButtonType result, InputType input, void* context) { bool* acknowledged = context; UNUSED(result); UNUSED(input); *acknowledged = true; }"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "3a26c0a03dca1da175d3c616bd7cc87e5c0ef8110b641265e339d577e1611c47",
+      "split": "train",
+      "parent_candidate_id": "b008_train_widget_03",
+      "repair_candidate_id": "b012_train_repair_b008_train_widget_03",
+      "task_family": "gui_widget_composition",
+      "parent_task_category": "native_app_synthesis",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a Widget with fixed text-box geometry and explicit strip-to-dots policy, alongside a separate scrollable diagnostic region. Keep the widget-owned elements alive until the view is detached.",
+      "repair_prompt": "The pinned SDK build reports an incompatible pointer assignment at the text-box element creation in `b008_train_widget_03.c`. Repair the complete app files using the exported return type while preserving the configured clipping/scroll elements and cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b008_train_widget_03\",\n    name=\"b008_train_widget_03 GUI Utility\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b008_train_widget_03_app\",\n    stack_size=4096,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b008_train_widget_03.c`\n```c\n#include <furi.h>\n#include <gui/gui.h>\n#include <gui/view_holder.h>\n#include <gui/modules/widget.h>\n\nstatic void exit_on_back(void* context) {\n    FuriThreadId* thread_id = context;\n    furi_thread_flags_set(*thread_id, 1U);\n}\n\nstatic void display_until_back(View* view) {\n    Gui* gui = furi_record_open(RECORD_GUI);\n    Vi",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b008_train_widget_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "fbac93cce3acde3c3cc1c2dc701e2956680c551dc2b2e2128b0d5fc5258eaf3f",
+          "b008_train_widget_03.c": "49a2c61f73da686bec4a2d6c5f5bede25c1dc646d5de37a95fbb3ca9aa89f44e"
+        },
+        "changed_lines": {
+          "b008_train_widget_03.c": [
+            "+    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    view_holder_set_back_callback(holder, exit_on_back, &thread_id);",
+            "-    Widget* text_box = widget_add_text_box_element(widget, 2U, 2U, 124U, 18U, AlignLeft, AlignTop, \"Long device identifier is safely clipped\", true);",
+            "-    UNUSED(text_box);",
+            "+    widget_add_text_box_element(widget, 2U, 2U, 124U, 18U, AlignLeft, AlignTop, \"Long device identifier is safely clipped\", true);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "c6a9b3bd5b39a541fcc1df5f887cae6b1f4259ef8ec7b6a816e52b159358e8f2",
+      "split": "train",
+      "parent_candidate_id": "b005_train_args_01",
+      "repair_candidate_id": "b021_train_repair_b005_train_args_01",
+      "task_family": "scale_argument_parsing",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "furi_hal_api_usage",
+      "repair_type": "behavior_runtime_repair",
+      "parent_prompt": "Create a complete external app that parses a quoted output path followed by a duration, then validates the path extension and converted milliseconds.",
+      "repair_prompt": "Repair the observed runtime behavior in the complete app below. Preserve the intended contract: parse the quoted path `/ext/daily logs/run.csv`, verify its `.csv` extension, convert the remaining `250ms` token to 250 milliseconds, and ensure the original argument string is fully consumed. Do not remove or weaken these checks. In the pinned SDK, `args_read_duration` converts a duration from a string but does not consume that input; use the exported argument helpers to consume the token before conversion, then return the complete corrected `application.fam` and C source.\n\nObserved host assertion failure: `Assertion failed: (delay_ms == 250U && furi_string_empty(args))`. The code compiled successfully before failing at runtime.\n\n### Broken `application.fam`\n```python\nApp(\n    appid=\"b005_train_args_01\",\n    name=\"b005_train_args_01 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    en",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "compile_succeeded_before_runtime_failure": true,
+        "observed_assertion": "`Assertion failed: (delay_ms == 250U && furi_string_empty(args))`. The code compiled successfully before failing at runtime.",
+        "broken_full_prompt_sha256": "5e2bcf0453c271110315bb02d42c06a426dca81bc05788ca1d638829c5c2e16b",
+        "archived_file_map": false
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "1a780ca206e285f877a56d51c19a2c824435ad2a27b98fa06cade44d68f6b563",
+      "split": "train",
+      "parent_candidate_id": "b001_train_crc_01",
+      "repair_candidate_id": "b003_train_repair_b001_train_crc_01",
+      "task_family": "scale_crc32_calculation",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a standalone app checking the CRC32 result for the standard ASCII check vector.",
+      "repair_prompt": "Repair the compiler failure in `b001_crc_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_crc_01\",\n    name=\"b001_crc_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_crc_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_crc_01.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b001_crc_01_app(void* p) {\n    UNUSED(p);\n    const char payload[] = \"123456789\";\n    furi_check(crc32_calc_buffer(0U, payload, sizeof(payload) - 1U) == CRC32_CHECK_VALUE);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_crc_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "57b18c47bb9d37d17df8a6fa78422211a58b00c4735e941040761198794de076",
+          "b001_crc_01.c": "4cf5953370eb0cd60ecb5ebc56a6df2e2cd6d6da754ee5b1fd99866f331d8666"
+        },
+        "changed_lines": {
+          "b001_crc_01.c": [
+            "-    furi_check(crc32_calc_buffer(0U, payload, sizeof(payload) - 1U) == CRC32_CHECK_VALUE);",
+            "+    furi_check(crc32_calc_buffer(0U, payload, sizeof(payload) - 1U) == 0xCBF43926U);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "92cc637c708156c650a4b45c2b4cac18c004d080668afe0d655901b6f738df07",
+      "split": "train",
+      "parent_candidate_id": "b001_train_crc_02",
+      "repair_candidate_id": "b003_train_repair_b001_train_crc_02",
+      "task_family": "scale_crc32_calculation",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Write an app that applies an empty CRC update to a nonzero running CRC and checks that the value is preserved.",
+      "repair_prompt": "Repair the compiler failure in `b001_crc_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_crc_02\",\n    name=\"b001_crc_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_crc_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_crc_02.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b001_crc_02_app(void* p) {\n    UNUSED(p);\n    const uint32_t before = 0x13579BDFU;\n    furi_check(crc32_calc_buffer_update(before, NULL, 0U) == before);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_crc_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "d81cbcfff2c5d57fdf2852b60fdb4a4e5e1560c58f5be872ed95e5768fe12b0f",
+          "b001_crc_02.c": "c9e8426ed376c01ade945f54218428076554d9c6c1ef3af6ce9cc6ad95e10e65"
+        },
+        "changed_lines": {
+          "b001_crc_02.c": [
+            "-    furi_check(crc32_calc_buffer_update(before, NULL, 0U) == before);",
+            "+    furi_check(crc32_calc_buffer(before, NULL, 0U) == before);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "7db01d90092cb79cd6c26e28123d0597b551f59e434221a1c988f92a3ff300d6",
+      "split": "train",
+      "parent_candidate_id": "b001_train_crc_03",
+      "repair_candidate_id": "b003_train_repair_b001_train_crc_03",
+      "task_family": "scale_crc32_calculation",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Demonstrate that CRC buffer calls can be chained across two data chunks to match one-shot calculation.",
+      "repair_prompt": "Repair the compiler failure in `b001_crc_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_crc_03\",\n    name=\"b001_crc_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_crc_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_crc_03.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/crc32_calc.h>\n\nint32_t b001_crc_03_app(void* p) {\n    UNUSED(p);\n    const char all[] = \"packet:42\";\n    uint32_t chained = crc32_calc_buffer(0U, all, 4U);\n    chained = crc32_calc_buffer(chained, all + 4U, sizeof(all) - 1U - 4U);\n    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U, 0U));\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_crc_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "842436a5dfad6535515379323ad34de510faa2f41f7982f2a2b5dd60645e9deb",
+          "b001_crc_03.c": "45d126582afdc80cd039d2208ecedd0588085e00fa4a3d7134b5b6b4cf68ac8a"
+        },
+        "changed_lines": {
+          "b001_crc_03.c": [
+            "-    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U, 0U));",
+            "+    furi_check(chained == crc32_calc_buffer(0U, all, sizeof(all) - 1U));"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "652bf2accc0213862363bcb7dfc8dabd2a77f3bacb86537b1d75c5d6e24fce8e",
+      "split": "train",
+      "parent_candidate_id": "b001_train_hex_01",
+      "repair_candidate_id": "b003_train_repair_b001_train_hex_01",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Write a complete app parsing mixed-case hexadecimal character pairs into a byte and checking the decoded value.",
+      "repair_prompt": "Repair the compiler failure in `b001_hex_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_hex_01\",\n    name=\"b001_hex_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_hex_01.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_01_app(void* p) {\n    UNUSED(p);\n    uint8_t value = 0U;\n    furi_check(hex_ascii_to_uint8('a', 'F', &value));\n    furi_check(value == 0xAFU);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_hex_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "fa5f783784c7859c4174725e7640300445ef0752e23266fe07258931006707d2",
+          "b001_hex_01.c": "902aced9be1022c0b4f9c7a0fae3c1bc9a7aad68ff54d822bf0cd1644dabcde6"
+        },
+        "changed_lines": {
+          "b001_hex_01.c": [
+            "-    furi_check(hex_ascii_to_uint8('a', 'F', &value));",
+            "+    furi_check(hex_char_to_uint8('a', 'F', &value));"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "4c702f0e960d688c4a026d5562504deaac0d6a09f9e0d17622b0e31649233145",
+      "split": "train",
+      "parent_candidate_id": "b001_train_hex_02",
+      "repair_candidate_id": "b003_train_repair_b001_train_hex_02",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an app that checks invalid hex characters are rejected and leaves a previously initialized output unchanged for a failed pair.",
+      "repair_prompt": "Repair the compiler failure in `b001_hex_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_hex_02\",\n    name=\"b001_hex_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_hex_02.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_02_app(void* p) {\n    UNUSED(p);\n    uint8_t value = 0x5AU;\n    furi_check(!hex_char_to_uint8('G', '1'));\n    furi_check(value == 0x5AU);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_hex_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "04715c9bd2583f3f168aed3fb6e07d5ad206f32ea9f661e29bf57480b334cd56",
+          "b001_hex_02.c": "f93cfc47c55e10ca3212ec6e6bf16c161ade22f6e6e5c63aa8353af6f3c73e7d"
+        },
+        "changed_lines": {
+          "b001_hex_02.c": [
+            "-    furi_check(!hex_char_to_uint8('G', '1'));",
+            "+    furi_check(!hex_char_to_uint8('G', '1', &value));"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "d479b41a616a400960ffd61c016d3838147dcb5417aa5560a0d41d725a9f183d",
+      "split": "train",
+      "parent_candidate_id": "b001_train_hex_03",
+      "repair_candidate_id": "b003_train_repair_b001_train_hex_03",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Build an external app converting a four-character hexadecimal string into two bytes.",
+      "repair_prompt": "Repair the compiler failure in `b001_hex_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_hex_03\",\n    name=\"b001_hex_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_hex_03.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_03_app(void* p) {\n    UNUSED(p);\n    uint8_t bytes[2] = {0U, 0U};\n    furi_check(hex_chars_to_uint8(\"01aF\", bytes, sizeof(bytes)));\n    furi_check(bytes[0] == 0x01U && bytes[1] == 0xAFU);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_hex_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "abcea80e8377084fab3dd83427047472c7b22b1cd5acc274d9e114fe641e704e",
+          "b001_hex_03.c": "935772714f53833323691f97b12402d01a4912ef4a3d36773b1fc750483e89ff"
+        },
+        "changed_lines": {
+          "b001_hex_03.c": [
+            "-    furi_check(hex_chars_to_uint8(\"01aF\", bytes, sizeof(bytes)));",
+            "+    furi_check(hex_chars_to_uint8(\"01aF\", bytes));"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "3878c4852dfc46e3d27660cb6d7aa5c58c4f2a8ae3171d8052021fa72b50db6c",
+      "split": "train",
+      "parent_candidate_id": "b001_train_hex_04",
+      "repair_candidate_id": "b003_train_repair_b001_train_hex_04",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an external test app that parses an eight-byte hexadecimal string and checks its integer value.",
+      "repair_prompt": "Repair the compiler failure in `b001_hex_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_hex_04\",\n    name=\"b001_hex_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_hex_04.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_04_app(void* p) {\n    UNUSED(p);\n    uint64_t value = 0U;\n    furi_check(hex_chars_to_uint64_be(\"0123456789aBcDeF\", &value));\n    furi_check(value == UINT64_C(0x0123456789ABCDEF));\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_hex_04.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "1fe8bbe19de6c0ef8905a2ea0c78673eb24675e5f81d758a37069383df2448e1",
+          "b001_hex_04.c": "c1f95891dbbf344406c44aceaea30c9185aeb54f0c496318eea55fd93bd06dbb"
+        },
+        "changed_lines": {
+          "b001_hex_04.c": [
+            "-    furi_check(hex_chars_to_uint64_be(\"0123456789aBcDeF\", &value));",
+            "+    furi_check(hex_chars_to_uint64(\"0123456789aBcDeF\", &value));"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "35108b8a711915759ff2df9324709ab591294d5bb06b1a49217c037315fed978",
+      "split": "train",
+      "parent_candidate_id": "b001_train_hex_05",
+      "repair_candidate_id": "b003_train_repair_b001_train_hex_05",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Make an app encode two bytes to four uppercase hexadecimal characters using uint8_to_hex_chars.",
+      "repair_prompt": "Repair the compiler failure in `b001_hex_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_hex_05\",\n    name=\"b001_hex_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_hex_05.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_05_app(void* p) {\n    UNUSED(p);\n    const uint8_t bytes[2] = {0x03U, 0xE1U};\n    uint8_t text[4] = {0U, 0U, 0U, 0U};\n    uint8_to_hex_chars(bytes, text);\n    furi_check(memcmp(text, \"03E1\", 4U) == 0);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_hex_05.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "18ddfc61bb41f348376a01f99072f47ac6517901948ef6433bf7d9fab3c96284",
+          "b001_hex_05.c": "8eb93b75f413dc1433243ce92775a2f5e4711cd53ffd684b1c812b8fff9707c0"
+        },
+        "changed_lines": {
+          "b001_hex_05.c": [
+            "-    uint8_to_hex_chars(bytes, text);",
+            "+    uint8_to_hex_chars(bytes, text, 4);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "c1739c69287d88ee045c2890759bd5a0a9edeb0eeb2e3ce4b73d3fcf55cf467e",
+      "split": "train",
+      "parent_candidate_id": "b001_train_hex_06",
+      "repair_candidate_id": "b003_train_repair_b001_train_hex_06",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Show that the hex encoder can be called with a zero length and leaves a sentinel output byte untouched.",
+      "repair_prompt": "Repair the compiler failure in `b001_hex_06.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_hex_06\",\n    name=\"b001_hex_06 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_hex_06_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_hex_06.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/hex.h>\n\nint32_t b001_hex_06_app(void* p) {\n    UNUSED(p);\n    const uint8_t byte = 0xABU;\n    uint8_t output = 0x7CU;\n    uint8_to_hex_string(&byte, &output, 0);\n    furi_check(output == 0x7CU);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_hex_06.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "04b65411670578d757aa97a2f85814f0e384ec18de8572c7c0a2729c2769954e",
+          "b001_hex_06.c": "eb4d51faba2bcc4a0ce832870403e8da2091907240b41a750210e44026aa92a7"
+        },
+        "changed_lines": {
+          "b001_hex_06.c": [
+            "-    uint8_to_hex_string(&byte, &output, 0);",
+            "+    uint8_to_hex_chars(&byte, &output, 0);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "0e7ff9ddd9418ac848ce266267404c1c00727a67931a0edcf566eef231d0b4cf",
+      "split": "train",
+      "parent_candidate_id": "b005_train_hex_02",
+      "repair_candidate_id": "b031_train_repair_b005_train_hex_02",
+      "task_family": "scale_hex_conversion",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Build an app that parses a command containing a two-byte hex payload and expected CRC text, then compares the computed CRC after conversion.",
+      "repair_prompt": "Repair the archived pinned-SDK compiler failure in `b005_train_hex_02.c`. The original build reports `implicit declaration of function 'args_read_string_and_trim' [-Werror=implicit-function-declaration]`. The existing command parser must use the exported Args API; add its correct public API header and source binding without changing payload parsing, CRC conversion, or cleanup. Return the complete corrected C source and `application.fam`.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b005_train_hex_02\",\n    name=\"b005_train_hex_02 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_hex_02_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b005_train_hex_02.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/crc32_calc.h>\n#include <lib/toolbox/hex.h>\n#include <lib/toolbox/strint.h>\n\nint",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b005_train_hex_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "a3f1527aac5ecf5cf67e2d025781624e2a08fe74eaf6de9dc271d397840ae6c3",
+          "b005_train_hex_02.c": "fb6b353686dde12e26b26f891dc86fcc86c21a1270a0f15927ef869a3965a637"
+        },
+        "changed_lines": {
+          "b005_train_hex_02.c": [
+            "+#include <lib/toolbox/args.h>"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "58dd25228b387ce38f5bf9b85415cb46f941b906801e43fde2da06a0326fdbd6",
+      "split": "train",
+      "parent_candidate_id": "b001_train_var_01",
+      "repair_candidate_id": "b003_train_repair_b001_train_var_01",
+      "task_family": "scale_varint_encoding",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an app checking unsigned varint packing and length at the 127/128 boundary.",
+      "repair_prompt": "Repair the compiler failure in `b001_var_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_var_01\",\n    name=\"b001_var_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_var_01.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_01_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0U};\n    furi_check(varint_uint32_length(127U) == 1U);\n    furi_check(varint_uint32_encode(127U, out) == 1U && out[0] == 0x7FU);\n    furi_check(varint_uint32_pack(128U, out) == 2U);\n    furi_check(out[0] == 0x80U && out[1] == 0x01U);\n    uint32_t val",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_var_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "8f71843da23ed14f11b4440e2a236c4c8bb984a81fd4cb56cb209b8d0607c185",
+          "b001_var_01.c": "1407229e423e27b8187b875c0ccacae1df38b0de0d5ec029a68f7d325b72cc8d"
+        },
+        "changed_lines": {
+          "b001_var_01.c": [
+            "-    furi_check(varint_uint32_encode(127U, out) == 1U && out[0] == 0x7FU);",
+            "+    furi_check(varint_uint32_pack(127U, out) == 1U && out[0] == 0x7FU);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "11d88f86adda5c2fb098b1f1d025b0b58ebb2308ebb135926284ddd4ed37f446",
+      "split": "train",
+      "parent_candidate_id": "b001_train_var_02",
+      "repair_candidate_id": "b003_train_repair_b001_train_var_02",
+      "task_family": "scale_varint_encoding",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Pack and unpack UINT32_MAX with the varint API and verify its five-byte length.",
+      "repair_prompt": "Repair the compiler failure in `b001_var_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_var_02\",\n    name=\"b001_var_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_var_02.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_02_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0U};\n    furi_check(varint_uint32_length(UINT32_MAX) == 5U);\n    furi_check(varint_uint32_pack(UINT32_MAX, out, sizeof(out)) == 5U);\n    uint32_t decoded = 0U;\n    furi_check(varint_uint32_unpack(&decoded, out, 5U) == 5U);\n    furi_check(decoded == U",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_var_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "aad9b67358d847d82fa95872164b7ba6a14eefcdd9f0917185ed1c51bd6dfc92",
+          "b001_var_02.c": "4f19987a0c5c898a94b1c54fd44a3fc3e216609d31429446d07de7fe3edf06ae"
+        },
+        "changed_lines": {
+          "b001_var_02.c": [
+            "-    furi_check(varint_uint32_pack(UINT32_MAX, out, sizeof(out)) == 5U);",
+            "+    furi_check(varint_uint32_pack(UINT32_MAX, out) == 5U);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "fc8a88f7ebc7430cc358063a87624bc0a5895ff86da5d73b53cafd46ca973ec6",
+      "split": "train",
+      "parent_candidate_id": "b001_train_var_03",
+      "repair_candidate_id": "b003_train_repair_b001_train_var_03",
+      "task_family": "scale_varint_encoding",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a small app round-tripping negative and positive int32 values through signed varint operations.",
+      "repair_prompt": "Repair the compiler failure in `b001_var_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_var_03\",\n    name=\"b001_var_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_var_03.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_03_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0U};\n    int32_t values[] = {-64, 64};\n    for(size_t i = 0U; i < 2U; ++i) {\n        size_t n = varint_int32_pack(values[i], out, sizeof(out));\n        furi_check(n == varint_int32_length(values[i]));\n        int32_t decoded = 0;\n        furi_check(v",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_var_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "ec89203e9528da3f6a1c3806106d2f459a65c65de183578e09eca5786917fe97",
+          "b001_var_03.c": "c04bc21a23ff9de8d591e62a5ba4dca40697600fa1b4218eccbda85f95fa3bbe"
+        },
+        "changed_lines": {
+          "b001_var_03.c": [
+            "-        size_t n = varint_int32_pack(values[i], out, sizeof(out));",
+            "+        size_t n = varint_int32_pack(values[i], out);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "9522c8c554434e71952263db6ec7a44169e6f8ef53824ace97aa63fce7f3cf0c",
+      "split": "train",
+      "parent_candidate_id": "b001_train_var_04",
+      "repair_candidate_id": "b003_train_repair_b001_train_var_04",
+      "task_family": "scale_varint_encoding",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Verify zero encodes as a single zero byte and decodes with a consumed length of one.",
+      "repair_prompt": "Repair the compiler failure in `b001_var_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_var_04\",\n    name=\"b001_var_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_var_04.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_04_app(void* p) {\n    UNUSED(p);\n    uint8_t out[5] = {0xFFU};\n    furi_check(varint_uint32_pack(0U, out) == 1U);\n    furi_check(out[0] == 0U);\n    uint32_t value = 99U;\n    furi_check(varint_uint32_decode(&value, out, 1U) == 1U);\n    furi_check(value == 0U);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_var_04.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "c9a2e14e6d414dbcb0534023904e17b3489c9f39b5839f95790d6c707f6eafef",
+          "b001_var_04.c": "a8c618e228e2a295b53812245a8939fa652120d91fbd8b4ca15ed5bad9a5d75a"
+        },
+        "changed_lines": {
+          "b001_var_04.c": [
+            "-    furi_check(varint_uint32_decode(&value, out, 1U) == 1U);",
+            "+    furi_check(varint_uint32_unpack(&value, out, 1U) == 1U);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "1282216ccd42b3aad737ad1127f1bf9e7b2ff69f824f8d1a64b9a5ec1eae689c",
+      "split": "train",
+      "parent_candidate_id": "b001_train_var_05",
+      "repair_candidate_id": "b003_train_repair_b001_train_var_05",
+      "task_family": "scale_varint_encoding",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Round-trip the lowest value stated in the signed pack API range and confirm its multi-byte representation.",
+      "repair_prompt": "Repair the compiler failure in `b001_var_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_var_05\",\n    name=\"b001_var_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_var_05.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_05_app(void* p) {\n    UNUSED(p);\n    const int32_t low = (INT32_MIN / 2) + 1;\n    uint8_t out[5] = {0U};\n    size_t n = varint_int32_encode(low, out);\n    furi_check(n == varint_int32_length(low));\n    int32_t decoded = 0;\n    furi_check(varint_int32_unpack(&decoded, out, n) == n);\n    furi_check(decoded",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_var_05.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "e2c071c87f6c6db880e353e1f4f7628b3ad4fc818e159cc4be375db3c922d98b",
+          "b001_var_05.c": "c881bdd0248f2b7bf6eed2c45b3c436e2eb10270f658ccca2b049f64fb4fe332"
+        },
+        "changed_lines": {
+          "b001_var_05.c": [
+            "-    size_t n = varint_int32_encode(low, out);",
+            "+    size_t n = varint_int32_pack(low, out);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "6c3d777d0b3812cc5c25e05f8a0143ec5176ea3c0fb120192113451fc1215e38",
+      "split": "train",
+      "parent_candidate_id": "b001_train_var_06",
+      "repair_candidate_id": "b003_train_repair_b001_train_var_06",
+      "task_family": "scale_varint_encoding",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Pass a terminated varint followed by unrelated bytes and check the decoder reports only consumed bytes.",
+      "repair_prompt": "Repair the compiler failure in `b001_var_06.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_var_06\",\n    name=\"b001_var_06 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_var_06_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_var_06.c`\n```c\n#include <furi.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b001_var_06_app(void* p) {\n    UNUSED(p);\n    const uint8_t input[] = {0xACU, 0x02U, 0x7FU};\n    uint32_t value = 0U;\n    furi_check(varint_uint32_unpack(&value, input) == 2U);\n    furi_check(value == 300U);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_var_06.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "62a01a564a1823201be277b18c85077d5cb826b67454ffb9bbb9feb4d82043fb",
+          "b001_var_06.c": "84686f26c445000b32da5d2de3e24eca572df425579f11338cb43bb18ee00a7e"
+        },
+        "changed_lines": {
+          "b001_var_06.c": [
+            "-    furi_check(varint_uint32_unpack(&value, input) == 2U);",
+            "+    furi_check(varint_uint32_unpack(&value, input, sizeof(input)) == 2U);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "4be5690b998e73087ccd477783a877978808f13436aebcae000b153ac904cec5",
+      "split": "train",
+      "parent_candidate_id": "b001_train_mtx_01",
+      "repair_candidate_id": "b003_train_repair_b001_train_mtx_01",
+      "task_family": "train_family_furi_mutex_synchronization",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an external app that acquires a recursive FuriMutex twice from one thread and releases both levels.",
+      "repair_prompt": "Repair the compiler failure in `b001_mtx_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_mtx_01\",\n    name=\"b001_mtx_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_mtx_01.c`\n```c\n#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_01_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursiveLock);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_get_owner(m) == furi_thread_get_current",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_mtx_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "054e44a5c743dbabdf093e7a52edf66cab4f0a501692ca770611149b060aaa0d",
+          "b001_mtx_01.c": "76675992feb82d92b333299126d3e972019812c64e3287fe1465bf743fbadff8"
+        },
+        "changed_lines": {
+          "b001_mtx_01.c": [
+            "-    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursiveLock);",
+            "+    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursive);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "7afb028340b30daceabbf440ec7231062ae96fc3e1c57eb77102175977fbb221",
+      "split": "train",
+      "parent_candidate_id": "b001_train_mtx_02",
+      "repair_candidate_id": "b003_train_repair_b001_train_mtx_02",
+      "task_family": "train_family_furi_mutex_synchronization",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Show that a normal mutex held by the current thread returns resource error for a zero-timeout second acquire.",
+      "repair_prompt": "Repair the compiler failure in `b001_mtx_02.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_mtx_02\",\n    name=\"b001_mtx_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_mtx_02.c`\n```c\n#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_02_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeNormal);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_acquire(m, FuriWaitForever) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U, NULL) == FuriStatusErrorResource);\n    furi_check(furi_mutex_release(m) == Fu",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_mtx_02.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "0b9ed19c08ea05bc5077bfba09f091016af276005116fed9f6a5ecdb9e5527aa",
+          "b001_mtx_02.c": "2ec2bf5f13ac1f6c44fba35144f64942182dc68720617fb51be47baa374ef5d0"
+        },
+        "changed_lines": {
+          "b001_mtx_02.c": [
+            "-    furi_check(furi_mutex_acquire(m, 0U, NULL) == FuriStatusErrorResource);",
+            "+    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusErrorResource);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "e2973db946dc322188606ad19318b89a7a4ec2f44a2cefc1e5ec7851f9df762d",
+      "split": "train",
+      "parent_candidate_id": "b001_train_mtx_03",
+      "repair_candidate_id": "b003_train_repair_b001_train_mtx_03",
+      "task_family": "train_family_furi_mutex_synchronization",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Build an app checking that recursive owner identity remains set through the inner release and clears after the outer release.",
+      "repair_prompt": "Repair the compiler failure in `b001_mtx_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_mtx_03\",\n    name=\"b001_mtx_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_mtx_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_mtx_03.c`\n```c\n#include <furi.h>\n#include <furi/core/mutex.h>\n\nint32_t b001_mtx_03_app(void* p) {\n    UNUSED(p);\n    FuriMutex* m = furi_mutex_alloc(FuriMutexTypeRecursive);\n    furi_check(m != NULL);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_acquire(m, 0U) == FuriStatusOk);\n    furi_check(furi_mutex_release(m) == FuriStatusOk);\n    furi_check",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 2,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_mtx_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "12105c72b18a31851648912735942e8f9bdabbb4fe6918205b99607c70c04289",
+          "b001_mtx_03.c": "40b3fac148aae3952e5100015a3630437cbe3ee66e0943b6c17fdc14c03bdba0"
+        },
+        "changed_lines": {
+          "b001_mtx_03.c": [
+            "-    furi_check(furi_mutex_owner(m) == furi_thread_get_current_id());",
+            "+    furi_check(furi_mutex_get_owner(m) == furi_thread_get_current_id());"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "254931bef695afc2a974b267279a3a80bc1fe5ea1b4d580c28aa4c3a090acfc0",
+      "split": "train",
+      "parent_candidate_id": "b001_train_str_01",
+      "repair_candidate_id": "b003_train_repair_b001_train_str_01",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create a complete external C app that formats a signed reading and a sequence number in a FuriString, then checks content and size.",
+      "repair_prompt": "Repair the compiler failure in `b001_str_01.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_str_01\",\n    name=\"b001_str_01 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_01_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_str_01.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_01_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_printf_alloc(\"T=%+d;N=%u\", -7, 12U);\n    furi_check(furi_string_cmp_str(s, \"T=-7;N=12\") == 0);\n    furi_check(furi_string_size(s) == 9U);\n    furi_string_free(s);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 2,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_str_01.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "2519e496a6ee1c3cfbc90791f7730bc213f83c0e67a68167132dfcddf035dc40",
+          "b001_str_01.c": "227f160c030bb31ade4b2fa68719cd7a95735e6bd434a5346c89dc9f6edc1bc4"
+        },
+        "changed_lines": {
+          "b001_str_01.c": [
+            "-    FuriString* s = furi_string_printf_alloc(\"T=%+d;N=%u\", -7, 12U);",
+            "+    FuriString* s = furi_string_alloc_printf(\"T=%+d;N=%u\", -7, 12U);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "95866a2239529fe304144e5d8e517977b7a3f652ed951898bd8a382233b3f471",
+      "split": "train",
+      "parent_candidate_id": "b001_train_str_03",
+      "repair_candidate_id": "b003_train_repair_b001_train_str_03",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Build a complete external app that accepts a mixed-case filename suffix with the case-insensitive FuriString API.",
+      "repair_prompt": "Repair the compiler failure in `b001_str_03.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_str_03\",\n    name=\"b001_str_03 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_03_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_str_03.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_03_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_set_str(\"capture.BIN\");\n    furi_check(furi_string_end_withi_str(s, \".bin\", 0U));\n    furi_check(!furi_string_end_with_str(s, \".bin\"));\n    furi_string_free(s);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_str_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "e39cfcd1bf8adca5a79ba51847314da2edaa3bfcffbf05e59843ad15c8e5a72b",
+          "b001_str_03.c": "eddb43da4120c8e96fce6d400cac1f14cfeff7f61861c0fdfa25ca3a65dfe890"
+        },
+        "changed_lines": {
+          "b001_str_03.c": [
+            "-    furi_check(furi_string_end_withi_str(s, \".bin\", 0U));",
+            "+    furi_check(furi_string_end_withi_str(s, \".bin\"));"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "c52b91490e7a7f2802f63ef28a58fb69ef3d224d74372f78ffe9ecbbc88dc3bc",
+      "split": "train",
+      "parent_candidate_id": "b001_train_str_04",
+      "repair_candidate_id": "b003_train_repair_b001_train_str_04",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Write an external app that locates the second occurrence of a delimiter by starting the search after the first.",
+      "repair_prompt": "Repair the compiler failure in `b001_str_04.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_str_04\",\n    name=\"b001_str_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_str_04.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_04_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_set_str(\"a:b:c\");\n    furi_check(furi_string_search_str(s, \":\", 2U) == 3U);\n    furi_check(furi_string_search_str(s, \"z\", 0U) == FURI_STRING_NOT_FOUND);\n    furi_string_free(s);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_str_04.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "f1f84f2517d48336f0cbe8d52d33e48dd0a792cc97372c853e119ea7dcb8104e",
+          "b001_str_04.c": "dec7b05faee5fda97354e8044a78ce96949fc5ccbf75a0eefe450d7d293066bb"
+        },
+        "changed_lines": {
+          "b001_str_04.c": [
+            "-    furi_check(furi_string_search_str(s, \"z\", 0U) == FURI_STRING_NOT_FOUND);",
+            "+    furi_check(furi_string_search_str(s, \"z\", 0U) == FURI_STRING_FAILURE);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "89c4ac6bfa94ec26ce0753ac267b4c4c7e0fd8683798b35e0e494d7ac5f3e130",
+      "split": "train",
+      "parent_candidate_id": "b001_train_str_05",
+      "repair_candidate_id": "b003_train_repair_b001_train_str_05",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an external C app that replaces all occurrences of a short token and checks the resulting string.",
+      "repair_prompt": "Repair the compiler failure in `b001_str_05.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_str_05\",\n    name=\"b001_str_05 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_05_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_str_05.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_05_app(void* p) {\n    UNUSED(p);\n    FuriString* s = furi_string_alloc_set_str(\"red,red,blue\");\n    furi_string_replace_all_str(s, \"red\");\n    furi_check(furi_string_equal_str(s, \"x,x,blue\"));\n    furi_string_free(s);\n    return 0;\n}\n```",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_str_05.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "3272410814b1582bd57c5d56dc9a396b08c1cdd5cffe65c90379c9b518be9992",
+          "b001_str_05.c": "9572dbce4b3ba1316d2263269ee053f9fe76de5177aca11dd2d52338ded2e6ed"
+        },
+        "changed_lines": {
+          "b001_str_05.c": [
+            "-    furi_string_replace_all_str(s, \"red\");",
+            "+    furi_string_replace_all_str(s, \"red\", \"x\");"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "551ae54c0446ce8c0442eae89e32ff0569b5473f121daa27559ae7fe9b1b0b2c",
+      "split": "train",
+      "parent_candidate_id": "b001_train_str_06",
+      "repair_candidate_id": "b003_train_repair_b001_train_str_06",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an external app that swaps two FuriString values and verifies both destinations.",
+      "repair_prompt": "Repair the compiler failure in `b001_str_06.c` for the pinned Flipper SDK. Return the complete corrected C source and `application.fam`. Preserve the program's existing checks and behavior, use the exported API signature, and retain its cleanup.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_str_06\",\n    name=\"b001_str_06 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_str_06_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b001_str_06.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b001_str_06_app(void* p) {\n    UNUSED(p);\n    FuriString* left = furi_string_alloc_set_str(\"left\");\n    FuriString* right = furi_string_alloc_set_str(\"right\");\n    furi_string_exchange(left, right);\n    furi_check(furi_string_equal_str(left, \"right\"));\n    furi_check(furi_string_equal_str(right, \"left\"));\n    furi_",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "b001_str_06.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "f566699684b8a0111664ca9c6b1bcd4bbcf13b027d328587efcf9adc3359f37f",
+          "b001_str_06.c": "dfe12c4308f4420896014387a571b4859822fc8bda087be174edcc2e9b93b46f"
+        },
+        "changed_lines": {
+          "b001_str_06.c": [
+            "-    furi_string_exchange(left, right);",
+            "+    furi_string_swap(left, right);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "047844f2b98b2e95d99a42b44f4cfa3cc63fd9c301c529b14d6866209930ef9e",
+      "split": "train",
+      "parent_candidate_id": "b004_train_str_04",
+      "repair_candidate_id": "b021_train_repair_b004_train_str_04",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "furi_hal_api_usage",
+      "repair_type": "behavior_runtime_repair",
+      "parent_prompt": "Create an app replacing a selected fixed-length span inside an FuriString and checking the resulting contents.",
+      "repair_prompt": "Repair the observed runtime behavior in the complete app below. Keep its stated result `ABQ-Z` and its assertion; do not weaken or remove the expected-result check. The pinned FuriString positional replacement removes the requested number of bytes beginning at the offset, then inserts the replacement. Change the API usage so the existing input produces the stated result, and return the complete corrected `application.fam` and C source.\n\nObserved host assertion failure: `Assertion failed: (furi_string_equal_str(code, \"ABQ-Z\"))`. The code compiled successfully before failing at runtime.\n\n### Broken `application.fam`\n```python\nApp(\n    appid=\"b004_train_str_04\",\n    name=\"b004_train_str_04 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_str_04_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n```\n\n### Broken C source `b004_train_str_04.c`\n```c\n#include <",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "compile_succeeded_before_runtime_failure": true,
+        "observed_assertion": "`Assertion failed: (furi_string_equal_str(code, \"ABQ-Z\"))`. The code compiled successfully before failing at runtime.",
+        "broken_full_prompt_sha256": "16338242532ee8f3942764a069df01ebe749ae7db5956332bd55c0ef52761490",
+        "archived_file_map": false
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "f8e0571ae7a41e229b03946d372f73c58b83224e9272858d3e69b70ae42ada3e",
+      "split": "train",
+      "parent_candidate_id": "b005_train_str_03",
+      "repair_candidate_id": "b031_train_repair_b005_train_str_03",
+      "task_family": "v2_furi_string_builder",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create an app that clones two parsed tokens into a StrBuffer, resets the scratch FuriString between tokens, and verifies both owned values before bulk cleanup.",
+      "repair_prompt": "Repair the archived pinned-SDK compiler failure in `b005_train_str_03.c`. The original build reports `unknown type name 'StrBuffer'` and `implicit declaration of function 'str_buffer_make_owned_clone' [-Werror=implicit-function-declaration]`. This program uses the public StrBuffer owned-clone API; add and bind its correct public SDK header/source, then preserve the two cloned token values across scratch-string resets and retain the existing cleanup. Return the complete corrected C source and `application.fam`.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b005_train_str_03\",\n    name=\"b005_train_str_03 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_str_03_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n```\n\n### Initial Broken `b005_train_str_03.c`\n```c\n#include <furi.h>\n#include <furi/core/string.h>\n\nint32_t b005_train_str_03_",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 8,
+        "archived_broken_files": [
+          "application.fam",
+          "b005_train_str_03.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "37c68cbefeaf7b81c9af88e836e9349476edd13dd201bd294436428d559da677",
+          "b005_train_str_03.c": "7dad41edafb7cd13ad3a7faf7ca98da5d4a39f7d6af5c6ee605f6529367e5743"
+        },
+        "changed_lines": {
+          "b005_train_str_03.c": [
+            "+#include <lib/toolbox/str_buffer.h>"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "25e4433a942ca7ee01f470d347a1e82caf734c3a323d3a7517d766dc4337d658",
+      "split": "validation",
+      "parent_candidate_id": "b001_val_semaphore_01",
+      "repair_candidate_id": "b003_val_repair_b001_val_semaphore_01",
+      "task_family": "v2_furi_semaphore_capacity",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 4, initial 1. Check count=1 and space=3; acquire once, then verify count=0 and space=4; release twice and verify count=2 and space=2. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_01. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The count accessor is called without its semaphore instance. Restore the required handle argument; retain the post-operation count assertion.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_val_semaphore_01\",\n    name=\"Semaphore 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_01_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_val_semaphore_01_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count()==1U); furi_c",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "c90dfe31530174b960d6c7658a50d617b6cfd8d9ccded761bd3d926f9ad0e699",
+          "main.c": "26f003e64e817661437ff4784c31dcaeaa8e3d754ace98d97de63e9f4f1e0bf6"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count()==1U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==4U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==2U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);",
+            "+    FuriSemaphore* s=furi_semaphore_alloc(4U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==4U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==2U); furi_check(furi_semaphore_get_space(s)==2U); furi_semaphore_free(s);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "fdf4d79e9774ee97970696ff6224dd687bbc3177603d6154869198b28e4e9367",
+      "split": "validation",
+      "parent_candidate_id": "b001_val_semaphore_02",
+      "repair_candidate_id": "b003_val_repair_b001_val_semaphore_02",
+      "task_family": "v2_furi_semaphore_capacity",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 3, initial 0. Verify count and space; release one token and verify; acquire it with timeout zero and verify both return to the initial state. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_02. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The acquire call omits its required timeout parameter. Restore the zero-tick argument so the existing deterministic check remains nonblocking.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_val_semaphore_02\",\n    name=\"Semaphore 2 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_02_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_val_semaphore_02_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(3U,0U); furi_check(s); furi_check(furi_semaphore_get_count(s)==0U); furi",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "fee1835394010dbb8904d2d3a114e3ebbf317b1f8d2bc36743567a959e2ab014",
+          "main.c": "4951106ef376c81b9db47def6a270b2a816dec760680f98958696aca6a26f6ad"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriSemaphore* s=furi_semaphore_alloc(3U,0U); furi_check(s); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_acquire(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==3U); furi_semaphore_free(s);",
+            "+    FuriSemaphore* s=furi_semaphore_alloc(3U,0U); furi_check(s); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==3U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==3U); furi_semaphore_free(s);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "1397fa8e22955f83eeb4cab854629d1d80b8a32f0050325aa1dacf023759fa48",
+      "split": "validation",
+      "parent_candidate_id": "b001_val_semaphore_03",
+      "repair_candidate_id": "b003_val_repair_b001_val_semaphore_03",
+      "task_family": "v2_furi_semaphore_capacity",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate binary semaphore (max 1, initial 1). Acquire the sole token, release it once, verify count=1, then verify a second release returns FuriStatusErrorResource and state remains full. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_03. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The release call supplies a timeout argument that the SDK function does not accept. Correct the call to the exported one-argument signature.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_val_semaphore_03\",\n    name=\"Semaphore 3 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_03_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_val_semaphore_03_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(1U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_c",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "aa8dccebeb84653cb4e4d72d76b9bb2b615426772c93e3d29c333d28f2ec5f55",
+          "main.c": "419884980cee7cd1b70b323db927009a9efb1c3e7714dfc15ccd1879c5313bb5"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriSemaphore* s=furi_semaphore_alloc(1U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_release(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_release(s)==FuriStatusErrorResource); furi_check(furi_semaphore_get_count(s)==1U); furi_semaphore_free(s);",
+            "+    FuriSemaphore* s=furi_semaphore_alloc(1U,1U); furi_check(s); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==1U); furi_check(furi_semaphore_release(s)==FuriStatusErrorResource); furi_check(furi_semaphore_get_count(s)==1U); furi_semaphore_free(s);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "fd0908cfb72e81045b0b92d47e5acf179bf3a6e5f6f7c509664df65b7cb0cc07",
+      "split": "validation",
+      "parent_candidate_id": "b001_val_semaphore_04",
+      "repair_candidate_id": "b003_val_repair_b001_val_semaphore_04",
+      "task_family": "v2_furi_semaphore_capacity",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 3, initial 3. Verify full count/zero space, acquire twice with zero timeout, then verify count=1 and space=2. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_04. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The source includes a nonexistent SDK header path. Restore the supported umbrella header so the app\u2019s Furi types and APIs are declared.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_val_semaphore_04\",\n    name=\"Semaphore 4 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_04_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi/core/semaphores.h>\n\nint32_t b001_val_semaphore_04_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(3U,3U); furi_check(s); furi_check(furi_semaphore_get_count(s)==",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "7eef16729abe8b7f317729ec572b3942f9ee7abc8f03357a4b36ab2c7a4184c7",
+          "main.c": "e8505dee893d1840cd48b699d9f182344254e478f83486e4397e65c792ae59af"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-#include <furi/core/semaphores.h>",
+            "+#include <furi.h>"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    },
+    {
+      "answer_sha256": "e681ae5acbdfbcd54d5d04dd000d7639e15ed32ec489e06a732c3be9b3345ecf",
+      "split": "validation",
+      "parent_candidate_id": "b001_val_semaphore_05",
+      "repair_candidate_id": "b003_val_repair_b001_val_semaphore_05",
+      "task_family": "v2_furi_semaphore_capacity",
+      "parent_task_category": "furi_hal_api_usage",
+      "repair_task_category": "compiler_error_repair",
+      "repair_type": "compiler_error_repair",
+      "parent_prompt": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 2, initial 0. Attempt zero-time acquire and require FuriStatusErrorResource; check count remains 0 and space remains 2. Release then acquire successfully and verify count 0. Free. Return complete main.c and application.fam.",
+      "repair_prompt": "Repair the compiler error in this complete external Flipper app derived from accepted parent b001_val_semaphore_05. Fix the single API/header/type error and return complete main.c and application.fam. Preserve the parent behavior, assertions, and resource cleanup; do not redesign the app.\n\nRepair guidance: The failed-acquire assertion names a nonexistent status constant. Use the SDK resource error returned for a zero-time acquire on an empty semaphore.\n\n### Initial Broken `application.fam`\n```python\nApp(\n    appid=\"b001_val_semaphore_05\",\n    name=\"Semaphore 5 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_val_semaphore_05_main\",\n)\n```\n\n### Initial Broken `main.c`\n```c\n#include <furi.h>\n\nint32_t b001_val_semaphore_05_main(void* context) {\n    UNUSED(context);\n    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==Fu",
+      "failure_evidence": {
+        "initial_broken_state_verified": true,
+        "initial_broken_error_count": 1,
+        "archived_broken_files": [
+          "application.fam",
+          "main.c"
+        ],
+        "broken_file_sha256": {
+          "application.fam": "ee786e4c807618bf0ace51414e92b97fa9e831d921a352cf16af62edc8c5d8f1",
+          "main.c": "1ffa4bc54c81ab91e8c464100d1e4a21141fc0dfb4d518f65fb661d05ede3014"
+        },
+        "changed_lines": {
+          "main.c": [
+            "-    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusErrorEmpty); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_semaphore_free(s);",
+            "+    FuriSemaphore* s=furi_semaphore_alloc(2U,0U); furi_check(s); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusErrorResource); furi_check(furi_semaphore_get_count(s)==0U); furi_check(furi_semaphore_get_space(s)==2U); furi_check(furi_semaphore_release(s)==FuriStatusOk); furi_check(furi_semaphore_acquire(s,0U)==FuriStatusOk); furi_check(furi_semaphore_get_count(s)==0U); furi_semaphore_free(s);"
+          ]
+        }
+      },
+      "matching_answers_are_exact_answer_files_equal": true,
+      "input_contract_assessment": "Repair row has a distinct broken code/prompt input and an independently recorded failure; see the per-row initial failure evidence."
+    }
+  ]
+}

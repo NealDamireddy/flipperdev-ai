@@ -1,0 +1,42 @@
+{
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_010/revision3/candidates.jsonl",
+  "sha256": "fbb40477bfc3cea027d37254f014eb53341bdf55bd81b04e22dfa1d4e21ed29d",
+  "revision": 3,
+  "author_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "candidate_count": 20,
+  "changed_accepted_candidate_count": 19,
+  "changed_candidate_ids": [
+    "b010_train_submenu_01",
+    "b010_train_submenu_02",
+    "b010_train_submenu_03",
+    "b010_train_varitem_01",
+    "b010_train_varitem_02",
+    "b010_train_varitem_03",
+    "b010_train_textinput_01",
+    "b010_train_textinput_02",
+    "b010_train_textinput_03",
+    "b010_train_byteinput_01",
+    "b010_train_byteinput_02",
+    "b010_train_byteinput_03",
+    "b010_train_buttonmenu_01",
+    "b010_train_buttonmenu_02",
+    "b010_train_buttonmenu_03",
+    "b010_train_widget_01",
+    "b010_train_widget_02",
+    "b010_train_widget_03",
+    "b010_train_popup_02"
+  ],
+  "unchanged_rejected_candidate_ids": [
+    "b010_train_popup_01"
+  ],
+  "source_of_truth": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_010/revision2/run/release/train.jsonl",
+  "validation": {
+    "all_accepted_batch010_train_rows_accounted_for": "passed",
+    "only_back_callback_attach_view_call_order_changed": "passed",
+    "rejected_popup01_unchanged": "passed",
+    "current_published_release_used_as_code_baseline": "passed",
+    "sdk_build": "not run by author; independent fresh review/build required"
+  },
+  "revision_metadata": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_010/revision3/generation_lineage.json",
+  "answer_hash_diff": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_010/revision3/answer_hash_diff.json"
+}

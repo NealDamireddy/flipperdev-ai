@@ -1,0 +1,17 @@
+{
+  "answer_sha256": "1d2c3e5883213eaeedbd552a989ebb825294561550af7a9783932be4a263ab41",
+  "base_files_match_current_selected_parent": true,
+  "candidate_id": "b040_train_extend_path_guarded_join",
+  "current_selected_parent_export": "export_auto_5b08b7ffb02b8490",
+  "fresh_sdk_build": "passed",
+  "paired_actual_source_host_report_sha256": "0a331891d035c4864dec5406187a1cb8d16c2b268d99fd58770bc63783549c7d",
+  "parent_candidate_id": "b002_train_path_05",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "semantic_disposition": "Exact parent answer and identity are preserved and match the current selected parent. The added lexical containment checks and clone-then-commit behavior are unchanged from the prior independently reviewed revision. Fresh SDK build and paired actual pinned Path/FuriString host run passed; no device runtime claim.",
+  "source_binding": {
+    "lib/toolbox/path.c": "906943f9c43e450964321a42e84e2d8a177f36779abeb30e5dc984243022bfe7",
+    "lib/toolbox/path.h": "d1e2cfb1be770e60ee10324b564c2e9d7e3bb433a17c8a28e72eb7d74f3cd63a"
+  },
+  "task_kind": "feature_extension",
+  "verdict": "accepted"
+}

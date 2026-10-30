@@ -1,0 +1,102 @@
+{
+  "all_checks_pass": true,
+  "answer_similarity_vs_v1": [
+    {
+      "answer_file": "main.c",
+      "best_v1_answer_similarity": 0.1686,
+      "candidate_id": "v2_string_builder"
+    },
+    {
+      "answer_file": "application.fam",
+      "best_v1_answer_similarity": 0.6205,
+      "candidate_id": "v2_string_builder"
+    },
+    {
+      "answer_file": "main.c",
+      "best_v1_answer_similarity": 0.1021,
+      "candidate_id": "v2_semaphore_capacity"
+    },
+    {
+      "answer_file": "application.fam",
+      "best_v1_answer_similarity": 0.5946,
+      "candidate_id": "v2_semaphore_capacity"
+    },
+    {
+      "answer_file": "main.c",
+      "best_v1_answer_similarity": 0.1407,
+      "candidate_id": "v2_event_flag_lifecycle"
+    },
+    {
+      "answer_file": "application.fam",
+      "best_v1_answer_similarity": 0.6025,
+      "candidate_id": "v2_event_flag_lifecycle"
+    }
+  ],
+  "cross_batch_split_overlap_violations": [],
+  "heldout_any_identifier_and_path_scan": [
+    {
+      "candidate_id": "v2_string_builder",
+      "clean": true,
+      "hits": {
+        "family_ids": [],
+        "reserved_paths": [],
+        "reserved_symbols": []
+      },
+      "split": "train"
+    },
+    {
+      "candidate_id": "v2_semaphore_capacity",
+      "clean": true,
+      "hits": {
+        "family_ids": [],
+        "reserved_paths": [],
+        "reserved_symbols": []
+      },
+      "split": "validation"
+    },
+    {
+      "candidate_id": "v2_event_flag_lifecycle",
+      "clean": true,
+      "hits": {
+        "family_ids": [],
+        "reserved_paths": [],
+        "reserved_symbols": []
+      },
+      "split": "test"
+    }
+  ],
+  "source_path_families_splits": {
+    "v1": {
+      "applications/examples/example_event_loop/application.fam": "train",
+      "applications/examples/example_event_loop/example_event_loop_mutex.c": "train",
+      "applications/examples/example_event_loop/example_event_loop_timer.c": "train",
+      "applications/examples/example_thermo/README.md": "train",
+      "applications/examples/example_thermo/application.fam": "train",
+      "applications/examples/example_thermo/example_thermo.c": "train",
+      "applications/examples/example_view_holder/application.fam": "train",
+      "applications/examples/example_view_holder/example_view_holder.c": "train",
+      "applications/system/js_app/examples/apps/Scripts/Examples/delay.js": "unassigned_no_instruction_row",
+      "applications/system/js_app/examples/apps/Scripts/Examples/notify.js": "unassigned_no_instruction_row",
+      "documentation/js/js_builtin.md": "unassigned_no_instruction_row",
+      "documentation/js/js_notification.md": "unassigned_no_instruction_row",
+      "furi/core/mutex.c": "train",
+      "furi/core/mutex.h": "train",
+      "lib/subghz/environment.h": "test",
+      "lib/subghz/protocols/princeton.c": "test",
+      "lib/subghz/protocols/princeton.h": "test",
+      "lib/subghz/receiver.h": "test",
+      "lib/subghz/subghz_protocol_registry.h": "test",
+      "targets/f7/furi_hal/furi_hal_random.c": "validation",
+      "targets/furi_hal_include/furi_hal_random.h": "validation"
+    },
+    "v2": {
+      "furi/core/event_flag.c": "test",
+      "furi/core/event_flag.h": "test",
+      "furi/core/semaphore.c": "validation",
+      "furi/core/semaphore.h": "validation",
+      "furi/core/string.c": "train",
+      "furi/core/string.h": "train"
+    }
+  },
+  "within_v2_duplicate_violations": []
+}

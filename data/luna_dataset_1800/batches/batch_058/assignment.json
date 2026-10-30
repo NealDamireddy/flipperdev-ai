@@ -1,0 +1,45 @@
+{
+  "batch_id": "batch_058",
+  "families": [
+    {
+      "behavior": "Create a complete external app that attempts one bounded speaker acquire for a pending alert. If acquire fails, preserve the alert's pending flag and completion count and make no speaker operation or release call. If it succeeds, start one validated cue, stop it, update the app state, and release exactly once. Do not claim sound was emitted.",
+      "candidate_id": "b058_train_speaker_acquire_fallback",
+      "family": "train_hal_speaker_owned_playback",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_speaker.h",
+        "targets/f7/furi_hal/furi_hal_speaker.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app for a short three-note cue. Validate every frequency in 20..8000 Hz, every volume in 0..1, and every duration against the app's fixed nonzero upper bound before attempting speaker acquire. The range conjunction must reject NaN and infinities. On invalid input, do not acquire. On failed acquire, do not call speaker operations or release. On success, start and stop each validated note under the same lease and release once after the sequence. No acoustic or timing claims.",
+      "candidate_id": "b058_train_speaker_validated_sequence",
+      "family": "train_hal_speaker_owned_playback",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_speaker.h",
+        "targets/f7/furi_hal/furi_hal_speaker.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that stores the current alert profile as frequency and volume. A profile replacement must validate both finite bounded values before changing either stored field. Reject out-of-range, NaN, and infinite values while preserving the previous profile. Only after a valid profile is committed may the app attempt speaker acquire; failed acquisition preserves the committed profile and makes no speaker calls/release. If acquired, play/stop the selected profile and release. Do not claim acoustic output.",
+      "candidate_id": "b058_train_speaker_profile_transaction",
+      "family": "train_hal_speaker_owned_playback",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_speaker.h",
+        "targets/f7/furi_hal/furi_hal_speaker.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external app that owns one speaker lease for a cue with an explicit mute transition. Validate the selected frequency and both volumes using the 20..8000 Hz and 0..1 finite comparison bounds before acquiring. If acquire fails, return without speaker calls/release. If it succeeds, start the cue, call set_volume(0.0f) to mute/stop, then call start again with the same frequency and positive bounded volume to resume; stop and release exactly once. Do not assume that setting a positive volume alone restarts a stopped timer, and do not claim sound was emitted.",
+      "candidate_id": "b058_train_speaker_zero_volume_resume",
+      "family": "train_hal_speaker_owned_playback",
+      "sources": [
+        "targets/furi_hal_include/furi_hal_speaker.h",
+        "targets/f7/furi_hal/furi_hal_speaker.c"
+      ],
+      "split": "train"
+    }
+  ]
+}

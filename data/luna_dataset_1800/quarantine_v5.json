@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "revision": 5,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "entries": [
+    {
+      "candidate_id": "b001_train_crc_04",
+      "reason": "Low-information assertion: checks equality against the same CRC API call with identical bytes and length, then only checks inequality for a shorter length; lacks an independently known expected CRC output.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_04",
+      "reason": "Repair answer inherits the weak CRC assertions of parent b001_train_crc_04; repair input is distinct, but does not improve the answer\u2019s information content.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b001_train_crc_05",
+      "reason": "Low-information assertion: verifies only that two CRC values from different initial seeds differ, without asserting a known expected result or stronger seeded-update property.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    },
+    {
+      "candidate_id": "b003_train_repair_b001_train_crc_05",
+      "reason": "Repair answer inherits the weak seed-inequality-only assertion of parent b001_train_crc_05; repair input is distinct, but does not improve the answer\u2019s information content.",
+      "evidence_path": "diversity_audit_v1.json",
+      "evidence_sha256": "2f4c13f27ccad865f82fc552610106760d309266f50b22469f1979578c77f16d"
+    }
+  ]
+}

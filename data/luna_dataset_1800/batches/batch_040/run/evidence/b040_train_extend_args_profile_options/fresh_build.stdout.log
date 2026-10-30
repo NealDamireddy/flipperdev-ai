@@ -1,0 +1,27 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/.vscode/compile_commands.json
+
+In file included from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/furi.h:22,
+                 from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c:1:
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c: In function 'parse_profile_options':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c:8:140: error: passing argument 2 of 'furi_string_set' discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
+    8 |     FuriString* args=furi_string_alloc();FuriString* option=furi_string_alloc();FuriString* value=furi_string_alloc();furi_string_set(args,input);
+      |                                                                                                                                            ^~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/string.h:638:12: note: in definition of macro 'FURI_STRING_SELECT2'
+  638 |         a, b)
+      |            ^
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c:8:119: note: in expansion of macro 'furi_string_set'
+    8 |     FuriString* args=furi_string_alloc();FuriString* option=furi_string_alloc();FuriString* value=furi_string_alloc();furi_string_set(args,input);
+      |                                                                                                                       ^~~~~~~~~~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/string.h:197:54: note: expected 'FuriString *' but argument is of type 'const FuriString *'
+  197 | void furi_string_set(FuriString* string, FuriString* source);
+      |                                          ~~~~~~~~~~~~^~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c:23:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+   23 |     if(!have_label||!have_limit)ok=false;if(ok)*output=next;
+      |     ^~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_040/run/evidence/b040_train_extend_args_profile_options/workspace/b002_train_args_03.c:23:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   23 |     if(!have_label||!have_limit)ok=false;if(ok)*output=next;
+      |                                          ^~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_train_args_03/b002_train_args_03.o] Error 1

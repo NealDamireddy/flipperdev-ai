@@ -1,0 +1,25 @@
+{
+  "batch_id": "batch_079",
+  "families": [
+    {
+      "behavior": "Create a complete external app for searching a small built-in catalog. First collect a 1–8 character query with TextInput, then rebuild a Submenu from catalog entries whose titles contain that query as a case-insensitive ASCII substring. Use stable catalog IDs as submenu callback values rather than filtered row positions. The catalog titles are \"RFID inventory\", \"NFC tag reader\", \"Infrared remote\", \"Sub-GHz remote\", \"USB device logs\", and \"GPIO monitor\". For query \"rF\", show only RFID inventory; for \"rEmOtE\", show the Infrared and Sub-GHz entries in their original order; for \"zz\", show a selectable \"No matches - Search again\" row that resets the text buffer and starts a fresh query. Selecting a real match must preserve its stable catalog ID. Back from either view exits cleanly. Keep the text buffer and callback context alive until each view is detached, rebuild the submenu only on the app thread after TextInput returns, and free each module after detachment.",
+      "candidate_id": "b079_train_submenu_catalog_query_filter",
+      "family": "gui_submenu_selection",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

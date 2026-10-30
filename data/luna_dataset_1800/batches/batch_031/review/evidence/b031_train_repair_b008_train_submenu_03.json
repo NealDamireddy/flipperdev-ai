@@ -1,0 +1,52 @@
+{
+  "answer_sha256": "9155887000d649b00cfadf9f4cd2209281f75bfdec250195fae152b0633a7103",
+  "candidate_id": "b031_train_repair_b008_train_submenu_03",
+  "fresh_sdk_gate": {
+    "accepted": true,
+    "broken_error_count": 1,
+    "corrected_error_count": 0,
+    "verification_record_sha256": "208f54520464c1eea00aa23a0f92a9216b630eaa87e012a2f54717cb72e3591c"
+  },
+  "generator_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "independent_review": "Accepted: the frozen verifier independently rebuilt the supplied full broken app and recorded 1 compiler errors, then freshly built the corrected answer with zero errors. The fix adds the required public ordinary callback correction; the exact answer is byte-identical to selected parent b008_train_submenu_03. This is a concrete compiler-defect repair with a distinct broken input, and the output remains the previously reviewed parent code. Fresh SDK build passed; no UI runtime claim is made.",
+  "initial_broken_files": [
+    "application.fam",
+    "b008_train_submenu_03.c"
+  ],
+  "initial_broken_files_sha256": "73db5068a4c899c8f4ad02fa37b5f3159d89fe13a6df9d89a82f48d757d098c3",
+  "limitations": "Compilation repair and source/API review only; no device UI execution.",
+  "parent_candidate_id": "b008_train_submenu_03",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "runtime_evidence": {
+    "reason": "These are compile-time repairs; GUI interaction is not simulated.",
+    "status": "not_run"
+  },
+  "scenario": "compiler-error repair preserving parent exact answer",
+  "schema_version": 1,
+  "source_binding": {
+    "applications/services/gui/gui.c": "c1301da8fe09d63d3dbc5c1827df76feb31ed9fac93789733091c0ac0c90ac38",
+    "applications/services/gui/gui.h": "9a78529b1bb038699a54efad973c8ca0dd7fdded515e789e1cd7fe45fc8cd3f0",
+    "applications/services/gui/modules/submenu.c": "cb8d82dbd802782ac3a2d864d03b4b14abcb8e474b159dba0520bb0872ee02e4",
+    "applications/services/gui/modules/submenu.h": "b1fbd439d50ed49d36ece4fcb0e4ba24dab655cc9d9d41b322df52f950c30032",
+    "applications/services/gui/view_holder.c": "842993f737b22f98b9d74aaa4857cd089f58ac909fc4f110b864606a48629b37",
+    "applications/services/gui/view_holder.h": "9cbd426979d8722d55e13a2ac457d39870a761086eff4762a707662567a23431",
+    "furi/core/record.c": "9611f7a104431fb360c0b78a721e77c639776a24a81b7fd8eda84be5a4446135",
+    "furi/core/record.h": "9cf564352c0364229c85262d171cf5a29a1770c1c8471292c08b9b781e2b25aa",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "source_license_basis": "Pinned Momentum-Firmware commit d3f89dfe2ef6b01839201598e9be1590cba80322; source entries are pinned manifest GPL-3.0.",
+  "source_paths": [
+    "applications/services/gui/gui.c",
+    "applications/services/gui/gui.h",
+    "applications/services/gui/modules/submenu.c",
+    "applications/services/gui/modules/submenu.h",
+    "applications/services/gui/view_holder.c",
+    "applications/services/gui/view_holder.h",
+    "furi/core/record.c",
+    "furi/core/record.h",
+    "furi/core/thread.c",
+    "furi/core/thread.h"
+  ],
+  "verdict": "accepted"
+}

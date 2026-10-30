@@ -1,0 +1,16 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_02/workspace/b008_train_textinput_02.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_02/workspace/.vscode/compile_commands.json
+
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_02/workspace/b008_train_textinput_02.c: In function 'b008_train_textinput_02_app':
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_02/workspace/b008_train_textinput_02.c:38:18: error: 'context' redeclared as different kind of symbol
+   38 | ValidatorContext context = {.prefix = 'A'};
+      |                  ^~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_02/workspace/b008_train_textinput_02.c:36:43: note: previous definition of 'context' with type 'void *'
+   36 | int32_t b008_train_textinput_02_app(void* context) {
+      |                                     ~~~~~~^~~~~~~
+/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_008/run/evidence/b008_train_textinput_02/workspace/b008_train_textinput_02.c:38:18: error: unused variable 'context' [-Werror=unused-variable]
+   38 | ValidatorContext context = {.prefix = 'A'};
+      |                  ^~~~~~~
+cc1: all warnings being treated as errors
+scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b008_train_textinput_02/b008_train_textinput_02.o] Error 1

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b005_train_args_05",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_argument_parsing",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "furi/core/string.c",
+      "furi/core/string.h",
+      "lib/toolbox/args.c",
+      "lib/toolbox/args.h",
+      "lib/toolbox/strint.c",
+      "lib/toolbox/strint.h",
+      "lib/toolbox/varint.c",
+      "lib/toolbox/varint.h"
+    ]
+  },
+  "answer_sha256": "8b3a469ddedf1b76d156c2aeb6d250c867c2577edd98e6f91078392591009006",
+  "answer_file_sha256": {
+    "application.fam": "e622fdb493ed226bd61832f3396c881c7e46eb15d12ff51e72f187619955269a",
+    "b005_train_args_05.c": "b6352747ea8024adcb075a24f3868c54d34e7ee9dd19eb339de968225a4e1280"
+  },
+  "reviewed_prompt": "Create an app that reads a maximum-packet-size option, converts its decimal token, rejects a value outside the allowed protocol range, and encodes only an accepted value.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b005_train_args_05\",\n    name=\"b005_train_args_05 Utility Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b005_train_args_05_app\",\n    stack_size=2048,\n    fap_category=\"Examples\",\n)\n",
+    "b005_train_args_05.c": "#include <furi.h>\n#include <furi/core/string.h>\n#include <lib/toolbox/args.h>\n#include <lib/toolbox/strint.h>\n#include <lib/toolbox/varint.h>\n\nint32_t b005_train_args_05_app(void* p) {\n    UNUSED(p);\n    FuriString* args = furi_string_alloc_set_str(\"--max-payload 128\");\n    FuriString* option = furi_string_alloc();\n    furi_check(args_read_string_and_trim(args, option));\n    furi_check(furi_string_equal_str(option, \"--max-payload\"));\n    furi_string_free(option);\n    uint32_t limit = 0U; char* end = NULL;\n    furi_check(strint_to_uint32(furi_string_get_cstr(args), &end, &limit, 10U) == StrintParseNoError);\n    furi_check(*end == '\\0' && limit > 0U && limit <= 256U);\n    uint8_t encoded[5] = {0U};\n    furi_check(varint_uint32_pack(limit, encoded) == 2U);\n    furi_check(encoded[0] == 0x80U && encoded[1] == 0x01U);\n    furi_string_free(args);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "Independent review passed for the selected valid input: parser consumes max-payload option, parses full decimal token 128, checks protocol bound, and packs canonical two-byte varint 80 01. It exercises the accepted path; this fixed-input app does not execute an out-of-range rejection branch.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+      "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+      "lib/toolbox/varint.c": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+      "lib/toolbox/varint.h": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7"
+    },
+    "manifest_records": {
+      "furi/core/string.c": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.c",
+        "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "furi/core/string.h": {
+        "record_id": "momentum@d3f89dfe:furi/core/string.h",
+        "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.c",
+        "sha256": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/args.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/args.h",
+        "sha256": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.c",
+        "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.h",
+        "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/varint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.c",
+        "sha256": "2949f2ba033cdb4098f85b0312dd5ea6fe80fa6eeb73591f7221c8f67af758ac",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/varint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/varint.h",
+        "sha256": "d9d3d9b43f62e27dbcbe82246f44e3c22248158643755f0386582b9d4e38bfd7",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "b75133d7914ebbaad3637e6b269237304f745d11870352ee45013949c880d600",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/fresh_build.json",
+        "sha256": "853cbca46f3ce8f9d174f01a7f259d9c7ebabaed493fe5a01586bc027913a4b7"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/fresh_build.stdout.log",
+        "sha256": "230b0db4d5784f28c91a757db203221ef15d5cd094485f58c049168a81d76431"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/verification_evidence.json",
+        "sha256": "f4fca99ca4e32530bb891366929e8fa016f69edf0a7f43d8619369d98329eae1"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/workspace/.vscode/compile_commands.json",
+        "sha256": "8fa11ee461935783a455adccc8dceb7a5c826790ea4a424644b165b8ce4b1586"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/workspace/application.fam",
+        "sha256": "e622fdb493ed226bd61832f3396c881c7e46eb15d12ff51e72f187619955269a"
+      },
+      "workspace/b005_train_args_05.c": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/workspace/b005_train_args_05.c",
+        "sha256": "b6352747ea8024adcb075a24f3868c54d34e7ee9dd19eb339de968225a4e1280"
+      },
+      "workspace/dist/b005_train_args_05.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/workspace/dist/b005_train_args_05.fap",
+        "sha256": "30a2cef85c929f9c7643bcceffba727d54c01f6c90fa6badfd58ac09c264f23f"
+      },
+      "workspace/dist/debug/b005_train_args_05_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_005/run/evidence/b005_train_args_05/workspace/dist/debug/b005_train_args_05_d.elf",
+        "sha256": "97b65d247a37498f91478269e81775d732551aa3f9ac8a1cfe620d98b12fcdcc"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior; manual postcondition review is source-level. GPL-3.0 manifest attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent review passed for the selected valid input: parser consumes max-payload option, parses full decimal token 128, checks protocol bound, and packs canonical two-byte varint 80 01. It exercises the accepted path; this fixed-input app does not execute an out-of-range rejection branch."
+}

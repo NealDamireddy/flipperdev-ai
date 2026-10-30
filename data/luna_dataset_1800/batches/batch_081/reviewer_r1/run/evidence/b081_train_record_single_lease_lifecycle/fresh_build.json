@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":570.81,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b081_train_record_single_lease_lifecycle.fap","sha256":"e47a2e4406f4196b947cd01d12662349883d8decce8dbbe1bdc3b82ef455e99a","size_bytes":1440}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

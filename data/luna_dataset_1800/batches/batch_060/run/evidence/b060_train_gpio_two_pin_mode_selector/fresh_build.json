@@ -1,0 +1,1 @@
+{"diagnostics":[],"elapsed_ms":502.44,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b060_train_gpio_two_pin_mode_selector.fap","sha256":"983c8696628e09d461eb0a9effeeb5e50787f9f8d4f02828a1f7ef8471a0c05e","size_bytes":964}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

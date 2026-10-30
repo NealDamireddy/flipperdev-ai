@@ -1,0 +1,28 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b034_utf8_pair/report.json",
+    "sha256": "b82e9318078875dd187d3f5243482acaf86dfd8745f0164949c8f9e9d98bafd3",
+    "status": "passed"
+  },
+  "answer_sha256": "b7ebd20938238c34fe6c5509001e69c4ef33424c850abf08c228dea5603243c9",
+  "candidate_id": "b034_train_extend_utf8_label_pagination",
+  "device_runtime_claim": false,
+  "independent_review": "Fresh SDK verification passed. Independent review confirms this row is substantively distinct and its pinned source/API behavior remains valid.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b034_train_extend_utf8_label_pagination/fresh_build.json",
+    "sha256": "4188ff0c9b007a77a23e2ea50f75a52a22a6a48a39b5182aedfd71b82a623731",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67"
+  },
+  "verdict": "accepted"
+}

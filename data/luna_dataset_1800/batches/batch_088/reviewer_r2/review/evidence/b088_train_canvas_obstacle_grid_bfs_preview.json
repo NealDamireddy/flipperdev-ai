@@ -1,0 +1,29 @@
+{
+  "answer_sha256": "97de70584b7599fd6ebe0a985db7681fbe47c97c55f44644395726ff5fd838b0",
+  "candidate_id": "b088_train_canvas_obstacle_grid_bfs_preview",
+  "gui_runtime_claim": false,
+  "independent_review": "Fresh SDK build and independent exact-C model-fragment reproduction pass. BFS is bounded to the fixed 80-cell grid, uses four-neighbor traversal, and reconstructs the shortest path via parent indexes. Route data is cleared on goal movement and before each search; blocked goals are rejected. The fixed goal oracle is 16 edges. Input queue is nonblocking; draw uses zero-timeout snapshot lock and releases before Canvas calls; teardown detaches first. No GUI/device runtime claim.",
+  "model_fragment_reproduction": {
+    "report_path": "../../../../host_oracle_trial/gui_model_support/run6/report.json",
+    "report_sha256": "c35e94a3aab60b862d1faa6c60859db736488760e65e352f85408f38cb3a5fc0"
+  },
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b088_train_canvas_obstacle_grid_bfs_preview/fresh_build.json",
+    "sha256": "dd2816e78ff5255e79fb3abeea585f7b8897886dd151e4e8a5664a0d0279cee4",
+    "status": "passed"
+  },
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "source_git_blobs": {
+    "applications/services/gui/canvas.c": "59bf4eef7b74de58d69fcd9126e338ae768d847f",
+    "applications/services/gui/canvas.h": "47832333a8b2735111c92f16c465bdfa221a2735",
+    "applications/services/gui/view_port.c": "030c3a4a28073d39c92c21693f2f82dfff57d5e0",
+    "applications/services/gui/view_port.h": "c0f8dd912e181f83217e85dcff5e8efece0ca6ae"
+  },
+  "verdict": "accepted"
+}

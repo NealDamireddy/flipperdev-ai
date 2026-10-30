@@ -1,0 +1,32 @@
+{
+  "actual_source_host": {
+    "evidence_path": "host_oracle_trial/b034_parser_padding_fix_r1/report.json",
+    "sha256": "31589ce9f509f8e958ae473049be5e24e73527df48a9bcac4fb2c0a576a8cf6a",
+    "status": "passed"
+  },
+  "answer_sha256": "53e957619831ba4717adf10338f2f03d232a7752b58b4075ea8de30623d19de0",
+  "candidate_id": "b034_train_extend_strint_record_offsets",
+  "device_runtime_claim": false,
+  "independent_review": "Fresh SDK build passed. The only candidate delta is a field-wise preservation assertion over ParsedRecord name/reading/status, eliminating padding-dependent byte comparison. Exact parent and corrected extension passed the pinned string host pair; existing parsing and batch transactions remain intact. This resolves the quarantined portability defect.",
+  "license": "GPL-3.0",
+  "reviewer_session_id": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "schema_version": 1,
+  "sdk_build": {
+    "evidence_path": "run/evidence/b034_train_extend_strint_record_offsets/fresh_build.json",
+    "sha256": "d72c534c678a9c7ea3e42bdaf9a21b4e46e2dd6a73ff90c12bd87e9cd6b5f006",
+    "status": "passed"
+  },
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  },
+  "source_git_blobs": {
+    "furi/core/string.c": "804445e22d9b856c92a09993b71aef42193fba42",
+    "furi/core/string.h": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+    "lib/toolbox/strint.c": "113becd05286d2c3b718384f0e4ccf08d6d7f8a9",
+    "lib/toolbox/strint.h": "c27cdcb4ea0f1948edd62df5d1c9c850e5026c2c"
+  },
+  "verdict": "accepted"
+}

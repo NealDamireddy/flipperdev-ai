@@ -1,0 +1,6 @@
+App(
+    appid="b019_train_journal_parser_01",
+    name="CRC-gated varint journal stream with unknown-record skipping",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b019_train_journal_parser_01_main",
+)

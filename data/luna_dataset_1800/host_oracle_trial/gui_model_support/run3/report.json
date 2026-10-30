@@ -1,0 +1,653 @@
+{
+  "title": "Exact extracted Canvas/ViewPort pure-model checks",
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "limitations": "Compiles and executes exact extracted pure state/model declarations and helpers from candidate main.c. Uses exact InputKey enum from pinned F7 furi_hal_resources.h and exact InputType/InputEvent typedefs from pinned applications/services/input/input.h. FuriMessageQueue/FuriMutex are opaque forward declarations only. No GUI, mutex, queue, RTOS or device behavior is simulated; fresh SDK and independent lifecycle review remain required.",
+  "input_definitions": {
+    "input_key": {
+      "path": "targets/f7/furi_hal/furi_hal_resources.h",
+      "sha256": "0f30bb17d854575837514a2e0f5f19bbfe9035e32e0214cc1a71656d03dbb7ac",
+      "line_range": [
+        15,
+        23
+      ],
+      "exact_source_fragment_sha256": "2ca8e49ab04be77bb20a0f1524c69b7215621aadf4275e0b592adb8a3709887d"
+    },
+    "input_type": {
+      "path": "applications/services/input/input.h",
+      "sha256": "e936004b63e1b21918ee8e583b787b68c805cf4fd2c38eba9ce83a3bc564d361",
+      "line_range": [
+        23,
+        30
+      ],
+      "exact_source_fragment_sha256": "1a94ccf616b6cca34b5780058ccf48da71376b58d1a1475d18e0303467d405ec"
+    },
+    "input_event": {
+      "path": "applications/services/input/input.h",
+      "sha256": "e936004b63e1b21918ee8e583b787b68c805cf4fd2c38eba9ce83a3bc564d361",
+      "line_range": [
+        33,
+        43
+      ],
+      "exact_source_fragment_sha256": "ea934023d0f0516ecd477ba8e955033305aff700c092ea47b553903995196592"
+    }
+  },
+  "runs": [
+    {
+      "candidate_id": "b084_train_canvas_histogram_bin_inspector",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl",
+      "candidate_main_sha256": "e35d240a69ff9c6d86637cc65be40d34bb0718445e99582c36df2f73470f3933",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b084_histogram.c",
+      "model_source_sha256": "abb4392758d4ca534a3bd7abdc86783d2eaad4bfb66b43236b6a936e33c022f6",
+      "binary_sha256": "2934e0e2d668ac6f7e4013a6beaf7afdc4a6b193f5a851445512cb7b1a3e20c4",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b084_histogram.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b084_histogram"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define VALUE_COUNT": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "a1122b94c32f7aa689000180b881990f42ef0675d91f25d2ed6fa066fa3169d5"
+        },
+        "define FINE_BINS": {
+          "line_range": [
+            12,
+            12
+          ],
+          "fragment_sha256": "4a7c64d4fc47d0f5af966b639f001a7989aee1e4438e96db3e150cb0e1459325"
+        },
+        "define MIN_VALUE": {
+          "line_range": [
+            13,
+            13
+          ],
+          "fragment_sha256": "ad085e8b99baa449e5c5a244f34c2a8f85f418db12ff04e1f3ace65cf921a7f5"
+        },
+        "typedef HistogramApp": {
+          "line_range": [
+            15,
+            21
+          ],
+          "fragment_sha256": "7ce24cf3545260523db850f878f0e711de7691057df9879688062fa33b266b37"
+        },
+        "array values": {
+          "line_range": [
+            23,
+            26
+          ],
+          "fragment_sha256": "8c0d403df22f076016c5b10234d03f3c35ce57515f8eebc71dbc1a92bdbc8699"
+        },
+        "array widths": {
+          "line_range": [
+            27,
+            27
+          ],
+          "fragment_sha256": "d462f5f8ba5f4ae850fd46fdf85241129ca83f18d52cfe7130b51c23cf667058"
+        },
+        "function bin_count": {
+          "line_range": [
+            29,
+            31
+          ],
+          "fragment_sha256": "280ca33a0a70029680f39f918332471206e7df8e91f15d2d5bb360c3e7542525"
+        },
+        "function count_values": {
+          "line_range": [
+            32,
+            40
+          ],
+          "fragment_sha256": "582f97e62a8701f90fff85ec82cdddf6adcfa96c53790193f90671a9b15edacd"
+        },
+        "function fine_mask_for_bin": {
+          "line_range": [
+            41,
+            47
+          ],
+          "fragment_sha256": "14e52e5b009b1a297bb46803daa26233d86e71aa837e2fa6f8c2a408dc2eb70e"
+        },
+        "function process_input": {
+          "line_range": [
+            53,
+            94
+          ],
+          "fragment_sha256": "2781923869240f494ad6233fea68375c3eb7121e2e0ffecacdbe7a736b0347b5"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b084_train_canvas_byte_window_transactional_editor",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl",
+      "candidate_main_sha256": "ce7eeebaaac3f3cb29cc1490070fc2577201d29d4dca90da98b19a12c439f402",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b084_byte_editor.c",
+      "model_source_sha256": "809e1d05998ebc1483aaf75af36581ce69bbc2f7c72d19ba10531199027ca470",
+      "binary_sha256": "4d720aaee7c8b6f7ad45b1aee0505fae32714aa27d6ed39966a0491f10e9556e",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b084_byte_editor.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b084_byte_editor"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define RECORD_BYTES": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "1cf62973645eec8cb1ed5ac834491e9ffd17e5ba9d0d40afd5f6dcab4e0c2dfa"
+        },
+        "define VISIBLE_BYTES": {
+          "line_range": [
+            12,
+            12
+          ],
+          "fragment_sha256": "e9d493e21b4d2e07af908a90cfb0923ec0f40beaf8816a1f1a6d539f818c23df"
+        },
+        "typedef EditStatus": {
+          "line_range": [
+            14,
+            14
+          ],
+          "fragment_sha256": "f9339b4284228528562e22ade44973ffc4228498f4d87b3d6206d2376dafcd76"
+        },
+        "typedef ByteEditorApp": {
+          "line_range": [
+            15,
+            23
+          ],
+          "fragment_sha256": "be8857687c48669995bf631bc1a909d93ed4115ccaaf50e22ce7cda2dd1673d6"
+        },
+        "function update_window": {
+          "line_range": [
+            26,
+            32
+          ],
+          "fragment_sha256": "4932456993cb6f3ceb6b1d8bdfe363229415b8db434d04e9114ba63bccd56069"
+        },
+        "function edit_nibble": {
+          "line_range": [
+            33,
+            40
+          ],
+          "fragment_sha256": "12c577cf219964293847d63dad723b4d191006bc4377b15a36fad5836dd06c4b"
+        },
+        "function commit_draft": {
+          "line_range": [
+            46,
+            55
+          ],
+          "fragment_sha256": "668a53f9609dcc467181a5d3b03380ee81878054791fa36e05c37b756d836515"
+        },
+        "function process_input": {
+          "line_range": [
+            56,
+            88
+          ],
+          "fragment_sha256": "a3ca5f7b421bd6c9129d552ad9094b5f699227c80eb600594d63b3955da8d4fb"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_multichannel_threshold_dashboard",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "a805913a10e7db72339775fca4a1df170f0b5f3e172f935540cff7675941e7a9",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_dashboard.c",
+      "model_source_sha256": "3223e39064340f1aa0ed66300d181609bd1d63f6513f4ec1b73a0c16284653c4",
+      "binary_sha256": "5b764033c30c3a566b7b89cb7488f40e7964387f4314ff6e6a72c87dcd077e98",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_dashboard.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_dashboard"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define CHANNEL_COUNT": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "738697b1db9db9e8e7115c4dc6360a2323eaf55fda7fee8ec0fb9b869958fe29"
+        },
+        "typedef DashboardApp": {
+          "line_range": [
+            13,
+            20
+          ],
+          "fragment_sha256": "5acbf6a51e5e8cf8c32f5260ae6f1871b46e18f5321eec8d5ad95f4f0b1e656f"
+        },
+        "array default_low": {
+          "line_range": [
+            24,
+            24
+          ],
+          "fragment_sha256": "88256ff9210d3acddf4288621a15e997dad81a977eb41f87292c6c96c233b405"
+        },
+        "array default_high": {
+          "line_range": [
+            25,
+            25
+          ],
+          "fragment_sha256": "ee43bb9530af73de90eb3c92e6f18c477d958c3b6a5636f86489e7bcea4dfc1a"
+        },
+        "function adjust_endpoint": {
+          "line_range": [
+            32,
+            49
+          ],
+          "fragment_sha256": "3258cf411b91fa8ec5b6ec7018d62e03298e25e8668b67d11f8c77234acf68ff"
+        },
+        "function process_input": {
+          "line_range": [
+            50,
+            80
+          ],
+          "fragment_sha256": "c23705835a09a1d320624cd199c19f493bf9801a532229380424295e49119e90"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_bounded_polygon_editor",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "98b279d29b8bb4e45bf76423ceaa30e7eedf95b6646cc1fe5cf715872d36c43d",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_polygon.c",
+      "model_source_sha256": "d27452c3be68d8bed80fb84c5886d75ae2e04d525f706423e662f97dce024049",
+      "binary_sha256": "9d30acfc4a200b51fbaf2d601e4bc1a8e0a761b5b15976234da94ae79b58de5c",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_polygon.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_polygon"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define POINT_CAPACITY": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "fdc8b9d6c5b4479d6bfceaf22445c58b704a583154cd2d5812830a9b4d1b7678"
+        },
+        "define POINT_MINIMUM": {
+          "line_range": [
+            12,
+            12
+          ],
+          "fragment_sha256": "85be8e64536199ab81ec89ccde28837ae3782bf59b4e8b9e0a8801e1e92d5b41"
+        },
+        "typedef Point": {
+          "line_range": [
+            14,
+            14
+          ],
+          "fragment_sha256": "278a44a95abe441b3312f25057d9d1e6831efbda67f8d9b97e9b7af61f405dd7"
+        },
+        "typedef PolygonApp": {
+          "line_range": [
+            15,
+            21
+          ],
+          "fragment_sha256": "e24b1d7ddaec1c88dbea815df183919933441ebf4285222caa9ff5c267c7e739"
+        },
+        "function insert_midpoint": {
+          "line_range": [
+            29,
+            41
+          ],
+          "fragment_sha256": "ef379da4b9a38b1f22d24b567c651f3ac69ec8523cf002c10d8ae322802fe8bd"
+        },
+        "function delete_selected": {
+          "line_range": [
+            42,
+            47
+          ],
+          "fragment_sha256": "dbb796de3b216a1191b3cf46b2ae589bf43750e06dc8636ca6b64ece400eaca7"
+        },
+        "function process_input": {
+          "line_range": [
+            48,
+            81
+          ],
+          "fragment_sha256": "f0d79b5617e62267f799e816da5aa3ce472455e070455d6571a22b9763239dbf"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_086/train_candidates.jsonl",
+      "candidate_main_sha256": "e61f30921fe8706bcc6ee181f49aa2784b29661804606d4e854cb2777e4e8485",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_virtual_list.c",
+      "model_source_sha256": "19491b6cd9fe967ccd3b737e6e943e4794f68748bd0febcb45e49c60329cb1aa",
+      "binary_sha256": "f58fee8bff0d3b49ba3bcd5a1ac2fa445023fa5249eddfc0ebf90c0f018676ff",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_virtual_list.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b086_virtual_list"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define ITEM_CAPACITY": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "eecad86042d37e7680fd1c445af6abafc49e06b90cc35c437ff494009e7a5916"
+        },
+        "define VISIBLE_ROWS": {
+          "line_range": [
+            12,
+            12
+          ],
+          "fragment_sha256": "940a30234c9f8bf27f3d0d6b1bcab0678dfe916cad11481d273a1138da2d92b3"
+        },
+        "typedef VirtualListApp": {
+          "line_range": [
+            14,
+            22
+          ],
+          "fragment_sha256": "96fddb4cc334ed0b8161a84d471e635851a1b5a143656b552851735f9094a6e9"
+        },
+        "function keep_selection_visible": {
+          "line_range": [
+            25,
+            32
+          ],
+          "fragment_sha256": "3b7c96cd7ea10caf25cdda864c279007bcb8afa5481e2a19aa340b9c4dce955f"
+        },
+        "function insert_after_selection": {
+          "line_range": [
+            33,
+            40
+          ],
+          "fragment_sha256": "6884bc8f4fa585d405ab1e6e9eac1b09686696cbdf2af965aa9c48f09f43a476"
+        },
+        "function delete_selection": {
+          "line_range": [
+            41,
+            47
+          ],
+          "fragment_sha256": "8a281e9588669369e47cc45f0af5fca6f06b8d768925fed16cefd7e9b34a7f90"
+        },
+        "function process_input": {
+          "line_range": [
+            53,
+            77
+          ],
+          "fragment_sha256": "5ebb60150937a3e12a7b236b230e09a48e620b6d3725443aac1692fb323f0dc2"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_obstacle_grid_bfs_preview",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "18d79fdd8e359c8771c72ff7bfb775fcdd97ae8de3f0c11bf2abd644c78434db",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_path_preview.c",
+      "model_source_sha256": "c8d5698697c24285b1a72a417151e2b9e9decac95c919d662f8a46b47247289b",
+      "binary_sha256": "0d8de2676814bfb40abf8937b02a411e698ec9cef9379facb407ff4d5870a249",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_path_preview.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_path_preview"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define MAP_WIDTH": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "05b9261bd19303fde6621697635e7fb0502ce5957179356594602c9da4ee4c8c"
+        },
+        "define MAP_HEIGHT": {
+          "line_range": [
+            12,
+            12
+          ],
+          "fragment_sha256": "7ba57a03cf33835ae67e4245ad1a7756d9ce29fd480d3febac55ab5d384714df"
+        },
+        "define CELL_COUNT": {
+          "line_range": [
+            13,
+            13
+          ],
+          "fragment_sha256": "29a19199a936874944fa81faf7e0ab0e957c1b8d459daf7b16affa9968f7de92"
+        },
+        "typedef PathApp": {
+          "line_range": [
+            15,
+            23
+          ],
+          "fragment_sha256": "02efe2465a4f550efe946d57ed50d607c389f2b3621a909d8b776b68fed6dfcf"
+        },
+        "array walls": {
+          "line_range": [
+            25,
+            27
+          ],
+          "fragment_sha256": "c5682af79228fba2ac451202e69c588a0789529ccdb3aca165e1e3a79e21d5e2"
+        },
+        "function is_wall": {
+          "line_range": [
+            28,
+            30
+          ],
+          "fragment_sha256": "10cb962bdb7b32e17cf5ddd4168a980b991498b5b1b915fb02351803302aaed7"
+        },
+        "function shortest_path": {
+          "line_range": [
+            31,
+            79
+          ],
+          "fragment_sha256": "9964f21628ff7ee0219e6cf617f6b53efe20de77e37b61778665da0342ae9eb4"
+        },
+        "function process_input": {
+          "line_range": [
+            85,
+            121
+          ],
+          "fragment_sha256": "bc39c577f56d1ecba0c0b034979014a0935ed40a244130b763825bd0b80b8e5c"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_ordered_calibration_curve",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "fa3c1bc898b3e1dbda85dc8fee48d09dd8578800c55ef696eb13d29bba44fdb5",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_calibration_curve.c",
+      "model_source_sha256": "91b56eb3ac56830e5b3d577502912642cb9825977241ab3eb5ef6ca53a03eb54",
+      "binary_sha256": "a4b44fb512c92e4e397d7b343e77ecd3a4c2c47673d73ac845be319f93a19886",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_calibration_curve.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_calibration_curve"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define CURVE_POINTS": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "57c3cd40398e92fbd1190a38ecd7dfc65be79dd0bcfb8833354463c8ee5e1c27"
+        },
+        "typedef CurvePoint": {
+          "line_range": [
+            12,
+            12
+          ],
+          "fragment_sha256": "d28af18c8035b4bd07c33e04c7e151a96fabf5cab3505863de83b4256d121a00"
+        },
+        "typedef CurveApp": {
+          "line_range": [
+            13,
+            18
+          ],
+          "fragment_sha256": "b12bc06ddb9f5e28fb038563fc0086105e731bd4a7581f108ef81f70cb722a86"
+        },
+        "function interpolate": {
+          "line_range": [
+            21,
+            34
+          ],
+          "fragment_sha256": "be3d39a046adde52ce98325c4bf7347227147d4a52f44121d2e80c282b50f9e6"
+        },
+        "function process_input": {
+          "line_range": [
+            40,
+            77
+          ],
+          "fragment_sha256": "c03c933dc6e16bcba164d6d58959996d618b19d521b9621ff910645cff616ed1"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    },
+    {
+      "candidate_id": "b088_train_canvas_bitmap_transform_undo",
+      "candidate_path": "data/luna_dataset_1800/batches/batch_088/train_candidates.jsonl",
+      "candidate_main_sha256": "0d743b44b310d508e7f4ae53062134883df6fb2bb325646dc52882d1d4a72a65",
+      "model_harness_path": "data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_bitmap.c",
+      "model_source_sha256": "cd6a6876f5d0dfa56dad5b27a80126a3bb39621175b0651676dbdcdba61fade0",
+      "binary_sha256": "c4182ba153f298f60046dc07f7bcb183ef33c256140be7522792f114dd9e14f7",
+      "compile_command": [
+        "clang",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_bitmap.c",
+        "-o",
+        "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run3/b088_bitmap"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit_code": 0,
+      "run_stdout": "",
+      "run_stderr": "",
+      "extracted_candidate_fragment_line_ranges": {
+        "define BITMAP_SIDE": {
+          "line_range": [
+            11,
+            11
+          ],
+          "fragment_sha256": "b1df5802f90f2ecad006614d2f32679aa0dacc40efd36443c9742af44e26a6f3"
+        },
+        "typedef BitmapApp": {
+          "line_range": [
+            12,
+            20
+          ],
+          "fragment_sha256": "5ac7df0fcc09546175ce57a3cfe37d5635ecb59f235cb8ce02d328aaa1691e4f"
+        },
+        "function save_undo": {
+          "line_range": [
+            22,
+            25
+          ],
+          "fragment_sha256": "50bbed9d6575e7c5f66aa31a26782d320c6706a1bb8f151878b987abd0a5e6df"
+        },
+        "function transform_bitmap": {
+          "line_range": [
+            26,
+            36
+          ],
+          "fragment_sha256": "f1d0f660dbeceab0a968c2c6f021a9a3701d12ee4ee741352a41d3410ce16a77"
+        },
+        "function process_input": {
+          "line_range": [
+            42,
+            79
+          ],
+          "fragment_sha256": "de8dd7e303602eafb99c97d6749f71f42eb3dfba0405ccc36fb8d5eca3a8da46"
+        }
+      },
+      "fragment_ranges_refer_to": "exact_answer_files.main.c embedded in candidate seed"
+    }
+  ]
+}

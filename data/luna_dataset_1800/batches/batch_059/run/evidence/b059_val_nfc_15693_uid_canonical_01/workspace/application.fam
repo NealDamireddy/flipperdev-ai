@@ -1,0 +1,8 @@
+App(
+    appid="b059_val_nfc_15693_uid_canonical_01",
+    name="b059_val_nfc_15693_uid_canonical_01 Synthetic NFC Data",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b059_val_nfc_15693_uid_canonical_01_app",
+    stack_size=2048,
+    fap_category="Examples",
+)

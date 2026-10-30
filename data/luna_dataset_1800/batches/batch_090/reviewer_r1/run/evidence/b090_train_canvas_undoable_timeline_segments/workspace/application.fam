@@ -1,0 +1,8 @@
+App(
+    appid="b090_train_canvas_undoable_timeline_segments",
+    name="Undoable Timeline Segment Editor",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="b090_train_canvas_timeline_segment_editor_app",
+    stack_size=4096,
+    fap_category="Examples",
+)

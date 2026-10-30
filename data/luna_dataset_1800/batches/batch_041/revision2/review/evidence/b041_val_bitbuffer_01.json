@@ -1,0 +1,19 @@
+{
+  "actual_pinned_library_host_run": {
+    "library_behavior_mocked": false,
+    "limitation": "The host harness uses Furi assertion and FURI_BIT shims only; no device execution is claimed.",
+    "report_path": "../../../../host_oracle_trial/scale_validation_041/report.json",
+    "report_sha256": "73b61e5f8c49aaf44481e7bf3ddd66519526afd9c20586d6337e16a4d27b2f9d",
+    "status": "passed"
+  },
+  "answer_sha256": "d7699b47f1318652124c4d30a3c5e49bd87fd0caab6960cbd85de8695f89be80",
+  "candidate_id": "b041_val_bitbuffer_01",
+  "fresh_sdk_build": "passed",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/bit_buffer.c": "9742f2180458d3d05b59245b796b0db7e5bb075aae612178980517c2a9b8aa61",
+    "lib/toolbox/bit_buffer.h": "7ef7d71f59d4a355fd113dd614157925d3ca916a82849e2ca83808150d702c08"
+  },
+  "source_contract_review": "The pinned BitBuffer implementation rounds the byte-array append start to the next storage byte after the three-bit prefix. Reset makes the intervening five bits zero; expected bytes are 05 A6 3C, capacity and rounded size are 3 bytes, and logical size is 19 bits. Actual pinned-source host run and fresh SDK build passed; no device runtime claim.",
+  "verdict": "accepted"
+}

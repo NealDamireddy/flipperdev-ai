@@ -1,0 +1,29 @@
+{
+  "candidate_id": "b031_train_repair_b005_train_hex_02",
+  "parent_candidate_id": "b005_train_hex_02",
+  "verdict": "accepted",
+  "answer_sha256": "0e7ff9ddd9418ac848ce266267404c1c00727a67931a0edcf566eef231d0b4cf",
+  "automated_verification_sha256": "17b99ea11a68e29abc60c3fdd80ebe7bf40c10922122b3c7fdc96a03c33dc2c0",
+  "initial_broken_files_sha256": "17f2e65f733ddcf0b54dbf96d330b2854db19d32485b512fd3b9a47ac74cba88",
+  "fresh_build_evidence_sha256": "61346002586089b4d750dbf3890356166436ce8d744ab26099ecfa8fb1149c04",
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "findings": [
+    "The full initial broken app is present in the prompt and initial_broken_files; the verifier independently confirms it fails with 1 compiler error(s).",
+    "Corrected app freshly builds with zero compiler errors and zero resource-lifecycle findings.",
+    "Corrected FAM/C answer is byte-identical to the currently selected accepted parent b005_train_hex_02.",
+    "The fix addresses the named compile defect only: public API declaration/source binding; behavior and cleanup remain parent code. This is a distinct broken input, not a new-program duplicate.",
+    "Code/source review: StrBuffer app owns cloned ALPHA/BETA tokens across scratch resets, clears clones before freeing scratch; Args/hex app binds public Args API while preserving parsing, CRC comparison, and cleanup; Submenu app binds the exported ordinary callback required by its existing extended-item use. No device/UI runtime behavior is claimed."
+  ],
+  "source_binding": {
+    "furi/core/string.c": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+    "furi/core/string.h": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+    "lib/toolbox/args.c": "f7b777f769532f79001e765a9441170be507e15130cdc05bd1dde9a67584b632",
+    "lib/toolbox/args.h": "83a77fb125b8e6cde0002b0b5259bb5507150ffd2520833041c67f4e7cae401a",
+    "lib/toolbox/crc32_calc.c": "a15f25187d0076134205153fe62031ab284b4c81f03cba7b64291d54e8bb571f",
+    "lib/toolbox/crc32_calc.h": "5d1f03dcc841c8bc827f8f737d8f18f24501abed4e4462f087a8854e5411ceca",
+    "lib/toolbox/hex.c": "f47bcf9e553380ef16a4cb9112b4042ae23e1a621d2bd2175bef550cbc2a1f74",
+    "lib/toolbox/hex.h": "358a9485dc1e621e60facb7a5ecd5621909a1d187b5210f3afc711c2cbd4d024",
+    "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+    "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb"
+  }
+}

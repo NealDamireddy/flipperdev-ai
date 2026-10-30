@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b004_train_strint_02",
+  "verdict": "accepted",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "generator_session": "01a1894c-a0f5-72f0-a65a-ce26afdba55a",
+  "assignment": {
+    "family": "scale_string_integer",
+    "split": "train",
+    "registry_split": "train",
+    "sources": [
+      "lib/toolbox/strint.h",
+      "lib/toolbox/strint.c"
+    ]
+  },
+  "answer_sha256": "5ff5b931574c30ebb51e48ac38003e4e50752fea90c1171ff74c2a4d6d4f0e31",
+  "answer_file_sha256": {
+    "application.fam": "a40531fdc7e1c60ceec126520d3032c56a280322f67e4137802f83995250b105",
+    "b004_train_strint_02.c": "1fa072b91bf9cbb41a90093c654954668c21009af380af1bf23eddce323d9c14"
+  },
+  "reviewed_prompt": "Write a conversion app that accepts UINT16_MAX and rejects the next integer while preserving output and end pointer.",
+  "reviewed_exact_answer_files": {
+    "application.fam": "App(\n    appid=\"b004_train_strint_02\",\n    name=\"b004_train_strint_02 API Check\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b004_train_strint_02_app\",\n    stack_size=1024,\n    fap_category=\"Examples\",\n)\n",
+    "b004_train_strint_02.c": "#include <furi.h>\n#include <lib/toolbox/strint.h>\n\nint32_t b004_train_strint_02_app(void* p) {\n    UNUSED(p);\n    const char valid[] = \"65535\";\n    uint16_t small = 0U; char* end = NULL;\n    furi_check(strint_to_uint16(valid, &end, &small, 10U) == StrintParseNoError);\n    furi_check(small == UINT16_MAX && end == valid + 5);\n    const char overflow[] = \"65536\";\n    small = 9U; end = (char*)overflow;\n    furi_check(strint_to_uint16(overflow, &end, &small, 10U) == StrintParseOverflowError);\n    furi_check(small == 9U && end == overflow);\n    return 0;\n}\n"
+  },
+  "independent_semantic_review": "uint16 accepts 65535; 65536 returns overflow and preserves both output and end-pointer sentinels.",
+  "distinctness_review": "Distinct boundaries cover UINT64 max, uint16 max and overflow preservation, base-zero octal, unsigned sign rejection, and signed int64 beyond int32.",
+  "source_review": {
+    "repository": "Momentum-Firmware",
+    "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "license_claim": "GPL-3.0",
+    "source_binding": {
+      "lib/toolbox/strint.h": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+      "lib/toolbox/strint.c": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224"
+    },
+    "manifest_records": {
+      "lib/toolbox/strint.h": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.h",
+        "sha256": "fa242f0b545160eafddb94f25018868e7ca1ea69b9d2ffacdf33e579ca4283cb",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      },
+      "lib/toolbox/strint.c": {
+        "record_id": "momentum@d3f89dfe:lib/toolbox/strint.c",
+        "sha256": "3e7aa9b892a0a1334b0007a4031634a9fe47b963c50f46c74d5900de5d8b3224",
+        "license": "GPL-3.0",
+        "validation_status": "authoritative_pinned"
+      }
+    },
+    "pinned_manifest_sha256": "f451b8ed4fa1b68197b646e630ff0049dcb5b522974270c8fa0316564bd026fa"
+  },
+  "automated_gates": {
+    "accepted": true,
+    "verification_record_sha256": "ef744576b7fe40ceac60882a904b5a2ac61f35ab8b1b1c6e63561beb0ed64519",
+    "evidence_files": {
+      "fresh_build.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/fresh_build.json",
+        "sha256": "bd98a0996bd5a9ddf12d67cc2998e1ea18291cc8208bdf3a4168ac89f06b9dd3"
+      },
+      "fresh_build.stdout.log": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/fresh_build.stdout.log",
+        "sha256": "4318406c7fdd002e873f27666419b5231ea9fa8b72c1172c7bb0f3fcc4feefbc"
+      },
+      "verification_evidence.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/verification_evidence.json",
+        "sha256": "e022078a3f4c06c0cbae2e3f00b4b9b56ad1a92f69298ab466b5867bfc9c0b78"
+      },
+      "workspace/.vscode/compile_commands.json": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/workspace/.vscode/compile_commands.json",
+        "sha256": "e75da1d2811edfcb676d1c1dfa896f2a44d048b5c4306883b692756cc461662b"
+      },
+      "workspace/application.fam": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/workspace/application.fam",
+        "sha256": "a40531fdc7e1c60ceec126520d3032c56a280322f67e4137802f83995250b105"
+      },
+      "workspace/b004_train_strint_02.c": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/workspace/b004_train_strint_02.c",
+        "sha256": "1fa072b91bf9cbb41a90093c654954668c21009af380af1bf23eddce323d9c14"
+      },
+      "workspace/dist/b004_train_strint_02.fap": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/workspace/dist/b004_train_strint_02.fap",
+        "sha256": "f931c3a30a6b172510c86c650b90dd4e4baad1feb6e32361a83da5caa08c5efa"
+      },
+      "workspace/dist/debug/b004_train_strint_02_d.elf": {
+        "path": "data/luna_dataset_1800/batches/batch_004/run/evidence/b004_train_strint_02/workspace/dist/debug/b004_train_strint_02_d.elf",
+        "sha256": "ef7ac84808e6f9b854cd9a39557d6e697b19da15bbe0a93f4a4a14dc562dd82e"
+      }
+    },
+    "rejection_reasons": []
+  },
+  "pinned_source_review_basis": {
+    "headers_and_implementations": "Momentum-Firmware at d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "manifest": "data/corpus/manifest.jsonl; bound files authoritative_pinned with GPL-3.0 attribution"
+  },
+  "limitations": "Compilation does not execute the FAP or prove runtime/device behavior. Manifest license attribution is evidence, not blanket legal clearance.",
+  "reason": "Independent prompt and exact-code review passed against pinned API behavior, resource lifecycle, source attribution, family split, and substantive distinctness; automated fresh compilation passes."
+}

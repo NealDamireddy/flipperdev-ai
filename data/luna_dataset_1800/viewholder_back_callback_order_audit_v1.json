@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "audit": "viewholder_back_callback_setup_order_final",
+  "selected_export": "export_auto_5edf09e5634541a6",
+  "selected_manifest_sha256": "1ad67e89dc19b9df4cba6f98c8deab58295ac3ac0c84d64e7e5eb91bb1475a40",
+  "selected_manifest_declared_sha256": null,
+  "reviewer": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "result": "passed",
+  "expected_rows": 56,
+  "inspected_rows": 56,
+  "ordering_rule": "view_holder_set_back_callback occurs before both view_holder_attach_to_gui and view_holder_set_view in every selected accepted app source containing all three calls.",
+  "failures": [],
+  "rows": [
+    {
+      "candidate_id": "b008_train_buttonmenu_01",
+      "split": "train",
+      "code_file": "b008_train_buttonmenu_01.c",
+      "answer_file_sha256": "89cee5f40c6e8f71fb85b876fcd9d2a0f131c411adc6ae142d8838f192da73e6",
+      "back_callback_offset": 432,
+      "attach_offset": 501,
+      "set_view_offset": 545,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_buttonmenu_02",
+      "split": "train",
+      "code_file": "b008_train_buttonmenu_02.c",
+      "answer_file_sha256": "22374cb063263373063104e277f9bf32cf5d60788ad8f0cf99425ddb67a92099",
+      "back_callback_offset": 432,
+      "attach_offset": 501,
+      "set_view_offset": 545,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_buttonmenu_03",
+      "split": "train",
+      "code_file": "b008_train_buttonmenu_03.c",
+      "answer_file_sha256": "41dca69ae8c8c288f8e89d6b571e257d8df5fd1927ec75ba95e70f581227e362",
+      "back_callback_offset": 432,
+      "attach_offset": 501,
+      "set_view_offset": 545,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_byteinput_01",
+      "split": "train",
+      "code_file": "b008_train_byteinput_01.c",
+      "answer_file_sha256": "54064af599552cf9fc8b8b6437037cc82f8d7c820de85c0d808ab624763ca7e5",
+      "back_callback_offset": 431,
+      "attach_offset": 500,
+      "set_view_offset": 544,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_byteinput_02",
+      "split": "train",
+      "code_file": "b008_train_byteinput_02.c",
+      "answer_file_sha256": "a2ef8167d85918cb198aec05c52f45d340e7603f65f58da81c16c57124830bcf",
+      "back_callback_offset": 431,
+      "attach_offset": 500,
+      "set_view_offset": 544,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_popup_01",
+      "split": "train",
+      "code_file": "b008_train_popup_01.c",
+      "answer_file_sha256": "4719b99a86874ddfb901ab3f0c6502a9578ade174ffac38d53996242a72814a4",
+      "back_callback_offset": 426,
+      "attach_offset": 495,
+      "set_view_offset": 539,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_popup_02",
+      "split": "train",
+      "code_file": "b008_train_popup_02.c",
+      "answer_file_sha256": "96d25f0f96df2e4745ab889385c166ff3f352e9e3fd3baad1a6842ae22bb2c5a",
+      "back_callback_offset": 426,
+      "attach_offset": 495,
+      "set_view_offset": 539,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_popup_03",
+      "split": "train",
+      "code_file": "b008_train_popup_03.c",
+      "answer_file_sha256": "ebe81a4ae1dd7007cfdb0937b63f49be01f5c607715e5459c94dc36729efafac",
+      "back_callback_offset": 426,
+      "attach_offset": 495,
+      "set_view_offset": 539,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_submenu_01",
+      "split": "train",
+      "code_file": "b008_train_submenu_01.c",
+      "answer_file_sha256": "8941e70bb9154a6d544004f4b46013b2b4b1f02e77008fb84092f46481427101",
+      "back_callback_offset": 428,
+      "attach_offset": 497,
+      "set_view_offset": 541,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_submenu_02",
+      "split": "train",
+      "code_file": "b008_train_submenu_02.c",
+      "answer_file_sha256": "da7bd78701b3fa96a031dad873300c34afeab0f4f5836bf832c0d1da8b594db5",
+      "back_callback_offset": 428,
+      "attach_offset": 497,
+      "set_view_offset": 541,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_submenu_03",
+      "split": "train",
+      "code_file": "b008_train_submenu_03.c",
+      "answer_file_sha256": "19f22bb49d88caf08e85a3a086fed0193cd53e2e1616531e66d68ad318cd021c",
+      "back_callback_offset": 428,
+      "attach_offset": 497,
+      "set_view_offset": 541,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_textinput_01",
+      "split": "train",
+      "code_file": "b008_train_textinput_01.c",
+      "answer_file_sha256": "c49ad9be3db229b3433f13f2d3c79d379b1cc42f24d747c4200947a097194dbe",
+      "back_callback_offset": 451,
+      "attach_offset": 520,
+      "set_view_offset": 564,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_textinput_02",
+      "split": "train",
+      "code_file": "b008_train_textinput_02.c",
+      "answer_file_sha256": "7fe64cb3a880ec8fc0a53c4de9853cb5b14b8aa4e9ed8ca4f2a9e5135549a8b0",
+      "back_callback_offset": 451,
+      "attach_offset": 520,
+      "set_view_offset": 564,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_textinput_03",
+      "split": "train",
+      "code_file": "b008_train_textinput_03.c",
+      "answer_file_sha256": "f1e42ea21283acaf38d03e820852266365839baa5e5ba3a145f10d1bd1913755",
+      "back_callback_offset": 451,
+      "attach_offset": 520,
+      "set_view_offset": 564,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_varitem_01",
+      "split": "train",
+      "code_file": "b008_train_varitem_01.c",
+      "answer_file_sha256": "2991bc9a51c77df359c8edacce34249367d8df0150815d5129c6f2823050dc28",
+      "back_callback_offset": 439,
+      "attach_offset": 508,
+      "set_view_offset": 552,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_varitem_02",
+      "split": "train",
+      "code_file": "b008_train_varitem_02.c",
+      "answer_file_sha256": "98f1eb11f3b36007b3e1d9d940d231846b14c1a299a87f33e557aadcae60c564",
+      "back_callback_offset": 439,
+      "attach_offset": 508,
+      "set_view_offset": 552,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_varitem_03",
+      "split": "train",
+      "code_file": "b008_train_varitem_03.c",
+      "answer_file_sha256": "4afd1744c3650ad267c8156a2d3eb591721b7df26df3452f094baaa2af2b4592",
+      "back_callback_offset": 439,
+      "attach_offset": 508,
+      "set_view_offset": 552,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_widget_01",
+      "split": "train",
+      "code_file": "b008_train_widget_01.c",
+      "answer_file_sha256": "9de4dd1514f2b1da460165360907045bbbc3887a5e7b5aacc9d1e20ff828d4a6",
+      "back_callback_offset": 427,
+      "attach_offset": 496,
+      "set_view_offset": 540,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_widget_02",
+      "split": "train",
+      "code_file": "b008_train_widget_02.c",
+      "answer_file_sha256": "78b5f3b6c1a4636d12747eb0a7a4e5ebffc2af5c291cb644b18265923891dd49",
+      "back_callback_offset": 427,
+      "attach_offset": 496,
+      "set_view_offset": 540,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b008_train_widget_03",
+      "split": "train",
+      "code_file": "b008_train_widget_03.c",
+      "answer_file_sha256": "e1c151476e2b897fa1003304153cf875d3af93c79127803b341f4eafc6201b7f",
+      "back_callback_offset": 427,
+      "attach_offset": 496,
+      "set_view_offset": 540,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_buttonmenu_01",
+      "split": "train",
+      "code_file": "b010_train_buttonmenu_01.c",
+      "answer_file_sha256": "bcb1b70fcabbfe4c14979eeb5d9f46d7abf09770d6f6a65d32c12d74768e93dc",
+      "back_callback_offset": 714,
+      "attach_offset": 783,
+      "set_view_offset": 827,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_buttonmenu_02",
+      "split": "train",
+      "code_file": "b010_train_buttonmenu_02.c",
+      "answer_file_sha256": "1f041509e08c650949a8d3620932e379618893e789322146d1a3e4303fd9f6b9",
+      "back_callback_offset": 714,
+      "attach_offset": 783,
+      "set_view_offset": 827,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_buttonmenu_03",
+      "split": "train",
+      "code_file": "b010_train_buttonmenu_03.c",
+      "answer_file_sha256": "4582e3642ed22cc453232f93c08e1a20b9914fe7266b543eca935bea6402190f",
+      "back_callback_offset": 714,
+      "attach_offset": 783,
+      "set_view_offset": 827,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_byteinput_01",
+      "split": "train",
+      "code_file": "b010_train_byteinput_01.c",
+      "answer_file_sha256": "3a0413566353b38d285477597833f94db77c08bb2b67b547b960bf6a8821511b",
+      "back_callback_offset": 733,
+      "attach_offset": 802,
+      "set_view_offset": 846,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_byteinput_02",
+      "split": "train",
+      "code_file": "b010_train_byteinput_02.c",
+      "answer_file_sha256": "467ee8369783bf1fd5324d4b96a62b32965365d54348e8fd30f29c449e8065b1",
+      "back_callback_offset": 733,
+      "attach_offset": 802,
+      "set_view_offset": 846,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_byteinput_03",
+      "split": "train",
+      "code_file": "b010_train_byteinput_03.c",
+      "answer_file_sha256": "ef1be60b4e426606f6257915678640dfd68bceb9592fe436c0aee69e3a30665b",
+      "back_callback_offset": 733,
+      "attach_offset": 802,
+      "set_view_offset": 846,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_popup_02",
+      "split": "train",
+      "code_file": "b010_train_popup_02.c",
+      "answer_file_sha256": "4de947ebe596bccd89ba620420f9642dd59eebcb00fada304879ccfde1eac0de",
+      "back_callback_offset": 708,
+      "attach_offset": 777,
+      "set_view_offset": 821,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_submenu_01",
+      "split": "train",
+      "code_file": "b010_train_submenu_01.c",
+      "answer_file_sha256": "505ebaf9828427c089bc1f5438ae89577e0877ce64579539978df852c015b70d",
+      "back_callback_offset": 710,
+      "attach_offset": 779,
+      "set_view_offset": 823,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_submenu_02",
+      "split": "train",
+      "code_file": "b010_train_submenu_02.c",
+      "answer_file_sha256": "6ec9b01131532ebd5299827899e91ba3249e1b5993809df9a91e0c0d6bacf9e4",
+      "back_callback_offset": 710,
+      "attach_offset": 779,
+      "set_view_offset": 823,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_submenu_03",
+      "split": "train",
+      "code_file": "b010_train_submenu_03.c",
+      "answer_file_sha256": "56a051705d17c62190d30ec5326b8647b47a659dc6bb7892a781f5d0a2a60be0",
+      "back_callback_offset": 710,
+      "attach_offset": 779,
+      "set_view_offset": 823,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_textinput_01",
+      "split": "train",
+      "code_file": "b010_train_textinput_01.c",
+      "answer_file_sha256": "b2be67b9a18513ff66fe9c9f93d80ea80008d09b4e9939eabc797b68f297f7ed",
+      "back_callback_offset": 733,
+      "attach_offset": 802,
+      "set_view_offset": 846,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_textinput_02",
+      "split": "train",
+      "code_file": "b010_train_textinput_02.c",
+      "answer_file_sha256": "982d397b446e125cece0033385325ab0ac141352720b2a8351d5a01d5dd57fa3",
+      "back_callback_offset": 733,
+      "attach_offset": 802,
+      "set_view_offset": 846,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_textinput_03",
+      "split": "train",
+      "code_file": "b010_train_textinput_03.c",
+      "answer_file_sha256": "ae0f8ce683f018325008ab86e86248d966b8ddff1554e2243ab7dbbad6af1604",
+      "back_callback_offset": 730,
+      "attach_offset": 799,
+      "set_view_offset": 843,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_varitem_01",
+      "split": "train",
+      "code_file": "b010_train_varitem_01.c",
+      "answer_file_sha256": "ab6913342e6814f7ccb2f296c106a9c4ef3b26dd5a575b94dee5b816f515d254",
+      "back_callback_offset": 721,
+      "attach_offset": 790,
+      "set_view_offset": 834,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_varitem_02",
+      "split": "train",
+      "code_file": "b010_train_varitem_02.c",
+      "answer_file_sha256": "bab5ac78104d9dbd913798e7ddf4846883e26709e3b0498ffc6b1a5308b90424",
+      "back_callback_offset": 718,
+      "attach_offset": 787,
+      "set_view_offset": 831,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_varitem_03",
+      "split": "train",
+      "code_file": "b010_train_varitem_03.c",
+      "answer_file_sha256": "6938197230989bbc65215cccb60762d955708abcb45a94db624c8aa9e74292c0",
+      "back_callback_offset": 718,
+      "attach_offset": 787,
+      "set_view_offset": 831,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_widget_01",
+      "split": "train",
+      "code_file": "b010_train_widget_01.c",
+      "answer_file_sha256": "dff80b9f4b7d7a69bbac0e449a21502b7261fbab9da4c86532b11130d7d4d803",
+      "back_callback_offset": 706,
+      "attach_offset": 775,
+      "set_view_offset": 819,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_widget_02",
+      "split": "train",
+      "code_file": "b010_train_widget_02.c",
+      "answer_file_sha256": "4a61293fb45d66dc1fcbc9a0e668d6c7689b595c82fd524a5cfa910c35b1f975",
+      "back_callback_offset": 728,
+      "attach_offset": 797,
+      "set_view_offset": 841,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b010_train_widget_03",
+      "split": "train",
+      "code_file": "b010_train_widget_03.c",
+      "answer_file_sha256": "9882498449e276792ee567bda8ec19e95b23c939a2a8e12169ac5f248f81e2a2",
+      "back_callback_offset": 709,
+      "attach_offset": 778,
+      "set_view_offset": 822,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_buttonmenu_01",
+      "split": "train",
+      "code_file": "b008_train_buttonmenu_01.c",
+      "answer_file_sha256": "89cee5f40c6e8f71fb85b876fcd9d2a0f131c411adc6ae142d8838f192da73e6",
+      "back_callback_offset": 432,
+      "attach_offset": 501,
+      "set_view_offset": 545,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_buttonmenu_02",
+      "split": "train",
+      "code_file": "b008_train_buttonmenu_02.c",
+      "answer_file_sha256": "22374cb063263373063104e277f9bf32cf5d60788ad8f0cf99425ddb67a92099",
+      "back_callback_offset": 432,
+      "attach_offset": 501,
+      "set_view_offset": 545,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_byteinput_01",
+      "split": "train",
+      "code_file": "b008_train_byteinput_01.c",
+      "answer_file_sha256": "54064af599552cf9fc8b8b6437037cc82f8d7c820de85c0d808ab624763ca7e5",
+      "back_callback_offset": 431,
+      "attach_offset": 500,
+      "set_view_offset": 544,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_byteinput_02",
+      "split": "train",
+      "code_file": "b008_train_byteinput_02.c",
+      "answer_file_sha256": "a2ef8167d85918cb198aec05c52f45d340e7603f65f58da81c16c57124830bcf",
+      "back_callback_offset": 431,
+      "attach_offset": 500,
+      "set_view_offset": 544,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_submenu_01",
+      "split": "train",
+      "code_file": "b008_train_submenu_01.c",
+      "answer_file_sha256": "8941e70bb9154a6d544004f4b46013b2b4b1f02e77008fb84092f46481427101",
+      "back_callback_offset": 428,
+      "attach_offset": 497,
+      "set_view_offset": 541,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_submenu_02",
+      "split": "train",
+      "code_file": "b008_train_submenu_02.c",
+      "answer_file_sha256": "da7bd78701b3fa96a031dad873300c34afeab0f4f5836bf832c0d1da8b594db5",
+      "back_callback_offset": 428,
+      "attach_offset": 497,
+      "set_view_offset": 541,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_textinput_01",
+      "split": "train",
+      "code_file": "b008_train_textinput_01.c",
+      "answer_file_sha256": "c49ad9be3db229b3433f13f2d3c79d379b1cc42f24d747c4200947a097194dbe",
+      "back_callback_offset": 451,
+      "attach_offset": 520,
+      "set_view_offset": 564,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_textinput_02",
+      "split": "train",
+      "code_file": "b008_train_textinput_02.c",
+      "answer_file_sha256": "7fe64cb3a880ec8fc0a53c4de9853cb5b14b8aa4e9ed8ca4f2a9e5135549a8b0",
+      "back_callback_offset": 451,
+      "attach_offset": 520,
+      "set_view_offset": 564,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_textinput_03",
+      "split": "train",
+      "code_file": "b008_train_textinput_03.c",
+      "answer_file_sha256": "f1e42ea21283acaf38d03e820852266365839baa5e5ba3a145f10d1bd1913755",
+      "back_callback_offset": 451,
+      "attach_offset": 520,
+      "set_view_offset": 564,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_varitem_01",
+      "split": "train",
+      "code_file": "b008_train_varitem_01.c",
+      "answer_file_sha256": "2991bc9a51c77df359c8edacce34249367d8df0150815d5129c6f2823050dc28",
+      "back_callback_offset": 439,
+      "attach_offset": 508,
+      "set_view_offset": 552,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_varitem_02",
+      "split": "train",
+      "code_file": "b008_train_varitem_02.c",
+      "answer_file_sha256": "98f1eb11f3b36007b3e1d9d940d231846b14c1a299a87f33e557aadcae60c564",
+      "back_callback_offset": 439,
+      "attach_offset": 508,
+      "set_view_offset": 552,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_varitem_03",
+      "split": "train",
+      "code_file": "b008_train_varitem_03.c",
+      "answer_file_sha256": "4afd1744c3650ad267c8156a2d3eb591721b7df26df3452f094baaa2af2b4592",
+      "back_callback_offset": 439,
+      "attach_offset": 508,
+      "set_view_offset": 552,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_widget_01",
+      "split": "train",
+      "code_file": "b008_train_widget_01.c",
+      "answer_file_sha256": "9de4dd1514f2b1da460165360907045bbbc3887a5e7b5aacc9d1e20ff828d4a6",
+      "back_callback_offset": 427,
+      "attach_offset": 496,
+      "set_view_offset": 540,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b012_train_repair_b008_train_widget_03",
+      "split": "train",
+      "code_file": "b008_train_widget_03.c",
+      "answer_file_sha256": "e1c151476e2b897fa1003304153cf875d3af93c79127803b341f4eafc6201b7f",
+      "back_callback_offset": 427,
+      "attach_offset": 496,
+      "set_view_offset": 540,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b018_train_buttonmenu_02",
+      "split": "train",
+      "code_file": "main.c",
+      "answer_file_sha256": "06ea09ba8ad00ec0e9681d55d6cb44b1a90294208c91e20e4a04f1ec65abad21",
+      "back_callback_offset": 573,
+      "attach_offset": 629,
+      "set_view_offset": 673,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b018_train_varitem_02",
+      "split": "train",
+      "code_file": "main.c",
+      "answer_file_sha256": "3e5c9e1a8760ec9fa980b8a4925d6cff01be2ff3b8e07b0fe1083eeb85f5ccd9",
+      "back_callback_offset": 573,
+      "attach_offset": 629,
+      "set_view_offset": 673,
+      "ordering_passed": true
+    },
+    {
+      "candidate_id": "b031_train_repair_b008_train_submenu_03",
+      "split": "train",
+      "code_file": "b008_train_submenu_03.c",
+      "answer_file_sha256": "19f22bb49d88caf08e85a3a086fed0193cd53e2e1616531e66d68ad318cd021c",
+      "back_callback_offset": 428,
+      "attach_offset": 497,
+      "set_view_offset": 541,
+      "ordering_passed": true
+    }
+  ],
+  "limitations": [
+    "This source-order audit does not claim device UI runtime behavior or guarantee delivery of all input events.",
+    "The audit covers selected accepted rows across B008, B010, B012, B018, and B031 revisions; rejected rows are outside selected training output."
+  ]
+}

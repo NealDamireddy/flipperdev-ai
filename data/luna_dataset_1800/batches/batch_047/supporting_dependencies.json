@@ -1,0 +1,62 @@
+{
+  "target_family": "scale_flipper_format_memory_records",
+  "split": "test",
+  "reason": "flipper_format_string_alloc constructs a StringStream, whose implementation uses FuriString internally. These are recorded as implementation support only, not as assigned task families or answer-level APIs.",
+  "sources": [
+    {
+      "path": "lib/toolbox/stream/stream.h",
+      "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "git_blob_sha": "84b4f0eb2f69bd7f357a30c381dde5e4cd3db39b",
+      "sha256": "d5fb806816a9a319a149b59819333caf06a25bf49527d52dc6c8ca6a289cc57b",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "lib/toolbox/stream/stream.c",
+      "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "git_blob_sha": "0e4c5fc7a6edc671cdc9d4b361ed89bb2ac46cc1",
+      "sha256": "2929b36e87d40561c261b93bf071390badb3fa786ba10c0592d06244d1af45f9",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "lib/toolbox/stream/string_stream.h",
+      "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "git_blob_sha": "279f053f245caade0802ddadad72c675c837da6f",
+      "sha256": "35ea791512a18bad16e38d86abb2167ec13e2e30d2f45d7307b4d0195773241c",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "lib/toolbox/stream/string_stream.c",
+      "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "git_blob_sha": "7b014391e4fad6f008ee7eecd8e2d09a921a93d8",
+      "sha256": "04865116c1badfb88a2d5e5976c305753c215f24d4f84ed7d3a41a8889165f06",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "furi/core/string.h",
+      "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "git_blob_sha": "0d407356bc66e2ef4c217d3f79b82ec3cb28bd67",
+      "sha256": "b15e0f9f36a5c3b2ef39997922a2531d04dce222484f4d9f07c00b7345a0cebd",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "furi/core/string.c",
+      "commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "git_blob_sha": "804445e22d9b856c92a09993b71aef42193fba42",
+      "sha256": "572251102d5f0a4d981938dedc61e3423316209de16d3c54a1733b45ecc9df3c",
+      "license": "GPL-3.0"
+    }
+  ],
+  "exported_FuriString_symbols_observed": [
+    "furi_string_alloc",
+    "furi_string_free",
+    "furi_string_get_cstr",
+    "furi_string_size",
+    "furi_string_push_back",
+    "furi_string_set_char",
+    "furi_string_replace_at",
+    "furi_string_left",
+    "furi_string_cat",
+    "furi_string_reset"
+  ],
+  "export_check": "symbols in Momentum-Firmware/targets/f7/api_symbols.csv"
+}

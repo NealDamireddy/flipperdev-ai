@@ -1,0 +1,15 @@
+{
+  "accepted": 534,
+  "export": "export_auto_82fb753fbf6348bd",
+  "reversed_release_order": true,
+  "exit_code": 0,
+  "byte_identical": true,
+  "hashes": {
+    "manifest.json": "125fcee411c0172f9fcd952fbd45d283b3a4c4823faf3d62a2452d6016d34d6a",
+    "train.jsonl": "8a7b2522352719f54176634140047d915dfbff3a24c333701250fa7be5171c66",
+    "validation.jsonl": "1f7ce12db4c1ffa991157dfbd7222144dc1f07d54c6368e7366814be5a5cbc3c",
+    "test.jsonl": "e5ef071e2bbe9d51b22508f42c14aa50a993f0ac3593e1f6d0c17f71c1c5c67a",
+    "family_registry.json": "592453c6ac7436165845069d3ec15721d144c5f3d08768efa101945e511aa2eb"
+  },
+  "stderr": ""
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "candidate_id": "b053_test_hs_icon_buffer_lifetime_01",
+  "answer_sha256": "7e94da56e1702bfd6cb4f39e81b67bd6641840e3100da2972f3166dc5c1ce289",
+  "author_session": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "reviewer_session": "codex-luna-session:01a1894d-1342-7303-9743-777849a981e8",
+  "source_binding": {
+    "lib/toolbox/compress.h": "d709ad6d3269e125847e9b50da16afce8fa2596df245a7b59d4b02bb0613a137",
+    "lib/toolbox/compress.c": "ecae94b56836be5c1e015a61ca202540fd388d1f3afb0c1527515096e3faafab"
+  },
+  "source_blob_binding": {
+    "lib/toolbox/compress.h": "08839ab3fe5f40e50e7a4ff91c15397c33cb63f8",
+    "lib/toolbox/compress.c": "d37003bcb516da884391ef949c284cb71b42986d"
+  },
+  "host_oracle": {
+    "report": "data/luna_dataset_1800/host_oracle_trial/b053_independent_review/report.json",
+    "report_sha256": "27f6675bf3015dfc5f05ebf9e5a49cacb062482b8f8ac5b52c59e6c0f8081fea",
+    "runner_sha256": "2b69175396cdb9a53fb63a2c1cde2049a578f2a03c8cd8ba721dba0e8edf1bfb",
+    "candidate_result": true,
+    "canonical_answer_sha256": "04232eea8c866fd9a0c22460a4aaa1edbe9705793b971a266521116a677cded0",
+    "abi_limit": "-fpack-struct=4 is used to model the pinned firmware 32-bit structure alignment for compress.c's flexible-array layout assertion. It applies to the host candidate and every linked translation unit; this is not target-device evidence."
+  },
+  "sdk": {
+    "path": "batches/batch_053/run/evidence/b053_test_hs_icon_buffer_lifetime_01/fresh_build.json",
+    "sha256": "43dd9b3dca1d97cd6593210ed7323780b72e025190b2e1db56882c38bcda673b",
+    "success": true,
+    "returncode": 0
+  },
+  "verdict": "accepted",
+  "reasons": [
+    "The app encodes two independently generated compressible records, copies the first decoder-owned output before the next decode, then checks both copied and current buffers. This exercises the public scratch-buffer lifetime boundary, distinct from B007's uncompressed source-pointer case.",
+    "Fresh SDK build and independent actual-source host compile/run passed against pinned compress.c, Heatshrink, and uzlib. ABI adaptation is documented; no device claim."
+  ]
+}
