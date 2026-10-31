@@ -1,0 +1,35 @@
+{
+  "v1": {
+    "no_rag": {
+      "received": 8,
+      "build_and_static_passes": 0,
+      "first_build_successes": 0
+    },
+    "with_rag": {
+      "received": 8,
+      "build_and_static_passes": 1,
+      "first_build_successes": 1
+    }
+  },
+  "v2": {
+    "no_rag": {
+      "received": 8,
+      "build_and_static_passes": 0,
+      "diagnostic_build_successes": 0
+    },
+    "with_rag": {
+      "received": 8,
+      "build_and_static_passes": 3,
+      "diagnostic_build_successes": 3
+    }
+  },
+  "cost": {
+    "approved_total_usd": 15,
+    "v1_conservative_compute_usd": 4.692052928457615,
+    "v2_conservative_compute_usd": 2.0659893928483135,
+    "combined_conservative_compute_usd": 6.758042321305929,
+    "submission_to_end_seconds": 1274.554901,
+    "actual_billing_verified": false,
+    "basis": "Official machine/GPU/SSD SKUs multiplied by submission-to-terminal time, including provisioning. Ancillary billing and applicable taxes not reconciled."
+  }
+}

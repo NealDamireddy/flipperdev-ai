@@ -1,0 +1,6 @@
+{
+  "application.fam": "App(\n    appid=\"eval_b011_test_format_01\",\n    name=\"Baseline\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"baseline_app\",\n    stack_size=4096,\n)\n",
+  "entry_point": "baseline_app",
+  "sha256": "1306ad6fdd2354c871ee1e4db76bbbecd69ded89b8831bbde09ce3c6d1453faa",
+  "origin": "task_independent_template"
+}

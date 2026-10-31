@@ -1,0 +1,13 @@
+{
+  "request_id": "b001_test_eventflag_01:with_rag",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "request_sha256": "a59bb99711bada287717f1cd1a1a1f090205bf9b716677f7d6aa86b3de4f4fb0",
+  "assistant_text": "# application.fam\n\n```json\n{\n    \"entry_point\": \"event_flag_demo\",\n    \"icon\": \"assets/icon.png\",\n    \"name\": \"Event Flag Demo\",\n    \"version\": \"0.0.1\",\n    \"stack_size\": 1024\n}\n```\n\n# main.c\n\n```c\n#include <furi.h>\n#include <furi/core/event_flag.h>\n\nint32_t event_flag_demo(void* context) {\n    FuriEventFlag* flags = furi_event_flag_alloc();\n    if (!flags) {\n        return -1;\n    }\n\n    // Set bits 1 and 4\n    furi_event_flag_set(flags, (1 << 1) | (1 << 4), FuriEventFlagSet);\n\n    // Wait for any of bits 1 or 2, with default clearing behavior\n    uint32_t result = furi_event_flag_wait(flags, (1 << 1) | (1 << 2), FuriEventFlagWaitAny | FuriEventFlagClear, 0);\n\n    // Verify that bit 1 was included in the returned pre-clear flags\n    if (!(result & (1 << 1))) {\n        furi_event_flag_free(flags);\n        return -1;\n    }\n\n    // Verify that bit 1 was consumed (cleared) and bit 4 remains\n    uint32_t current = furi_event_flag_get(flags);\n    if ((current & (1 << 1)) || !(current & (1 << 4))) {\n        furi_event_flag_free(flags);\n        return -1;\n    }\n\n    furi_event_flag_free(flags);\n    return 0;\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1337,
+    "completion_tokens": 377
+  },
+  "elapsed_seconds": 40.967958306000014,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32"
+}

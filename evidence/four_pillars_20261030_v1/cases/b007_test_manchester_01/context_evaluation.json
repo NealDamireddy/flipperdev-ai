@@ -1,0 +1,120 @@
+{
+  "task_id": "b007_test_manchester_01",
+  "family": "scale_manchester_codec",
+  "category": "furi_hal_api_usage",
+  "query": "Manchester encoder reset advance first bit ShortLow ShortHigh",
+  "required_definition_labels": [
+    "manchester_encoder_reset",
+    "manchester_encoder_advance",
+    "ManchesterEncoderResult"
+  ],
+  "labels_missing_from_index": [],
+  "retrieved_definitions": {
+    "required": [
+      "manchester_encoder_reset",
+      "manchester_encoder_advance",
+      "ManchesterEncoderResult"
+    ],
+    "supplied": [
+      "manchester_encoder_advance",
+      "ManchesterEncoderResult"
+    ],
+    "missing": [
+      "manchester_encoder_reset"
+    ],
+    "coverage": 0.6666666666666666,
+    "complete": false
+  },
+  "delivered_definitions": {
+    "required": [
+      "manchester_encoder_reset",
+      "manchester_encoder_advance",
+      "ManchesterEncoderResult"
+    ],
+    "supplied": [
+      "manchester_encoder_advance",
+      "ManchesterEncoderResult"
+    ],
+    "missing": [
+      "manchester_encoder_reset"
+    ],
+    "coverage": 0.6666666666666666,
+    "complete": false
+  },
+  "evidence_retention": 1.0,
+  "retrieved_chunk_ids": [
+    "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L14_19_001",
+    "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+    "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L8_14_000",
+    "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L23_26_003",
+    "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L23_27_002"
+  ],
+  "delivered_chunk_ids": [
+    "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L14_19_001",
+    "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+    "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L8_14_000",
+    "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L23_26_003",
+    "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L23_27_002"
+  ],
+  "context_estimated_tokens": 542,
+  "wrapped_context_estimated_tokens": 594,
+  "context_sha256": "2f4b5546f59b9932d03ec3eaf2930a0dd2d5ee5319be4120a194c52e4c35f471",
+  "reference_verification": {
+    "manifest_valid": true,
+    "build": {
+      "success": true,
+      "returncode": 0,
+      "timed_out": false,
+      "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+      "elapsed_ms": 752.7,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/b007_test_manchester_01.fap",
+          "size_bytes": 988,
+          "sha256": "5725d2c9b1c68c6a08bb5e96120c5a7411330400eb3af3b64332ebf1d3294c98"
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 0,
+      "diagnostics": [],
+      "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/dist/debug/b007_test_manchester_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/dist/b007_test_manchester_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\t\tTarget: 7, API: 87.1"
+    },
+    "api_audit": {
+      "total_call_sites": 9,
+      "exported_sdk_calls": [
+        "UNUSED",
+        "furi_check",
+        "manchester_encoder_advance",
+        "manchester_encoder_reset"
+      ],
+      "private_sdk_calls": [],
+      "hallucinated_sdk_calls": [],
+      "unavailable_api_calls": [],
+      "unavailable_api_count": 0
+    },
+    "resource_analysis": {
+      "analyzed_files": [
+        "main.c"
+      ],
+      "findings": [],
+      "passed_under_assumptions": true,
+      "documented_assumptions": [
+        "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+        "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+        "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+      ],
+      "documented_limitations": [
+        "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+        "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+        "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+      ]
+    },
+    "build_and_static_checks_passed": true,
+    "behavioral_correctness": "not_executed",
+    "file_sha256": {
+      "application.fam": "2ea49478c8148a745ad9ce881c77218e9a83a40a2d285105686c643147ff0396",
+      "main.c": "aabb9af24a2e5db34fb66a0bc5370124d9d7a2156f56200133f7920e5471862d"
+    }
+  },
+  "semantic_completeness_review": "pending"
+}

@@ -1,0 +1,214 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+    "score": 0.038004,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "furi/core/event_flag.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "B",
+    "source_type": "api_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 58,
+    "end_line": 71,
+    "primary_symbol": "furi_event_flag_wait",
+    "defined_symbols": [
+      "furi_event_flag_wait"
+    ],
+    "signature": "uint32_t furi_event_flag_wait( FuriEventFlag* instance, uint32_t flags, uint32_t options, uint32_t timeout)",
+    "doxygen_comment": "/** Wait flags\n *\n * @param      instance  pointer to FuriEventFlag\n * @param[in]  flags     The flags\n * @param[in]  options   The option flags\n * @param[in]  timeout   The timeout\n *\n * @return     Resulting flags or error (FuriStatus)\n */",
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "furi/core/event_flag.h:L58-L71"
+    ],
+    "implementation_refs": [
+      "furi/core/event_flag.c:L123-L176"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/furi/furi_event_loop_test.c:L332-L367",
+      "applications/debug/unit_tests/tests/js/js_test.c:L39-L64",
+      "applications/examples/example_event_loop/example_event_loop_event_flags.c:L67-L100",
+      "applications/main/ibutton/ibutton_cli.c:L83-L115",
+      "applications/main/ibutton/ibutton_cli.c:L129-L184",
+      "applications/main/lfrfid/lfrfid_cli.c:L44-L123",
+      "applications/main/lfrfid/lfrfid_cli.c:L187-L232",
+      "applications/main/lfrfid/lfrfid_cli.c:L387-L464",
+      "applications/main/lfrfid/lfrfid_cli.c:L472-L537",
+      "applications/services/bt/bt_service/bt.c:L222-L251"
+    ],
+    "content": "/** Wait flags\n *\n * @param      instance  pointer to FuriEventFlag\n * @param[in]  flags     The flags\n * @param[in]  options   The option flags\n * @param[in]  timeout   The timeout\n *\n * @return     Resulting flags or error (FuriStatus)\n */\nuint32_t furi_event_flag_wait(\n    FuriEventFlag* instance,\n    uint32_t flags,\n    uint32_t options,\n    uint32_t timeout);",
+    "score_breakdown": {
+      "rrf_bm25": 0.015873,
+      "rrf_dense": 0.022131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_furi_core_thread_c_L478_483_042",
+    "score": 0.035774,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "furi/core/thread.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "B",
+    "source_type": "api_implementation",
+    "chunk_kind": "c_macro_group",
+    "start_line": 478,
+    "end_line": 483,
+    "primary_symbol": "MAX_BITS_TASK_NOTIFY",
+    "defined_symbols": [
+      "MAX_BITS_TASK_NOTIFY",
+      "MAX_BITS_EVENT_GROUPS",
+      "THREAD_FLAGS_INVALID_BITS",
+      "EVENT_FLAGS_INVALID_BITS"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [],
+    "implementation_refs": [
+      "furi/core/thread.c:L478-L483"
+    ],
+    "usage_example_refs": [],
+    "content": "#define MAX_BITS_TASK_NOTIFY  31U\n#define MAX_BITS_EVENT_GROUPS 24U\n\n#define THREAD_FLAGS_INVALID_BITS (~((1UL << MAX_BITS_TASK_NOTIFY) - 1U))\n#define EVENT_FLAGS_INVALID_BITS  (~((1UL << MAX_BITS_EVENT_GROUPS) - 1U))",
+    "score_breakdown": {
+      "rrf_bm25": 0.015625,
+      "rrf_dense": 0.020149
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+    "score": 0.035663,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "furi/core/thread.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "B",
+    "source_type": "api_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 434,
+    "end_line": 444,
+    "primary_symbol": "furi_thread_flags_wait",
+    "defined_symbols": [
+      "furi_thread_flags_wait"
+    ],
+    "signature": "uint32_t furi_thread_flags_wait(uint32_t flags, uint32_t options, uint32_t timeout)",
+    "doxygen_comment": "/**\n * @brief Wait for some thread flags to be set.\n *\n * @see FuriFlag for option and error flags.\n *\n * @param[in] flags bitmask of thread flags to wait for\n * @param[in] options combination of option flags determining the behavior of the function\n * @param[in] timeout maximum time to wait in milliseconds (use FuriWaitForever to wait forever)\n * @return bitmask combination of received thread and error flags\n */",
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "furi/core/thread.h:L434-L444"
+    ],
+    "implementation_refs": [
+      "furi/core/thread.c:L561-L629"
+    ],
+    "usage_example_refs": [
+      "applications/debug/expansion_test/expansion_test.c:L139-L157",
+      "applications/debug/uart_echo/uart_echo.c:L196-L252",
+      "applications/debug/unit_tests/tests/nfc/nfc_test.c:L549-L584",
+      "applications/debug/unit_tests/tests/nfc/nfc_test.c:L761-L811",
+      "applications/examples/example_thermo/example_thermo.c:L194-L213",
+      "applications/main/bad_usb/helpers/ducky_script.c:L420-L431",
+      "applications/main/gpio/usb_uart_bridge.c:L170-L314",
+      "applications/main/gpio/usb_uart_bridge.c:L316-L346",
+      "applications/main/nfc/cli/commands/helpers/nfc_cli_scanner.c:L41-L49",
+      "applications/main/nfc/cli/commands/helpers/nfc_cli_scanner.c:L56-L61"
+    ],
+    "content": "/**\n * @brief Wait for some thread flags to be set.\n *\n * @see FuriFlag for option and error flags.\n *\n * @param[in] flags bitmask of thread flags to wait for\n * @param[in] options combination of option flags determining the behavior of the function\n * @param[in] timeout maximum time to wait in milliseconds (use FuriWaitForever to wait forever)\n * @return bitmask combination of received thread and error flags\n */\nuint32_t furi_thread_flags_wait(uint32_t flags, uint32_t options, uint32_t timeout);",
+    "score_breakdown": {
+      "rrf_bm25": 0.013889,
+      "rrf_dense": 0.021774
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_furi_core_thread_h_L420_426_040",
+    "score": 0.035262,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "furi/core/thread.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "B",
+    "source_type": "api_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 420,
+    "end_line": 426,
+    "primary_symbol": "furi_thread_flags_clear",
+    "defined_symbols": [
+      "furi_thread_flags_clear"
+    ],
+    "signature": "uint32_t furi_thread_flags_clear(uint32_t flags)",
+    "doxygen_comment": "/**\n * @brief Clear the thread flags of the current FuriThread.\n *\n * @param[in] flags bitmask of thread flags to clear\n * @return bitmask of thread flags before clearing\n */",
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "furi/core/thread.h:L420-L426"
+    ],
+    "implementation_refs": [
+      "furi/core/thread.c:L514-L541"
+    ],
+    "usage_example_refs": [
+      "applications/main/bad_usb/helpers/ducky_script.c:L420-L431",
+      "applications/services/gui/gui.c:L658-L692",
+      "applications/services/loader/loader_applications.c:L132-L152"
+    ],
+    "content": "/**\n * @brief Clear the thread flags of the current FuriThread.\n *\n * @param[in] flags bitmask of thread flags to clear\n * @return bitmask of thread flags before clearing\n */\nuint32_t furi_thread_flags_clear(uint32_t flags);",
+    "score_breakdown": {
+      "rrf_bm25": 0.014493,
+      "rrf_dense": 0.020769
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014",
+    "score": 0.033456,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "targets/f7/furi_hal/furi_hal_nfc_i.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "B",
+    "source_type": "api_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 122,
+    "end_line": 130,
+    "primary_symbol": "furi_hal_nfc_wait_event_common",
+    "defined_symbols": [
+      "furi_hal_nfc_wait_event_common"
+    ],
+    "signature": "FuriHalNfcEvent furi_hal_nfc_wait_event_common(uint32_t timeout_ms)",
+    "doxygen_comment": "/**\n * @brief Wait for any event to occur.\n *\n * This function is common to all technologies.\n *\n * @param[in] timeout_ms maximum time to wait for an event, in milliseconds.\n * @returns bitmask of zero or more occurred events.\n */",
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "targets/f7/furi_hal/furi_hal_nfc_i.h:L122-L130"
+    ],
+    "implementation_refs": [
+      "targets/f7/furi_hal/furi_hal_nfc_event.c:L39-L101"
+    ],
+    "usage_example_refs": [],
+    "content": "/**\n * @brief Wait for any event to occur.\n *\n * This function is common to all technologies.\n *\n * @param[in] timeout_ms maximum time to wait for an event, in milliseconds.\n * @returns bitmask of zero or more occurred events.\n */\nFuriHalNfcEvent furi_hal_nfc_wait_event_common(uint32_t timeout_ms);",
+    "score_breakdown": {
+      "rrf_bm25": 0.014706,
+      "rrf_dense": 0.01875
+    }
+  }
+]

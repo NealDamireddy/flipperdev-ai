@@ -1,0 +1,267 @@
+{
+  "completed_at_utc": "2026-10-30T23:39:55.402665+00:00",
+  "design": "Paired single-shot generation; fixed task-derived single-query hybrid context; no tools or repair feedback in either arm.",
+  "tasks": 8,
+  "generations": 16,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+  "integrity": {
+    "unique_expected_request_ids": true,
+    "frozen_request_digests_match": true,
+    "checkpoint_manifest_matches_all_responses": true,
+    "runtime_requests_digest_matches_baseline": true,
+    "responses_sha256": "47d2567326851728a2338a2dfcec24f0bf00d4662d697da69adbf7aed03896bc"
+  },
+  "execution": {
+    "name": "projects/858144719257/locations/us-central1/customJobs/2492545108721795072",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createTime": "2026-10-30T22:40:10.367977Z",
+    "startTime": "2026-10-30T22:49:06Z",
+    "endTime": "2026-10-30T23:28:25Z",
+    "error": null
+  },
+  "cost": {
+    "conservative_compute_usd": 4.692052928457615,
+    "running_interval_compute_usd": 3.8238203579189496,
+    "submission_to_end_seconds": 2894.632023,
+    "running_seconds": 2359.0,
+    "basis": "Quoted combined machine/GPU hourly rate multiplied by observed intervals. Conservative estimate counts provisioning time too. Not an invoice; storage and other ancillary charges not reconciled.",
+    "actual_billing_verified": false,
+    "job_terminal_state": "JOB_STATE_SUCCEEDED"
+  },
+  "pillars": {
+    "knowledge": {
+      "eligible_records": 2619,
+      "total_chunks": 27504,
+      "files_with_tree_sitter_errors": 698,
+      "byte_identical_rebuild": {
+        "chunks.jsonl": true,
+        "symbols.jsonl": true,
+        "chunker_summary.json": true
+      },
+      "confirmed_defect": "Packed color typedef chunks lose the RgbColor/HsvColor type bodies and are attributed to packed."
+    },
+    "retrieval": {
+      "dev_queries": 50,
+      "historical_held_out_queries": 10,
+      "lexical_dev_hit_at_5": 0.74,
+      "hybrid_dev_hit_at_5": 0.88,
+      "note": "Existing regression queries have historical exposure; they are not a pristine new test set.",
+      "hybrid_historical_held_out_hit_at_5": 0.8
+    },
+    "context": {
+      "mean_required_definition_coverage": 0.31666666666666665,
+      "complete_definition_bundles": 0,
+      "cases": 8,
+      "note": "Conservative symbol-definition coverage proxy, not semantic sufficiency or a percentage of all knowledge."
+    },
+    "generation": {
+      "no_rag": {
+        "received": 8,
+        "build_and_static_passes": 0,
+        "first_build_successes": 0
+      },
+      "with_rag": {
+        "received": 8,
+        "build_and_static_passes": 1,
+        "first_build_successes": 1
+      },
+      "supplemental_source_extraction": {
+        "no_rag": {
+          "received": 8,
+          "strict_file_format": 2,
+          "file_payloads_recovered": 5,
+          "content_preserving_build_static_passes": 0
+        },
+        "with_rag": {
+          "received": 8,
+          "strict_file_format": 7,
+          "file_payloads_recovered": 7,
+          "content_preserving_build_static_passes": 1
+        }
+      },
+      "behavioral_correctness": "not_executed"
+    }
+  },
+  "paired_cases": [
+    {
+      "task_id": "b001_test_eventflag_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": false,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 161,
+        "unclosed_code_fence": true
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    },
+    {
+      "task_id": "b002_test_color_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": false,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 144,
+        "unclosed_code_fence": true
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    },
+    {
+      "task_id": "b007_test_heatshrink_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": true,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    },
+    {
+      "task_id": "b007_test_manchester_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 7,
+        "unclosed_code_fence": false
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    },
+    {
+      "task_id": "b007_test_version_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": true,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    },
+    {
+      "task_id": "b011_test_format_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    },
+    {
+      "task_id": "b037_test_ir_meta_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": false,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 177,
+        "unclosed_code_fence": true
+      },
+      "with_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": false,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 246,
+        "unclosed_code_fence": true
+      }
+    },
+    {
+      "task_id": "b003_test_repair_b001_test_eventflag_01",
+      "no_rag": {
+        "strict_build_static_pass": false,
+        "strict_file_format": false,
+        "file_payloads_recovered": true,
+        "evaluation_error": "Model response did not supply both named files",
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      },
+      "with_rag": {
+        "strict_build_static_pass": true,
+        "strict_file_format": true,
+        "file_payloads_recovered": true,
+        "evaluation_error": null,
+        "raw_duplicate_include_count": 0,
+        "unclosed_code_fence": false
+      }
+    }
+  ],
+  "findings": [
+    "Only the RAG event-flag repair case passed the first build and static checks.",
+    "Strict file formatting passed for 2/8 no-RAG and 7/8 RAG responses. Six RAG cases supplied invalid application.fam files; one lacked a complete file pair.",
+    "Content-preserving alternate extraction did not increase build/static passes; no source or compiler repairs were performed.",
+    "The API-name audit ignores unknown callees outside its SDK-prefix allowlist. Zero flagged unavailable APIs is not proof of zero hallucinations.",
+    "Several generations repeat includes or stop with unclosed code fences despite finish_reason=stop."
+  ],
+  "limitations": [
+    "Eight paired diagnostic tasks; one generation per arm; no statistically reliable general performance estimate.",
+    "Recorded family and exact-prompt split checks passed; no independent semantic near-duplicate audit.",
+    "No device or host behavioral execution. Compilation and static analysis cannot establish functional correctness.",
+    "Invalid manifests gate compilation, limiting diagnosis of C source until a controlled source-only diagnostic is added.",
+    "Fixed task-derived retrieval query, top five chunks, approximately 2000 context tokens, own chat template and thinking disabled; not an agentic production workload."
+  ],
+  "recommendations": [
+    "Hold additional fine-tuning for now; this run does not establish that further training is unnecessary.",
+    "Fix the manifest/output contract with a valid scaffold in both arms before using build success to compare knowledge quality.",
+    "Repair packed typedef ingestion, then measure complete dependency bundles rather than single relevant hits.",
+    "Add an oracle-context arm and behavioral assertions to distinguish retrieval failures from failures to use supplied evidence.",
+    "Expand API auditing beyond prefix-matched function names and track signatures/constants through compiler-backed checks."
+  ],
+  "artifacts": {
+    "strict_scorecard": "model_scorecard.json",
+    "source_diagnostics": "source_file_diagnostics.json",
+    "raw_responses": "attempt_01/responses.jsonl",
+    "execution_receipt": "attempt_01/execution_receipt.json",
+    "completed_job_screenshot": "baseline_job_completed.png"
+  }
+}

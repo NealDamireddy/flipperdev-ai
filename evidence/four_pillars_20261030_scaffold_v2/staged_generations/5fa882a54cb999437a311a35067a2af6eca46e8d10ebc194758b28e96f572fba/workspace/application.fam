@@ -1,0 +1,7 @@
+App(
+    appid="eval_b007_test_version_01",
+    name="Baseline",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="baseline_app",
+    stack_size=4096,
+)

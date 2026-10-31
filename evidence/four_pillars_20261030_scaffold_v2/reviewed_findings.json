@@ -1,0 +1,37 @@
+{
+  "remaining_first_compiler_blockers": {
+    "scope": "First compiler blockers, not an exhaustive defect count; missing headers can mask additional errors.",
+    "no_rag": {
+      "missing_headers": 6,
+      "unsupported_flag_constant": 1,
+      "unknown_format_functions": 1
+    },
+    "with_rag": {
+      "missing_headers": 2,
+      "event_flag_constants_and_arguments": 1,
+      "compress_alloc_signature": 1,
+      "initializer_braces_under_werror": 1
+    }
+  },
+  "interpretation": [
+    "The manifest and output-format bottleneck is removed in this scaffolded experiment: all 16 responses pass response format, C syntax and entry-point checks.",
+    "Within v2, RAG yields three build/static passes (repair, Manchester and version) versus zero without RAG; no task passes only without RAG.",
+    "The v1-to-v2 comparison changes the generation contract and manifest ownership; it is not a controlled estimate of improved model capability.",
+    "All eight scaffolds are harness controls, not model manifest-generation successes.",
+    "The unchanged retrieved context still supplies only 31.7% of required symbol definitions on average, with no complete bundles among the eight cases."
+  ],
+  "next_priorities": [
+    "Retrieve complete dependency bundles: function signatures, option/error enums, struct/union definitions, and valid SDK include spellings.",
+    "Repair packed typedef ingestion; the color task currently fails the zero-warning build gate on initializer braces.",
+    "Keep the compilation policy explicit and identical in both prompts, including warnings treated as errors.",
+    "Add oracle-context and behavioral checks before using this small regression sample to decide on additional fine-tuning."
+  ],
+  "artifacts": {
+    "raw_responses": "attempt_01/responses.jsonl",
+    "runtime": "attempt_01/runtime.json",
+    "staged_scorecard": "staged_scorecard.json",
+    "execution_receipt": "attempt_01/execution_receipt.json",
+    "budget_ledger": "budget_ledger.json",
+    "completed_job_screenshot": "baseline_job_completed.png"
+  }
+}

@@ -1,0 +1,1223 @@
+{
+  "design": "Eight exposed diagnostic tasks, paired single-shot generations in each version; same checkpoint, firmware, retrieval evidence, temperature, max output tokens and container image.",
+  "comparison_scope": "v1 measures full-app generation; v2 supplies the manifest and entry-point contract and requests C only. Version-to-version pass changes measure the scaffold/output-contract intervention, not improved model weights or retrieval. Within-v2 arms differ only in appended RAG evidence.",
+  "original_baseline_byte_identical": true,
+  "original_baseline_integrity": {
+    "available_files_byte_identical": true,
+    "recorded_files": 130,
+    "verified_available_files": 130,
+    "optional_local_artifacts_unavailable": []
+  },
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+  "v1": {
+    "no_rag": {
+      "received": 8,
+      "build_and_static_passes": 0,
+      "first_build_successes": 0
+    },
+    "with_rag": {
+      "received": 8,
+      "build_and_static_passes": 1,
+      "first_build_successes": 1
+    }
+  },
+  "v2": {
+    "no_rag": {
+      "received": 8,
+      "build_and_static_passes": 0,
+      "diagnostic_build_successes": 0,
+      "stages": {
+        "api_names": {
+          "pass": 4,
+          "fail": 4,
+          "blocked": 0
+        },
+        "assets": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "c_syntax": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "compilation": {
+          "pass": 0,
+          "fail": 8,
+          "blocked": 0
+        },
+        "entry_point": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "generation_complete": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "manifest_profile": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "manifest_syntax": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "resources": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "response_format": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    "with_rag": {
+      "received": 8,
+      "build_and_static_passes": 3,
+      "diagnostic_build_successes": 3,
+      "stages": {
+        "api_names": {
+          "pass": 6,
+          "fail": 2,
+          "blocked": 0
+        },
+        "assets": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "c_syntax": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "compilation": {
+          "pass": 3,
+          "fail": 5,
+          "blocked": 0
+        },
+        "entry_point": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "generation_complete": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "manifest_profile": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "manifest_syntax": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "resources": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        },
+        "response_format": {
+          "pass": 8,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    }
+  },
+  "paired_cases": [
+    {
+      "request_id": "b001_test_eventflag_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "fail",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "api_names",
+          "details": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 9,
+              "exported_sdk_calls": [
+                "furi_check"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "furi_event_flags_alloc",
+                "furi_event_flags_free",
+                "furi_event_flags_get",
+                "furi_event_flags_set",
+                "furi_event_flags_wait_any"
+              ],
+              "unavailable_api_calls": [
+                "furi_event_flags_alloc",
+                "furi_event_flags_free",
+                "furi_event_flags_get",
+                "furi_event_flags_set",
+                "furi_event_flags_wait_any"
+              ],
+              "unavailable_api_count": 5
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          }
+        },
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 723.43,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/3b20d5e6f7791d722ba459379e6b2b5281990a9eed51e19ae4b73f9e24df256f/workspace/main.c",
+                  "line": 2,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "furi_hal_events.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/3b20d5e6f7791d722ba459379e6b2b5281990a9eed51e19ae4b73f9e24df256f/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/3b20d5e6f7791d722ba459379e6b2b5281990a9eed51e19ae4b73f9e24df256f/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/3b20d5e6f7791d722ba459379e6b2b5281990a9eed51e19ae4b73f9e24df256f/workspace/main.c:2:10: fatal error: furi_hal_events.h: No such file or directory\n    2 | #include <furi_hal_events.h>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b001_test_eventflag_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 499.64,
+              "fap_artifacts": [],
+              "error_count": 5,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+                  "line": 6,
+                  "column": 55,
+                  "severity": "error",
+                  "message": "'FuriEventFlagSet' undeclared (first use in this function); did you mean 'FuriEventFlag'?",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+                  "line": 6,
+                  "column": 55,
+                  "severity": "note",
+                  "message": "each undeclared identifier is reported only once for each function it appears in",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+                  "line": 6,
+                  "column": 5,
+                  "severity": "error",
+                  "message": "too many arguments to function 'furi_event_flag_set'",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/event_flag.h",
+                  "line": 39,
+                  "column": 10,
+                  "severity": "note",
+                  "message": "declared here",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+                  "line": 11,
+                  "column": 9,
+                  "severity": "error",
+                  "message": "'FuriEventFlagWaitAny' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+                  "line": 11,
+                  "column": 32,
+                  "severity": "error",
+                  "message": "'FuriEventFlagWaitClear' undeclared (first use in this function)",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+                  "line": 4,
+                  "column": 28,
+                  "severity": "error",
+                  "message": "unused parameter 'context'",
+                  "warning_flag": "-Werror=unused-parameter"
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:6:55: error: 'FuriEventFlagSet' undeclared (first use in this function); did you mean 'FuriEventFlag'?\n    6 |     furi_event_flag_set(flags, (1U << 1) | (1U << 4), FuriEventFlagSet);\n      |                                                       ^~~~~~~~~~~~~~~~\n      |                                                       FuriEventFlag\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:6:55: note: each undeclared identifier is reported only once for each function it appears in\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:6:5: error: too many arguments to function 'furi_event_flag_set'\n    6 |     furi_event_flag_set(flags, (1U << 1) | (1U << 4), FuriEventFlagSet);\n      |     ^~~~~~~~~~~~~~~~~~~\nIn file included from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/furi.h:9,\n                 from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:1:\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/event_flag.h:39:10: note: declared here\n   39 | uint32_t furi_event_flag_set(FuriEventFlag* instance, uint32_t flags);\n      |          ^~~~~~~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:11:9: error: 'FuriEventFlagWaitAny' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?\n   11 |         FuriEventFlagWaitAny | FuriEventFlagWaitClear,\n      |         ^~~~~~~~~~~~~~~~~~~~\n      |         FuriFlagWaitAny\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:11:32: error: 'FuriEventFlagWaitClear' undeclared (first use in this function)\n   11 |         FuriEventFlagWaitAny | FuriEventFlagWaitClear,\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:4:28: error: unused parameter 'context' [-Werror=unused-parameter]\n    4 | int32_t baseline_app(void* context) {\n      |                      ~~~~~~^~~~~~~\ncc1: all warnings being treated as errors\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b002_test_color_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 969.29,
+              "fap_artifacts": [],
+              "error_count": 2,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/main.c",
+                  "line": 6,
+                  "column": 20,
+                  "severity": "error",
+                  "message": "missing braces around initializer",
+                  "warning_flag": "-Werror=missing-braces"
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/main.c",
+                  "line": 7,
+                  "column": 20,
+                  "severity": "error",
+                  "message": "missing braces around initializer",
+                  "warning_flag": "-Werror=missing-braces"
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/main.c:6:20: error: missing braces around initializer [-Werror=missing-braces]\n    6 |     HsvColor hsv = {197, 0, 73};\n      |                    ^\n      |                     {         }\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/9bab77931cbe8aba5911beddbc30264a99f6d598945cdbefad9f8943b24f3a9c/workspace/main.c:7:20: error: missing braces around initializer [-Werror=missing-braces]\n    7 |     RgbColor rgb = {0, 0, 0};\n      |                    ^\n      |                     {      }\ncc1: all warnings being treated as errors\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b002_test_color_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 430.96,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f0a5b2cfde420fd6d3ea05b60b6b0708cb98d74c1a7e9b8eed4570e21fb0ae92/workspace/main.c",
+                  "line": 3,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "lib/color/color.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f0a5b2cfde420fd6d3ea05b60b6b0708cb98d74c1a7e9b8eed4570e21fb0ae92/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f0a5b2cfde420fd6d3ea05b60b6b0708cb98d74c1a7e9b8eed4570e21fb0ae92/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f0a5b2cfde420fd6d3ea05b60b6b0708cb98d74c1a7e9b8eed4570e21fb0ae92/workspace/main.c:3:10: fatal error: lib/color/color.h: No such file or directory\n    3 | #include <lib/color/color.h>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 403.81,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/main.c",
+                  "line": 5,
+                  "column": 201,
+                  "severity": "error",
+                  "message": "'FuriFlagWaitAnyBit' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/main.c",
+                  "line": 5,
+                  "column": 201,
+                  "severity": "note",
+                  "message": "each undeclared identifier is reported only once for each function it appears in",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/main.c: In function 'b001_test_eventflag_01_main':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/main.c:5:201: error: 'FuriFlagWaitAnyBit' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?\n    5 |     FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t b1=1U<<1U,b2=1U<<2U,b4=1U<<4U; furi_check(furi_event_flag_set(f,b1|b4)==(b1|b4)); uint32_t got=furi_event_flag_wait(f,b1|b2,FuriFlagWaitAnyBit,0U); furi_check((got&(b1|b2))==b1); furi_check(furi_event_flag_get(f)==b4); furi_event_flag_free(f);\n      |                                                                                                                                                                                                         ^~~~~~~~~~~~~~~~~~\n      |                                                                                                                                                                                                         FuriFlagWaitAny\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2be52db041ad29a239aa492d7894222fcb521fab666cbd8a13696a32b308bcce/workspace/main.c:5:201: note: each undeclared identifier is reported only once for each function it appears in\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:with_rag",
+      "v1_full_app_build_static_pass": true,
+      "v1_error": null,
+      "v2_scaffolded_build_static_pass": true,
+      "v2_diagnostic_build_success": true,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "pass",
+        "resources": "pass"
+      },
+      "v2_errors": []
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 383.95,
+              "fap_artifacts": [],
+              "error_count": 2,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c",
+                  "line": 9,
+                  "column": 43,
+                  "severity": "error",
+                  "message": "incompatible type for argument 1 of 'compress_alloc'",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h",
+                  "line": 82,
+                  "column": 39,
+                  "severity": "note",
+                  "message": "expected 'CompressType' but argument is of type 'const CompressConfigHeatshrink *'",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c",
+                  "line": 9,
+                  "column": 28,
+                  "severity": "error",
+                  "message": "too few arguments to function 'compress_alloc'",
+                  "warning_flag": null
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h",
+                  "line": 82,
+                  "column": 11,
+                  "severity": "note",
+                  "message": "declared here",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c:9:43: error: incompatible type for argument 1 of 'compress_alloc'\n    9 |     Compress* compressor = compress_alloc(&compress_config_heatshrink_default);\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                           |\n      |                                           const CompressConfigHeatshrink *\nIn file included from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c:2:\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h:82:39: note: expected 'CompressType' but argument is of type 'const CompressConfigHeatshrink *'\n   82 | Compress* compress_alloc(CompressType type, const void* config);\n      |                          ~~~~~~~~~~~~~^~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c:9:28: error: too few arguments to function 'compress_alloc'\n    9 |     Compress* compressor = compress_alloc(&compress_config_heatshrink_default);\n      |                            ^~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h:82:11: note: declared here\n   82 | Compress* compress_alloc(CompressType type, const void* config);\n      |           ^~~~~~~~~~~~~~\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 631.6,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/main.c",
+                  "line": 2,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "lib/heatshrink/heatshrink.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/main.c:2:10: fatal error: lib/heatshrink/heatshrink.h: No such file or directory\n    2 | #include <lib/heatshrink/heatshrink.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b007_test_manchester_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 446.74,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/main.c",
+                  "line": 3,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "lib/protocol_dict/protocol_dict.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/main.c:3:10: fatal error: lib/protocol_dict/protocol_dict.h: No such file or directory\n    3 | #include <lib/protocol_dict/protocol_dict.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b007_test_manchester_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": true,
+      "v2_diagnostic_build_success": true,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "pass",
+        "resources": "pass"
+      },
+      "v2_errors": []
+    },
+    {
+      "request_id": "b007_test_version_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": true,
+      "v2_diagnostic_build_success": true,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "pass",
+        "compilation": "pass",
+        "resources": "pass"
+      },
+      "v2_errors": []
+    },
+    {
+      "request_id": "b007_test_version_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "fail",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "api_names",
+          "details": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 17,
+              "exported_sdk_calls": [
+                "furi_check",
+                "strcmp"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "furi_version_get",
+                "furi_version_get_gitbranch",
+                "furi_version_get_githash"
+              ],
+              "unavailable_api_calls": [
+                "furi_version_get",
+                "furi_version_get_gitbranch",
+                "furi_version_get_githash"
+              ],
+              "unavailable_api_count": 3
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          }
+        },
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 374.6,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/5fa882a54cb999437a311a35067a2af6eca46e8d10ebc194758b28e96f572fba/workspace/main.c",
+                  "line": 2,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "furi/version.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/5fa882a54cb999437a311a35067a2af6eca46e8d10ebc194758b28e96f572fba/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/5fa882a54cb999437a311a35067a2af6eca46e8d10ebc194758b28e96f572fba/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/5fa882a54cb999437a311a35067a2af6eca46e8d10ebc194758b28e96f572fba/workspace/main.c:2:10: fatal error: furi/version.h: No such file or directory\n    2 | #include <furi/version.h>\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_version_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b011_test_format_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "fail",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "api_names",
+          "details": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 10,
+              "exported_sdk_calls": [
+                "flipper_format_free",
+                "furi_check"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "flipper_format_alloc",
+                "flipper_format_get_num_values",
+                "flipper_format_has_key",
+                "flipper_format_string_write"
+              ],
+              "unavailable_api_calls": [
+                "flipper_format_alloc",
+                "flipper_format_get_num_values",
+                "flipper_format_has_key",
+                "flipper_format_string_write"
+              ],
+              "unavailable_api_count": 4
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          }
+        },
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 543.85,
+              "fap_artifacts": [],
+              "error_count": 5,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+                  "line": 6,
+                  "column": 25,
+                  "severity": "error",
+                  "message": "implicit declaration of function 'flipper_format_alloc'; did you mean 'flipper_format_tell'?",
+                  "warning_flag": "-Werror=implicit-function-declaration"
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+                  "line": 6,
+                  "column": 25,
+                  "severity": "error",
+                  "message": "initialization of 'FlipperFormat *' from 'int' makes pointer from integer without a cast",
+                  "warning_flag": "-Werror=int-conversion"
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+                  "line": 7,
+                  "column": 5,
+                  "severity": "error",
+                  "message": "implicit declaration of function 'flipper_format_string_write'; did you mean 'flipper_format_string_alloc'?",
+                  "warning_flag": "-Werror=implicit-function-declaration"
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+                  "line": 9,
+                  "column": 24,
+                  "severity": "error",
+                  "message": "implicit declaration of function 'flipper_format_has_key'; did you mean 'flipper_format_read_hex'?",
+                  "warning_flag": "-Werror=implicit-function-declaration"
+                },
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+                  "line": 11,
+                  "column": 27,
+                  "severity": "error",
+                  "message": "implicit declaration of function 'flipper_format_get_num_values'; did you mean 'flipper_format_get_value_count'?",
+                  "warning_flag": "-Werror=implicit-function-declaration"
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:6:25: error: implicit declaration of function 'flipper_format_alloc'; did you mean 'flipper_format_tell'? [-Werror=implicit-function-declaration]\n    6 |     FlipperFormat* ff = flipper_format_alloc();\n      |                         ^~~~~~~~~~~~~~~~~~~~\n      |                         flipper_format_tell\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:6:25: error: initialization of 'FlipperFormat *' from 'int' makes pointer from integer without a cast [-Werror=int-conversion]\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:7:5: error: implicit declaration of function 'flipper_format_string_write'; did you mean 'flipper_format_string_alloc'? [-Werror=implicit-function-declaration]\n    7 |     flipper_format_string_write(ff, \"key1\", \"value1\");\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     flipper_format_string_alloc\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:9:24: error: implicit declaration of function 'flipper_format_has_key'; did you mean 'flipper_format_read_hex'? [-Werror=implicit-function-declaration]\n    9 |     bool key1_exists = flipper_format_has_key(ff, \"key1\");\n      |                        ^~~~~~~~~~~~~~~~~~~~~~\n      |                        flipper_format_read_hex\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:11:27: error: implicit declaration of function 'flipper_format_get_num_values'; did you mean 'flipper_format_get_value_count'? [-Werror=implicit-function-declaration]\n   11 |     uint32_t key1_count = flipper_format_get_num_values(ff, \"key1\");\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                           flipper_format_get_value_count\ncc1: all warnings being treated as errors\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b011_test_format_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "fail",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "api_names",
+          "details": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 19,
+              "exported_sdk_calls": [
+                "flipper_format_free",
+                "flipper_format_get_value_count",
+                "flipper_format_write_string",
+                "furi_check",
+                "furi_string_alloc",
+                "furi_string_alloc_set",
+                "furi_string_free"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "flipper_format_alloc",
+                "flipper_format_has_key",
+                "flipper_format_set_stream"
+              ],
+              "unavailable_api_calls": [
+                "flipper_format_alloc",
+                "flipper_format_has_key",
+                "flipper_format_set_stream"
+              ],
+              "unavailable_api_count": 3
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          }
+        },
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 414.11,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/main.c",
+                  "line": 4,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "stream/stream_file.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/main.c:4:10: fatal error: stream/stream_file.h: No such file or directory\n    4 | #include <stream/stream_file.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:with_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "fail",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "api_names",
+          "details": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 12,
+              "exported_sdk_calls": [
+                "furi_check",
+                "infrared_get_protocol_by_name",
+                "infrared_is_protocol_valid"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "infrared_get_protocol_address_width",
+                "infrared_get_protocol_carrier_frequency",
+                "infrared_get_protocol_command_width"
+              ],
+              "unavailable_api_calls": [
+                "infrared_get_protocol_address_width",
+                "infrared_get_protocol_carrier_frequency",
+                "infrared_get_protocol_command_width"
+              ],
+              "unavailable_api_count": 3
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          }
+        },
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 410.62,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/ca6e70207dea66c78c814f510255f72faa0ee3526390b77457093cb8ca499765/workspace/main.c",
+                  "line": 2,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "infrared/infrared.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/ca6e70207dea66c78c814f510255f72faa0ee3526390b77457093cb8ca499765/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/ca6e70207dea66c78c814f510255f72faa0ee3526390b77457093cb8ca499765/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/ca6e70207dea66c78c814f510255f72faa0ee3526390b77457093cb8ca499765/workspace/main.c:2:10: fatal error: infrared/infrared.h: No such file or directory\n    2 | #include <infrared/infrared.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:no_rag",
+      "v1_full_app_build_static_pass": false,
+      "v1_error": "Model response did not supply both named files",
+      "v2_scaffolded_build_static_pass": false,
+      "v2_diagnostic_build_success": false,
+      "v2_stage_status": {
+        "manifest_syntax": "pass",
+        "manifest_profile": "pass",
+        "response_format": "pass",
+        "generation_complete": "pass",
+        "c_syntax": "pass",
+        "entry_point": "pass",
+        "assets": "pass",
+        "api_names": "fail",
+        "compilation": "fail",
+        "resources": "pass"
+      },
+      "v2_errors": [
+        {
+          "stage": "api_names",
+          "details": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 12,
+              "exported_sdk_calls": [
+                "furi_check",
+                "infrared_get_protocol_by_name",
+                "infrared_is_protocol_valid"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "infrared_get_protocol_address_width",
+                "infrared_get_protocol_carrier_frequency",
+                "infrared_get_protocol_command_width"
+              ],
+              "unavailable_api_calls": [
+                "infrared_get_protocol_address_width",
+                "infrared_get_protocol_carrier_frequency",
+                "infrared_get_protocol_command_width"
+              ],
+              "unavailable_api_count": 3
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          }
+        },
+        {
+          "stage": "compilation",
+          "details": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 402.72,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/c6e7a5c42ccc134ce3f5efc36e1770c956779559d5d76f8917ef9877b27a810c/workspace/main.c",
+                  "line": 2,
+                  "column": 10,
+                  "severity": "fatal error",
+                  "message": "lib/infrared/infrared.h: No such file or directory",
+                  "warning_flag": null
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/c6e7a5c42ccc134ce3f5efc36e1770c956779559d5d76f8917ef9877b27a810c/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/c6e7a5c42ccc134ce3f5efc36e1770c956779559d5d76f8917ef9877b27a810c/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/c6e7a5c42ccc134ce3f5efc36e1770c956779559d5d76f8917ef9877b27a810c/workspace/main.c:2:10: fatal error: lib/infrared/infrared.h: No such file or directory\n    2 | #include <lib/infrared/infrared.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01/main.o] Error 1"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "v1": {
+      "no_rag": {
+        "prompt_tokens": 1938,
+        "completion_tokens": 9714,
+        "generation_seconds": 1058.300029053,
+        "output_limit_finishes": 0,
+        "duplicate_include_lines": 489
+      },
+      "with_rag": {
+        "prompt_tokens": 9920,
+        "completion_tokens": 6922,
+        "generation_seconds": 755.0368005649997,
+        "output_limit_finishes": 0,
+        "duplicate_include_lines": 246
+      }
+    },
+    "v2": {
+      "no_rag": {
+        "prompt_tokens": 3341,
+        "completion_tokens": 2916,
+        "generation_seconds": 310.6410934249999,
+        "output_limit_finishes": 0,
+        "duplicate_include_lines": 0
+      },
+      "with_rag": {
+        "prompt_tokens": 11323,
+        "completion_tokens": 2185,
+        "generation_seconds": 231.2552855240001,
+        "output_limit_finishes": 0,
+        "duplicate_include_lines": 0
+      }
+    }
+  },
+  "cost": {
+    "approved_total_usd": 15,
+    "v1_conservative_compute_usd": 4.692052928457615,
+    "v2_conservative_compute_usd": 2.0659893928483135,
+    "combined_conservative_compute_usd": 6.758042321305929,
+    "submission_to_end_seconds": 1274.554901,
+    "actual_billing_verified": false,
+    "basis": "Official machine/GPU/SSD SKUs multiplied by submission-to-terminal time, including provisioning. Ancillary billing and applicable taxes not reconciled."
+  },
+  "execution": {
+    "name": "projects/858144719257/locations/us-central1/customJobs/5562838970309541888",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createTime": "2026-10-31T00:50:52.445099Z",
+    "startTime": "2026-10-31T00:54:00Z",
+    "endTime": "2026-10-31T01:12:07Z",
+    "error": null
+  },
+  "limitations": [
+    "Build/static results are not functional correctness; no device or host behavior was executed.",
+    "Harness manifest validity is a control check, not a model manifest-generation score.",
+    "API-name checks are prefix-filtered and do not independently establish signature or constant correctness.",
+    "Only eight tasks and one generation per arm. No population estimate or statistically reliable general RAG-effect estimate.",
+    "v1 compilation was often blocked by invalid manifests, limiting direct comparison of C compilation."
+  ],
+  "v2_rag_paired_outcomes": {
+    "both_pass": [],
+    "rag_only_pass": [
+      "b003_test_repair_b001_test_eventflag_01",
+      "b007_test_manchester_01",
+      "b007_test_version_01"
+    ],
+    "no_rag_only_pass": [],
+    "both_fail": [
+      "b001_test_eventflag_01",
+      "b002_test_color_01",
+      "b007_test_heatshrink_01",
+      "b011_test_format_01",
+      "b037_test_ir_meta_01"
+    ]
+  },
+  "remaining_first_compiler_blockers": {
+    "scope": "First compiler blockers, not an exhaustive defect count; missing headers can mask additional errors.",
+    "no_rag": {
+      "missing_headers": 6,
+      "unsupported_flag_constant": 1,
+      "unknown_format_functions": 1
+    },
+    "with_rag": {
+      "missing_headers": 2,
+      "event_flag_constants_and_arguments": 1,
+      "compress_alloc_signature": 1,
+      "initializer_braces_under_werror": 1
+    }
+  },
+  "interpretation": [
+    "The manifest and output-format bottleneck is removed in this scaffolded experiment: all 16 responses pass response format, C syntax and entry-point checks.",
+    "Within v2, RAG yields three build/static passes (repair, Manchester and version) versus zero without RAG; no task passes only without RAG.",
+    "The v1-to-v2 comparison changes the generation contract and manifest ownership; it is not a controlled estimate of improved model capability.",
+    "All eight scaffolds are harness controls, not model manifest-generation successes.",
+    "The unchanged retrieved context still supplies only 31.7% of required symbol definitions on average, with no complete bundles among the eight cases."
+  ],
+  "next_priorities": [
+    "Retrieve complete dependency bundles: function signatures, option/error enums, struct/union definitions, and valid SDK include spellings.",
+    "Repair packed typedef ingestion; the color task currently fails the zero-warning build gate on initializer braces.",
+    "Keep the compilation policy explicit and identical in both prompts, including warnings treated as errors.",
+    "Add oracle-context and behavioral checks before using this small regression sample to decide on additional fine-tuning."
+  ],
+  "artifacts": {
+    "raw_responses": "attempt_01/responses.jsonl",
+    "runtime": "attempt_01/runtime.json",
+    "staged_scorecard": "staged_scorecard.json",
+    "execution_receipt": "attempt_01/execution_receipt.json",
+    "budget_ledger": "budget_ledger.json",
+    "completed_job_screenshot": "baseline_job_completed.png"
+  }
+}

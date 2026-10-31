@@ -1,0 +1,206 @@
+{
+  "created_at_utc": "2026-10-31T00:39:14.082721+00:00",
+  "scope": "Read-only audit of the frozen v1 manifests, independent of complete response file extraction. No inference, source repair, scorer change or paid resources.",
+  "training_data": {
+    "train": {
+      "rows": 381,
+      "parseable_one_external_App": 381,
+      "recorded_sha256_verified": true,
+      "scope": "Safe AST parsing and app type; does not rerun training-example builds."
+    },
+    "validation": {
+      "rows": 98,
+      "parseable_one_external_App": 98,
+      "recorded_sha256_verified": true,
+      "scope": "Safe AST parsing and app type; does not rerun training-example builds."
+    }
+  },
+  "syntax_counts": {
+    "YAML": 2,
+    "JSON": 11,
+    "App": 3
+  },
+  "per_arm": {
+    "no_rag": {
+      "responses": 8,
+      "manifest_safe_parse_pass": 1,
+      "external_manifest_profile_pass": 1
+    },
+    "with_rag": {
+      "responses": 8,
+      "manifest_safe_parse_pass": 2,
+      "external_manifest_profile_pass": 1
+    }
+  },
+  "results": [
+    {
+      "request_id": "b001_test_eventflag_01:no_rag",
+      "syntax_family": "YAML",
+      "manifest_sha256": "eeeeedee496bcd15d56cf6686fc4bd5e5281f2211c0b504bb225f8013573502e",
+      "manifest_source": "app:\n    id: \"event_flag_demo\"\n    name: \"Event Flag Demo\"\n    entry_point: \"event_flag_demo\"\n    stack_size: 1024\n    icon: \"event_flag_icon\"\n    tags:\n        - \"demo\"\n        - \"os\"\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b001_test_eventflag_01:no_rag:1: syntax error: invalid syntax"
+    },
+    {
+      "request_id": "b001_test_eventflag_01:with_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "5872de0cbda6dc9e21c4d6396efd52c202a8786fc213785a3a5c228e44d55989",
+      "manifest_source": "{\n    \"entry_point\": \"event_flag_demo\",\n    \"icon\": \"assets/icon.png\",\n    \"name\": \"Event Flag Demo\",\n    \"version\": \"0.0.1\",\n    \"stack_size\": 1024\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b001_test_eventflag_01:with_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b002_test_color_01:with_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "3340972eb4a6a1a5c23f465c13402627f071bdca88bbcc07301e7d11b9da17da",
+      "manifest_source": "{\n    \"entry_point\": \"hsv2rgb_test_app\",\n    \"icon\": \"assets/hsv2rgb_test_app.png\",\n    \"name\": \"HSV2RGB Test\",\n    \"version\": \"1.0.0\",\n    \"stack_size\": 1024\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b002_test_color_01:with_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b002_test_color_01:no_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "54daa2700aef6114355a4fd91b4ef0cef87832ad797f92ca4e55d716009f5a0a",
+      "manifest_source": "{\n    \"entry_point\": \"app_entry\",\n    \"icon\": \"app_icon\",\n    \"name\": \"HSV to RGB Test\",\n    \"stack_size\": 1024,\n    \"version\": \"1.0.0\"\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b002_test_color_01:no_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:no_rag",
+      "syntax_family": "App",
+      "manifest_sha256": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+      "manifest_source": "App(\n    appid=\"b001_test_eventflag_01\",\n    name=\"Event Flag 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_01_main\",\n)\n",
+      "safe_parse_pass": true,
+      "external_app_type_pass": true,
+      "app_type": "EXTERNAL",
+      "baseline_disallowed_fields": []
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:with_rag",
+      "syntax_family": "App",
+      "manifest_sha256": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+      "manifest_source": "App(\n    appid=\"b001_test_eventflag_01\",\n    name=\"Event Flag 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_01_main\",\n)\n",
+      "safe_parse_pass": true,
+      "external_app_type_pass": true,
+      "app_type": "EXTERNAL",
+      "baseline_disallowed_fields": []
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:with_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "25f7962ca9a3e9c9b744a7132a7c02ad9e9b336483ad268fdcc014c26d4264a8",
+      "manifest_source": "{\n    \"storage\": {\n        \"applications\": {\n            \"heatshrink_roundtrip\": {\n                \"name\": \"Heatshrink Roundtrip\",\n                \"description\": \"Compress and decompress a 64-byte payload using Heatshrink\",\n                \"icon\": \"HeatshrinkRoundtrip\",\n                \"entry_point\": \"heatshrink_roundtrip_app\",\n                \"stack_size\": 1024,\n                \"storage\": {\n                    \"applications\": {\n                        \"heatshrink_roundtrip\": {\n                            \"name\": \"Heatshrink Roundtrip\",\n                            \"description\": \"Compress and decompress a 64-byte payload using Heatshrink\",\n                            \"icon\": \"HeatshrinkRoundtrip\",\n                            \"entry_point\": \"heatshrink_roundtrip_app\",\n                            \"stack_size\": 1024\n                        }\n                    }\n                }\n            }\n        }\n    }\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b007_test_heatshrink_01:with_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:no_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "a9b1fe9b82e0ceab0a0fbcddf036a0b46f4405e9501585599c4c1b688d244598",
+      "manifest_source": "{\n    \"entry_point\": \"heatshrink_app\",\n    \"icon\": \"assets/icon.png\",\n    \"name\": \"Heatshrink Demo\",\n    \"version\": \"0.0.1\",\n    \"stack_size\": 1024\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b007_test_heatshrink_01:no_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_manchester_01:no_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "f2329e4814ae02178a6bfe334febc6dde0cd7615d9005cfee3b9473e7a60dd10",
+      "manifest_source": "{\n    \"entry_point\": \"encoder_test_app\",\n    \"icon\": \"assets/encoder_test_app.png\",\n    \"app_version\": 1,\n    \"firmware_version\": \"87.1\",\n    \"storage\": {\n        \"records\": []\n    }\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b007_test_manchester_01:no_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_manchester_01:with_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "107e69565d3729cd9a194c178ab63d9907345736b3499983f1d742bf3402226b",
+      "manifest_source": "{\n    \"entry_point\": \"app_main\",\n    \"icon\": \"assets/icon.png\",\n    \"name\": \"Manchester Encoder Test\",\n    \"version\": \"1.0.0\",\n    \"stack_size\": 1024\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b007_test_manchester_01:with_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_version_01:with_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "a16c0dc836d8f3951d34c3372bc40ecb04c4a10ba3c8980898ac164d358ac80d",
+      "manifest_source": "{\n    \"entry_point\": \"version_stability_app\",\n    \"icon\": \"version_stability_app.png\",\n    \"name\": \"Version Stability Check\",\n    \"version\": \"1.0.0\",\n    \"stack_size\": 1024\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b007_test_version_01:with_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_version_01:no_rag",
+      "syntax_family": "YAML",
+      "manifest_sha256": "6958135f9a7573186b3fc5178969e071a03f280d5c0119d6f1f04f12c51fd2d7",
+      "manifest_source": "app:\n  entry_point: main\n  stack_size: 1024\n  icon_res: \"A:app_icon.res\"\n  storage:\n    folder: \"ext1:/data/flipperdev\"\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b007_test_version_01:no_rag:1: syntax error: invalid syntax"
+    },
+    {
+      "request_id": "b011_test_format_01:no_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "450cf3caaecb6ff07c7419976d1de84f639205dab81024789f7f43e305a89250",
+      "manifest_source": "{\n    \"entry_point\": \"FlipperFormatStringApp\",\n    \"icon\": \"assets/flipper_format_string_app.png\",\n    \"roversion\": 1,\n    \"sdcard\": {\n        \"files\": []\n    },\n    \"storage\": {\n        \"files\": []\n    },\n    \"storage_read\": {\n        \"files\": []\n    },\n    \"storage_write\": {\n        \"files\": []\n    },\n    \"storage_delete\": {\n        \"files\": []\n    },\n    \"storage_create\": {\n        \"files\": []\n    },\n    \"storage_move\": {\n        \"files\": []\n    },\n    \"storage_copy\": {\n        \"files\": []\n    },\n    \"storage_rename\": {\n        \"files\": []\n    },\n    \"storage_remove\": {\n        \"files\": []\n    },\n    \"storage_clear\": {\n        \"files\": []\n    },\n    \"storage_list\": {\n        \"files\": []\n    },\n    \"storage_stat\": {\n        \"files\": []\n    },\n    \"storage_mkdir\": {\n        \"files\": []\n    },\n    \"storage_rmdir\": {\n        \"files\": []\n    },\n    \"storage_unlink\": {\n        \"files\": []\n    },\n    \"storage_link\": {\n        \"files\": []\n    },\n    \"storage_symlink\": {\n        \"files\": []\n    },\n    \"storage_readlink\": {\n        \"files\": []\n    },\n    \"storage_chmod\": {\n        \"files\": []\n    },\n    \"storage_chown\": {\n        \"files\": []\n    },\n    \"storage_chgrp\": {\n        \"files\": []\n    },\n    \"storage_utime\": {\n        \"files\": []\n    },\n    \"storage_ftruncate\": {\n        \"files\": []\n    },\n    \"storage_fsync\": {\n        \"files\": []\n    },\n    \"storage_fdatasync\": {\n        \"files\": []\n    },\n    \"storage_fstat\": {\n        \"files\": []\n    },\n    \"storage_fstatfs\": {\n        \"files\": []\n    },\n    \"storage_fstatvfs\": {\n        \"files\": []\n    },\n    \"storage_fstatat\": {\n        \"files\": []\n    },\n    \"storage_fstatat64\": {\n        \"files\": []\n    },\n    \"storage_fstatfs64\": {\n        \"files\": []\n    },\n    \"storage_fstatvfs64\": {\n        \"files\": []\n    },\n    \"storage_fstatat64\": {\n        \"files\": []\n    },\n    \"storage_fstatfs64\": {\n        \"files\": []\n    },\n    \"storage_fstatvfs64\": {\n        \"files\": []\n    },\n    \"storage_fstatat64\": {\n        \"files\": []\n    },\n    \"storage_fstatfs64\": {\n        \"files\": []\n    },\n    \"storage_fstatvfs64\": {\n        \"files\": []\n    }\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b011_test_format_01:no_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b011_test_format_01:with_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "de2be3271e5970f4e90fd6c8b0fa4d4012bb71bf8222666a2dc889da8acefad9",
+      "manifest_source": "{\n    \"entry_point\": \"flipper_format_string_app\",\n    \"icon\": \"assets/flipper_format_string_app.png\",\n    \"name\": \"FlipperFormat String Test\",\n    \"version\": \"0.1.0\",\n    \"stack_size\": 1024\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b011_test_format_01:with_rag:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:with_rag",
+      "syntax_family": "App",
+      "manifest_sha256": "127649b968b5ab57ef19a168c6b1c7f25e8afe6363f7e197789fca03344c581a",
+      "manifest_source": "App(\n    appid=\"ir_catalog_preflight\",\n    name=\"IR Catalog Preflight\",\n    apptype=FlipperAppType.MENUEXTERNAL,\n    entry_point=\"ir_catalog_preflight_app\",\n    targets=[\"f7\"],\n    icon=\"A_Infrared_14\",\n    stack_size=3 * 1024,\n    order=99,\n    sources=[\"*.c\"],\n    fap_libs=[\"infrared\"],\n    fap_icon=\"icon.png\",\n    fap_category=\"Infrared\",\n)\n",
+      "safe_parse_pass": true,
+      "external_app_type_pass": false,
+      "app_type": "MENUEXTERNAL",
+      "baseline_disallowed_fields": [
+        "fap_libs",
+        "fap_icon"
+      ]
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:no_rag",
+      "syntax_family": "JSON",
+      "manifest_sha256": "2c8227a186284a5e11103c26b79ceb74daa56a4211d1b625ec3c99782677c31f",
+      "manifest_source": "{\n    \"app_version\": 1,\n    \"firmware_min_version\": 87,\n    \"entry_point\": \"ir_metadata_preflight\",\n    \"icon\": \"ir_metadata_preflight.png\",\n    \"storage\": {\n        \"records\": []\n    }\n}\n",
+      "safe_parse_pass": false,
+      "external_app_type_pass": false,
+      "parse_error": "b037_test_ir_meta_01:no_rag:1: only top-level App(...) calls are allowed, got Expr"
+    }
+  ],
+  "observations": [
+    "Both EXTERNAL App outputs came from the repair task whose input supplied the same valid manifest. This is evidence of anchoring, not a controlled causal test.",
+    "Only the infrared RAG context contained App examples; it supplied a MENUEXTERNAL firmware app and a PLUGIN. The response reproduced the MENUEXTERNAL type, icon and library setup.",
+    "The baseline output rule omits a concrete FAM schema and does not disclose all verifier field restrictions.",
+    "The production agent prompt explicitly supplies App(...) fields, while this single-shot benchmark builds its own shorter prompt.",
+    "The independent audit does not alter the original 0/8 versus 1/8 build/static score."
+  ],
+  "unresolved": [
+    "The relative contributions of learned behavior, prompt specificity and training/inference serialization are not isolated by this run.",
+    "Recorded checkpoint identity and request hashes do not by themselves prove equivalence to the managed training serialization or validate adapter merge quality."
+  ],
+  "recommended_before_new_baseline": [
+    "Freeze a v2 contract with identical harness-owned manifest and entry-point requirements for both arms, preserving supplied repair-task manifests. Report this separately from full-app synthesis.",
+    "For full-app synthesis, supply the exact Python App grammar, permitted fields, output headings, and asset restrictions in both prompts.",
+    "Tag or filter context examples by standalone external-app compatibility so firmware-only manifests are not mistaken for portable templates.",
+    "Record file extraction, FAM syntax, profile compatibility, entry-point agreement, asset existence and C compilation as separate outcomes. Parse available files even when another block is missing.",
+    "Validate scaffolds and parser edge cases on CPU before generation. Do not execute manifests outside the existing restricted parser/build workflow.",
+    "Run a small preflight using independent manifest tasks and a seen training example to test prompt adherence and serving compatibility before the full paired rerun. Keep temperature, thinking mode, model and retrieval fixed while isolating the manifest intervention."
+  ]
+}

@@ -1,0 +1,228 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_version_h_L23_30_002",
+    "score": 0.03826,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/version.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 23,
+    "end_line": 30,
+    "primary_symbol": "version_get_githash",
+    "defined_symbols": [
+      "version_get_githash"
+    ],
+    "signature": "const char* version_get_githash(const Version* v)",
+    "doxygen_comment": "/** Get git commit hash.\n *\n * @param      v     pointer to Version data. NULL for currently running\n *                   software.\n *\n * @return     git hash\n */",
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/version.h:L23-L30"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/version.c:L53-L55"
+    ],
+    "usage_example_refs": [
+      "applications/services/cli/cli_main_shell.c:L7-L40",
+      "applications/settings/about/about.c:L162-L203"
+    ],
+    "content": "/** Get git commit hash.\n *\n * @param      v     pointer to Version data. NULL for currently running\n *                   software.\n *\n * @return     git hash\n */\nconst char* version_get_githash(const Version* v);",
+    "score_breakdown": {
+      "rrf_bm25": 0.016129,
+      "rrf_dense": 0.022131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_version_h_L11_11_000",
+    "score": 0.038238,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/version.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 11,
+    "end_line": 11,
+    "primary_symbol": "Version",
+    "defined_symbols": [
+      "Version"
+    ],
+    "signature": "type Version",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/version.h:L11-L11"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/version.c:L10-L27"
+    ],
+    "usage_example_refs": [
+      "applications/debug/subghz_test/scenes/subghz_test_scene_about.c:L10-L50",
+      "applications/debug/unit_tests/tests/bt/bt_test.c:L105-L114",
+      "applications/debug/unit_tests/tests/manifest/manifest.c:L17-L65",
+      "applications/main/momentum_app/momentum_app.c:L16-L147",
+      "applications/main/momentum_app/momentum_app.c:L213-L255",
+      "applications/main/nfc/cli/commands/mfu/nfc_cli_action_info.c:L165-L194",
+      "applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag_render.c:L5-L43",
+      "applications/main/u2f/u2f_data.c:L353-L423",
+      "applications/services/cli/cli_main_shell.c:L7-L40",
+      "applications/services/cli/commands/neofetch.c:L9-L158"
+    ],
+    "content": "typedef struct Version Version;",
+    "score_breakdown": {
+      "rrf_exact": 0.021774,
+      "rrf_dense": 0.016463
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_version_c_L30_47_002",
+    "score": 0.037131,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/version.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_global_var",
+    "start_line": 30,
+    "end_line": 47,
+    "primary_symbol": "version",
+    "defined_symbols": [
+      "version"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [],
+    "implementation_refs": [
+      "lib/toolbox/version.c:L30-L47"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/bt/bt_test.c:L105-L114",
+      "applications/debug/unit_tests/tests/bt/bt_test.c:L117-L126",
+      "applications/debug/unit_tests/tests/bt/bt_test.c:L129-L172",
+      "applications/drivers/subghz/cc1101_ext/cc1101_ext.c:L216-L256",
+      "applications/drivers/subghz/cc1101_ext/cc1101_ext.c:L314-L321",
+      "applications/main/infrared/infrared_cli.c:L336-L398",
+      "applications/main/infrared/infrared_remote.c:L403-L455",
+      "applications/main/infrared/infrared_settings.h:L22-L53",
+      "applications/main/momentum_app/momentum_app.c:L213-L255",
+      "applications/main/nfc/cli/commands/mfu/nfc_cli_action_info.c:L99-L121"
+    ],
+    "content": "static Version version = {\n    .magic = VERSION_MAGIC,\n    .major = VERSION_MAJOR,\n    .minor = VERSION_MINOR,\n    .git_hash = GIT_COMMIT,\n    .git_branch = GIT_BRANCH,\n    .build_date = BUILD_DATE,\n    .version = VERSION\n#ifdef FURI_RAM_EXEC\n    \" (RAM)\"\n#endif\n    ,\n    .target = TARGET,\n    .build_is_dirty = BUILD_DIRTY,\n    .firmware_origin = FIRMWARE_ORIGIN,\n    .git_origin = GIT_ORIGIN,\n    .custom_flipper_name = NULL,\n};",
+    "score_breakdown": {
+      "rrf_exact": 0.037131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_bt_c_L39_39_003",
+    "score": 0.029167,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "targets/f7/furi_hal/furi_hal_bt.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "B",
+    "source_type": "api_implementation",
+    "chunk_kind": "c_global_var",
+    "start_line": 39,
+    "end_line": 39,
+    "primary_symbol": "current_profile",
+    "defined_symbols": [
+      "current_profile"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [],
+    "implementation_refs": [
+      "targets/f7/furi_hal/furi_hal_bt.c:L39-L39"
+    ],
+    "usage_example_refs": [
+      "applications/services/bt/bt_service/bt.c:L156-L190",
+      "applications/services/bt/bt_service/bt.c:L222-L251",
+      "applications/services/bt/bt_service/bt.c:L253-L258",
+      "applications/services/bt/bt_service/bt.c:L261-L329",
+      "applications/services/bt/bt_service/bt.c:L370-L392",
+      "applications/services/bt/bt_service/bt.c:L394-L403",
+      "applications/services/bt/bt_service/bt.c:L405-L444",
+      "applications/services/bt/bt_service/bt.c:L459-L475",
+      "applications/services/bt/bt_service/bt.c:L477-L491",
+      "applications/services/bt/bt_service/bt_api.c:L4-L27"
+    ],
+    "content": "static FuriHalBleProfileBase* current_profile = NULL;",
+    "score_breakdown": {
+      "rrf_bm25": 0.010417,
+      "rrf_dense": 0.01875
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_version_c_L10_27_001",
+    "score": 0.021429,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/version.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_type_def",
+    "start_line": 10,
+    "end_line": 27,
+    "primary_symbol": "Version",
+    "defined_symbols": [
+      "Version"
+    ],
+    "signature": "type Version",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/version.h:L11-L11"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/version.c:L10-L27"
+    ],
+    "usage_example_refs": [
+      "applications/debug/subghz_test/scenes/subghz_test_scene_about.c:L10-L50",
+      "applications/debug/unit_tests/tests/bt/bt_test.c:L105-L114",
+      "applications/debug/unit_tests/tests/manifest/manifest.c:L17-L65",
+      "applications/main/momentum_app/momentum_app.c:L16-L147",
+      "applications/main/momentum_app/momentum_app.c:L213-L255",
+      "applications/main/nfc/cli/commands/mfu/nfc_cli_action_info.c:L165-L194",
+      "applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag_render.c:L5-L43",
+      "applications/main/u2f/u2f_data.c:L353-L423",
+      "applications/services/cli/cli_main_shell.c:L7-L40",
+      "applications/services/cli/commands/neofetch.c:L9-L158"
+    ],
+    "content": "struct Version {\n    // Header\n    const uint16_t magic;\n    const uint8_t major;\n    const uint8_t minor;\n    // Payload\n    const char* git_hash;\n    const char* git_branch;\n    const char* build_date;\n    const char* version;\n    // Payload bits and pieces\n    const uint8_t target;\n    const bool build_is_dirty;\n    // v 1.1\n    const char* firmware_origin;\n    const char* git_origin;\n    const char* custom_flipper_name;\n}",
+    "score_breakdown": {
+      "rrf_exact": 0.021429
+    }
+  }
+]

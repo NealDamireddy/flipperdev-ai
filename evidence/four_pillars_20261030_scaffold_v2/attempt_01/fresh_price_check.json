@@ -1,0 +1,34 @@
+{
+  "official_skus": {
+    "15A7-BDE1-23EB": {
+      "description": "Vertex AI: Training/Pipelines on A2 Instance Core running in Americas",
+      "unit": "h",
+      "usd": 0.03635265,
+      "effectiveTime": "2026-10-30T07:00:00Z"
+    },
+    "8FFC-6CDE-24D7": {
+      "description": "Training - NVIDIA A100 80GB in Americas",
+      "unit": "h",
+      "usd": 4.517292,
+      "effectiveTime": "2026-10-30T07:00:00Z"
+    },
+    "A005-98FE-36CC": {
+      "description": "Vertex AI: Training/Pipelines on SSD backed PD Capacity",
+      "unit": "GiBy.mo",
+      "usd": 0.1955,
+      "effectiveTime": "2026-10-30T07:00:00Z"
+    },
+    "E7EA-78F1-B4BA": {
+      "description": "Vertex AI: Training/Pipelines on A2 Instance Ram running in Americas",
+      "unit": "GiBy.h",
+      "usd": 0.00487255,
+      "effectiveTime": "2026-10-30T07:00:00Z"
+    }
+  },
+  "combined_hourly_usd": 5.8354189438356165,
+  "v1_conservative_compute_usd": 4.692052928457615,
+  "v2_wall_clock_cancel_seconds": 4500,
+  "combined_compute_allocation_usd": 11.986326608252135,
+  "approved_total_usd": 15,
+  "reserve_usd": 3.013673391747864
+}

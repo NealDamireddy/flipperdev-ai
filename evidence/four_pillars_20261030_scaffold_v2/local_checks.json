@@ -1,0 +1,1221 @@
+{
+  "passed": true,
+  "scaffold_builds": [
+    {
+      "task_id": "b001_test_eventflag_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b001_test_eventflag_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 880.22,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b001_test_eventflag_01.fap",
+                "size_bytes": 588,
+                "sha256": "a49c015a4b3e5b7f5c94d053f92ff56a49a397419ba5c3478106ea1782e6b273"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b001_test_eventflag_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b001_test_eventflag_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b001_test_eventflag_01/smoke_workspace/dist/debug/eval_b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n2026-10-30 17:44:21,331 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b001_test_eventflag_01/smoke_workspace/dist/eval_b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "3b58cf96c216d95a944862a21cd244a17c3a062a61e43d485b3af680214756c2",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b002_test_color_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b002_test_color_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 511.41,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b002_test_color_01.fap",
+                "size_bytes": 584,
+                "sha256": "8b95b7b41b7574f558caf1af959627c9bc94561e21c5533e39684364714bade3"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b002_test_color_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b002_test_color_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b002_test_color_01/smoke_workspace/dist/debug/eval_b002_test_color_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01.fap\n2026-10-30 17:44:21,889 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b002_test_color_01/smoke_workspace/dist/eval_b002_test_color_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b002_test_color_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "67f75d904d2cbd8c70a245ad6657192f41f94c8f2e631dac6eff9e6159600100",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b007_test_heatshrink_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b007_test_heatshrink_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 478.89,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b007_test_heatshrink_01.fap",
+                "size_bytes": 588,
+                "sha256": "8788ab1cda1bf382e131b009e761cdb8c9b26f30ae844802f5a2c3eece645e95"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_heatshrink_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_heatshrink_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_heatshrink_01/smoke_workspace/dist/debug/eval_b007_test_heatshrink_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01.fap\n2026-10-30 17:44:22,396 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_heatshrink_01/smoke_workspace/dist/eval_b007_test_heatshrink_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "c7dffa5751e677e8952efdd797cf44c11cb87a561469a956a982e1635f22f928",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b007_test_manchester_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b007_test_manchester_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 523.45,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b007_test_manchester_01.fap",
+                "size_bytes": 588,
+                "sha256": "d3868f14d909664b60f48e8de2f367ecb1a7570c53342d296d26c5213bdadd76"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_manchester_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_manchester_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_manchester_01/smoke_workspace/dist/debug/eval_b007_test_manchester_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01.fap\n2026-10-30 17:44:22,944 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_manchester_01/smoke_workspace/dist/eval_b007_test_manchester_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "fedc59ba3b7b6342a6d288ae0a5c22fafd3b7aed692c5406e2c516b30dc0a519",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b007_test_version_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b007_test_version_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 489.11,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b007_test_version_01.fap",
+                "size_bytes": 584,
+                "sha256": "b234fd3c81d1aa53659527b8ed6c8b1a2158dea9cc9c23236faa630c7e614da2"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_version_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_version_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_version_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_version_01/smoke_workspace/dist/debug/eval_b007_test_version_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_version_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_version_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_version_01.fap\n2026-10-30 17:44:23,463 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b007_test_version_01/smoke_workspace/dist/eval_b007_test_version_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_version_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "9b3193d5487a9a815eeb7ae2cc3a19a6fb9bebde350e83e269f12dcd7d3ecf3f",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b011_test_format_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b011_test_format_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 484.6,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b011_test_format_01.fap",
+                "size_bytes": 584,
+                "sha256": "246659c3b21324381893a00ac1c5b4a3690382f1c604d2bb02d12e3747f839df"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b011_test_format_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b011_test_format_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b011_test_format_01/smoke_workspace/dist/debug/eval_b011_test_format_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01.fap\n2026-10-30 17:44:23,974 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b011_test_format_01/smoke_workspace/dist/eval_b011_test_format_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "1306ad6fdd2354c871ee1e4db76bbbecd69ded89b8831bbde09ce3c6d1453faa",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b037_test_ir_meta_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b037_test_ir_meta_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "baseline_app",
+          "definition_count": 1,
+          "required_signature": "int32_t baseline_app(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 570.5,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/eval_b037_test_ir_meta_01.fap",
+                "size_bytes": 584,
+                "sha256": "424d2081622a4f1ebbf66097c48b7c0d18a5116162cee2c21c5313954f2663d5"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b037_test_ir_meta_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b037_test_ir_meta_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b037_test_ir_meta_01/smoke_workspace/dist/debug/eval_b037_test_ir_meta_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01.fap\n2026-10-30 17:44:24,568 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b037_test_ir_meta_01/smoke_workspace/dist/eval_b037_test_ir_meta_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b037_test_ir_meta_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "0e22b2c3f2250d1c789780106d8fa32b9af2ccd5c34f47e0c7ce89ec5da80b42",
+        "main.c": "39103a745dacd21b5ee16261ab1732f917a8dc9d634a4131bddfa05ac8f892e6"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    },
+    {
+      "task_id": "b003_test_repair_b001_test_eventflag_01",
+      "fixture_only_not_model_output": true,
+      "request_id": "b003_test_repair_b001_test_eventflag_01:local_fixture",
+      "stages": {
+        "manifest_syntax": {
+          "status": "pass",
+          "source": "harness"
+        },
+        "manifest_profile": {
+          "status": "pass",
+          "errors": [],
+          "source": "harness"
+        },
+        "response_format": {
+          "status": "pass",
+          "errors": [],
+          "recovered_files": [
+            "main.c"
+          ]
+        },
+        "generation_complete": {
+          "status": "pass",
+          "finish_reason": "stop"
+        },
+        "c_syntax": {
+          "status": "pass"
+        },
+        "entry_point": {
+          "status": "pass",
+          "expected": "b001_test_eventflag_01_main",
+          "definition_count": 1,
+          "required_signature": "int32_t b001_test_eventflag_01_main(void* context)"
+        },
+        "assets": {
+          "status": "pass",
+          "referenced_assets": []
+        },
+        "api_names": {
+          "status": "pass",
+          "audit": {
+            "total_call_sites": 1,
+            "exported_sdk_calls": [
+              "UNUSED"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+        },
+        "compilation": {
+          "status": "pass",
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 518.05,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b001_test_eventflag_01.fap",
+                "size_bytes": 600,
+                "sha256": "aab71d14060ece2aa32730e8c9599ca67af09e6dbb1d7b2d5bf5df0fd22ca19f"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b003_test_repair_b001_test_eventflag_01/smoke_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b003_test_repair_b001_test_eventflag_01/smoke_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b003_test_repair_b001_test_eventflag_01/smoke_workspace/dist/debug/b001_test_eventflag_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n2026-10-30 17:44:25,115 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/scaffolds/b003_test_repair_b001_test_eventflag_01/smoke_workspace/dist/b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+          }
+        },
+        "resources": {
+          "status": "pass",
+          "analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          }
+        }
+      },
+      "manifest_owner": "harness",
+      "behavioral_correctness": "not_executed",
+      "file_sha256": {
+        "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+        "main.c": "d0566346225df38549841d2bd3aba7ae84c4962fe23f408f3a34549572657973"
+      },
+      "build_and_static_checks_passed": true,
+      "diagnostic_build_success": true
+    }
+  ],
+  "paired_prompts_verified": true,
+  "retrieved_context_unchanged": true,
+  "original_baseline_unchanged": true,
+  "model_generations_executed": 0,
+  "paid_resources_created": false,
+  "negative_fixtures": {
+    "passed": true,
+    "fixture_only_not_model_outputs": true,
+    "results": {
+      "unknown_api": {
+        "request_id": "local_fixture:unknown_api",
+        "stages": {
+          "manifest_syntax": {
+            "status": "pass",
+            "source": "harness"
+          },
+          "manifest_profile": {
+            "status": "pass",
+            "errors": [],
+            "source": "harness"
+          },
+          "response_format": {
+            "status": "pass",
+            "errors": [],
+            "recovered_files": [
+              "main.c"
+            ]
+          },
+          "generation_complete": {
+            "status": "pass",
+            "finish_reason": "stop"
+          },
+          "c_syntax": {
+            "status": "pass"
+          },
+          "entry_point": {
+            "status": "pass",
+            "expected": "baseline_app",
+            "definition_count": 1,
+            "required_signature": "int32_t baseline_app(void* context)"
+          },
+          "assets": {
+            "status": "pass",
+            "referenced_assets": []
+          },
+          "api_names": {
+            "status": "fail",
+            "audit": {
+              "total_call_sites": 2,
+              "exported_sdk_calls": [
+                "UNUSED"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [
+                "furi_nonexistent_baseline_api"
+              ],
+              "unavailable_api_calls": [
+                "furi_nonexistent_baseline_api"
+              ],
+              "unavailable_api_count": 1
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          },
+          "compilation": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 725.9,
+              "fap_artifacts": [],
+              "error_count": 1,
+              "warning_count": 0,
+              "diagnostics": [
+                {
+                  "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/unknown_api/main.c",
+                  "line": 2,
+                  "column": 56,
+                  "severity": "error",
+                  "message": "implicit declaration of function 'furi_nonexistent_baseline_api'",
+                  "warning_flag": "-Werror=implicit-function-declaration"
+                }
+              ],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/unknown_api/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/unknown_api/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/unknown_api/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/unknown_api/main.c:2:56: error: implicit declaration of function 'furi_nonexistent_baseline_api' [-Werror=implicit-function-declaration]\n    2 | int32_t baseline_app(void* context) { UNUSED(context); furi_nonexistent_baseline_api(); return 0; }\n      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01/main.o] Error 1"
+            }
+          },
+          "resources": {
+            "status": "pass",
+            "analysis": {
+              "analyzed_files": [
+                "main.c"
+              ],
+              "findings": [],
+              "passed_under_assumptions": true,
+              "documented_assumptions": [
+                "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+                "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+                "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+              ],
+              "documented_limitations": [
+                "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+                "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+                "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+              ]
+            }
+          }
+        },
+        "manifest_owner": "harness",
+        "behavioral_correctness": "not_executed",
+        "file_sha256": {
+          "application.fam": "3b58cf96c216d95a944862a21cd244a17c3a062a61e43d485b3af680214756c2",
+          "main.c": "70cfafc84212be12ed19f64f36c0ab3e6133278b8b31559ac2214711f78aad11"
+        },
+        "build_and_static_checks_passed": false,
+        "diagnostic_build_success": false
+      },
+      "wrong_entry_point": {
+        "request_id": "local_fixture:wrong_entry_point",
+        "stages": {
+          "manifest_syntax": {
+            "status": "pass",
+            "source": "harness"
+          },
+          "manifest_profile": {
+            "status": "pass",
+            "errors": [],
+            "source": "harness"
+          },
+          "response_format": {
+            "status": "pass",
+            "errors": [],
+            "recovered_files": [
+              "main.c"
+            ]
+          },
+          "generation_complete": {
+            "status": "pass",
+            "finish_reason": "stop"
+          },
+          "c_syntax": {
+            "status": "pass"
+          },
+          "entry_point": {
+            "status": "fail",
+            "expected": "baseline_app",
+            "definition_count": 0,
+            "required_signature": "int32_t baseline_app(void* context)"
+          },
+          "assets": {
+            "status": "pass",
+            "referenced_assets": []
+          },
+          "api_names": {
+            "status": "pass",
+            "audit": {
+              "total_call_sites": 1,
+              "exported_sdk_calls": [
+                "UNUSED"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [],
+              "unavailable_api_calls": [],
+              "unavailable_api_count": 0
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          },
+          "compilation": {
+            "status": "fail",
+            "build": {
+              "success": false,
+              "returncode": 2,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 484.09,
+              "fap_artifacts": [],
+              "error_count": 0,
+              "warning_count": 0,
+              "diagnostics": [],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/wrong_entry_point/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/wrong_entry_point/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01_d.elf\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/toolchain/arm64-darwin/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld: --gc-sections requires a defined symbol root specified by -e or -u\ncollect2: error: ld returned 1 exit status\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01_d.elf] Error 1"
+            }
+          },
+          "resources": {
+            "status": "pass",
+            "analysis": {
+              "analyzed_files": [
+                "main.c"
+              ],
+              "findings": [],
+              "passed_under_assumptions": true,
+              "documented_assumptions": [
+                "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+                "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+                "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+              ],
+              "documented_limitations": [
+                "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+                "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+                "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+              ]
+            }
+          }
+        },
+        "manifest_owner": "harness",
+        "behavioral_correctness": "not_executed",
+        "file_sha256": {
+          "application.fam": "3b58cf96c216d95a944862a21cd244a17c3a062a61e43d485b3af680214756c2",
+          "main.c": "9c6d97de027b5fce66664d7854855afc4d88b09dfb6f846c78a25ace46c8d527"
+        },
+        "build_and_static_checks_passed": false,
+        "diagnostic_build_success": false
+      },
+      "invalid_extra_manifest": {
+        "request_id": "local_fixture:invalid_extra_manifest",
+        "stages": {
+          "manifest_syntax": {
+            "status": "pass",
+            "source": "harness"
+          },
+          "manifest_profile": {
+            "status": "pass",
+            "errors": [],
+            "source": "harness"
+          },
+          "response_format": {
+            "status": "fail",
+            "errors": [
+              "Expected exactly one complete main.c block",
+              "File block lacks the requested heading and language",
+              "Unexpected output filename: application.fam"
+            ],
+            "recovered_files": [
+              "application.fam",
+              "main.c"
+            ]
+          },
+          "generation_complete": {
+            "status": "pass",
+            "finish_reason": "stop"
+          },
+          "c_syntax": {
+            "status": "pass"
+          },
+          "entry_point": {
+            "status": "pass",
+            "expected": "baseline_app",
+            "definition_count": 1,
+            "required_signature": "int32_t baseline_app(void* context)"
+          },
+          "assets": {
+            "status": "pass",
+            "referenced_assets": []
+          },
+          "api_names": {
+            "status": "pass",
+            "audit": {
+              "total_call_sites": 1,
+              "exported_sdk_calls": [
+                "UNUSED"
+              ],
+              "private_sdk_calls": [],
+              "hallucinated_sdk_calls": [],
+              "unavailable_api_calls": [],
+              "unavailable_api_count": 0
+            },
+            "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+          },
+          "compilation": {
+            "status": "pass",
+            "build": {
+              "success": true,
+              "returncode": 0,
+              "timed_out": false,
+              "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+              "elapsed_ms": 498.19,
+              "fap_artifacts": [
+                {
+                  "rel_path": "dist/eval_b001_test_eventflag_01.fap",
+                  "size_bytes": 588,
+                  "sha256": "9d6697346d5719705d7a4e3e80d0f22eeb9208b70fc4be0b7ead7aeeb3823c75"
+                }
+              ],
+              "error_count": 0,
+              "warning_count": 0,
+              "diagnostics": [],
+              "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/invalid_extra_manifest/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/invalid_extra_manifest/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/invalid_extra_manifest/dist/debug/eval_b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n2026-10-30 17:46:08,281 [INFO] No relocation sections found\u001b[0m\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/local_negative_fixtures/invalid_extra_manifest/dist/eval_b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+            }
+          },
+          "resources": {
+            "status": "pass",
+            "analysis": {
+              "analyzed_files": [
+                "main.c"
+              ],
+              "findings": [],
+              "passed_under_assumptions": true,
+              "documented_assumptions": [
+                "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+                "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+                "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+              ],
+              "documented_limitations": [
+                "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+                "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+                "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+              ]
+            }
+          }
+        },
+        "manifest_owner": "harness",
+        "behavioral_correctness": "not_executed",
+        "unrequested_manifest_diagnostic": {
+          "manifest_syntax": {
+            "status": "fail",
+            "error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+            "source": "unrequested_model_manifest"
+          },
+          "manifest_profile": {
+            "status": "blocked",
+            "reason": "FAM parsing failed",
+            "source": "unrequested_model_manifest"
+          }
+        },
+        "file_sha256": {
+          "application.fam": "3b58cf96c216d95a944862a21cd244a17c3a062a61e43d485b3af680214756c2",
+          "main.c": "adc6598a32c6866cdd5e21a82f0570dc89c764d86627fa34db8f097eae38db3a"
+        },
+        "build_and_static_checks_passed": false,
+        "diagnostic_build_success": true
+      },
+      "unclosed_c": {
+        "request_id": "local_fixture:unclosed_c",
+        "stages": {
+          "manifest_syntax": {
+            "status": "pass",
+            "source": "harness"
+          },
+          "manifest_profile": {
+            "status": "pass",
+            "errors": [],
+            "source": "harness"
+          },
+          "response_format": {
+            "status": "fail",
+            "errors": [
+              "Expected exactly one complete main.c block",
+              "Unclosed code fence"
+            ],
+            "recovered_files": []
+          },
+          "generation_complete": {
+            "status": "pass",
+            "finish_reason": "stop"
+          },
+          "c_syntax": {
+            "status": "blocked",
+            "reason": "No complete, unambiguous main.c"
+          },
+          "entry_point": {
+            "status": "blocked",
+            "reason": "No complete, unambiguous main.c"
+          },
+          "assets": {
+            "status": "blocked",
+            "reason": "No complete, unambiguous main.c"
+          },
+          "compilation": {
+            "status": "blocked",
+            "reason": "No complete, unambiguous main.c"
+          },
+          "api_names": {
+            "status": "blocked",
+            "reason": "No complete, unambiguous main.c"
+          },
+          "resources": {
+            "status": "blocked",
+            "reason": "No complete, unambiguous main.c"
+          }
+        },
+        "manifest_owner": "harness",
+        "behavioral_correctness": "not_executed",
+        "build_and_static_checks_passed": false,
+        "diagnostic_build_success": false
+      }
+    }
+  },
+  "unit_and_regression_tests": {
+    "passed": 58,
+    "command": ".venv/bin/python -m pytest tests/test_four_pillars.py tests/test_checkpoint_baseline.py tests/test_scaffolded_baseline.py tests/test_fam_parser.py -q"
+  },
+  "original_file_count_verified": 130,
+  "firmware_pin_unchanged": true
+}

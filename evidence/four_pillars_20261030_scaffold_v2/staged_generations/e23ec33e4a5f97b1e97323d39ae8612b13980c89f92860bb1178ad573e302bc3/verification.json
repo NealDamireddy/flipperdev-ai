@@ -1,0 +1,105 @@
+{
+  "request_id": "b007_test_heatshrink_01:no_rag",
+  "stages": {
+    "manifest_syntax": {
+      "status": "pass",
+      "source": "harness"
+    },
+    "manifest_profile": {
+      "status": "pass",
+      "errors": [],
+      "source": "harness"
+    },
+    "response_format": {
+      "status": "pass",
+      "errors": [],
+      "recovered_files": [
+        "main.c"
+      ]
+    },
+    "generation_complete": {
+      "status": "pass",
+      "finish_reason": "stop"
+    },
+    "c_syntax": {
+      "status": "pass"
+    },
+    "entry_point": {
+      "status": "pass",
+      "expected": "baseline_app",
+      "definition_count": 1,
+      "required_signature": "int32_t baseline_app(void* context)"
+    },
+    "assets": {
+      "status": "pass",
+      "referenced_assets": []
+    },
+    "api_names": {
+      "status": "pass",
+      "audit": {
+        "total_call_sites": 19,
+        "exported_sdk_calls": [
+          "furi_crash",
+          "memcmp"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+    },
+    "compilation": {
+      "status": "fail",
+      "build": {
+        "success": false,
+        "returncode": 2,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 631.6,
+        "fap_artifacts": [],
+        "error_count": 1,
+        "warning_count": 0,
+        "diagnostics": [
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/main.c",
+            "line": 2,
+            "column": 10,
+            "severity": "fatal error",
+            "message": "lib/heatshrink/heatshrink.h: No such file or directory",
+            "warning_flag": null
+          }
+        ],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/e23ec33e4a5f97b1e97323d39ae8612b13980c89f92860bb1178ad573e302bc3/workspace/main.c:2:10: fatal error: lib/heatshrink/heatshrink.h: No such file or directory\n    2 | #include <lib/heatshrink/heatshrink.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01/main.o] Error 1"
+      }
+    },
+    "resources": {
+      "status": "pass",
+      "analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      }
+    }
+  },
+  "manifest_owner": "harness",
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "c7dffa5751e677e8952efdd797cf44c11cb87a561469a956a982e1635f22f928",
+    "main.c": "4beee9738f990e639d37ce466f06a4e28b7e407f0e9ee43b28ad3a51f6ea4205"
+  },
+  "build_and_static_checks_passed": false,
+  "diagnostic_build_success": false
+}

@@ -1,0 +1,13 @@
+{
+  "request_id": "b002_test_color_01:with_rag",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "request_sha256": "546c553a4f3de091785ab3f3d89b01efcbca870386f4106c1f389de391363354",
+  "assistant_text": "# application.fam\n\n```json\n{\n    \"entry_point\": \"hsv2rgb_test_app\",\n    \"icon\": \"assets/hsv2rgb_test_app.png\",\n    \"name\": \"HSV2RGB Test\",\n    \"version\": \"1.0.0\",\n    \"stack_size\": 1024\n}\n```\n\n# main.c\n\n```c\n#include <furi.h>\n#include <toolbox/colors.h>\n\nint32_t hsv2rgb_test_app(void* context) {\n    UNUSED(context);\n\n    HsvColor hsv = {\n        .h = 197,\n        .s = 0,\n        .v = 73,\n    };\n\n    RgbColor rgb = {0};\n    hsv2rgb(&hsv, &rgb);\n\n    if (rgb.r == 73 && rgb.g == 73 && rgb.b == 73) {\n        return 0;\n    } else {\n        return -1;\n    }\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 946,
+    "completion_tokens": 228
+  },
+  "elapsed_seconds": 24.924495302999958,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32"
+}

@@ -1,0 +1,186 @@
+{
+  "observed_at_pacific": "2026-10-30",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "active_endpoint": false,
+  "model_generations_executed": 16,
+  "standard_deployment_error": "Model is not supported for custom weights deployment",
+  "checkpoint_uri": "gs://flipperdev-qwen38-tuning-e1d3332f/oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final",
+  "exported_adapter": {
+    "files": [
+      "adapter_config.json",
+      "adapter_model.safetensors"
+    ],
+    "reported_weight_size": "125 MB",
+    "peft_type": "LORA",
+    "r": 4,
+    "lora_alpha": 8,
+    "base_model_name_or_path": "/tmp/base_model_dir/vertex-model-garden-restricted-us/qwen3.8/Qwen3.8-27B"
+  },
+  "local_cloud_authentication": false,
+  "pending_authorization": null,
+  "paid_resources_created": true,
+  "next_action": "Review four-pillar baseline; hold further fine-tuning and GPU experiments pending design discussion.",
+  "model_page": "https://console.cloud.google.com/agent-platform/models/locations/us-west1/models/3003016944107388928/versions/1/deploy?project=project-e1d3332f-7031-4e06-9a0",
+  "context_findings": {
+    "all_required_symbol_definitions_supplied_cases": 0,
+    "case_count": 8,
+    "mean_full_definition_coverage": 0.31666666666666665,
+    "important_scope": "Conservative symbol-definition proxy, not full knowledge or behavior sufficiency.",
+    "packed_types_missing_from_index": [
+      "RgbColor",
+      "HsvColor"
+    ]
+  },
+  "verification": {
+    "reference_builds_passed": 8,
+    "reference_builds_total": 8,
+    "tests_passed": 29,
+    "tests_deselected": 3
+  },
+  "cloud_shell_authorized": true,
+  "cloud_shell_inspection_completed": true,
+  "registered_model_artifact_uri": null,
+  "registered_model_environment": {
+    "MODEL_ID": "Qwen/Qwen3.8-27B",
+    "DEPLOY_SOURCE": "MANAGED_TUNING"
+  },
+  "merged_checkpoint": {
+    "uri": "gs://flipperdev-qwen38-tuning-e1d3332f/oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final",
+    "shards": 18,
+    "total_object_bytes": 55563006776,
+    "GiB": 51.7470825240016,
+    "architectures": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "dtype": "bfloat16",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "chat_template_available": true,
+    "full_gpu_load_verified": false
+  },
+  "quota": {
+    "regions_checked": [
+      "us-central1",
+      "us-west1",
+      "europe-west4"
+    ],
+    "custom_model_serving_nvidia_a100_80gb_gpus": 0,
+    "custom_model_serving_nvidia_h100_gpus": 0,
+    "custom_model_training_nvidia_a100_80gb_gpus": 1,
+    "custom_model_training_nvidia_h100_gpus": 0,
+    "restricted_image_training_nvidia_a100_80gb_gpus_us_central1": 8,
+    "ui_edit_standard_a100_training_quota": "enabled",
+    "request": {
+      "case_id": "faa1e834-f80b-4b16-8d50-6f8e65df6066",
+      "metric": "custom_model_training_nvidia_a100_80gb_gpus",
+      "region": "us-central1",
+      "original_value": 0,
+      "requested_value": 1,
+      "status": "approved_effective",
+      "approval_verified": true,
+      "purpose": "Single offline inference benchmark; no training or persistent endpoint",
+      "receipt_screenshot": "gpu_quota_approved.jpg"
+    },
+    "current_verified_region": "us-central1",
+    "cpu_preflight": {
+      "custom_model_training_a2_cpus_default": -1,
+      "general_custom_training_cpus_us_central1": 42,
+      "required_vcpus": 12,
+      "custom_model_training_pd_ssd_us_central1": 7500,
+      "required_disk_gb": 200
+    }
+  },
+  "billing_status": "User completed paid-account activation; quota editing now enabled in Google Cloud console.",
+  "proposed_execution": {
+    "kind": "single bounded custom inference job; not a training run",
+    "region": "us-central1",
+    "machine_type": "a2-ultragpu-1g",
+    "gpu": "1 x A100 80GB",
+    "timeout_seconds": 7200,
+    "persistent_endpoint": false,
+    "model_quantization": null,
+    "requests": 16,
+    "script_sha256": "e82044fa5717ea6b665035133f57cd904da2c35332eb9f214adfd17f2a883360",
+    "job_spec_sha256": "72b877bd0559105e4612b089c3d60461a382930525d8dc42b047d7b21c21650b",
+    "cpu_tests_passed": 16,
+    "gpu_runtime_tested": false,
+    "cost_approved": true,
+    "cost_quote": {
+      "observed_date": "2026-10-30",
+      "currency": "USD",
+      "service": "C7E2-9256-1C43",
+      "source": "https://cloudbilling.googleapis.com/v1/services/C7E2-9256-1C43/skus?currencyCode=USD",
+      "source_method": "Authenticated read-only Cloud Billing Catalog API, all 9517 SKUs inspected",
+      "sku_effective_time": "2026-10-30T07:00:00Z",
+      "region": "us-central1",
+      "machine_type": "a2-ultragpu-1g",
+      "components": [
+        {
+          "sku": "15A7-BDE1-23EB",
+          "description": "Training/Pipelines on A2 Instance Core running in Americas",
+          "quantity": 12,
+          "usd_per_unit_hour": 0.03635265
+        },
+        {
+          "sku": "E7EA-78F1-B4BA",
+          "description": "Training/Pipelines on A2 Instance Ram running in Americas",
+          "quantity": 170,
+          "usd_per_unit_hour": 0.00487255
+        },
+        {
+          "sku": "8FFC-6CDE-24D7",
+          "description": "Training - NVIDIA A100 80GB in Americas",
+          "quantity": 1,
+          "usd_per_unit_hour": 4.517292
+        },
+        {
+          "sku": "A005-98FE-36CC",
+          "description": "Training/Pipelines on SSD backed PD Capacity",
+          "quantity": 200,
+          "usd_per_unit_month": 0.1955,
+          "hours_per_month": 730,
+          "usd_per_unit_hour": 0.0002678082191780822
+        }
+      ],
+      "combined_usd_per_hour": 5.8354189438356165,
+      "two_hours_usd": 11.670837887671233,
+      "proposed_budget_usd": 15,
+      "approved": true,
+      "pricing_notes": [
+        "On-demand SKU prices; management-fee SKUs are not added again.",
+        "Provisioning, cleanup, Cloud Storage operations and applicable taxes can affect the final bill.",
+        "Two-hour running timeout is not a hard monetary billing cap.",
+        "No persistent endpoint, no quantization, no additional fine-tuning, one GPU worker, 16 requests.",
+        "GPU runtime compatibility and capacity have not been tested; this is a bounded first execution attempt."
+      ],
+      "approved_budget_usd": 15,
+      "approval_source": "User: Yes, I approve the $15 budget. Go ahead and run the baseline with and without RAG."
+    },
+    "container_image_digest": "sha256:ea0192b6f98eb126b0c37ff23810856f64ddf2558f5c5efe94d7c31150e5b196",
+    "disable_retries": true
+  },
+  "remaining_steps": [],
+  "existing_access": {
+    "default_custom_code_service_agent_role_verified": true,
+    "bucket_location": "US-CENTRAL1",
+    "iam_grants_added": false,
+    "bucket_project_number": "858144719257",
+    "bucket_uniform_access": true,
+    "bucket_public_access_prevention": "enforced"
+  },
+  "job": {
+    "name": "projects/858144719257/locations/us-central1/customJobs/2492545108721795072",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createTime": "2026-10-30T22:40:10.367977Z",
+    "approved_budget_usd": 15,
+    "output_uri": "gs://flipperdev-qwen38-tuning-e1d3332f/evaluation/four_pillars_20261030_v1/attempt_01/outputs",
+    "automatic_retries": false,
+    "wall_clock_cancel_seconds": 7200,
+    "running_observed_at_utc": "2026-10-30T22:49:06.320159243Z",
+    "startTime": "2026-10-30T22:49:06Z",
+    "endTime": "2026-10-30T23:28:25Z",
+    "error": null,
+    "terminal_verified": true,
+    "paid_compute_active": false
+  },
+  "completion_observed_at_utc": "2026-10-30T23:39:55.402292+00:00"
+}

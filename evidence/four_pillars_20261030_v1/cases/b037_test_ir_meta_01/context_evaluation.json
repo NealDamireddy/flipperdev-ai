@@ -1,0 +1,131 @@
+{
+  "task_id": "b037_test_ir_meta_01",
+  "family": "scale_offline_infrared_encoder_decoder",
+  "category": "native_app_synthesis",
+  "query": "offline infrared protocol name validity address command bit lengths carrier frequency NEC SIRC20",
+  "required_definition_labels": [
+    "infrared_get_protocol_by_name",
+    "infrared_is_protocol_valid",
+    "infrared_get_protocol_address_length",
+    "infrared_get_protocol_command_length",
+    "infrared_get_protocol_frequency"
+  ],
+  "labels_missing_from_index": [],
+  "retrieved_definitions": {
+    "required": [
+      "infrared_get_protocol_by_name",
+      "infrared_is_protocol_valid",
+      "infrared_get_protocol_address_length",
+      "infrared_get_protocol_command_length",
+      "infrared_get_protocol_frequency"
+    ],
+    "supplied": [],
+    "missing": [
+      "infrared_get_protocol_by_name",
+      "infrared_is_protocol_valid",
+      "infrared_get_protocol_address_length",
+      "infrared_get_protocol_command_length",
+      "infrared_get_protocol_frequency"
+    ],
+    "coverage": 0.0,
+    "complete": false
+  },
+  "delivered_definitions": {
+    "required": [
+      "infrared_get_protocol_by_name",
+      "infrared_is_protocol_valid",
+      "infrared_get_protocol_address_length",
+      "infrared_get_protocol_command_length",
+      "infrared_get_protocol_frequency"
+    ],
+    "supplied": [],
+    "missing": [
+      "infrared_get_protocol_by_name",
+      "infrared_is_protocol_valid",
+      "infrared_get_protocol_address_length",
+      "infrared_get_protocol_command_length",
+      "infrared_get_protocol_frequency"
+    ],
+    "coverage": 0.0,
+    "complete": false
+  },
+  "evidence_retention": null,
+  "retrieved_chunk_ids": [
+    "momentum_d3f89dfe_applications_main_infrared_application_fam_L1_25_000",
+    "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+    "momentum_d3f89dfe_documentation_file_formats_InfraredFileFormats_md_L3_19_001",
+    "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L11_18_000",
+    "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L22_40_003"
+  ],
+  "delivered_chunk_ids": [
+    "momentum_d3f89dfe_applications_main_infrared_application_fam_L1_25_000",
+    "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+    "momentum_d3f89dfe_documentation_file_formats_InfraredFileFormats_md_L3_19_001",
+    "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L11_18_000",
+    "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L22_40_003"
+  ],
+  "context_estimated_tokens": 796,
+  "wrapped_context_estimated_tokens": 848,
+  "context_sha256": "204f612ed06d1fbd966a2f9d3913e7c79bfa506a0dce4900452e4912084c56c0",
+  "reference_verification": {
+    "manifest_valid": true,
+    "build": {
+      "success": true,
+      "returncode": 0,
+      "timed_out": false,
+      "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+      "elapsed_ms": 639.77,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/b037_test_ir_meta_01.fap",
+          "size_bytes": 1716,
+          "sha256": "5b77ddeb3ea1eba4585a2a52de6e8466290206d7e92a4a51e9feadc12d9588b0"
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 0,
+      "diagnostics": [],
+      "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/dist/debug/b037_test_ir_meta_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/dist/b037_test_ir_meta_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\t\tTarget: 7, API: 87.1"
+    },
+    "api_audit": {
+      "total_call_sites": 11,
+      "exported_sdk_calls": [
+        "infrared_get_protocol_address_length",
+        "infrared_get_protocol_by_name",
+        "infrared_get_protocol_command_length",
+        "infrared_get_protocol_frequency",
+        "infrared_get_protocol_name",
+        "infrared_is_protocol_valid",
+        "strcmp"
+      ],
+      "private_sdk_calls": [],
+      "hallucinated_sdk_calls": [],
+      "unavailable_api_calls": [],
+      "unavailable_api_count": 0
+    },
+    "resource_analysis": {
+      "analyzed_files": [
+        "main.c"
+      ],
+      "findings": [],
+      "passed_under_assumptions": true,
+      "documented_assumptions": [
+        "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+        "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+        "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+      ],
+      "documented_limitations": [
+        "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+        "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+        "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+      ]
+    },
+    "build_and_static_checks_passed": true,
+    "behavioral_correctness": "not_executed",
+    "file_sha256": {
+      "application.fam": "129fbc5576a53a2c390615d31b5b18f9499c515b9fdadb766d2842f691cae3fa",
+      "main.c": "1d3601be3f3d74dd9f97861da4c6c1b4d7df19a63c6d475a8fa916999aa51760"
+    }
+  },
+  "semantic_completeness_review": "pending"
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_drivers_rgb_backlight_h_L84_89_011",
+    "score": 0.037558,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/drivers/rgb_backlight.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 84,
+    "end_line": 89,
+    "primary_symbol": "rgb_backlight_set_rainbow_saturation",
+    "defined_symbols": [
+      "rgb_backlight_set_rainbow_saturation"
+    ],
+    "signature": "void rgb_backlight_set_rainbow_saturation(uint8_t rainbow_saturation)",
+    "doxygen_comment": "/**\n * @brief Change rainbow saturation\n *\n * @param rainbow_saturation What saturation to use (0 - 255)\n */",
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/drivers/rgb_backlight.h:L84-L89"
+    ],
+    "implementation_refs": [
+      "lib/drivers/rgb_backlight.c:L192-L200"
+    ],
+    "usage_example_refs": [
+      "applications/main/momentum_app/scenes/momentum_app_scene_misc_screen.c:L159-L167"
+    ],
+    "content": "/**\n * @brief Change rainbow saturation\n *\n * @param rainbow_saturation What saturation to use (0 - 255)\n */\nvoid rgb_backlight_set_rainbow_saturation(uint8_t rainbow_saturation);",
+    "score_breakdown": {
+      "rrf_bm25": 0.016129,
+      "rrf_dense": 0.021429
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_drivers_rgb_backlight_h_L91_91_012",
+    "score": 0.037487,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/drivers/rgb_backlight.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 91,
+    "end_line": 91,
+    "primary_symbol": "rgb_backlight_get_rainbow_saturation",
+    "defined_symbols": [
+      "rgb_backlight_get_rainbow_saturation"
+    ],
+    "signature": "uint8_t rgb_backlight_get_rainbow_saturation(void)",
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/drivers/rgb_backlight.h:L91-L91"
+    ],
+    "implementation_refs": [
+      "lib/drivers/rgb_backlight.c:L202-L210"
+    ],
+    "usage_example_refs": [
+      "applications/main/momentum_app/scenes/momentum_app_scene_misc_screen.c:L169-L279"
+    ],
+    "content": "uint8_t rgb_backlight_get_rainbow_saturation(void);",
+    "score_breakdown": {
+      "rrf_bm25": 0.016393,
+      "rrf_dense": 0.021094
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_colors_h_L34_34_004",
+    "score": 0.037057,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/colors.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 34,
+    "end_line": 34,
+    "primary_symbol": "hsv2rgb",
+    "defined_symbols": [
+      "hsv2rgb"
+    ],
+    "signature": "void hsv2rgb(const HsvColor* hsv, RgbColor* rgb)",
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/colors.h:L34-L34"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/colors.c:L13-L60"
+    ],
+    "usage_example_refs": [],
+    "content": "void hsv2rgb(const HsvColor* hsv, RgbColor* rgb);",
+    "score_breakdown": {
+      "rrf_bm25": 0.014925,
+      "rrf_dense": 0.022131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_colors_h_L35_35_005",
+    "score": 0.03648,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/colors.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 35,
+    "end_line": 35,
+    "primary_symbol": "rgb2hsv",
+    "defined_symbols": [
+      "rgb2hsv"
+    ],
+    "signature": "void rgb2hsv(const RgbColor* rgb, HsvColor* hsv)",
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/colors.h:L35-L35"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/colors.c:L62-L88"
+    ],
+    "usage_example_refs": [],
+    "content": "void rgb2hsv(const RgbColor* rgb, HsvColor* hsv);",
+    "score_breakdown": {
+      "rrf_bm25": 0.014706,
+      "rrf_dense": 0.021774
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_applications_services_notification_notification_messages_c_L222_227_040",
+    "score": 0.032005,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "applications/services/notification/notification_messages.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "A",
+    "source_type": "app_source",
+    "chunk_kind": "c_global_var",
+    "start_line": 222,
+    "end_line": 227,
+    "primary_symbol": "sequence_reset_rgb",
+    "defined_symbols": [
+      "sequence_reset_rgb"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "applications/services/notification/notification_messages.h:L75-L75"
+    ],
+    "implementation_refs": [
+      "applications/services/notification/notification_messages.c:L222-L227"
+    ],
+    "usage_example_refs": [
+      "applications/main/subghz/scenes/subghz_scene_frequency_analyzer.c:L34-L80",
+      "applications/main/subghz/scenes/subghz_scene_frequency_analyzer.c:L82-L91",
+      "applications/main/subghz/scenes/subghz_scene_read_raw.c:L138-L365",
+      "applications/main/subghz/scenes/subghz_scene_read_raw.c:L367-L377",
+      "applications/main/subghz/scenes/subghz_scene_show_error.c:L86-L93",
+      "applications/main/subghz/scenes/subghz_scene_show_error_sub.c:L37-L46",
+      "applications/main/u2f/scenes/u2f_scene_main.c:L42-L92",
+      "applications/main/u2f/scenes/u2f_scene_main.c:L113-L122"
+    ],
+    "content": "const NotificationSequence sequence_reset_rgb = {\n    &message_red_0,\n    &message_blue_0,\n    &message_green_0,\n    NULL,\n};",
+    "score_breakdown": {
+      "rrf_bm25": 0.011236,
+      "rrf_dense": 0.020769
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "format": "messages",
+  "model": "qwen3.8-27b",
+  "source_export": "data/luna_dataset_1800/export_auto_57eba88ab3ffd2b5",
+  "source_manifest_sha256": "91ef2111031994d5b7041a0f151fb7bbed77d19a674f86995e9ee11533b5cc89",
+  "splits": {
+    "test": {
+      "rows": 91,
+      "uploaded": false
+    },
+    "train": {
+      "bytes": 1350687,
+      "categories": {
+        "compiler_error_repair": 40,
+        "furi_hal_api_usage": 290,
+        "native_app_synthesis": 51
+      },
+      "rows": 381,
+      "sha256": "8099c116accf36335a71625d5c7735d492530136c758ec74e488b186945f65bc"
+    },
+    "validation": {
+      "bytes": 215935,
+      "categories": {
+        "compiler_error_repair": 5,
+        "furi_hal_api_usage": 72,
+        "native_app_synthesis": 21
+      },
+      "rows": 98,
+      "sha256": "96957ce66a335ced3a334e66c0cabff1fe905241b0a533003fd52caadbf52f46"
+    }
+  }
+}

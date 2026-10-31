@@ -1,0 +1,157 @@
+{
+  "request_id": "b001_test_eventflag_01:with_rag",
+  "stages": {
+    "manifest_syntax": {
+      "status": "pass",
+      "source": "harness"
+    },
+    "manifest_profile": {
+      "status": "pass",
+      "errors": [],
+      "source": "harness"
+    },
+    "response_format": {
+      "status": "pass",
+      "errors": [],
+      "recovered_files": [
+        "main.c"
+      ]
+    },
+    "generation_complete": {
+      "status": "pass",
+      "finish_reason": "stop"
+    },
+    "c_syntax": {
+      "status": "pass"
+    },
+    "entry_point": {
+      "status": "pass",
+      "expected": "baseline_app",
+      "definition_count": 1,
+      "required_signature": "int32_t baseline_app(void* context)"
+    },
+    "assets": {
+      "status": "pass",
+      "referenced_assets": []
+    },
+    "api_names": {
+      "status": "pass",
+      "audit": {
+        "total_call_sites": 9,
+        "exported_sdk_calls": [
+          "furi_check",
+          "furi_event_flag_alloc",
+          "furi_event_flag_free",
+          "furi_event_flag_get",
+          "furi_event_flag_set",
+          "furi_event_flag_wait"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+    },
+    "compilation": {
+      "status": "fail",
+      "build": {
+        "success": false,
+        "returncode": 2,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 499.64,
+        "fap_artifacts": [],
+        "error_count": 5,
+        "warning_count": 0,
+        "diagnostics": [
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+            "line": 6,
+            "column": 55,
+            "severity": "error",
+            "message": "'FuriEventFlagSet' undeclared (first use in this function); did you mean 'FuriEventFlag'?",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+            "line": 6,
+            "column": 55,
+            "severity": "note",
+            "message": "each undeclared identifier is reported only once for each function it appears in",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+            "line": 6,
+            "column": 5,
+            "severity": "error",
+            "message": "too many arguments to function 'furi_event_flag_set'",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/event_flag.h",
+            "line": 39,
+            "column": 10,
+            "severity": "note",
+            "message": "declared here",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+            "line": 11,
+            "column": 9,
+            "severity": "error",
+            "message": "'FuriEventFlagWaitAny' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+            "line": 11,
+            "column": 32,
+            "severity": "error",
+            "message": "'FuriEventFlagWaitClear' undeclared (first use in this function)",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c",
+            "line": 4,
+            "column": 28,
+            "severity": "error",
+            "message": "unused parameter 'context'",
+            "warning_flag": "-Werror=unused-parameter"
+          }
+        ],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:6:55: error: 'FuriEventFlagSet' undeclared (first use in this function); did you mean 'FuriEventFlag'?\n    6 |     furi_event_flag_set(flags, (1U << 1) | (1U << 4), FuriEventFlagSet);\n      |                                                       ^~~~~~~~~~~~~~~~\n      |                                                       FuriEventFlag\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:6:55: note: each undeclared identifier is reported only once for each function it appears in\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:6:5: error: too many arguments to function 'furi_event_flag_set'\n    6 |     furi_event_flag_set(flags, (1U << 1) | (1U << 4), FuriEventFlagSet);\n      |     ^~~~~~~~~~~~~~~~~~~\nIn file included from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/furi.h:9,\n                 from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:1:\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/furi/core/event_flag.h:39:10: note: declared here\n   39 | uint32_t furi_event_flag_set(FuriEventFlag* instance, uint32_t flags);\n      |          ^~~~~~~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:11:9: error: 'FuriEventFlagWaitAny' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?\n   11 |         FuriEventFlagWaitAny | FuriEventFlagWaitClear,\n      |         ^~~~~~~~~~~~~~~~~~~~\n      |         FuriFlagWaitAny\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:11:32: error: 'FuriEventFlagWaitClear' undeclared (first use in this function)\n   11 |         FuriEventFlagWaitAny | FuriEventFlagWaitClear,\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/2ca14c4bff42307503398c707c75b12f09ff8df08582413df017b7ca743cd7c4/workspace/main.c:4:28: error: unused parameter 'context' [-Werror=unused-parameter]\n    4 | int32_t baseline_app(void* context) {\n      |                      ~~~~~~^~~~~~~\ncc1: all warnings being treated as errors\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b001_test_eventflag_01/main.o] Error 1"
+      }
+    },
+    "resources": {
+      "status": "pass",
+      "analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      }
+    }
+  },
+  "manifest_owner": "harness",
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "3b58cf96c216d95a944862a21cd244a17c3a062a61e43d485b3af680214756c2",
+    "main.c": "29774387521a57fdca4c1c10941b6b54842c4bd13fb590c8cd547e04c6f2c1a5"
+  },
+  "build_and_static_checks_passed": false,
+  "diagnostic_build_success": false
+}

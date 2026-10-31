@@ -1,0 +1,631 @@
+{
+  "description": "Supplemental source diagnostics; strict model_scorecard.json is unchanged.",
+  "source_modifications": false,
+  "compiler_repairs": 0,
+  "behavioral_correctness": "not_executed",
+  "limitations": [
+    "API audit checks exported function names, not argument signatures or semantic correctness.",
+    "Unknown call names outside the SDK prefix allowlist can be unclassified; zero unavailable APIs does not prove zero hallucinations. Unclassified names can also be legitimate local helpers.",
+    "Alternate extraction accepts filename-labelled fences; this does not erase strict format failures."
+  ],
+  "results": [
+    {
+      "request_id": "b001_test_eventflag_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": false,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 184,
+      "raw_duplicate_include_count": 161,
+      "unclosed_code_fence": true,
+      "extraction_error": "No complete, unambiguous pair of named file payloads"
+    },
+    {
+      "request_id": "b001_test_eventflag_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 2,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "5872de0cbda6dc9e21c4d6396efd52c202a8786fc213785a3a5c228e44d55989",
+        "main.c": "df093d73fba8449e2c9ff3399bfa847641175e90a574910468b82a00986254aa"
+      },
+      "api_name_audit": {
+        "total_call_sites": 7,
+        "exported_sdk_calls": [
+          "furi_event_flag_alloc",
+          "furi_event_flag_free",
+          "furi_event_flag_get",
+          "furi_event_flag_set",
+          "furi_event_flag_wait"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 2,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b002_test_color_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 2,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "3340972eb4a6a1a5c23f465c13402627f071bdca88bbcc07301e7d11b9da17da",
+        "main.c": "f016aa48eacfc7e1bd1cbb66b8d6b3e3256eac325fa82b4e39e2101981272981"
+      },
+      "api_name_audit": {
+        "total_call_sites": 2,
+        "exported_sdk_calls": [
+          "UNUSED",
+          "hsv2rgb"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 2,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b002_test_color_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": false,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 151,
+      "raw_duplicate_include_count": 144,
+      "unclosed_code_fence": true,
+      "extraction_error": "No complete, unambiguous pair of named file payloads"
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 1,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "filename_fence_and_single_c_block",
+      "unchanged_file_sha256": {
+        "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+        "main.c": "43da48bce3c11bc18a5c47e6e718c164a0db23201f753afbb33308dbd7580b77"
+      },
+      "api_name_audit": {
+        "total_call_sites": 10,
+        "exported_sdk_calls": [
+          "UNUSED",
+          "furi_check",
+          "furi_event_flag_alloc",
+          "furi_event_flag_free",
+          "furi_event_flag_get",
+          "furi_event_flag_set",
+          "furi_event_flag_wait"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 1,
+      "duplicate_include_count": 0,
+      "verification": {
+        "manifest_valid": true,
+        "build": {
+          "success": false,
+          "returncode": 2,
+          "timed_out": false,
+          "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+          "elapsed_ms": 693.02,
+          "fap_artifacts": [],
+          "error_count": 1,
+          "warning_count": 0,
+          "diagnostics": [
+            {
+              "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c",
+              "line": 5,
+              "column": 201,
+              "severity": "error",
+              "message": "'FuriFlagWaitAnyBit' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?",
+              "warning_flag": null
+            },
+            {
+              "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c",
+              "line": 5,
+              "column": 201,
+              "severity": "note",
+              "message": "each undeclared identifier is reported only once for each function it appears in",
+              "warning_flag": null
+            }
+          ],
+          "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c: In function 'b001_test_eventflag_01_main':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c:5:201: error: 'FuriFlagWaitAnyBit' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?\n    5 |     FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t b1=1U<<1U,b2=1U<<2U,b4=1U<<4U; furi_check(furi_event_flag_set(f,b1|b4)==(b1|b4)); uint32_t got=furi_event_flag_wait(f,b1|b2,FuriFlagWaitAnyBit,0U); furi_check((got&(b1|b2))==b1); furi_check(furi_event_flag_get(f)==b4); furi_event_flag_free(f);\n      |                                                                                                                                                                                                         ^~~~~~~~~~~~~~~~~~\n      |                                                                                                                                                                                                         FuriFlagWaitAny\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c:5:201: note: each undeclared identifier is reported only once for each function it appears in\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01/main.o] Error 1"
+        },
+        "api_audit": {
+          "total_call_sites": 10,
+          "exported_sdk_calls": [
+            "UNUSED",
+            "furi_check",
+            "furi_event_flag_alloc",
+            "furi_event_flag_free",
+            "furi_event_flag_get",
+            "furi_event_flag_set",
+            "furi_event_flag_wait"
+          ],
+          "private_sdk_calls": [],
+          "hallucinated_sdk_calls": [],
+          "unavailable_api_calls": [],
+          "unavailable_api_count": 0
+        },
+        "resource_analysis": {
+          "analyzed_files": [
+            "main.c"
+          ],
+          "findings": [],
+          "passed_under_assumptions": true,
+          "documented_assumptions": [
+            "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+            "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+            "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+          ],
+          "documented_limitations": [
+            "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+            "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+            "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+          ]
+        },
+        "build_and_static_checks_passed": false,
+        "behavioral_correctness": "not_executed",
+        "file_sha256": {
+          "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+          "main.c": "43da48bce3c11bc18a5c47e6e718c164a0db23201f753afbb33308dbd7580b77"
+        }
+      }
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": true,
+      "raw_include_count": 1,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+        "main.c": "29afff5b6909d2486cc931ee70726c81e6101c20d2be822aa85a61eb677e3435"
+      },
+      "api_name_audit": {
+        "total_call_sites": 10,
+        "exported_sdk_calls": [
+          "UNUSED",
+          "furi_check",
+          "furi_event_flag_alloc",
+          "furi_event_flag_free",
+          "furi_event_flag_get",
+          "furi_event_flag_set",
+          "furi_event_flag_wait"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 1,
+      "duplicate_include_count": 0,
+      "reused_strict_verification": true,
+      "verification": {
+        "behavioral_correctness": "not_executed",
+        "manifest_valid": true,
+        "build": {
+          "success": true,
+          "returncode": 0,
+          "timed_out": false,
+          "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+          "elapsed_ms": 1046.58,
+          "fap_artifacts": [
+            {
+              "rel_path": "dist/b001_test_eventflag_01.fap",
+              "size_bytes": 1152,
+              "sha256": "bc825eb880f9e14b815ef56da4d2791fa0de895422a10fa04a3b9eb1eb7d261b"
+            }
+          ],
+          "error_count": 0,
+          "warning_count": 0,
+          "diagnostics": [],
+          "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/dist/debug/b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/dist/b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+        },
+        "api_audit": {
+          "total_call_sites": 10,
+          "exported_sdk_calls": [
+            "UNUSED",
+            "furi_check",
+            "furi_event_flag_alloc",
+            "furi_event_flag_free",
+            "furi_event_flag_get",
+            "furi_event_flag_set",
+            "furi_event_flag_wait"
+          ],
+          "private_sdk_calls": [],
+          "hallucinated_sdk_calls": [],
+          "unavailable_api_calls": [],
+          "unavailable_api_count": 0
+        },
+        "resource_analysis": {
+          "analyzed_files": [
+            "main.c"
+          ],
+          "findings": [],
+          "passed_under_assumptions": true,
+          "documented_assumptions": [
+            "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+            "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+            "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+          ],
+          "documented_limitations": [
+            "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+            "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+            "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+          ]
+        },
+        "build_and_static_checks_passed": true,
+        "file_sha256": {
+          "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+          "main.c": "29afff5b6909d2486cc931ee70726c81e6101c20d2be822aa85a61eb677e3435"
+        }
+      }
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 3,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "25f7962ca9a3e9c9b744a7132a7c02ad9e9b336483ad268fdcc014c26d4264a8",
+        "main.c": "f9ba67341f7fc22dd48d48edc25fcf03bc4692d7c7720ef167cff55952c90e31"
+      },
+      "api_name_audit": {
+        "total_call_sites": 10,
+        "exported_sdk_calls": [
+          "compress_alloc",
+          "compress_decode",
+          "compress_encode",
+          "compress_free",
+          "furi_crash",
+          "memcmp"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 3,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 4,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "filename_fence_and_single_c_block",
+      "unchanged_file_sha256": {
+        "application.fam": "a9b1fe9b82e0ceab0a0fbcddf036a0b46f4405e9501585599c4c1b688d244598",
+        "main.c": "56468cb822c9c975c9c3396bd11981acc7e99c45756b4e1e34929437e44bd29d"
+      },
+      "api_name_audit": {
+        "total_call_sites": 9,
+        "exported_sdk_calls": [
+          "memcmp"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [
+        "CHECK",
+        "heatshrink_compressor_alloc",
+        "heatshrink_compressor_decode",
+        "heatshrink_compressor_encode",
+        "heatshrink_compressor_free",
+        "heatshrink_compressor_reset"
+      ],
+      "include_count": 4,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_manchester_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 76,
+      "raw_duplicate_include_count": 7,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "f2329e4814ae02178a6bfe334febc6dde0cd7615d9005cfee3b9473e7a60dd10",
+        "main.c": "2f465344865ebbe27cb9727ddd4d7524b30bcbc04f8f215eb6564f59bb3f67d0"
+      },
+      "api_name_audit": {
+        "total_call_sites": 15,
+        "exported_sdk_calls": [
+          "FURI_LOG_E",
+          "FURI_LOG_I",
+          "free",
+          "malloc"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [
+        "encoder_encode_bit",
+        "encoder_state_reset",
+        "encoder_state_zero_init",
+        "encoder_verify_state"
+      ],
+      "include_count": 76,
+      "duplicate_include_count": 7,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_manchester_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 2,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "107e69565d3729cd9a194c178ab63d9907345736b3499983f1d742bf3402226b",
+        "main.c": "5b637bfc75a384b94fe3236d982fa5e203fccb6dc188c2ba7544586bf81708d3"
+      },
+      "api_name_audit": {
+        "total_call_sites": 9,
+        "exported_sdk_calls": [
+          "furi_check",
+          "manchester_encoder_advance",
+          "manchester_encoder_reset"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [
+        "FURI_UNUSED"
+      ],
+      "include_count": 2,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_version_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 3,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "a16c0dc836d8f3951d34c3372bc40ecb04c4a10ba3c8980898ac164d358ac80d",
+        "main.c": "bf3d4f1f939d641689ba032661be3d7e26e9ed28f94b392c6ab0a517a1857a4e"
+      },
+      "api_name_audit": {
+        "total_call_sites": 14,
+        "exported_sdk_calls": [
+          "furi_crash",
+          "strcmp",
+          "version_get",
+          "version_get_gitbranch",
+          "version_get_githash"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "call_names_not_classified_by_sdk_audit": [
+        "FURI_UNUSED"
+      ],
+      "include_count": 3,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b007_test_version_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 2,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "filename_fence_and_single_c_block",
+      "unchanged_file_sha256": {
+        "application.fam": "6958135f9a7573186b3fc5178969e071a03f280d5c0119d6f1f04f12c51fd2d7",
+        "main.c": "6f58ead760b653a2e107060fb3909241c832591537271dbe340331b9f5db1be9"
+      },
+      "api_name_audit": {
+        "total_call_sites": 18,
+        "exported_sdk_calls": [
+          "furi_check",
+          "strcmp"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [
+          "furi_version_get",
+          "furi_version_get_gitbranch",
+          "furi_version_get_githash"
+        ],
+        "unavailable_api_calls": [
+          "furi_version_get",
+          "furi_version_get_gitbranch",
+          "furi_version_get_githash"
+        ],
+        "unavailable_api_count": 3
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 2,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: syntax error: invalid syntax"
+    },
+    {
+      "request_id": "b011_test_format_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 3,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "450cf3caaecb6ff07c7419976d1de84f639205dab81024789f7f43e305a89250",
+        "main.c": "902410210cfc48d8cfc526fa28a4711147b8158255300ac47722932a4c7cc7bb"
+      },
+      "api_name_audit": {
+        "total_call_sites": 16,
+        "exported_sdk_calls": [
+          "UNUSED",
+          "flipper_format_free",
+          "flipper_format_get_value_count"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [
+          "flipper_format_alloc",
+          "flipper_format_has_key",
+          "flipper_format_init_string",
+          "flipper_format_write_string_c"
+        ],
+        "unavailable_api_calls": [
+          "flipper_format_alloc",
+          "flipper_format_has_key",
+          "flipper_format_init_string",
+          "flipper_format_write_string_c"
+        ],
+        "unavailable_api_count": 4
+      },
+      "call_names_not_classified_by_sdk_audit": [],
+      "include_count": 3,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b011_test_format_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": true,
+      "file_payloads_recovered": true,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 5,
+      "raw_duplicate_include_count": 0,
+      "unclosed_code_fence": false,
+      "extraction_method": "required_named_headings",
+      "unchanged_file_sha256": {
+        "application.fam": "de2be3271e5970f4e90fd6c8b0fa4d4012bb71bf8222666a2dc889da8acefad9",
+        "main.c": "aa69928f276bf94d0d7b11028693f2327366dd91a6d7dd12e9dd3318ad3352fb"
+      },
+      "api_name_audit": {
+        "total_call_sites": 19,
+        "exported_sdk_calls": [
+          "flipper_format_free",
+          "flipper_format_get_value_count",
+          "flipper_format_write_string",
+          "furi_check",
+          "furi_string_alloc_set",
+          "furi_string_free",
+          "stream_free"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [
+          "flipper_format_alloc",
+          "flipper_format_has_key",
+          "flipper_format_set_stream"
+        ],
+        "unavailable_api_calls": [
+          "flipper_format_alloc",
+          "flipper_format_has_key",
+          "flipper_format_set_stream"
+        ],
+        "unavailable_api_count": 3
+      },
+      "call_names_not_classified_by_sdk_audit": [
+        "stream_string_alloc"
+      ],
+      "include_count": 5,
+      "duplicate_include_count": 0,
+      "verification_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr"
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:with_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": false,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 251,
+      "raw_duplicate_include_count": 246,
+      "unclosed_code_fence": true,
+      "extraction_error": "No complete, unambiguous pair of named file payloads"
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:no_rag",
+      "finish_reason": "stop",
+      "strict_file_format": false,
+      "file_payloads_recovered": false,
+      "content_preserving_build_static_pass": false,
+      "raw_include_count": 183,
+      "raw_duplicate_include_count": 177,
+      "unclosed_code_fence": true,
+      "extraction_error": "No complete, unambiguous pair of named file payloads"
+    }
+  ],
+  "no_rag": {
+    "received": 8,
+    "strict_file_format": 2,
+    "file_payloads_recovered": 5,
+    "content_preserving_build_static_passes": 0
+  },
+  "with_rag": {
+    "received": 8,
+    "strict_file_format": 7,
+    "file_payloads_recovered": 7,
+    "content_preserving_build_static_passes": 1
+  }
+}

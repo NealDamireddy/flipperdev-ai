@@ -1,0 +1,302 @@
+[
+  {
+    "insertId": "c8j0w4f409rfi",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:48.385603615Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) WARNING 10-30 22:57:47 [jit_monitor.py:129] Triton kernel JIT compilation during inference: fused_recurrent_gated_delta_rule_packed_decode_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.",
+    "timestamp": "2026-10-30T22:57:47.260857764Z"
+  },
+  {
+    "insertId": "c8j0w4f409rfh",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:48.385603615Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) WARNING 10-30 22:57:45 [jit_monitor.py:129] Triton kernel JIT compilation during inference: _causal_conv1d_update_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.",
+    "timestamp": "2026-10-30T22:57:45.661349463Z"
+  },
+  {
+    "insertId": "c8j0w4f409rfg",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:48.385603615Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) WARNING 10-30 22:57:45 [jit_monitor.py:129] Triton kernel JIT compilation during inference: _triton_mrope_forward. This causes a latency spike; consider extending warmup to cover this shape/config.",
+    "timestamp": "2026-10-30T22:57:45.061335557Z"
+  },
+  {
+    "insertId": "c8j0w4f409rff",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:48.385603615Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "INFO 10-30 22:57:44 [hf.py:548] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.",
+    "timestamp": "2026-10-30T22:57:44.661091642Z"
+  },
+  {
+    "insertId": "1ju1o4ser56v2",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) INFO 10-30 22:57:43 [compilation.py:312] Enabled custom fusions: norm_quant, act_quant",
+    "timestamp": "2026-10-30T22:57:43.261168815Z"
+  },
+  {
+    "insertId": "1ju1o4ser56v1",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) INFO 10-30 22:57:43 [vllm.py:1322] Cudagraph is disabled under eager mode",
+    "timestamp": "2026-10-30T22:57:43.261167406Z"
+  },
+  {
+    "insertId": "1ju1o4ser56v0",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) INFO 10-30 22:57:43 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])",
+    "timestamp": "2026-10-30T22:57:43.261165980Z"
+  },
+  {
+    "insertId": "1ju1o4ser56uz",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) WARNING 10-30 22:57:43 [vllm.py:1144] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.",
+    "timestamp": "2026-10-30T22:57:43.261164433Z"
+  },
+  {
+    "insertId": "1ju1o4ser56uy",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) WARNING 10-30 22:57:43 [vllm.py:1096] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none",
+    "timestamp": "2026-10-30T22:57:43.261162812Z"
+  },
+  {
+    "insertId": "1ju1o4ser56ux",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) INFO 10-30 22:57:43 [vllm.py:1042] Asynchronous scheduling is enabled.",
+    "timestamp": "2026-10-30T22:57:43.261158721Z"
+  },
+  {
+    "insertId": "1ju1o4ser56uw",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) INFO 10-30 22:57:43 [core.py:344] init engine (profile, create kv cache, warmup model) took 130.65 s",
+    "timestamp": "2026-10-30T22:57:43.261138704Z"
+  },
+  {
+    "insertId": "1ju1o4ser56uv",
+    "labels": {
+      "compute.googleapis.com/resource_id": "1026079977940492454",
+      "compute.googleapis.com/resource_name": "gk3-cml-1030-224014-cd0c-nap-178667qn-329b4995-vhfh",
+      "compute.googleapis.com/zone": "",
+      "instrumentation_source": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver",
+      "instrumentation_version": "0.163.0",
+      "log.file.name": "0.log",
+      "ml.googleapis.com/job_id": "2492545108721795072",
+      "ml.googleapis.com/task_name": "workerpool0-0"
+    },
+    "logName": "projects/project-e1d3332f-7031-4e06-9a0/logs/workerpool0-0",
+    "receiveTimestamp": "2026-10-30T22:57:43.380926440Z",
+    "resource": {
+      "labels": {
+        "job_id": "2492545108721795072",
+        "project_id": "858144719257",
+        "task_name": "workerpool0-0"
+      },
+      "type": "ml_job"
+    },
+    "textPayload": "(EngineCore pid=187) INFO 10-30 22:57:42 [jit_monitor.py:73] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.",
+    "timestamp": "2026-10-30T22:57:42.861000371Z"
+  }
+]

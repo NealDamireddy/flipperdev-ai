@@ -1,0 +1,118 @@
+{
+  "task_id": "b003_test_repair_b001_test_eventflag_01",
+  "family": "v2_furi_event_flag_lifecycle",
+  "category": "compiler_error_repair",
+  "query": "event flags wait any options zero timeout FuriFlagWaitAllBits",
+  "required_definition_labels": [
+    "furi_event_flag_wait",
+    "FuriFlag"
+  ],
+  "labels_missing_from_index": [],
+  "retrieved_definitions": {
+    "required": [
+      "furi_event_flag_wait",
+      "FuriFlag"
+    ],
+    "supplied": [
+      "furi_event_flag_wait"
+    ],
+    "missing": [
+      "FuriFlag"
+    ],
+    "coverage": 0.5,
+    "complete": false
+  },
+  "delivered_definitions": {
+    "required": [
+      "furi_event_flag_wait",
+      "FuriFlag"
+    ],
+    "supplied": [
+      "furi_event_flag_wait"
+    ],
+    "missing": [
+      "FuriFlag"
+    ],
+    "coverage": 0.5,
+    "complete": false
+  },
+  "evidence_retention": 1.0,
+  "retrieved_chunk_ids": [
+    "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+    "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+    "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L202_208_017",
+    "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014",
+    "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L210_215_018"
+  ],
+  "delivered_chunk_ids": [
+    "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+    "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+    "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L202_208_017",
+    "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014",
+    "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L210_215_018"
+  ],
+  "context_estimated_tokens": 872,
+  "wrapped_context_estimated_tokens": 924,
+  "context_sha256": "975d08f41b710d40e2a43b19c3113b1d86bdea4544867f03185690e8b4bea4bc",
+  "reference_verification": {
+    "manifest_valid": true,
+    "build": {
+      "success": true,
+      "returncode": 0,
+      "timed_out": false,
+      "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+      "elapsed_ms": 658.43,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/b001_test_eventflag_01.fap",
+          "size_bytes": 1152,
+          "sha256": "005b31a5769e333d469873ca2658fa4f6977e65418ec7694585a6c9812339189"
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 0,
+      "diagnostics": [],
+      "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/dist/debug/b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/dist/b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+    },
+    "api_audit": {
+      "total_call_sites": 10,
+      "exported_sdk_calls": [
+        "UNUSED",
+        "furi_check",
+        "furi_event_flag_alloc",
+        "furi_event_flag_free",
+        "furi_event_flag_get",
+        "furi_event_flag_set",
+        "furi_event_flag_wait"
+      ],
+      "private_sdk_calls": [],
+      "hallucinated_sdk_calls": [],
+      "unavailable_api_calls": [],
+      "unavailable_api_count": 0
+    },
+    "resource_analysis": {
+      "analyzed_files": [
+        "main.c"
+      ],
+      "findings": [],
+      "passed_under_assumptions": true,
+      "documented_assumptions": [
+        "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+        "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+        "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+      ],
+      "documented_limitations": [
+        "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+        "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+        "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+      ]
+    },
+    "build_and_static_checks_passed": true,
+    "behavioral_correctness": "not_executed",
+    "file_sha256": {
+      "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+      "main.c": "5474455536a2cdec07037208aca80227b4b69e9c0ed48b1a1a986a1dc54638a7"
+    }
+  },
+  "semantic_completeness_review": "pending"
+}

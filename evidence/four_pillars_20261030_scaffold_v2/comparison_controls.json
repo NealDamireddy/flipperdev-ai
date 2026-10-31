@@ -1,0 +1,17 @@
+{
+  "same_model_resource": true,
+  "same_generation_configuration": true,
+  "same_task_text": true,
+  "same_retrieved_evidence_bytes": true,
+  "identical_scaffold_between_arms": true,
+  "model_requests": 16,
+  "requests_sha256": "12b83380e8452d4cb022b68133de35da5ecb6239c5ddf345d06fde30b3d585ce",
+  "runner_sha256": "4712da01ad7c0478ca6ed60505d840456bb73285987392811f825f7283ebaf87",
+  "pinned_container_image": "us-docker.pkg.dev/vertex-ai/vertex-vision-model-garden-dockers/pytorch-vllm-serve@sha256:ea0192b6f98eb126b0c37ff23810856f64ddf2558f5c5efe94d7c31150e5b196",
+  "changed_between_versions": [
+    "Harness owns manifest; C-only output contract and explicit entry point."
+  ],
+  "unchanged_retrieval_limitations": [
+    "Definition coverage remains 31.7% average; zero complete bundles across the eight diagnostic tasks."
+  ]
+}
