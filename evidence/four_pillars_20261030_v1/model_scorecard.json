@@ -1,0 +1,299 @@
+{
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "complete": true,
+  "expected_generations": 16,
+  "received_generations": 16,
+  "pending_request_ids": [],
+  "results": [
+    {
+      "request_id": "b001_test_eventflag_01:no_rag",
+      "task_id": "b001_test_eventflag_01",
+      "arm": "no_rag",
+      "response_sha256": "23eb884e8404638e96bc4ccbad45430035434729f28a517e9571334466e46444",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 223,
+        "completion_tokens": 1792
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b001_test_eventflag_01:with_rag",
+      "task_id": "b001_test_eventflag_01",
+      "arm": "with_rag",
+      "response_sha256": "c14dc0d4a4455674cc5280a2d52b439f76ff2224d7e3e0d146880b9e41c93b12",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1337,
+        "completion_tokens": 377
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b002_test_color_01:with_rag",
+      "task_id": "b002_test_color_01",
+      "arm": "with_rag",
+      "response_sha256": "c0e508569bdc7dace2323e1bf60359b94e6a75787297dbc7aa8d8bd08b9a7562",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 228
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b002_test_color_01:no_rag",
+      "task_id": "b002_test_color_01",
+      "arm": "no_rag",
+      "response_sha256": "ae038f1506c3ff7ec3ad37242622d19ee1a050528769c209c46bfa04ad8f920e",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 1498
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:no_rag",
+      "task_id": "b003_test_repair_b001_test_eventflag_01",
+      "arm": "no_rag",
+      "response_sha256": "21dd3b1cc6e1ee2aeda2fa9502e0ad64a3c697589e69c79209ab0dd2414bb96e",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 484,
+        "completion_tokens": 246
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b003_test_repair_b001_test_eventflag_01:with_rag",
+      "task_id": "b003_test_repair_b001_test_eventflag_01",
+      "arm": "with_rag",
+      "response_sha256": "c12e588d70ba34f862ace4a4a20f7af9f54812b03aec04f9ce6b41139d5e0ba2",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1638,
+        "completion_tokens": 388
+      },
+      "behavioral_correctness": "not_executed",
+      "manifest_valid": true,
+      "build": {
+        "success": true,
+        "returncode": 0,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 1046.58,
+        "fap_artifacts": [
+          {
+            "rel_path": "dist/b001_test_eventflag_01.fap",
+            "size_bytes": 1152,
+            "sha256": "bc825eb880f9e14b815ef56da4d2791fa0de895422a10fa04a3b9eb1eb7d261b"
+          }
+        ],
+        "error_count": 0,
+        "warning_count": 0,
+        "diagnostics": [],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/dist/debug/b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/generations/b003_test_repair_b001_test_eventflag_01/with_rag/c12e588d70ba34f8/workspace/dist/b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+      },
+      "api_audit": {
+        "total_call_sites": 10,
+        "exported_sdk_calls": [
+          "UNUSED",
+          "furi_check",
+          "furi_event_flag_alloc",
+          "furi_event_flag_free",
+          "furi_event_flag_get",
+          "furi_event_flag_set",
+          "furi_event_flag_wait"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "resource_analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      },
+      "build_and_static_checks_passed": true,
+      "file_sha256": {
+        "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+        "main.c": "29afff5b6909d2486cc931ee70726c81e6101c20d2be822aa85a61eb677e3435"
+      }
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:with_rag",
+      "task_id": "b007_test_heatshrink_01",
+      "arm": "with_rag",
+      "response_sha256": "34daf400a08b2ecd4297094d5fd00b7b430dd5584dbeca7c4d6b5731af4eadc6",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1210,
+        "completion_tokens": 846
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b007_test_heatshrink_01:no_rag",
+      "task_id": "b007_test_heatshrink_01",
+      "arm": "no_rag",
+      "response_sha256": "f83d9d90c684909fc335514b1cf751cd5963452c9680d49c68ed8da75bf6e95a",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 193,
+        "completion_tokens": 698
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b007_test_manchester_01:no_rag",
+      "task_id": "b007_test_manchester_01",
+      "arm": "no_rag",
+      "response_sha256": "c4de9905b3b24ff03124c8eb989a67e144316ebfa3aa1280bb202df6665df23c",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 182,
+        "completion_tokens": 1804
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b007_test_manchester_01:with_rag",
+      "task_id": "b007_test_manchester_01",
+      "arm": "with_rag",
+      "response_sha256": "978ada14f6fb1aea871575139a24eda9e31759f4b5cbf2fb3114c9062b803682",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 931,
+        "completion_tokens": 278
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b007_test_version_01:with_rag",
+      "task_id": "b007_test_version_01",
+      "arm": "with_rag",
+      "response_sha256": "7e42487060ecc88de288d9345d32e02ddb75cd32a133f9a7cc95da795e97d68e",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1244,
+        "completion_tokens": 489
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b007_test_version_01:no_rag",
+      "task_id": "b007_test_version_01",
+      "arm": "no_rag",
+      "response_sha256": "ee45faf3c8d3daa748fe60c633b09f2df6d8bf3560b0ad163203dbfe60da4e79",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 187,
+        "completion_tokens": 288
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b011_test_format_01:no_rag",
+      "task_id": "b011_test_format_01",
+      "arm": "no_rag",
+      "response_sha256": "ef8b480ea814fc793a62c28b7af5fcf298b810a403118af9ede5afd889d01e95",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 183,
+        "completion_tokens": 1124
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b011_test_format_01:with_rag",
+      "task_id": "b011_test_format_01",
+      "arm": "with_rag",
+      "response_sha256": "35b2ab02ecf8022987a6de086f4cfc41bdaa86ff40e38650d7af7caa32469c28",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1195,
+        "completion_tokens": 422
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "application.fam:1: only top-level App(...) calls are allowed, got Expr",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:with_rag",
+      "task_id": "b037_test_ir_meta_01",
+      "arm": "with_rag",
+      "response_sha256": "f850eb53463a16dab51e372f054197fb8a5692755b170f0dbf7d3e7ee7067c80",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1419,
+        "completion_tokens": 3894
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    },
+    {
+      "request_id": "b037_test_ir_meta_01:no_rag",
+      "task_id": "b037_test_ir_meta_01",
+      "arm": "no_rag",
+      "response_sha256": "bd544f35888c0cb2f6fcc37ee1935280e772ca97e189cd1e7916fdab99ad852d",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 291,
+        "completion_tokens": 2264
+      },
+      "behavioral_correctness": "not_executed",
+      "evaluation_error": "Model response did not supply both named files",
+      "build_and_static_checks_passed": false
+    }
+  ],
+  "behavioral_correctness": "not_executed",
+  "no_rag": {
+    "received": 8,
+    "build_and_static_passes": 0,
+    "first_build_successes": 0
+  },
+  "with_rag": {
+    "received": 8,
+    "build_and_static_passes": 1,
+    "first_build_successes": 1
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_compress_h_L50_50_004",
+    "score": 0.039894,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/compress.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 50,
+    "end_line": 50,
+    "primary_symbol": "Compress",
+    "defined_symbols": [
+      "Compress"
+    ],
+    "signature": "type Compress",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/compress.h:L50-L50"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/compress.c:L92-L96"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L18-L94",
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L96-L150",
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L179-L240"
+    ],
+    "content": "typedef struct Compress Compress;",
+    "score_breakdown": {
+      "rrf_exact": 0.022131,
+      "rrf_dense": 0.017763
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_compress_h_L66_67_007",
+    "score": 0.038525,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/compress.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_global_var",
+    "start_line": 66,
+    "end_line": 67,
+    "primary_symbol": "compress_config_heatshrink_default",
+    "defined_symbols": [
+      "compress_config_heatshrink_default"
+    ],
+    "signature": "extern const CompressConfigHeatshrink compress_config_heatshrink_default",
+    "doxygen_comment": "/** Default configuration for heatshrink compression. Used for image assets. */",
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/compress.h:L66-L67"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/compress.c:L19-L23"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L18-L94",
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L96-L150"
+    ],
+    "content": "/** Default configuration for heatshrink compression. Used for image assets. */\nextern const CompressConfigHeatshrink compress_config_heatshrink_default;",
+    "score_breakdown": {
+      "rrf_bm25": 0.016393,
+      "rrf_dense": 0.022131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_compress_c_L19_23_001",
+    "score": 0.037399,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/compress.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_global_var",
+    "start_line": 19,
+    "end_line": 23,
+    "primary_symbol": "compress_config_heatshrink_default",
+    "defined_symbols": [
+      "compress_config_heatshrink_default"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/compress.h:L66-L67"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/compress.c:L19-L23"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L18-L94",
+      "applications/debug/unit_tests/tests/compress/compress_test.c:L96-L150"
+    ],
+    "content": "const CompressConfigHeatshrink compress_config_heatshrink_default = {\n    .window_sz2 = COMPRESS_EXP_BUFF_SIZE_LOG,\n    .lookahead_sz2 = COMPRESS_LOOKAHEAD_BUFF_SIZE_LOG,\n    .input_buffer_sz = COMPRESS_ICON_ENCODED_BUFF_SIZE,\n};",
+    "score_breakdown": {
+      "rrf_bm25": 0.015625,
+      "rrf_dense": 0.021774
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_documentation_file_formats_TarHeatshrinkFormat_md_L1_19_000",
+    "score": 0.029666,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "documentation/file_formats/TarHeatshrinkFormat.md",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "documentation",
+    "chunk_kind": "markdown_section",
+    "start_line": 1,
+    "end_line": 19,
+    "primary_symbol": "Heatshrink-compressed Tarball Format {#heatshrink_file_format}",
+    "defined_symbols": [],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "not_applicable",
+    "declaration_refs": [],
+    "implementation_refs": [],
+    "usage_example_refs": [],
+    "content": "# Heatshrink-compressed Tarball Format {#heatshrink_file_format}\n\nFlipper supports the use of Heatshrink compression library for `.tar` archives. This allows for smaller file sizes and faster OTA updates. \n\nHeatshrink specification does not define a container format for storing compression parameters. This document describes the format used by Flipper to store Heatshrink-compressed data streams.\n\n## Header\n\nHeader begins with a magic value, followed by a version number and compression parameters - window size and lookahead size.\n\nMagic value consists of 4 bytes: `0x48 0x53 0x44 0x53` (ASCII \"HSDS\", HeatShrink DataStream).\n\nVersion number is a single byte, currently set to `0x01`.\n\nWindow size is a single byte, representing the size of the sliding window used by the compressor. It corresponds to `-w` parameter in Heatshrink CLI.\n\nLookahead size is a single byte, representing the size of the lookahead buffer used by the compressor. It corresponds to `-l` parameter in Heatshrink CLI.\n\nTotal header size is 7 bytes. Header is followed by compressed data.\n",
+    "score_breakdown": {
+      "rrf_bm25": 0.010101,
+      "rrf_dense": 0.019565
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_stream_stream_h_L11_11_000",
+    "score": 0.021774,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/stream/stream.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 11,
+    "end_line": 11,
+    "primary_symbol": "Stream",
+    "defined_symbols": [
+      "Stream"
+    ],
+    "signature": "type Stream",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "header_only_inline",
+    "declaration_refs": [
+      "lib/toolbox/stream/stream.h:L11-L11",
+      "lib/toolbox/stream/stream_i.h:L40-L42"
+    ],
+    "implementation_refs": [],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/flipper_format_string/flipper_format_string_test.c:L270-L296",
+      "applications/debug/unit_tests/tests/flipper_format_string/flipper_format_string_test.c:L298-L328",
+      "applications/debug/unit_tests/tests/stream/stream_test.c:L299-L320",
+      "applications/debug/unit_tests/tests/stream/stream_test.c:L333-L363",
+      "applications/debug/unit_tests/tests/stream/stream_test.c:L389-L411",
+      "applications/debug/unit_tests/tests/stream/stream_test.c:L413-L439",
+      "applications/debug/unit_tests/tests/stream/stream_test.c:L441-L518",
+      "applications/examples/example_apps_assets/example_apps_assets.c:L13-L33",
+      "applications/main/momentum_app/momentum_app.c:L16-L147",
+      "applications/main/momentum_app/momentum_app.c:L213-L255"
+    ],
+    "content": "typedef struct Stream Stream;",
+    "score_breakdown": {
+      "rrf_exact": 0.021774
+    }
+  }
+]

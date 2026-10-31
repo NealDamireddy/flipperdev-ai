@@ -1,0 +1,13 @@
+{
+  "request_id": "b003_test_repair_b001_test_eventflag_01:with_rag",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "request_sha256": "df7d2b3900c70d273fe51dd4523e7c7668f0875a14f730007d746b4725ad6cea",
+  "assistant_text": "The compiler error is caused by the use of `FuriFlagWaitAllBits`, which is not an exported constant in the Momentum SDK. The repair guidance instructs to replace it with the intended default \"wait-any\" option while preserving the zero-time behavior. In the Furi SDK, the default option for `furi_event_flag_wait` (and `furi_thread_flags_wait`) when no specific option is provided is `0` (which implies \"wait for any of the specified bits\").\n\nHere are the complete files:\n\n### application.fam\n```\nApp(\n    appid=\"b001_test_eventflag_01\",\n    name=\"Event Flag 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_01_main\",\n)\n```\n\n### main.c\n```c\n#include <furi.h>\n\nint32_t b001_test_eventflag_01_main(void* context) {\n    UNUSED(context);\n    FuriEventFlag* f = furi_event_flag_alloc();\n    furi_check(f);\n    const uint32_t b1 = 1U << 1U, b2 = 1U << 2U, b4 = 1U << 4U;\n    furi_check(furi_event_flag_set(f, b1 | b4) == (b1 | b4));\n    uint32_t got = furi_event_flag_wait(f, b1 | b2, 0, 0U);\n    furi_check((got & (b1 | b2)) == b1);\n    furi_check(furi_event_flag_get(f) == b4);\n    furi_event_flag_free(f);\n    return 0;\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1638,
+    "completion_tokens": 388
+  },
+  "elapsed_seconds": 42.18769846399982,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32"
+}

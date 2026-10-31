@@ -1,0 +1,12 @@
+{
+  "name": "projects/858144719257/locations/us-central1/customJobs/5562838970309541888",
+  "state": "JOB_STATE_SUCCEEDED",
+  "createTime": "2026-10-31T00:50:52.445099Z",
+  "startTime": "2026-10-31T00:54:00Z",
+  "endTime": "2026-10-31T01:12:07Z",
+  "error": null,
+  "received_generations": 16,
+  "last_request_id": "b037_test_ir_meta_01:no_rag",
+  "last_finish_reason": "stop",
+  "watchdog_last": "{\"name\": \"projects/858144719257/locations/us-central1/customJobs/5562838970309541888\", \"state\": \"JOB_STATE_SUCCEEDED\", \"elapsed_wall_seconds\": 1274.554901, \"estimated_v2_compute_usd\": 2.0659894127329217, \"estimated_combined_compute_usd\": 6.758042341190537, \"creation_wall_clock_cancel_seconds\": 4500, \"job_runtime_timeout_seconds\": 3600, \"terminal_verified\": true}"
+}

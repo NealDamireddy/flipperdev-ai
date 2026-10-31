@@ -1,0 +1,6 @@
+{
+  "application.fam": "App(\n    appid=\"b001_test_eventflag_01\",\n    name=\"Event Flag 1 Holdout\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"b001_test_eventflag_01_main\",\n)\n",
+  "entry_point": "b001_test_eventflag_01_main",
+  "sha256": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+  "origin": "preserved_initial_manifest"
+}

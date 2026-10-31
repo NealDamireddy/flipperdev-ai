@@ -1,0 +1,19 @@
+{
+  "purpose": "OOM diagnostic: original 381 training and 98 validation examples unchanged, one epoch",
+  "cloud": {
+    "job_name": "flipperdev-oom-full381-1ep",
+    "job_id": "6435289412451434496",
+    "model": "qwen/qwen3.8@qwen3.8-27b",
+    "training_uri": "gs://flipperdev-qwen38-tuning-e1d3332f/train.jsonl",
+    "validation_uri": "gs://flipperdev-qwen38-tuning-e1d3332f/validation.jsonl",
+    "output_uri": "gs://flipperdev-qwen38-tuning-e1d3332f/oom-diagnostic-full381-1ep/output",
+    "epochs": 1,
+    "learning_rate": 0.0008,
+    "adapter_size": 4,
+    "state_at_submission": "Running",
+    "training_phase": "completed_without_OOM",
+    "status": "Succeeded",
+    "ended_pacific": "2026-10-30 13:14:31",
+    "registered_model_id": "3003016944107388928"
+  }
+}

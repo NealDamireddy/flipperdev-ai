@@ -1,0 +1,133 @@
+{
+  "task_id": "b007_test_heatshrink_01",
+  "family": "scale_heatshrink_compression",
+  "category": "furi_hal_api_usage",
+  "query": "Heatshrink compress encode decode header bearing stream default configuration",
+  "required_definition_labels": [
+    "compress_alloc",
+    "compress_encode",
+    "compress_decode",
+    "compress_free",
+    "compress_config_heatshrink_default"
+  ],
+  "labels_missing_from_index": [],
+  "retrieved_definitions": {
+    "required": [
+      "compress_alloc",
+      "compress_encode",
+      "compress_decode",
+      "compress_free",
+      "compress_config_heatshrink_default"
+    ],
+    "supplied": [
+      "compress_config_heatshrink_default"
+    ],
+    "missing": [
+      "compress_alloc",
+      "compress_encode",
+      "compress_decode",
+      "compress_free"
+    ],
+    "coverage": 0.2,
+    "complete": false
+  },
+  "delivered_definitions": {
+    "required": [
+      "compress_alloc",
+      "compress_encode",
+      "compress_decode",
+      "compress_free",
+      "compress_config_heatshrink_default"
+    ],
+    "supplied": [
+      "compress_config_heatshrink_default"
+    ],
+    "missing": [
+      "compress_alloc",
+      "compress_encode",
+      "compress_decode",
+      "compress_free"
+    ],
+    "coverage": 0.2,
+    "complete": false
+  },
+  "evidence_retention": 1.0,
+  "retrieved_chunk_ids": [
+    "momentum_d3f89dfe_lib_toolbox_compress_h_L50_50_004",
+    "momentum_d3f89dfe_lib_toolbox_compress_h_L66_67_007",
+    "momentum_d3f89dfe_lib_toolbox_compress_c_L19_23_001",
+    "momentum_d3f89dfe_documentation_file_formats_TarHeatshrinkFormat_md_L1_19_000",
+    "momentum_d3f89dfe_lib_toolbox_stream_stream_h_L11_11_000"
+  ],
+  "delivered_chunk_ids": [
+    "momentum_d3f89dfe_lib_toolbox_compress_h_L50_50_004",
+    "momentum_d3f89dfe_lib_toolbox_compress_h_L66_67_007",
+    "momentum_d3f89dfe_lib_toolbox_compress_c_L19_23_001",
+    "momentum_d3f89dfe_documentation_file_formats_TarHeatshrinkFormat_md_L1_19_000",
+    "momentum_d3f89dfe_lib_toolbox_stream_stream_h_L11_11_000"
+  ],
+  "context_estimated_tokens": 863,
+  "wrapped_context_estimated_tokens": 915,
+  "context_sha256": "82c0165fe2d7997295e781ca814d5350a48829d7a2dd187da4b87e58e867d6e3",
+  "reference_verification": {
+    "manifest_valid": true,
+    "build": {
+      "success": true,
+      "returncode": 0,
+      "timed_out": false,
+      "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+      "elapsed_ms": 626.91,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/b007_test_heatshrink_01.fap",
+          "size_bytes": 1316,
+          "sha256": "0978895a4b46e9b8079ece97272e4eb01f04a708ae946d7c8d638a7c802b2e17"
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 0,
+      "diagnostics": [],
+      "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/dist/debug/b007_test_heatshrink_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/dist/b007_test_heatshrink_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\t\tTarget: 7, API: 87.1"
+    },
+    "api_audit": {
+      "total_call_sites": 10,
+      "exported_sdk_calls": [
+        "UNUSED",
+        "compress_alloc",
+        "compress_decode",
+        "compress_encode",
+        "compress_free",
+        "furi_check",
+        "memcmp"
+      ],
+      "private_sdk_calls": [],
+      "hallucinated_sdk_calls": [],
+      "unavailable_api_calls": [],
+      "unavailable_api_count": 0
+    },
+    "resource_analysis": {
+      "analyzed_files": [
+        "main.c"
+      ],
+      "findings": [],
+      "passed_under_assumptions": true,
+      "documented_assumptions": [
+        "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+        "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+        "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+      ],
+      "documented_limitations": [
+        "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+        "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+        "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+      ]
+    },
+    "build_and_static_checks_passed": true,
+    "behavioral_correctness": "not_executed",
+    "file_sha256": {
+      "application.fam": "f876fe413c690ef9ee97baee2046c1495fe0c66c8a053dce0d001e393a84f860",
+      "main.c": "6ee7c97b6c34af75e66bdf662022dccab56f69a29e0f4b0f5aa11662fe1a587c"
+    }
+  },
+  "semantic_completeness_review": "pending"
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "fresh_scaffold_builds": 8,
+  "fresh_generated_source_builds": 16,
+  "no_rag_build_static_passes": 0,
+  "with_rag_build_static_passes": 3,
+  "model_calls": 0,
+  "cloud_calls": 0,
+  "description": "Fresh temporary output directory; no verification caches reused. All 24 isolated SDK builds executed locally.",
+  "regression_tests_passed": 58,
+  "portable_evidence_replay": {
+    "passed": true,
+    "available_original_files_verified": 97,
+    "omitted_optional_local_artifacts_accounted_for": 33
+  },
+  "frozen_context_whitespace_preserved": {
+    "file": "evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/rag_context.txt",
+    "line": 30,
+    "reason": "One source line has trailing whitespace; preserve exact frozen context bytes and its recorded hash."
+  }
+}

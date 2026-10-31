@@ -1,0 +1,13 @@
+{
+  "request_id": "b007_test_manchester_01:with_rag",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "request_sha256": "49e18a28038841a8f0dfd1640fd40afeb0990c6344e927b3ff37bb99881bf3b7",
+  "assistant_text": "# application.fam\n\n```json\n{\n    \"entry_point\": \"app_main\",\n    \"icon\": \"assets/icon.png\",\n    \"name\": \"Manchester Encoder Test\",\n    \"version\": \"1.0.0\",\n    \"stack_size\": 1024\n}\n```\n\n# main.c\n\n```c\n#include <furi.h>\n#include <toolbox/manchester_encoder.h>\n\nint32_t app_main(void* context) {\n    FURI_UNUSED(context);\n\n    // Zero-initialize encoder state\n    ManchesterEncoderState state = {0};\n\n    // Reset the encoder state\n    manchester_encoder_reset(&state);\n\n    // Encode a first bit of true and verify ShortLow with advance=true\n    ManchesterEncoderResult result;\n    bool advanced = manchester_encoder_advance(&state, true, &result);\n    furi_check(advanced);\n    furi_check(result == ManchesterEncoderResultShortLow);\n\n    // Reset and encode a first bit of false; verify ShortHigh with advance=true\n    manchester_encoder_reset(&state);\n    advanced = manchester_encoder_advance(&state, false, &result);\n    furi_check(advanced);\n    furi_check(result == ManchesterEncoderResultShortHigh);\n\n    return 0;\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 931,
+    "completion_tokens": 278
+  },
+  "elapsed_seconds": 30.65170759500006,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32"
+}

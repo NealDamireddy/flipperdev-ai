@@ -1,0 +1,119 @@
+{
+  "version": "four_pillars_scaffolded_v2",
+  "complete": false,
+  "received_generations": 7,
+  "no_rag": {
+    "received": 3,
+    "build_and_static_passes": 0,
+    "diagnostic_build_successes": 0,
+    "stages": {
+      "api_names": {
+        "pass": 2,
+        "fail": 1,
+        "blocked": 0
+      },
+      "assets": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "c_syntax": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "compilation": {
+        "pass": 0,
+        "fail": 3,
+        "blocked": 0
+      },
+      "entry_point": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "generation_complete": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "manifest_profile": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "manifest_syntax": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "resources": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "response_format": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      }
+    }
+  },
+  "with_rag": {
+    "received": 4,
+    "build_and_static_passes": 1,
+    "diagnostic_build_successes": 1,
+    "stages": {
+      "api_names": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "assets": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "c_syntax": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "compilation": {
+        "pass": 1,
+        "fail": 3,
+        "blocked": 0
+      },
+      "entry_point": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "generation_complete": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "manifest_profile": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "manifest_syntax": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "resources": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      },
+      "response_format": {
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0
+      }
+    }
+  }
+}

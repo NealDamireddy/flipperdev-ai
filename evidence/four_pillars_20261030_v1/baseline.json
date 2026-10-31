@@ -1,0 +1,1569 @@
+{
+  "version": "four_pillars_diagnostic_v1",
+  "created_at_utc": "2026-10-30T20:57:19.187176+00:00",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "generation": {
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "generations_per_task_per_arm": 1,
+    "compiler_repair_rounds": 0
+  },
+  "firmware": {
+    "pin_version": 1,
+    "momentum": {
+      "repo_key": "momentum",
+      "local_path": "Momentum-Firmware",
+      "remote": "https://github.com/Next-Flip/Momentum-Firmware",
+      "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license_default": "GPL-3.0",
+      "api_version": "87.1",
+      "sdk": {
+        "hw_target": "f7",
+        "url": "https://up.momentum-fw.dev/builds/firmware/dev/flipper-z-f7-sdk-mntm-dev-d3f89dfe.zip",
+        "sha256": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1"
+      }
+    },
+    "ofw": {
+      "repo_key": "ofw",
+      "local_path": "flipperzero-firmware",
+      "remote": "https://github.com/flipperdevices/flipperzero-firmware",
+      "git_commit": "66613d2b46e4aa533aeaf8181d2a1e6566616a4e",
+      "license_default": "GPL-3.0",
+      "api_version": null,
+      "sdk": null
+    }
+  },
+  "design": "Paired single-shot generation; fixed task-derived single-query hybrid context; no tools or repair feedback in either arm.",
+  "model_execution_status": "completed",
+  "model_results": {
+    "complete": true,
+    "expected_generations": 16,
+    "received_generations": 16,
+    "behavioral_correctness": "not_executed",
+    "no_rag": {
+      "received": 8,
+      "build_and_static_passes": 0,
+      "first_build_successes": 0
+    },
+    "with_rag": {
+      "received": 8,
+      "build_and_static_passes": 1,
+      "first_build_successes": 1
+    },
+    "scorecard": "model_scorecard.json",
+    "supplemental_diagnostics": "source_file_diagnostics.json",
+    "execution_receipt": "attempt_01/execution_receipt.json"
+  },
+  "split_integrity": {
+    "test_rows": 91,
+    "selected_tasks": 8,
+    "selected_families": [
+      "scale_color_conversion",
+      "scale_firmware_version_metadata",
+      "scale_flipper_format_memory_records",
+      "scale_heatshrink_compression",
+      "scale_manchester_codec",
+      "scale_offline_infrared_encoder_decoder",
+      "v2_furi_event_flag_lifecycle"
+    ],
+    "family_overlap_train_validation": [],
+    "exact_prompt_overlap_train_validation": [],
+    "source_export_test_sha256": "e5ef071e2bbe9d51b22508f42c14aa50a993f0ac3593e1f6d0c17f71c1c5c67a",
+    "training_sha256": "8099c116accf36335a71625d5c7735d492530136c758ec74e488b186945f65bc",
+    "validation_sha256": "96957ce66a335ced3a334e66c0cabff1fe905241b0a533003fd52caadbf52f46",
+    "limitation": "Checks recorded family labels and exact prompts; not an independent semantic near-duplicate audit."
+  },
+  "limitations": [
+    "Eight diagnostic tasks, not a population estimate.",
+    "No device or host execution of generated application behavior; builds are not functional passes.",
+    "Full symbol-definition coverage is a proxy; lifecycle and semantic sufficiency need reviewed evidence labels.",
+    "Token counts use existing character estimator, not the tuned model tokenizer.",
+    "Retrieval uses explicit task-derived queries and fixed context, not agent-selected queries.",
+    "No endpoint, authentication, deployment, or model inference is simulated by preparation."
+  ],
+  "knowledge": {
+    "summary": {
+      "pin_version": 1,
+      "momentum_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "ofw_commit": "66613d2b46e4aa533aeaf8181d2a1e6566616a4e",
+      "eligible_corpus_records": 2619,
+      "processed_corpus_records": 2619,
+      "unprocessed_corpus_records": 0,
+      "total_chunks": 27504,
+      "total_symbol_links": 28735,
+      "api_version": "87.1",
+      "api_symbols_table_counts": {
+        "exported": 3190,
+        "private": 1149
+      },
+      "exported_headers_in_sdk": 335,
+      "chunks_by_kind": {
+        "api_symbol_table_summary": 1,
+        "app_manifest": 91,
+        "c_file_fragment": 21,
+        "c_function_decl": 6064,
+        "c_function_def": 12826,
+        "c_global_var": 2698,
+        "c_header_overview": 30,
+        "c_macro_group": 1593,
+        "c_type_def": 3494,
+        "js_module": 65,
+        "markdown_section": 621
+      },
+      "chunks_by_bucket": {
+        "A": 11391,
+        "B": 2791,
+        "C": 13322
+      },
+      "chunks_by_export_status": {
+        "exported": 5604,
+        "private": 333,
+        "unlisted": 21567
+      },
+      "ofw_backfill_chunks": 116,
+      "momentum_chunks": 27388,
+      "symbol_resolution_counts": {
+        "header_only_inline": 8354,
+        "resolved_ambiguous": 381,
+        "resolved_unique": 18441,
+        "unresolved": 1559
+      },
+      "tree_sitter_error_files_count": 698,
+      "chunks_digest": "6841ae1f7e1b791a012bcfb1faa4164e5eef6eb844b81d2ae8fa31590e795b44"
+    },
+    "byte_identical_rebuild": {
+      "chunks.jsonl": true,
+      "symbols.jsonl": true,
+      "chunker_summary.json": true
+    }
+  },
+  "dense_cache": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "loaded_from_cache": true,
+    "fingerprint": "9f7c1f87f047c1d9bc0ccdeba6464e99df9c415f32604a3c300a5a57496ceb8f",
+    "chunk_count": 5505,
+    "dim": 384,
+    "load_seconds": 0.089
+  },
+  "retrieval": {
+    "lexical_plus_exact": {
+      "dev": {
+        "overall": {
+          "count": 50,
+          "hit_rate_at_1": 0.62,
+          "hit_rate_at_3": 0.72,
+          "hit_rate_at_5": 0.74,
+          "hit_rate_at_10": 0.84,
+          "recall_at_1": 0.62,
+          "recall_at_3": 0.72,
+          "recall_at_5": 0.74,
+          "recall_at_10": 0.84,
+          "mrr_at_10": 0.6807,
+          "relevant_path_recall_at_5": 0.7133,
+          "relevant_path_recall_at_10": 0.7933,
+          "path_coverage_at_5": 0.7133,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "by_category": {
+          "exact_symbol": {
+            "count": 15,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "nl_api_description": {
+            "count": 13,
+            "hit_rate_at_1": 0.2308,
+            "hit_rate_at_3": 0.4615,
+            "hit_rate_at_5": 0.5385,
+            "hit_rate_at_10": 0.7692,
+            "recall_at_1": 0.2308,
+            "recall_at_3": 0.4615,
+            "recall_at_5": 0.5385,
+            "recall_at_10": 0.7692,
+            "mrr_at_10": 0.3701,
+            "relevant_path_recall_at_5": 0.5,
+            "relevant_path_recall_at_10": 0.7692,
+            "path_coverage_at_5": 0.5,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "header_impl_discovery": {
+            "count": 11,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "multi_concept_app_dev": {
+            "count": 11,
+            "hit_rate_at_1": 0.1818,
+            "hit_rate_at_3": 0.3636,
+            "hit_rate_at_5": 0.3636,
+            "hit_rate_at_10": 0.5455,
+            "recall_at_1": 0.1818,
+            "recall_at_3": 0.3636,
+            "recall_at_5": 0.3636,
+            "recall_at_10": 0.5455,
+            "mrr_at_10": 0.2929,
+            "relevant_path_recall_at_5": 0.2879,
+            "relevant_path_recall_at_10": 0.3333,
+            "path_coverage_at_5": 0.2879,
+            "both_decl_and_impl_rate_at_5": 1.0
+          }
+        },
+        "latency_ms": {
+          "cold_start_first_query_ms": 73.45,
+          "warm_mean_ms": 9.43,
+          "warm_median_ms": 7.5,
+          "warm_p95_ms": 19.8,
+          "warm_max_ms": 40.74
+        },
+        "firmware_integrity": {
+          "passed_all_guarantees": true,
+          "provenance_complete_rate": 1.0,
+          "version_attribution_rate": 1.0,
+          "unapproved_revisions_count": 0,
+          "ofw_backfill_hits_count": 7,
+          "ofw_backfill_properly_flagged": true,
+          "cross_firmware_code_substitutions": 0
+        }
+      },
+      "held_out": {
+        "overall": {
+          "count": 10,
+          "hit_rate_at_1": 0.7,
+          "hit_rate_at_3": 0.8,
+          "hit_rate_at_5": 0.8,
+          "hit_rate_at_10": 0.9,
+          "recall_at_1": 0.7,
+          "recall_at_3": 0.8,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.9,
+          "mrr_at_10": 0.7625,
+          "relevant_path_recall_at_5": 0.7,
+          "relevant_path_recall_at_10": 0.75,
+          "path_coverage_at_5": 0.7,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "by_category": {
+          "exact_symbol": {
+            "count": 3,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "nl_api_description": {
+            "count": 3,
+            "hit_rate_at_1": 0.3333,
+            "hit_rate_at_3": 0.3333,
+            "hit_rate_at_5": 0.3333,
+            "hit_rate_at_10": 0.6667,
+            "recall_at_1": 0.3333,
+            "recall_at_3": 0.3333,
+            "recall_at_5": 0.3333,
+            "recall_at_10": 0.6667,
+            "mrr_at_10": 0.375,
+            "relevant_path_recall_at_5": 0.3333,
+            "relevant_path_recall_at_10": 0.5,
+            "path_coverage_at_5": 0.3333,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "header_impl_discovery": {
+            "count": 2,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "multi_concept_app_dev": {
+            "count": 2,
+            "hit_rate_at_1": 0.5,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 0.5,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 0.75,
+            "relevant_path_recall_at_5": 0.5,
+            "relevant_path_recall_at_10": 0.5,
+            "path_coverage_at_5": 0.5,
+            "both_decl_and_impl_rate_at_5": 1.0
+          }
+        },
+        "latency_ms": {
+          "cold_start_first_query_ms": 11.33,
+          "warm_mean_ms": 9.33,
+          "warm_median_ms": 9.76,
+          "warm_p95_ms": 14.29,
+          "warm_max_ms": 14.29
+        },
+        "firmware_integrity": {
+          "passed_all_guarantees": true,
+          "provenance_complete_rate": 1.0,
+          "version_attribution_rate": 1.0,
+          "unapproved_revisions_count": 0,
+          "ofw_backfill_hits_count": 1,
+          "ofw_backfill_properly_flagged": true,
+          "cross_firmware_code_substitutions": 0
+        }
+      }
+    },
+    "hybrid": {
+      "dev": {
+        "overall": {
+          "count": 50,
+          "hit_rate_at_1": 0.66,
+          "hit_rate_at_3": 0.8,
+          "hit_rate_at_5": 0.88,
+          "hit_rate_at_10": 0.94,
+          "recall_at_1": 0.66,
+          "recall_at_3": 0.8,
+          "recall_at_5": 0.88,
+          "recall_at_10": 0.94,
+          "mrr_at_10": 0.7439,
+          "relevant_path_recall_at_5": 0.8067,
+          "relevant_path_recall_at_10": 0.8567,
+          "path_coverage_at_5": 0.8067,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "by_category": {
+          "exact_symbol": {
+            "count": 15,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "nl_api_description": {
+            "count": 13,
+            "hit_rate_at_1": 0.2308,
+            "hit_rate_at_3": 0.6154,
+            "hit_rate_at_5": 0.7692,
+            "hit_rate_at_10": 0.8462,
+            "recall_at_1": 0.2308,
+            "recall_at_3": 0.6154,
+            "recall_at_5": 0.7692,
+            "recall_at_10": 0.8462,
+            "mrr_at_10": 0.4212,
+            "relevant_path_recall_at_5": 0.7692,
+            "relevant_path_recall_at_10": 0.8462,
+            "path_coverage_at_5": 0.7692,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "header_impl_discovery": {
+            "count": 11,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "multi_concept_app_dev": {
+            "count": 11,
+            "hit_rate_at_1": 0.3636,
+            "hit_rate_at_3": 0.5455,
+            "hit_rate_at_5": 0.7273,
+            "hit_rate_at_10": 0.9091,
+            "recall_at_1": 0.3636,
+            "recall_at_3": 0.5455,
+            "recall_at_5": 0.7273,
+            "recall_at_10": 0.9091,
+            "mrr_at_10": 0.5198,
+            "relevant_path_recall_at_5": 0.3939,
+            "relevant_path_recall_at_10": 0.5303,
+            "path_coverage_at_5": 0.3939,
+            "both_decl_and_impl_rate_at_5": 1.0
+          }
+        },
+        "latency_ms": {
+          "cold_start_first_query_ms": 376.56,
+          "warm_mean_ms": 20.44,
+          "warm_median_ms": 17.74,
+          "warm_p95_ms": 37.1,
+          "warm_max_ms": 52.3
+        },
+        "firmware_integrity": {
+          "passed_all_guarantees": true,
+          "provenance_complete_rate": 1.0,
+          "version_attribution_rate": 1.0,
+          "unapproved_revisions_count": 0,
+          "ofw_backfill_hits_count": 20,
+          "ofw_backfill_properly_flagged": true,
+          "cross_firmware_code_substitutions": 0
+        }
+      },
+      "held_out": {
+        "overall": {
+          "count": 10,
+          "hit_rate_at_1": 0.7,
+          "hit_rate_at_3": 0.8,
+          "hit_rate_at_5": 0.8,
+          "hit_rate_at_10": 0.9,
+          "recall_at_1": 0.7,
+          "recall_at_3": 0.8,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.9,
+          "mrr_at_10": 0.7625,
+          "relevant_path_recall_at_5": 0.7,
+          "relevant_path_recall_at_10": 0.8,
+          "path_coverage_at_5": 0.7,
+          "both_decl_and_impl_rate_at_5": 1.0
+        },
+        "by_category": {
+          "exact_symbol": {
+            "count": 3,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "nl_api_description": {
+            "count": 3,
+            "hit_rate_at_1": 0.3333,
+            "hit_rate_at_3": 0.3333,
+            "hit_rate_at_5": 0.3333,
+            "hit_rate_at_10": 0.6667,
+            "recall_at_1": 0.3333,
+            "recall_at_3": 0.3333,
+            "recall_at_5": 0.3333,
+            "recall_at_10": 0.6667,
+            "mrr_at_10": 0.375,
+            "relevant_path_recall_at_5": 0.3333,
+            "relevant_path_recall_at_10": 0.6667,
+            "path_coverage_at_5": 0.3333,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "header_impl_discovery": {
+            "count": 2,
+            "hit_rate_at_1": 1.0,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "relevant_path_recall_at_5": 1.0,
+            "relevant_path_recall_at_10": 1.0,
+            "path_coverage_at_5": 1.0,
+            "both_decl_and_impl_rate_at_5": 1.0
+          },
+          "multi_concept_app_dev": {
+            "count": 2,
+            "hit_rate_at_1": 0.5,
+            "hit_rate_at_3": 1.0,
+            "hit_rate_at_5": 1.0,
+            "hit_rate_at_10": 1.0,
+            "recall_at_1": 0.5,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 0.75,
+            "relevant_path_recall_at_5": 0.5,
+            "relevant_path_recall_at_10": 0.5,
+            "path_coverage_at_5": 0.5,
+            "both_decl_and_impl_rate_at_5": 1.0
+          }
+        },
+        "latency_ms": {
+          "cold_start_first_query_ms": 21.96,
+          "warm_mean_ms": 18.07,
+          "warm_median_ms": 18.81,
+          "warm_p95_ms": 23.64,
+          "warm_max_ms": 23.64
+        },
+        "firmware_integrity": {
+          "passed_all_guarantees": true,
+          "provenance_complete_rate": 1.0,
+          "version_attribution_rate": 1.0,
+          "unapproved_revisions_count": 0,
+          "ofw_backfill_hits_count": 5,
+          "ofw_backfill_properly_flagged": true,
+          "cross_firmware_code_substitutions": 0
+        }
+      }
+    }
+  },
+  "context": {
+    "cases": [
+      {
+        "task_id": "b001_test_eventflag_01",
+        "family": "v2_furi_event_flag_lifecycle",
+        "category": "furi_hal_api_usage",
+        "query": "event flags wait any default clearing unrelated bits",
+        "required_definition_labels": [
+          "furi_event_flag_wait",
+          "furi_event_flag_get",
+          "furi_event_flag_free"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "furi_event_flag_wait",
+            "furi_event_flag_get",
+            "furi_event_flag_free"
+          ],
+          "supplied": [
+            "furi_event_flag_wait"
+          ],
+          "missing": [
+            "furi_event_flag_get",
+            "furi_event_flag_free"
+          ],
+          "coverage": 0.3333333333333333,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "furi_event_flag_wait",
+            "furi_event_flag_get",
+            "furi_event_flag_free"
+          ],
+          "supplied": [
+            "furi_event_flag_wait"
+          ],
+          "missing": [
+            "furi_event_flag_get",
+            "furi_event_flag_free"
+          ],
+          "coverage": 0.3333333333333333,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+          "momentum_d3f89dfe_furi_core_thread_c_L478_483_042",
+          "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+          "momentum_d3f89dfe_furi_core_thread_h_L420_426_040",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+          "momentum_d3f89dfe_furi_core_thread_c_L478_483_042",
+          "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+          "momentum_d3f89dfe_furi_core_thread_h_L420_426_040",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014"
+        ],
+        "context_estimated_tokens": 850,
+        "wrapped_context_estimated_tokens": 902,
+        "context_sha256": "8bcbce942e4ea8b399592dd60aeab60d7c0982353bfd77a4186e764089c0afde",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 1273.24,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b001_test_eventflag_01.fap",
+                "size_bytes": 1152,
+                "sha256": "0fb977c51551efc0c87ff1e3edd884b51be45e6d3ac276ac251af7a49d623746"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b001_test_eventflag_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b001_test_eventflag_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b001_test_eventflag_01/reference_workspace/dist/debug/b001_test_eventflag_01_d.elf\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b001_test_eventflag_01/reference_workspace/dist/b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 10,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "furi_check",
+              "furi_event_flag_alloc",
+              "furi_event_flag_free",
+              "furi_event_flag_get",
+              "furi_event_flag_set",
+              "furi_event_flag_wait"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+            "main.c": "5474455536a2cdec07037208aca80227b4b69e9c0ed48b1a1a986a1dc54638a7"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b002_test_color_01",
+        "family": "scale_color_conversion",
+        "category": "furi_hal_api_usage",
+        "query": "convert HSV saturation zero to RGB color",
+        "required_definition_labels": [
+          "hsv2rgb",
+          "HsvColor",
+          "RgbColor"
+        ],
+        "labels_missing_from_index": [
+          "HsvColor",
+          "RgbColor"
+        ],
+        "retrieved_definitions": {
+          "required": [
+            "hsv2rgb",
+            "HsvColor",
+            "RgbColor"
+          ],
+          "supplied": [
+            "hsv2rgb"
+          ],
+          "missing": [
+            "HsvColor",
+            "RgbColor"
+          ],
+          "coverage": 0.3333333333333333,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "hsv2rgb",
+            "HsvColor",
+            "RgbColor"
+          ],
+          "supplied": [
+            "hsv2rgb"
+          ],
+          "missing": [
+            "HsvColor",
+            "RgbColor"
+          ],
+          "coverage": 0.3333333333333333,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_lib_drivers_rgb_backlight_h_L84_89_011",
+          "momentum_d3f89dfe_lib_drivers_rgb_backlight_h_L91_91_012",
+          "momentum_d3f89dfe_lib_toolbox_colors_h_L34_34_004",
+          "momentum_d3f89dfe_lib_toolbox_colors_h_L35_35_005",
+          "momentum_d3f89dfe_applications_services_notification_notification_messages_c_L222_227_040"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_lib_drivers_rgb_backlight_h_L84_89_011",
+          "momentum_d3f89dfe_lib_drivers_rgb_backlight_h_L91_91_012",
+          "momentum_d3f89dfe_lib_toolbox_colors_h_L34_34_004",
+          "momentum_d3f89dfe_lib_toolbox_colors_h_L35_35_005",
+          "momentum_d3f89dfe_applications_services_notification_notification_messages_c_L222_227_040"
+        ],
+        "context_estimated_tokens": 555,
+        "wrapped_context_estimated_tokens": 607,
+        "context_sha256": "cd549e631b1eed5a3fd780861b5bd5ca817d4824db7c206959600a1e4c91d25c",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 683.2,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b002_test_color_01.fap",
+                "size_bytes": 1004,
+                "sha256": "9b7777e481897192106ffb15e65b926c97fe76133449f967ecb70551b05cab6e"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b002_test_color_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b002_test_color_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_test_color_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_test_color_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b002_test_color_01/reference_workspace/dist/debug/b002_test_color_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_test_color_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_test_color_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b002_test_color_01/reference_workspace/dist/b002_test_color_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_test_color_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 3,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "furi_check",
+              "hsv2rgb"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "ec0faa09912ec9dcb66426833dfbe439d9d4eb811240e67886e5832bf141b93c",
+            "main.c": "a2e1f30ec906f4b0ff46280e4ac94bb645f5496ad37b738cc0b94def388812ad"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b007_test_heatshrink_01",
+        "family": "scale_heatshrink_compression",
+        "category": "furi_hal_api_usage",
+        "query": "Heatshrink compress encode decode header bearing stream default configuration",
+        "required_definition_labels": [
+          "compress_alloc",
+          "compress_encode",
+          "compress_decode",
+          "compress_free",
+          "compress_config_heatshrink_default"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "compress_alloc",
+            "compress_encode",
+            "compress_decode",
+            "compress_free",
+            "compress_config_heatshrink_default"
+          ],
+          "supplied": [
+            "compress_config_heatshrink_default"
+          ],
+          "missing": [
+            "compress_alloc",
+            "compress_encode",
+            "compress_decode",
+            "compress_free"
+          ],
+          "coverage": 0.2,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "compress_alloc",
+            "compress_encode",
+            "compress_decode",
+            "compress_free",
+            "compress_config_heatshrink_default"
+          ],
+          "supplied": [
+            "compress_config_heatshrink_default"
+          ],
+          "missing": [
+            "compress_alloc",
+            "compress_encode",
+            "compress_decode",
+            "compress_free"
+          ],
+          "coverage": 0.2,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_lib_toolbox_compress_h_L50_50_004",
+          "momentum_d3f89dfe_lib_toolbox_compress_h_L66_67_007",
+          "momentum_d3f89dfe_lib_toolbox_compress_c_L19_23_001",
+          "momentum_d3f89dfe_documentation_file_formats_TarHeatshrinkFormat_md_L1_19_000",
+          "momentum_d3f89dfe_lib_toolbox_stream_stream_h_L11_11_000"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_lib_toolbox_compress_h_L50_50_004",
+          "momentum_d3f89dfe_lib_toolbox_compress_h_L66_67_007",
+          "momentum_d3f89dfe_lib_toolbox_compress_c_L19_23_001",
+          "momentum_d3f89dfe_documentation_file_formats_TarHeatshrinkFormat_md_L1_19_000",
+          "momentum_d3f89dfe_lib_toolbox_stream_stream_h_L11_11_000"
+        ],
+        "context_estimated_tokens": 863,
+        "wrapped_context_estimated_tokens": 915,
+        "context_sha256": "82c0165fe2d7997295e781ca814d5350a48829d7a2dd187da4b87e58e867d6e3",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 626.91,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b007_test_heatshrink_01.fap",
+                "size_bytes": 1316,
+                "sha256": "0978895a4b46e9b8079ece97272e4eb01f04a708ae946d7c8d638a7c802b2e17"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/dist/debug/b007_test_heatshrink_01_d.elf\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_heatshrink_01/reference_workspace/dist/b007_test_heatshrink_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_heatshrink_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 10,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "compress_alloc",
+              "compress_decode",
+              "compress_encode",
+              "compress_free",
+              "furi_check",
+              "memcmp"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "f876fe413c690ef9ee97baee2046c1495fe0c66c8a053dce0d001e393a84f860",
+            "main.c": "6ee7c97b6c34af75e66bdf662022dccab56f69a29e0f4b0f5aa11662fe1a587c"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b007_test_manchester_01",
+        "family": "scale_manchester_codec",
+        "category": "furi_hal_api_usage",
+        "query": "Manchester encoder reset advance first bit ShortLow ShortHigh",
+        "required_definition_labels": [
+          "manchester_encoder_reset",
+          "manchester_encoder_advance",
+          "ManchesterEncoderResult"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "manchester_encoder_reset",
+            "manchester_encoder_advance",
+            "ManchesterEncoderResult"
+          ],
+          "supplied": [
+            "manchester_encoder_advance",
+            "ManchesterEncoderResult"
+          ],
+          "missing": [
+            "manchester_encoder_reset"
+          ],
+          "coverage": 0.6666666666666666,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "manchester_encoder_reset",
+            "manchester_encoder_advance",
+            "ManchesterEncoderResult"
+          ],
+          "supplied": [
+            "manchester_encoder_advance",
+            "ManchesterEncoderResult"
+          ],
+          "missing": [
+            "manchester_encoder_reset"
+          ],
+          "coverage": 0.6666666666666666,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L14_19_001",
+          "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+          "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L8_14_000",
+          "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L23_26_003",
+          "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L23_27_002"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L14_19_001",
+          "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+          "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L8_14_000",
+          "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L23_26_003",
+          "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L23_27_002"
+        ],
+        "context_estimated_tokens": 542,
+        "wrapped_context_estimated_tokens": 594,
+        "context_sha256": "2f4b5546f59b9932d03ec3eaf2930a0dd2d5ee5319be4120a194c52e4c35f471",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 752.7,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b007_test_manchester_01.fap",
+                "size_bytes": 988,
+                "sha256": "5725d2c9b1c68c6a08bb5e96120c5a7411330400eb3af3b64332ebf1d3294c98"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/dist/debug/b007_test_manchester_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_manchester_01/reference_workspace/dist/b007_test_manchester_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_manchester_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 9,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "furi_check",
+              "manchester_encoder_advance",
+              "manchester_encoder_reset"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "2ea49478c8148a745ad9ce881c77218e9a83a40a2d285105686c643147ff0396",
+            "main.c": "aabb9af24a2e5db34fb66a0bc5370124d9d7a2156f56200133f7920e5471862d"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b007_test_version_01",
+        "family": "scale_firmware_version_metadata",
+        "category": "furi_hal_api_usage",
+        "query": "current firmware Version handle githash gitbranch getters NULL",
+        "required_definition_labels": [
+          "version_get",
+          "version_get_githash",
+          "version_get_gitbranch"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "version_get",
+            "version_get_githash",
+            "version_get_gitbranch"
+          ],
+          "supplied": [
+            "version_get_githash"
+          ],
+          "missing": [
+            "version_get",
+            "version_get_gitbranch"
+          ],
+          "coverage": 0.3333333333333333,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "version_get",
+            "version_get_githash",
+            "version_get_gitbranch"
+          ],
+          "supplied": [
+            "version_get_githash"
+          ],
+          "missing": [
+            "version_get",
+            "version_get_gitbranch"
+          ],
+          "coverage": 0.3333333333333333,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_lib_toolbox_version_h_L23_30_002",
+          "momentum_d3f89dfe_lib_toolbox_version_h_L11_11_000",
+          "momentum_d3f89dfe_lib_toolbox_version_c_L30_47_002",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_bt_c_L39_39_003",
+          "momentum_d3f89dfe_lib_toolbox_version_c_L10_27_001"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_lib_toolbox_version_h_L23_30_002",
+          "momentum_d3f89dfe_lib_toolbox_version_h_L11_11_000",
+          "momentum_d3f89dfe_lib_toolbox_version_c_L30_47_002",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_bt_c_L39_39_003",
+          "momentum_d3f89dfe_lib_toolbox_version_c_L10_27_001"
+        ],
+        "context_estimated_tokens": 795,
+        "wrapped_context_estimated_tokens": 847,
+        "context_sha256": "ea29634293556b8b7e2774f1a60c84088352dbfed0990d9d50f4cc05a650fb48",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 946.51,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b007_test_version_01.fap",
+                "size_bytes": 1008,
+                "sha256": "9c7da0c4982ba0e34b712482656f4c403e71c457b42d68ca4cbeaa9c835b0ac0"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/dist/debug/b007_test_version_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/dist/b007_test_version_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 10,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "furi_check",
+              "version_get",
+              "version_get_gitbranch",
+              "version_get_githash"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "8f4f9c1e739b025f958d3944a59aebf93b12962b5e5d1bda11a5b3b434b0f167",
+            "main.c": "13b5064dc89d00c139318bc6d86788a912ee8cddeb46528b748e106d35fddfe5"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b011_test_format_01",
+        "family": "scale_flipper_format_memory_records",
+        "category": "furi_hal_api_usage",
+        "query": "string backed FlipperFormat write C string key exists value count rewind",
+        "required_definition_labels": [
+          "flipper_format_string_alloc",
+          "flipper_format_write_string_cstr",
+          "flipper_format_key_exist",
+          "flipper_format_get_value_count",
+          "flipper_format_rewind",
+          "flipper_format_free"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "flipper_format_string_alloc",
+            "flipper_format_write_string_cstr",
+            "flipper_format_key_exist",
+            "flipper_format_get_value_count",
+            "flipper_format_rewind",
+            "flipper_format_free"
+          ],
+          "supplied": [
+            "flipper_format_get_value_count"
+          ],
+          "missing": [
+            "flipper_format_string_alloc",
+            "flipper_format_write_string_cstr",
+            "flipper_format_key_exist",
+            "flipper_format_rewind",
+            "flipper_format_free"
+          ],
+          "coverage": 0.16666666666666666,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "flipper_format_string_alloc",
+            "flipper_format_write_string_cstr",
+            "flipper_format_key_exist",
+            "flipper_format_get_value_count",
+            "flipper_format_rewind",
+            "flipper_format_free"
+          ],
+          "supplied": [
+            "flipper_format_get_value_count"
+          ],
+          "missing": [
+            "flipper_format_string_alloc",
+            "flipper_format_write_string_cstr",
+            "flipper_format_key_exist",
+            "flipper_format_rewind",
+            "flipper_format_free"
+          ],
+          "coverage": 0.16666666666666666,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L324_332_025",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L95_95_000",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L16_20_000",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_stream_h_L21_26_001",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L188_195_025"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L324_332_025",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L95_95_000",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L16_20_000",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_stream_h_L21_26_001",
+          "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L188_195_025"
+        ],
+        "context_estimated_tokens": 780,
+        "wrapped_context_estimated_tokens": 832,
+        "context_sha256": "589871363b14ab64a0efdedcedcf5782524397bc8b92a36de98d89319d0ae209",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 767.98,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b011_test_format_01.fap",
+                "size_bytes": 1468,
+                "sha256": "91f2ca03bd6f97023165bb2a190d1fd9e927003b25ed3760e6c1b114291f3513"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/dist/debug/b011_test_format_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/dist/b011_test_format_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 15,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "flipper_format_free",
+              "flipper_format_get_value_count",
+              "flipper_format_key_exist",
+              "flipper_format_rewind",
+              "flipper_format_string_alloc",
+              "flipper_format_write_string_cstr",
+              "furi_check"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "6b7c22294cc7ecdcbab37e9a2bd92a68bbfa88565c9709016b8c158ff891cb68",
+            "main.c": "621db09ff21f9eb5ffbb8da2e448355aadf367f7ac577831f738996deb901e52"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b037_test_ir_meta_01",
+        "family": "scale_offline_infrared_encoder_decoder",
+        "category": "native_app_synthesis",
+        "query": "offline infrared protocol name validity address command bit lengths carrier frequency NEC SIRC20",
+        "required_definition_labels": [
+          "infrared_get_protocol_by_name",
+          "infrared_is_protocol_valid",
+          "infrared_get_protocol_address_length",
+          "infrared_get_protocol_command_length",
+          "infrared_get_protocol_frequency"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "infrared_get_protocol_by_name",
+            "infrared_is_protocol_valid",
+            "infrared_get_protocol_address_length",
+            "infrared_get_protocol_command_length",
+            "infrared_get_protocol_frequency"
+          ],
+          "supplied": [],
+          "missing": [
+            "infrared_get_protocol_by_name",
+            "infrared_is_protocol_valid",
+            "infrared_get_protocol_address_length",
+            "infrared_get_protocol_command_length",
+            "infrared_get_protocol_frequency"
+          ],
+          "coverage": 0.0,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "infrared_get_protocol_by_name",
+            "infrared_is_protocol_valid",
+            "infrared_get_protocol_address_length",
+            "infrared_get_protocol_command_length",
+            "infrared_get_protocol_frequency"
+          ],
+          "supplied": [],
+          "missing": [
+            "infrared_get_protocol_by_name",
+            "infrared_is_protocol_valid",
+            "infrared_get_protocol_address_length",
+            "infrared_get_protocol_command_length",
+            "infrared_get_protocol_frequency"
+          ],
+          "coverage": 0.0,
+          "complete": false
+        },
+        "evidence_retention": null,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_applications_main_infrared_application_fam_L1_25_000",
+          "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+          "momentum_d3f89dfe_documentation_file_formats_InfraredFileFormats_md_L3_19_001",
+          "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L11_18_000",
+          "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L22_40_003"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_applications_main_infrared_application_fam_L1_25_000",
+          "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+          "momentum_d3f89dfe_documentation_file_formats_InfraredFileFormats_md_L3_19_001",
+          "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L11_18_000",
+          "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L22_40_003"
+        ],
+        "context_estimated_tokens": 796,
+        "wrapped_context_estimated_tokens": 848,
+        "context_sha256": "204f612ed06d1fbd966a2f9d3913e7c79bfa506a0dce4900452e4912084c56c0",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 639.77,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b037_test_ir_meta_01.fap",
+                "size_bytes": 1716,
+                "sha256": "5b77ddeb3ea1eba4585a2a52de6e8466290206d7e92a4a51e9feadc12d9588b0"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/dist/debug/b037_test_ir_meta_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b037_test_ir_meta_01/reference_workspace/dist/b037_test_ir_meta_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b037_test_ir_meta_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 11,
+            "exported_sdk_calls": [
+              "infrared_get_protocol_address_length",
+              "infrared_get_protocol_by_name",
+              "infrared_get_protocol_command_length",
+              "infrared_get_protocol_frequency",
+              "infrared_get_protocol_name",
+              "infrared_is_protocol_valid",
+              "strcmp"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "129fbc5576a53a2c390615d31b5b18f9499c515b9fdadb766d2842f691cae3fa",
+            "main.c": "1d3601be3f3d74dd9f97861da4c6c1b4d7df19a63c6d475a8fa916999aa51760"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      },
+      {
+        "task_id": "b003_test_repair_b001_test_eventflag_01",
+        "family": "v2_furi_event_flag_lifecycle",
+        "category": "compiler_error_repair",
+        "query": "event flags wait any options zero timeout FuriFlagWaitAllBits",
+        "required_definition_labels": [
+          "furi_event_flag_wait",
+          "FuriFlag"
+        ],
+        "labels_missing_from_index": [],
+        "retrieved_definitions": {
+          "required": [
+            "furi_event_flag_wait",
+            "FuriFlag"
+          ],
+          "supplied": [
+            "furi_event_flag_wait"
+          ],
+          "missing": [
+            "FuriFlag"
+          ],
+          "coverage": 0.5,
+          "complete": false
+        },
+        "delivered_definitions": {
+          "required": [
+            "furi_event_flag_wait",
+            "FuriFlag"
+          ],
+          "supplied": [
+            "furi_event_flag_wait"
+          ],
+          "missing": [
+            "FuriFlag"
+          ],
+          "coverage": 0.5,
+          "complete": false
+        },
+        "evidence_retention": 1.0,
+        "retrieved_chunk_ids": [
+          "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+          "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+          "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L202_208_017",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014",
+          "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L210_215_018"
+        ],
+        "delivered_chunk_ids": [
+          "momentum_d3f89dfe_furi_core_event_flag_h_L58_71_006",
+          "momentum_d3f89dfe_furi_core_thread_h_L434_444_042",
+          "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L202_208_017",
+          "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_nfc_i_h_L122_130_014",
+          "momentum_d3f89dfe_targets_furi_hal_include_furi_hal_nfc_h_L210_215_018"
+        ],
+        "context_estimated_tokens": 872,
+        "wrapped_context_estimated_tokens": 924,
+        "context_sha256": "975d08f41b710d40e2a43b19c3113b1d86bdea4544867f03185690e8b4bea4bc",
+        "reference_verification": {
+          "manifest_valid": true,
+          "build": {
+            "success": true,
+            "returncode": 0,
+            "timed_out": false,
+            "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+            "elapsed_ms": 658.43,
+            "fap_artifacts": [
+              {
+                "rel_path": "dist/b001_test_eventflag_01.fap",
+                "size_bytes": 1152,
+                "sha256": "005b31a5769e333d469873ca2658fa4f6977e65418ec7694585a6c9812339189"
+              }
+            ],
+            "error_count": 0,
+            "warning_count": 0,
+            "diagnostics": [],
+            "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/dist/debug/b001_test_eventflag_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b003_test_repair_b001_test_eventflag_01/reference_workspace/dist/b001_test_eventflag_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01.fap\n\t\tTarget: 7, API: 87.1"
+          },
+          "api_audit": {
+            "total_call_sites": 10,
+            "exported_sdk_calls": [
+              "UNUSED",
+              "furi_check",
+              "furi_event_flag_alloc",
+              "furi_event_flag_free",
+              "furi_event_flag_get",
+              "furi_event_flag_set",
+              "furi_event_flag_wait"
+            ],
+            "private_sdk_calls": [],
+            "hallucinated_sdk_calls": [],
+            "unavailable_api_calls": [],
+            "unavailable_api_count": 0
+          },
+          "resource_analysis": {
+            "analyzed_files": [
+              "main.c"
+            ],
+            "findings": [],
+            "passed_under_assumptions": true,
+            "documented_assumptions": [
+              "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+              "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+              "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+            ],
+            "documented_limitations": [
+              "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+              "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+              "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+            ]
+          },
+          "build_and_static_checks_passed": true,
+          "behavioral_correctness": "not_executed",
+          "file_sha256": {
+            "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+            "main.c": "5474455536a2cdec07037208aca80227b4b69e9c0ed48b1a1a986a1dc54638a7"
+          }
+        },
+        "semantic_completeness_review": "pending"
+      }
+    ],
+    "mean_required_definition_coverage": 0.31666666666666665,
+    "complete_definition_bundle_count": 0
+  },
+  "reference_builds_passed": 8,
+  "requests_sha256": "ba1c85189b90f783f0c026cf1fa8ea1620b3312cd3e7dd59f66e9d6cee2e812c"
+}

@@ -1,0 +1,139 @@
+{
+  "task_id": "b011_test_format_01",
+  "family": "scale_flipper_format_memory_records",
+  "category": "furi_hal_api_usage",
+  "query": "string backed FlipperFormat write C string key exists value count rewind",
+  "required_definition_labels": [
+    "flipper_format_string_alloc",
+    "flipper_format_write_string_cstr",
+    "flipper_format_key_exist",
+    "flipper_format_get_value_count",
+    "flipper_format_rewind",
+    "flipper_format_free"
+  ],
+  "labels_missing_from_index": [],
+  "retrieved_definitions": {
+    "required": [
+      "flipper_format_string_alloc",
+      "flipper_format_write_string_cstr",
+      "flipper_format_key_exist",
+      "flipper_format_get_value_count",
+      "flipper_format_rewind",
+      "flipper_format_free"
+    ],
+    "supplied": [
+      "flipper_format_get_value_count"
+    ],
+    "missing": [
+      "flipper_format_string_alloc",
+      "flipper_format_write_string_cstr",
+      "flipper_format_key_exist",
+      "flipper_format_rewind",
+      "flipper_format_free"
+    ],
+    "coverage": 0.16666666666666666,
+    "complete": false
+  },
+  "delivered_definitions": {
+    "required": [
+      "flipper_format_string_alloc",
+      "flipper_format_write_string_cstr",
+      "flipper_format_key_exist",
+      "flipper_format_get_value_count",
+      "flipper_format_rewind",
+      "flipper_format_free"
+    ],
+    "supplied": [
+      "flipper_format_get_value_count"
+    ],
+    "missing": [
+      "flipper_format_string_alloc",
+      "flipper_format_write_string_cstr",
+      "flipper_format_key_exist",
+      "flipper_format_rewind",
+      "flipper_format_free"
+    ],
+    "coverage": 0.16666666666666666,
+    "complete": false
+  },
+  "evidence_retention": 1.0,
+  "retrieved_chunk_ids": [
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L324_332_025",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L95_95_000",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L16_20_000",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_stream_h_L21_26_001",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L188_195_025"
+  ],
+  "delivered_chunk_ids": [
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L324_332_025",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L95_95_000",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L16_20_000",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_stream_h_L21_26_001",
+    "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L188_195_025"
+  ],
+  "context_estimated_tokens": 780,
+  "wrapped_context_estimated_tokens": 832,
+  "context_sha256": "589871363b14ab64a0efdedcedcf5782524397bc8b92a36de98d89319d0ae209",
+  "reference_verification": {
+    "manifest_valid": true,
+    "build": {
+      "success": true,
+      "returncode": 0,
+      "timed_out": false,
+      "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+      "elapsed_ms": 767.98,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/b011_test_format_01.fap",
+          "size_bytes": 1468,
+          "sha256": "91f2ca03bd6f97023165bb2a190d1fd9e927003b25ed3760e6c1b114291f3513"
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 0,
+      "diagnostics": [],
+      "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/dist/debug/b011_test_format_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b011_test_format_01/reference_workspace/dist/b011_test_format_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b011_test_format_01.fap\n\t\tTarget: 7, API: 87.1"
+    },
+    "api_audit": {
+      "total_call_sites": 15,
+      "exported_sdk_calls": [
+        "UNUSED",
+        "flipper_format_free",
+        "flipper_format_get_value_count",
+        "flipper_format_key_exist",
+        "flipper_format_rewind",
+        "flipper_format_string_alloc",
+        "flipper_format_write_string_cstr",
+        "furi_check"
+      ],
+      "private_sdk_calls": [],
+      "hallucinated_sdk_calls": [],
+      "unavailable_api_calls": [],
+      "unavailable_api_count": 0
+    },
+    "resource_analysis": {
+      "analyzed_files": [
+        "main.c"
+      ],
+      "findings": [],
+      "passed_under_assumptions": true,
+      "documented_assumptions": [
+        "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+        "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+        "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+      ],
+      "documented_limitations": [
+        "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+        "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+        "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+      ]
+    },
+    "build_and_static_checks_passed": true,
+    "behavioral_correctness": "not_executed",
+    "file_sha256": {
+      "application.fam": "6b7c22294cc7ecdcbab37e9a2bd92a68bbfa88565c9709016b8c158ff891cb68",
+      "main.c": "621db09ff21f9eb5ffbb8da2e448355aadf367f7ac577831f738996deb901e52"
+    }
+  },
+  "semantic_completeness_review": "pending"
+}

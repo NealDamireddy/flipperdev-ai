@@ -1,0 +1,210 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L324_332_025",
+    "score": 0.038004,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/flipper_format/flipper_format.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 324,
+    "end_line": 332,
+    "primary_symbol": "flipper_format_write_string",
+    "defined_symbols": [
+      "flipper_format_write_string"
+    ],
+    "signature": "bool flipper_format_write_string(FlipperFormat* flipper_format, const char* key, FuriString* data)",
+    "doxygen_comment": "/** Write key and string\n *\n * @param      flipper_format  Pointer to a FlipperFormat instance\n * @param      key             Key\n * @param      data            Value\n *\n * @return     True on success\n */",
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/flipper_format/flipper_format.h:L324-L332"
+    ],
+    "implementation_refs": [
+      "lib/flipper_format/flipper_format.c:L203-L213"
+    ],
+    "usage_example_refs": [
+      "applications/main/bad_usb/bad_usb_app.c:L146-L176"
+    ],
+    "content": "/** Write key and string\n *\n * @param      flipper_format  Pointer to a FlipperFormat instance\n * @param      key             Key\n * @param      data            Value\n *\n * @return     True on success\n */\nbool flipper_format_write_string(FlipperFormat* flipper_format, const char* key, FuriString* data);",
+    "score_breakdown": {
+      "rrf_bm25": 0.015873,
+      "rrf_dense": 0.022131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_flipper_format_flipper_format_h_L95_95_000",
+    "score": 0.037131,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/flipper_format/flipper_format.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 95,
+    "end_line": 95,
+    "primary_symbol": "FlipperFormat",
+    "defined_symbols": [
+      "FlipperFormat"
+    ],
+    "signature": "type FlipperFormat",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/flipper_format/flipper_format.h:L95-L95"
+    ],
+    "implementation_refs": [
+      "lib/flipper_format/flipper_format.c:L16-L20"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L119-L179",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L181-L257",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L259-L290",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L292-L307",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L309-L325",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L327-L359",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L361-L390",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L392-L417",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L419-L458",
+      "applications/debug/unit_tests/tests/flipper_format_string/flipper_format_string_test.c:L270-L296"
+    ],
+    "content": "typedef struct FlipperFormat FlipperFormat;",
+    "score_breakdown": {
+      "rrf_exact": 0.037131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L16_20_000",
+    "score": 0.036774,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/flipper_format/flipper_format.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_type_def",
+    "start_line": 16,
+    "end_line": 20,
+    "primary_symbol": "FlipperFormat",
+    "defined_symbols": [
+      "FlipperFormat"
+    ],
+    "signature": "type FlipperFormat",
+    "doxygen_comment": "/********************************** Private **********************************/",
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/flipper_format/flipper_format.h:L95-L95"
+    ],
+    "implementation_refs": [
+      "lib/flipper_format/flipper_format.c:L16-L20"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L119-L179",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L181-L257",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L259-L290",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L292-L307",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L309-L325",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L327-L359",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L361-L390",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L392-L417",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L419-L458",
+      "applications/debug/unit_tests/tests/flipper_format_string/flipper_format_string_test.c:L270-L296"
+    ],
+    "content": "/********************************** Private **********************************/\nstruct FlipperFormat {\n    Stream* stream;\n    bool strict_mode;\n}",
+    "score_breakdown": {
+      "rrf_exact": 0.036774
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_flipper_format_flipper_format_stream_h_L21_26_001",
+    "score": 0.020769,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/flipper_format/flipper_format_stream.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 21,
+    "end_line": 26,
+    "primary_symbol": "FlipperStreamWriteData",
+    "defined_symbols": [
+      "FlipperStreamWriteData"
+    ],
+    "signature": "type FlipperStreamWriteData",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "header_only_inline",
+    "declaration_refs": [
+      "lib/flipper_format/flipper_format_stream.h:L21-L26"
+    ],
+    "implementation_refs": [],
+    "usage_example_refs": [],
+    "content": "typedef struct {\n    const char* key;\n    FlipperStreamValue type;\n    const void* data;\n    size_t data_size;\n} FlipperStreamWriteData;",
+    "score_breakdown": {
+      "rrf_dense": 0.020769
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_flipper_format_flipper_format_c_L188_195_025",
+    "score": 0.016129,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/flipper_format/flipper_format.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_function_def",
+    "start_line": 188,
+    "end_line": 195,
+    "primary_symbol": "flipper_format_get_value_count",
+    "defined_symbols": [
+      "flipper_format_get_value_count"
+    ],
+    "signature": "bool flipper_format_get_value_count( FlipperFormat* flipper_format, const char* key, uint32_t* count)",
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/flipper_format/flipper_format.h:L301-L312"
+    ],
+    "implementation_refs": [
+      "lib/flipper_format/flipper_format.c:L188-L195"
+    ],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L119-L179",
+      "applications/debug/unit_tests/tests/flipper_format/flipper_format_test.c:L181-L257",
+      "applications/debug/unit_tests/tests/infrared/infrared_test.c:L71-L101",
+      "applications/services/desktop/animations/animation_storage.c:L459-L541"
+    ],
+    "content": "bool flipper_format_get_value_count(\n    FlipperFormat* flipper_format,\n    const char* key,\n    uint32_t* count) {\n    furi_check(flipper_format);\n    return flipper_format_stream_get_value_count(\n        flipper_format->stream, key, count, flipper_format->strict_mode);\n}",
+    "score_breakdown": {
+      "rrf_bm25": 0.016129
+    }
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "observed_date": "2026-10-30",
+  "currency": "USD",
+  "service": "C7E2-9256-1C43",
+  "source": "https://cloudbilling.googleapis.com/v1/services/C7E2-9256-1C43/skus?currencyCode=USD",
+  "source_method": "Authenticated read-only Cloud Billing Catalog API, all 9517 SKUs inspected",
+  "sku_effective_time": "2026-10-30T07:00:00Z",
+  "region": "us-central1",
+  "machine_type": "a2-ultragpu-1g",
+  "components": [
+    {
+      "sku": "15A7-BDE1-23EB",
+      "description": "Training/Pipelines on A2 Instance Core running in Americas",
+      "quantity": 12,
+      "usd_per_unit_hour": 0.03635265
+    },
+    {
+      "sku": "E7EA-78F1-B4BA",
+      "description": "Training/Pipelines on A2 Instance Ram running in Americas",
+      "quantity": 170,
+      "usd_per_unit_hour": 0.00487255
+    },
+    {
+      "sku": "8FFC-6CDE-24D7",
+      "description": "Training - NVIDIA A100 80GB in Americas",
+      "quantity": 1,
+      "usd_per_unit_hour": 4.517292
+    },
+    {
+      "sku": "A005-98FE-36CC",
+      "description": "Training/Pipelines on SSD backed PD Capacity",
+      "quantity": 200,
+      "usd_per_unit_month": 0.1955,
+      "hours_per_month": 730,
+      "usd_per_unit_hour": 0.0002678082191780822
+    }
+  ],
+  "combined_usd_per_hour": 5.8354189438356165,
+  "two_hours_usd": 11.670837887671233,
+  "proposed_budget_usd": 15,
+  "approved": true,
+  "pricing_notes": [
+    "On-demand SKU prices; management-fee SKUs are not added again.",
+    "Provisioning, cleanup, Cloud Storage operations and applicable taxes can affect the final bill.",
+    "Two-hour running timeout is not a hard monetary billing cap.",
+    "No persistent endpoint, no quantization, no additional fine-tuning, one GPU worker, 16 requests.",
+    "GPU runtime compatibility and capacity have not been tested; this is a bounded first execution attempt."
+  ],
+  "approved_budget_usd": 15,
+  "approval_source": "User: Yes, I approve the $15 budget. Go ahead and run the baseline with and without RAG.",
+  "execution_estimate": {
+    "conservative_compute_usd": 4.692052928457615,
+    "running_interval_compute_usd": 3.8238203579189496,
+    "submission_to_end_seconds": 2894.632023,
+    "running_seconds": 2359.0,
+    "basis": "Quoted combined machine/GPU hourly rate multiplied by observed intervals. Conservative estimate counts provisioning time too. Not an invoice; storage and other ancillary charges not reconciled.",
+    "actual_billing_verified": false,
+    "job_terminal_state": "JOB_STATE_SUCCEEDED"
+  }
+}

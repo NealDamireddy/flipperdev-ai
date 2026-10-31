@@ -1,0 +1,208 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_applications_main_infrared_application_fam_L1_25_000",
+    "score": 0.037131,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "applications/main/infrared/application.fam",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "A",
+    "source_type": "app_manifest",
+    "chunk_kind": "app_manifest",
+    "start_line": 1,
+    "end_line": 25,
+    "primary_symbol": "infrared",
+    "defined_symbols": [
+      "infrared",
+      "cli_ir"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "not_applicable",
+    "declaration_refs": [],
+    "implementation_refs": [],
+    "usage_example_refs": [],
+    "content": "App(\n    appid=\"infrared\",\n    name=\"Infrared\",\n    apptype=FlipperAppType.MENUEXTERNAL,\n    entry_point=\"infrared_app\",\n    targets=[\"f7\"],\n    icon=\"A_Infrared_14\",\n    stack_size=3 * 1024,\n    order=40,\n    sources=[\"*.c\", \"!infrared_cli.c\"],\n    resources=\"resources\",\n    fap_libs=[\"assets\", \"infrared\"],\n    fap_icon=\"icon.png\",\n    fap_category=\"Infrared\",\n)\n\nApp(\n    appid=\"cli_ir\",\n    targets=[\"f7\"],\n    apptype=FlipperAppType.PLUGIN,\n    entry_point=\"cli_ir_ep\",\n    requires=[\"cli\"],\n    sources=[\"infrared_cli.c\"],\n    fap_libs=[\"infrared\"],\n)\n",
+    "score_breakdown": {
+      "rrf_exact": 0.037131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+    "score": 0.036774,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/subghz/protocols/keeloq_common.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_macro_group",
+    "start_line": 7,
+    "end_line": 10,
+    "primary_symbol": "bit",
+    "defined_symbols": [
+      "bit",
+      "g5"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [],
+    "implementation_refs": [
+      "lib/subghz/protocols/keeloq_common.c:L7-L10"
+    ],
+    "usage_example_refs": [
+      "applications/debug/accessor/helpers/wiegand.cpp:L73-L84",
+      "applications/debug/accessor/helpers/wiegand.cpp:L86-L99",
+      "applications/debug/accessor/helpers/wiegand.cpp:L135-L218",
+      "applications/debug/subghz_test/protocol/math.c:L19-L39",
+      "applications/debug/subghz_test/protocol/math.c:L41-L60",
+      "applications/debug/subghz_test/protocol/math.c:L62-L80",
+      "applications/debug/subghz_test/protocol/math.c:L82-L101",
+      "applications/debug/subghz_test/protocol/math.c:L103-L121",
+      "applications/debug/subghz_test/protocol/math.c:L123-L141",
+      "applications/debug/subghz_test/protocol/math.c:L143-L164"
+    ],
+    "content": "#define bit(x, n) (((x) >> (n)) & 1)\n#define g5(x, a, b, c, d, e) \\\n    (bit(x, a) + bit(x, b) * 2 + bit(x, c) * 4 + bit(x, d) * 8 + bit(x, e) * 16)",
+    "score_breakdown": {
+      "rrf_exact": 0.036774
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_documentation_file_formats_InfraredFileFormats_md_L3_19_001",
+    "score": 0.03337,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "documentation/file_formats/InfraredFileFormats.md",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "documentation",
+    "chunk_kind": "markdown_section",
+    "start_line": 3,
+    "end_line": 19,
+    "primary_symbol": "Supported protocols list for \"type: parsed\"",
+    "defined_symbols": [],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "not_applicable",
+    "declaration_refs": [],
+    "implementation_refs": [],
+    "usage_example_refs": [],
+    "content": "## Supported protocols list for \"type: parsed\"\n\n```\n    NEC\n    NECext\n    NEC42\n    NEC42ext\n    Samsung32\n    RC6\n    RC5\n    RC5X\n    SIRC\n    SIRC15\n    SIRC20\n    Kaseikyo\n    RCA\n```",
+    "score_breakdown": {
+      "rrf_bm25": 0.014085,
+      "rrf_dense": 0.019286
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L11_18_000",
+    "score": 0.032359,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/infrared/encoder_decoder/infrared.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_macro_group",
+    "start_line": 11,
+    "end_line": 18,
+    "primary_symbol": "INFRARED_COMMON_CARRIER_FREQUENCY",
+    "defined_symbols": [
+      "INFRARED_COMMON_CARRIER_FREQUENCY",
+      "INFRARED_COMMON_DUTY_CYCLE",
+      "INFRARED_RAW_RX_TIMING_DELAY_US",
+      "INFRARED_RAW_TX_TIMING_DELAY_US"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "header_only_inline",
+    "declaration_refs": [
+      "lib/infrared/encoder_decoder/infrared.h:L11-L18"
+    ],
+    "implementation_refs": [],
+    "usage_example_refs": [
+      "applications/main/infrared/infrared_app.c:L537-L558"
+    ],
+    "content": "#define INFRARED_COMMON_CARRIER_FREQUENCY ((uint32_t)38000)\n#define INFRARED_COMMON_DUTY_CYCLE        ((float)0.33)\n\n/* if we want to see split raw signals during bruteforce,\n * we have to have RX raw timing delay less than TX */\n#define INFRARED_RAW_RX_TIMING_DELAY_US 150000\n#define INFRARED_RAW_TX_TIMING_DELAY_US 180000",
+    "score_breakdown": {
+      "rrf_bm25": 0.011905,
+      "rrf_dense": 0.020455
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_infrared_encoder_decoder_infrared_h_L22_40_003",
+    "score": 0.0322,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/infrared/encoder_decoder/infrared.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 22,
+    "end_line": 40,
+    "primary_symbol": "InfraredProtocol",
+    "defined_symbols": [
+      "InfraredProtocol",
+      "InfraredProtocolUnknown",
+      "InfraredProtocolNEC",
+      "InfraredProtocolNECext",
+      "InfraredProtocolNEC42",
+      "InfraredProtocolNEC42ext",
+      "InfraredProtocolSamsung32",
+      "InfraredProtocolRC6",
+      "InfraredProtocolRC5",
+      "InfraredProtocolRC5X",
+      "InfraredProtocolSIRC",
+      "InfraredProtocolSIRC15",
+      "InfraredProtocolSIRC20",
+      "InfraredProtocolKaseikyo",
+      "InfraredProtocolRCA",
+      "InfraredProtocolPioneer",
+      "InfraredProtocolMAX"
+    ],
+    "signature": "type InfraredProtocol",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "header_only_inline",
+    "declaration_refs": [
+      "lib/infrared/encoder_decoder/infrared.h:L22-L40"
+    ],
+    "implementation_refs": [],
+    "usage_example_refs": [
+      "applications/debug/unit_tests/tests/infrared/infrared_test.c:L214-L267",
+      "applications/debug/unit_tests/tests/infrared/infrared_test.c:L269-L328",
+      "applications/debug/unit_tests/tests/infrared/infrared_test.c:L330-L405",
+      "applications/main/infrared/infrared_cli.c:L103-L125"
+    ],
+    "content": "typedef enum {\n    InfraredProtocolUnknown = -1,\n    InfraredProtocolNEC = 0,\n    InfraredProtocolNECext,\n    InfraredProtocolNEC42,\n    InfraredProtocolNEC42ext,\n    InfraredProtocolSamsung32,\n    InfraredProtocolRC6,\n    InfraredProtocolRC5,\n    InfraredProtocolRC5X,\n    InfraredProtocolSIRC,\n    InfraredProtocolSIRC15,\n    InfraredProtocolSIRC20,\n    InfraredProtocolKaseikyo,\n    InfraredProtocolRCA,\n    InfraredProtocolPioneer,\n    /* Add new protocols here */\n    InfraredProtocolMAX,\n} InfraredProtocol;",
+    "score_breakdown": {
+      "rrf_bm25": 0.016129,
+      "rrf_dense": 0.016071
+    }
+  }
+]

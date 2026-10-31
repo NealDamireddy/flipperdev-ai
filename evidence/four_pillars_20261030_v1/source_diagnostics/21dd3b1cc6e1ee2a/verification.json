@@ -1,0 +1,71 @@
+{
+  "manifest_valid": true,
+  "build": {
+    "success": false,
+    "returncode": 2,
+    "timed_out": false,
+    "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+    "elapsed_ms": 693.02,
+    "fap_artifacts": [],
+    "error_count": 1,
+    "warning_count": 0,
+    "diagnostics": [
+      {
+        "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c",
+        "line": 5,
+        "column": 201,
+        "severity": "error",
+        "message": "'FuriFlagWaitAnyBit' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?",
+        "warning_flag": null
+      },
+      {
+        "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c",
+        "line": 5,
+        "column": 201,
+        "severity": "note",
+        "message": "each undeclared identifier is reported only once for each function it appears in",
+        "warning_flag": null
+      }
+    ],
+    "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c: In function 'b001_test_eventflag_01_main':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c:5:201: error: 'FuriFlagWaitAnyBit' undeclared (first use in this function); did you mean 'FuriFlagWaitAny'?\n    5 |     FuriEventFlag* f=furi_event_flag_alloc(); furi_check(f); const uint32_t b1=1U<<1U,b2=1U<<2U,b4=1U<<4U; furi_check(furi_event_flag_set(f,b1|b4)==(b1|b4)); uint32_t got=furi_event_flag_wait(f,b1|b2,FuriFlagWaitAnyBit,0U); furi_check((got&(b1|b2))==b1); furi_check(furi_event_flag_get(f)==b4); furi_event_flag_free(f);\n      |                                                                                                                                                                                                         ^~~~~~~~~~~~~~~~~~\n      |                                                                                                                                                                                                         FuriFlagWaitAny\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/source_diagnostics/21dd3b1cc6e1ee2a/workspace/main.c:5:201: note: each undeclared identifier is reported only once for each function it appears in\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b001_test_eventflag_01/main.o] Error 1"
+  },
+  "api_audit": {
+    "total_call_sites": 10,
+    "exported_sdk_calls": [
+      "UNUSED",
+      "furi_check",
+      "furi_event_flag_alloc",
+      "furi_event_flag_free",
+      "furi_event_flag_get",
+      "furi_event_flag_set",
+      "furi_event_flag_wait"
+    ],
+    "private_sdk_calls": [],
+    "hallucinated_sdk_calls": [],
+    "unavailable_api_calls": [],
+    "unavailable_api_count": 0
+  },
+  "resource_analysis": {
+    "analyzed_files": [
+      "main.c"
+    ],
+    "findings": [],
+    "passed_under_assumptions": true,
+    "documented_assumptions": [
+      "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+      "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+      "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+    ],
+    "documented_limitations": [
+      "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+      "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+      "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+    ]
+  },
+  "build_and_static_checks_passed": false,
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "a50ce7e7b881ae1d3526b8e14d670baca805fea975e7de8054a9a7e6b5dd88e2",
+    "main.c": "43da48bce3c11bc18a5c47e6e718c164a0db23201f753afbb33308dbd7580b77"
+  }
+}

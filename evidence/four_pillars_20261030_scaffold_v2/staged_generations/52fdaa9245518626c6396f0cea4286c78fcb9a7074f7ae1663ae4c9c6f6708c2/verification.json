@@ -1,0 +1,118 @@
+{
+  "request_id": "b011_test_format_01:with_rag",
+  "stages": {
+    "manifest_syntax": {
+      "status": "pass",
+      "source": "harness"
+    },
+    "manifest_profile": {
+      "status": "pass",
+      "errors": [],
+      "source": "harness"
+    },
+    "response_format": {
+      "status": "pass",
+      "errors": [],
+      "recovered_files": [
+        "main.c"
+      ]
+    },
+    "generation_complete": {
+      "status": "pass",
+      "finish_reason": "stop"
+    },
+    "c_syntax": {
+      "status": "pass"
+    },
+    "entry_point": {
+      "status": "pass",
+      "expected": "baseline_app",
+      "definition_count": 1,
+      "required_signature": "int32_t baseline_app(void* context)"
+    },
+    "assets": {
+      "status": "pass",
+      "referenced_assets": []
+    },
+    "api_names": {
+      "status": "fail",
+      "audit": {
+        "total_call_sites": 19,
+        "exported_sdk_calls": [
+          "flipper_format_free",
+          "flipper_format_get_value_count",
+          "flipper_format_write_string",
+          "furi_check",
+          "furi_string_alloc",
+          "furi_string_alloc_set",
+          "furi_string_free"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [
+          "flipper_format_alloc",
+          "flipper_format_has_key",
+          "flipper_format_set_stream"
+        ],
+        "unavailable_api_calls": [
+          "flipper_format_alloc",
+          "flipper_format_has_key",
+          "flipper_format_set_stream"
+        ],
+        "unavailable_api_count": 3
+      },
+      "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+    },
+    "compilation": {
+      "status": "fail",
+      "build": {
+        "success": false,
+        "returncode": 2,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 414.11,
+        "fap_artifacts": [],
+        "error_count": 1,
+        "warning_count": 0,
+        "diagnostics": [
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/main.c",
+            "line": 4,
+            "column": 10,
+            "severity": "fatal error",
+            "message": "stream/stream_file.h: No such file or directory",
+            "warning_flag": null
+          }
+        ],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/52fdaa9245518626c6396f0cea4286c78fcb9a7074f7ae1663ae4c9c6f6708c2/workspace/main.c:4:10: fatal error: stream/stream_file.h: No such file or directory\n    4 | #include <stream/stream_file.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01/main.o] Error 1"
+      }
+    },
+    "resources": {
+      "status": "pass",
+      "analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      }
+    }
+  },
+  "manifest_owner": "harness",
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "1306ad6fdd2354c871ee1e4db76bbbecd69ded89b8831bbde09ce3c6d1453faa",
+    "main.c": "7fc3403440956ccd97e8d23a90239054a3e39cbe78e9a7f911c51269ec4a972f"
+  },
+  "build_and_static_checks_passed": false,
+  "diagnostic_build_success": false
+}

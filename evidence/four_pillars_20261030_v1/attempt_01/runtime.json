@@ -1,0 +1,209 @@
+{
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "checkpoint_uri": "gs://flipperdev-qwen38-tuning-e1d3332f/oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final",
+  "checkpoint_objects": [
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/chat_template.jinja",
+      "generation": "1793391082326091",
+      "size": 8952,
+      "crc32c": "GpFRNg=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/config.json",
+      "generation": "1793391082930576",
+      "size": 4312,
+      "crc32c": "yVF91A=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/generation_config.json",
+      "generation": "1793391083852591",
+      "size": 202,
+      "crc32c": "1QQr0g=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/merges.txt",
+      "generation": "1793391083474522",
+      "size": 3353259,
+      "crc32c": "KDjzBQ=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00001-of-00018.safetensors",
+      "generation": "1793391241054144",
+      "size": 3966730552,
+      "crc32c": "nE3+Rw=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00002-of-00018.safetensors",
+      "generation": "1793391202001716",
+      "size": 3043080328,
+      "crc32c": "4vRTDg=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00003-of-00018.safetensors",
+      "generation": "1793391187453342",
+      "size": 2542796952,
+      "crc32c": "8VTTvA=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00004-of-00018.safetensors",
+      "generation": "1793391231654177",
+      "size": 3988973152,
+      "crc32c": "mdBCOg=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00005-of-00018.safetensors",
+      "generation": "1793391178336007",
+      "size": 2099339864,
+      "crc32c": "qoHRmA=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00006-of-00018.safetensors",
+      "generation": "1793391246803896",
+      "size": 3979553696,
+      "crc32c": "fmIdEg=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00007-of-00018.safetensors",
+      "generation": "1793391179974725",
+      "size": 2108759344,
+      "crc32c": "1YNiVQ=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00008-of-00018.safetensors",
+      "generation": "1793391247548640",
+      "size": 3979553696,
+      "crc32c": "dJOPlQ=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00009-of-00018.safetensors",
+      "generation": "1793391154897367",
+      "size": 2108759344,
+      "crc32c": "Ol/4pA=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00010-of-00018.safetensors",
+      "generation": "1793391240154663",
+      "size": 3979553696,
+      "crc32c": "SoOC+w=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00011-of-00018.safetensors",
+      "generation": "1793391186530522",
+      "size": 2108759344,
+      "crc32c": "qfNZkw=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00012-of-00018.safetensors",
+      "generation": "1793391243309618",
+      "size": 3979553696,
+      "crc32c": "bydwhQ=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00013-of-00018.safetensors",
+      "generation": "1793391152216411",
+      "size": 2108759344,
+      "crc32c": "Llmhrw=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00014-of-00018.safetensors",
+      "generation": "1793391249085618",
+      "size": 3979553696,
+      "crc32c": "YVm+TA=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00015-of-00018.safetensors",
+      "generation": "1793391156673644",
+      "size": 2108759344,
+      "crc32c": "TDTgcg=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00016-of-00018.safetensors",
+      "generation": "1793391245216092",
+      "size": 3979564040,
+      "crc32c": "vVXXbw=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00017-of-00018.safetensors",
+      "generation": "1793391155713194",
+      "size": 2108759344,
+      "crc32c": "MQv+Rw=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model-00018-of-00018.safetensors",
+      "generation": "1793391225032545",
+      "size": 3392197344,
+      "crc32c": "AVvLTg=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/model.safetensors.index.json",
+      "generation": "1793391089556822",
+      "size": 112206,
+      "crc32c": "4JhP9Q=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/preprocessor_config.json",
+      "generation": "1793391089354149",
+      "size": 390,
+      "crc32c": "8VGvsA=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/processor_config.json",
+      "generation": "1793391090486571",
+      "size": 1191,
+      "crc32c": "PjtXtQ=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/tokenizer.json",
+      "generation": "1793391091637641",
+      "size": 12809320,
+      "crc32c": "zjW/9Q=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/tokenizer_config.json",
+      "generation": "1793391090765559",
+      "size": 17928,
+      "crc32c": "QA4snA=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/video_preprocessor_config.json",
+      "generation": "1793391091026919",
+      "size": 385,
+      "crc32c": "cNRL4Q=="
+    },
+    {
+      "name": "oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/vocab.json",
+      "generation": "1793391091109709",
+      "size": 6722759,
+      "crc32c": "XVIDlA=="
+    }
+  ],
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+  "requests_sha256": "ba1c85189b90f783f0c026cf1fa8ea1620b3312cd3e7dd59f66e9d6cee2e812c",
+  "training_performed": false,
+  "quantization": null,
+  "dtype": "bfloat16",
+  "enable_thinking": false,
+  "inference_order": [
+    "b001_test_eventflag_01:no_rag",
+    "b001_test_eventflag_01:with_rag",
+    "b002_test_color_01:with_rag",
+    "b002_test_color_01:no_rag",
+    "b003_test_repair_b001_test_eventflag_01:no_rag",
+    "b003_test_repair_b001_test_eventflag_01:with_rag",
+    "b007_test_heatshrink_01:with_rag",
+    "b007_test_heatshrink_01:no_rag",
+    "b007_test_manchester_01:no_rag",
+    "b007_test_manchester_01:with_rag",
+    "b007_test_version_01:with_rag",
+    "b007_test_version_01:no_rag",
+    "b011_test_format_01:no_rag",
+    "b011_test_format_01:with_rag",
+    "b037_test_ir_meta_01:with_rag",
+    "b037_test_ir_meta_01:no_rag"
+  ],
+  "runtime": {
+    "vllm": "0.25.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.13.0"
+  }
+}

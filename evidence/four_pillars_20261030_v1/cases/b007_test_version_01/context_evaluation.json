@@ -1,0 +1,121 @@
+{
+  "task_id": "b007_test_version_01",
+  "family": "scale_firmware_version_metadata",
+  "category": "furi_hal_api_usage",
+  "query": "current firmware Version handle githash gitbranch getters NULL",
+  "required_definition_labels": [
+    "version_get",
+    "version_get_githash",
+    "version_get_gitbranch"
+  ],
+  "labels_missing_from_index": [],
+  "retrieved_definitions": {
+    "required": [
+      "version_get",
+      "version_get_githash",
+      "version_get_gitbranch"
+    ],
+    "supplied": [
+      "version_get_githash"
+    ],
+    "missing": [
+      "version_get",
+      "version_get_gitbranch"
+    ],
+    "coverage": 0.3333333333333333,
+    "complete": false
+  },
+  "delivered_definitions": {
+    "required": [
+      "version_get",
+      "version_get_githash",
+      "version_get_gitbranch"
+    ],
+    "supplied": [
+      "version_get_githash"
+    ],
+    "missing": [
+      "version_get",
+      "version_get_gitbranch"
+    ],
+    "coverage": 0.3333333333333333,
+    "complete": false
+  },
+  "evidence_retention": 1.0,
+  "retrieved_chunk_ids": [
+    "momentum_d3f89dfe_lib_toolbox_version_h_L23_30_002",
+    "momentum_d3f89dfe_lib_toolbox_version_h_L11_11_000",
+    "momentum_d3f89dfe_lib_toolbox_version_c_L30_47_002",
+    "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_bt_c_L39_39_003",
+    "momentum_d3f89dfe_lib_toolbox_version_c_L10_27_001"
+  ],
+  "delivered_chunk_ids": [
+    "momentum_d3f89dfe_lib_toolbox_version_h_L23_30_002",
+    "momentum_d3f89dfe_lib_toolbox_version_h_L11_11_000",
+    "momentum_d3f89dfe_lib_toolbox_version_c_L30_47_002",
+    "momentum_d3f89dfe_targets_f7_furi_hal_furi_hal_bt_c_L39_39_003",
+    "momentum_d3f89dfe_lib_toolbox_version_c_L10_27_001"
+  ],
+  "context_estimated_tokens": 795,
+  "wrapped_context_estimated_tokens": 847,
+  "context_sha256": "ea29634293556b8b7e2774f1a60c84088352dbfed0990d9d50f4cc05a650fb48",
+  "reference_verification": {
+    "manifest_valid": true,
+    "build": {
+      "success": true,
+      "returncode": 0,
+      "timed_out": false,
+      "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+      "elapsed_ms": 946.51,
+      "fap_artifacts": [
+        {
+          "rel_path": "dist/b007_test_version_01.fap",
+          "size_bytes": 1008,
+          "sha256": "9c7da0c4982ba0e34b712482656f4c403e71c457b42d68ca4cbeaa9c835b0ac0"
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 0,
+      "diagnostics": [],
+      "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/.vscode/compile_commands.json\n\tLINK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01_d.elf\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/dist/debug/b007_test_version_01_d.elf\n\tAPPMETA\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\tFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\tFASTFAP\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\tINSTALL\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_v1/cases/b007_test_version_01/reference_workspace/dist/b007_test_version_01.fap\n\tAPPCHK\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b007_test_version_01.fap\n\t\tTarget: 7, API: 87.1"
+    },
+    "api_audit": {
+      "total_call_sites": 10,
+      "exported_sdk_calls": [
+        "UNUSED",
+        "furi_check",
+        "version_get",
+        "version_get_gitbranch",
+        "version_get_githash"
+      ],
+      "private_sdk_calls": [],
+      "hallucinated_sdk_calls": [],
+      "unavailable_api_calls": [],
+      "unavailable_api_count": 0
+    },
+    "resource_analysis": {
+      "analyzed_files": [
+        "main.c"
+      ],
+      "findings": [],
+      "passed_under_assumptions": true,
+      "documented_assumptions": [
+        "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+        "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+        "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+      ],
+      "documented_limitations": [
+        "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+        "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+        "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+      ]
+    },
+    "build_and_static_checks_passed": true,
+    "behavioral_correctness": "not_executed",
+    "file_sha256": {
+      "application.fam": "8f4f9c1e739b025f958d3944a59aebf93b12962b5e5d1bda11a5b3b434b0f167",
+      "main.c": "13b5064dc89d00c139318bc6d86788a912ee8cddeb46528b748e106d35fddfe5"
+    }
+  },
+  "semantic_completeness_review": "pending"
+}

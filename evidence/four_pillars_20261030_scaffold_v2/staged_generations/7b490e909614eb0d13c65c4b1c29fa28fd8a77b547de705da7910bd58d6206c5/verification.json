@@ -1,0 +1,132 @@
+{
+  "request_id": "b007_test_heatshrink_01:with_rag",
+  "stages": {
+    "manifest_syntax": {
+      "status": "pass",
+      "source": "harness"
+    },
+    "manifest_profile": {
+      "status": "pass",
+      "errors": [],
+      "source": "harness"
+    },
+    "response_format": {
+      "status": "pass",
+      "errors": [],
+      "recovered_files": [
+        "main.c"
+      ]
+    },
+    "generation_complete": {
+      "status": "pass",
+      "finish_reason": "stop"
+    },
+    "c_syntax": {
+      "status": "pass"
+    },
+    "entry_point": {
+      "status": "pass",
+      "expected": "baseline_app",
+      "definition_count": 1,
+      "required_signature": "int32_t baseline_app(void* context)"
+    },
+    "assets": {
+      "status": "pass",
+      "referenced_assets": []
+    },
+    "api_names": {
+      "status": "pass",
+      "audit": {
+        "total_call_sites": 9,
+        "exported_sdk_calls": [
+          "compress_alloc",
+          "compress_decode",
+          "compress_encode",
+          "compress_free",
+          "memcmp"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+    },
+    "compilation": {
+      "status": "fail",
+      "build": {
+        "success": false,
+        "returncode": 2,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 383.95,
+        "fap_artifacts": [],
+        "error_count": 2,
+        "warning_count": 0,
+        "diagnostics": [
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c",
+            "line": 9,
+            "column": 43,
+            "severity": "error",
+            "message": "incompatible type for argument 1 of 'compress_alloc'",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h",
+            "line": 82,
+            "column": 39,
+            "severity": "note",
+            "message": "expected 'CompressType' but argument is of type 'const CompressConfigHeatshrink *'",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c",
+            "line": 9,
+            "column": 28,
+            "severity": "error",
+            "message": "too few arguments to function 'compress_alloc'",
+            "warning_flag": null
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h",
+            "line": 82,
+            "column": 11,
+            "severity": "note",
+            "message": "declared here",
+            "warning_flag": null
+          }
+        ],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c:9:43: error: incompatible type for argument 1 of 'compress_alloc'\n    9 |     Compress* compressor = compress_alloc(&compress_config_heatshrink_default);\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                           |\n      |                                           const CompressConfigHeatshrink *\nIn file included from /Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c:2:\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h:82:39: note: expected 'CompressType' but argument is of type 'const CompressConfigHeatshrink *'\n   82 | Compress* compress_alloc(CompressType type, const void* config);\n      |                          ~~~~~~~~~~~~~^~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/7b490e909614eb0d13c65c4b1c29fa28fd8a77b547de705da7910bd58d6206c5/workspace/main.c:9:28: error: too few arguments to function 'compress_alloc'\n    9 |     Compress* compressor = compress_alloc(&compress_config_heatshrink_default);\n      |                            ^~~~~~~~~~~~~~\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/sdk_headers/f7_sdk/lib/toolbox/compress.h:82:11: note: declared here\n   82 | Compress* compress_alloc(CompressType type, const void* config);\n      |           ^~~~~~~~~~~~~~\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_heatshrink_01/main.o] Error 1"
+      }
+    },
+    "resources": {
+      "status": "pass",
+      "analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      }
+    }
+  },
+  "manifest_owner": "harness",
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "c7dffa5751e677e8952efdd797cf44c11cb87a561469a956a982e1635f22f928",
+    "main.c": "bd44de2f6714c7853aaf48a8fb971d88aa336f1ed682d53fe7ea67d89b583572"
+  },
+  "build_and_static_checks_passed": false,
+  "diagnostic_build_success": false
+}

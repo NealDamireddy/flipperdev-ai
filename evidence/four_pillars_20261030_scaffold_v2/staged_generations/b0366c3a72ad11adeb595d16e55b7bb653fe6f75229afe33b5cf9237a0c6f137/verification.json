@@ -1,0 +1,105 @@
+{
+  "request_id": "b007_test_manchester_01:no_rag",
+  "stages": {
+    "manifest_syntax": {
+      "status": "pass",
+      "source": "harness"
+    },
+    "manifest_profile": {
+      "status": "pass",
+      "errors": [],
+      "source": "harness"
+    },
+    "response_format": {
+      "status": "pass",
+      "errors": [],
+      "recovered_files": [
+        "main.c"
+      ]
+    },
+    "generation_complete": {
+      "status": "pass",
+      "finish_reason": "stop"
+    },
+    "c_syntax": {
+      "status": "pass"
+    },
+    "entry_point": {
+      "status": "pass",
+      "expected": "baseline_app",
+      "definition_count": 1,
+      "required_signature": "int32_t baseline_app(void* context)"
+    },
+    "assets": {
+      "status": "pass",
+      "referenced_assets": []
+    },
+    "api_names": {
+      "status": "pass",
+      "audit": {
+        "total_call_sites": 9,
+        "exported_sdk_calls": [
+          "furi_check",
+          "memset"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [],
+        "unavailable_api_calls": [],
+        "unavailable_api_count": 0
+      },
+      "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+    },
+    "compilation": {
+      "status": "fail",
+      "build": {
+        "success": false,
+        "returncode": 2,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 446.74,
+        "fap_artifacts": [],
+        "error_count": 1,
+        "warning_count": 0,
+        "diagnostics": [
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/main.c",
+            "line": 3,
+            "column": 10,
+            "severity": "fatal error",
+            "message": "lib/protocol_dict/protocol_dict.h: No such file or directory",
+            "warning_flag": null
+          }
+        ],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/b0366c3a72ad11adeb595d16e55b7bb653fe6f75229afe33b5cf9237a0c6f137/workspace/main.c:3:10: fatal error: lib/protocol_dict/protocol_dict.h: No such file or directory\n    3 | #include <lib/protocol_dict/protocol_dict.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b007_test_manchester_01/main.o] Error 1"
+      }
+    },
+    "resources": {
+      "status": "pass",
+      "analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      }
+    }
+  },
+  "manifest_owner": "harness",
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "fedc59ba3b7b6342a6d288ae0a5c22fafd3b7aed692c5406e2c516b30dc0a519",
+    "main.c": "ce87136e5d4645241944e856e64f7613ea16b9768820e24169dc90b42fad7e07"
+  },
+  "build_and_static_checks_passed": false,
+  "diagnostic_build_success": false
+}

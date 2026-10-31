@@ -1,0 +1,35 @@
+{
+  "approved_combined_budget_usd": 15,
+  "approval": "User requested v2 using same model within original $15 total budget.",
+  "v1_conservative_compute_usd": 4.692052928457615,
+  "quoted_hourly_usd": 5.8354189438356165,
+  "v2_job_runtime_timeout_seconds": 3600,
+  "v2_creation_wall_clock_cancel_seconds": 4500,
+  "v2_conservative_compute_allocation_usd": 7.294273679794521,
+  "combined_conservative_compute_allocation_usd": 11.986326608252135,
+  "reserved_for_other_charges_usd": 3.013673391747864,
+  "actual_billing_verified": false,
+  "paid_resources_created": true,
+  "automatic_retries": false,
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+  "job": {
+    "name": "projects/858144719257/locations/us-central1/customJobs/5562838970309541888",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createTime": "2026-10-31T00:50:52.445099Z",
+    "startTime": "2026-10-31T00:54:00Z",
+    "endTime": "2026-10-31T01:12:07Z",
+    "error": null
+  },
+  "fresh_price_check": "attempt_01/fresh_price_check.json",
+  "execution_estimate": {
+    "approved_total_usd": 15,
+    "v1_conservative_compute_usd": 4.692052928457615,
+    "v2_conservative_compute_usd": 2.0659893928483135,
+    "combined_conservative_compute_usd": 6.758042321305929,
+    "submission_to_end_seconds": 1274.554901,
+    "actual_billing_verified": false,
+    "basis": "Official machine/GPU/SSD SKUs multiplied by submission-to-terminal time, including provisioning. Ancillary billing and applicable taxes not reconciled."
+  },
+  "paid_compute_active": false
+}

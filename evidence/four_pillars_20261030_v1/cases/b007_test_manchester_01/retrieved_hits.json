@@ -1,0 +1,201 @@
+[
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L14_19_001",
+    "score": 0.037223,
+    "rank": 1,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/manchester_encoder.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 14,
+    "end_line": 19,
+    "primary_symbol": "ManchesterEncoderResult",
+    "defined_symbols": [
+      "ManchesterEncoderResult",
+      "ManchesterEncoderResultShortLow",
+      "ManchesterEncoderResultLongLow",
+      "ManchesterEncoderResultLongHigh",
+      "ManchesterEncoderResultShortHigh"
+    ],
+    "signature": "type ManchesterEncoderResult",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "header_only_inline",
+    "declaration_refs": [
+      "lib/toolbox/manchester_encoder.h:L14-L19"
+    ],
+    "implementation_refs": [],
+    "usage_example_refs": [],
+    "content": "typedef enum {\n    ManchesterEncoderResultShortLow = 0b00,\n    ManchesterEncoderResultLongLow = 0b01,\n    ManchesterEncoderResultLongHigh = 0b10,\n    ManchesterEncoderResultShortHigh = 0b11,\n} ManchesterEncoderResult;",
+    "score_breakdown": {
+      "rrf_bm25": 0.016129,
+      "rrf_dense": 0.021094
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_subghz_protocols_keeloq_common_c_L7_10_000",
+    "score": 0.037131,
+    "rank": 2,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/subghz/protocols/keeloq_common.c",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_implementation",
+    "chunk_kind": "c_macro_group",
+    "start_line": 7,
+    "end_line": 10,
+    "primary_symbol": "bit",
+    "defined_symbols": [
+      "bit",
+      "g5"
+    ],
+    "signature": null,
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": false,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [],
+    "implementation_refs": [
+      "lib/subghz/protocols/keeloq_common.c:L7-L10"
+    ],
+    "usage_example_refs": [
+      "applications/debug/accessor/helpers/wiegand.cpp:L73-L84",
+      "applications/debug/accessor/helpers/wiegand.cpp:L86-L99",
+      "applications/debug/accessor/helpers/wiegand.cpp:L135-L218",
+      "applications/debug/subghz_test/protocol/math.c:L19-L39",
+      "applications/debug/subghz_test/protocol/math.c:L41-L60",
+      "applications/debug/subghz_test/protocol/math.c:L62-L80",
+      "applications/debug/subghz_test/protocol/math.c:L82-L101",
+      "applications/debug/subghz_test/protocol/math.c:L103-L121",
+      "applications/debug/subghz_test/protocol/math.c:L123-L141",
+      "applications/debug/subghz_test/protocol/math.c:L143-L164"
+    ],
+    "content": "#define bit(x, n) (((x) >> (n)) & 1)\n#define g5(x, a, b, c, d, e) \\\n    (bit(x, a) + bit(x, b) * 2 + bit(x, c) * 4 + bit(x, d) * 8 + bit(x, e) * 16)",
+    "score_breakdown": {
+      "rrf_exact": 0.037131
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L8_14_000",
+    "score": 0.036543,
+    "rank": 3,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/manchester_decoder.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_type_def",
+    "start_line": 8,
+    "end_line": 14,
+    "primary_symbol": "ManchesterEvent",
+    "defined_symbols": [
+      "ManchesterEvent",
+      "ManchesterEventShortLow",
+      "ManchesterEventShortHigh",
+      "ManchesterEventLongLow",
+      "ManchesterEventLongHigh",
+      "ManchesterEventReset"
+    ],
+    "signature": "type ManchesterEvent",
+    "doxygen_comment": null,
+    "export_status": "unlisted",
+    "header_exported_in_sdk": true,
+    "resolution_status": "header_only_inline",
+    "declaration_refs": [
+      "lib/toolbox/manchester_decoder.h:L8-L14"
+    ],
+    "implementation_refs": [],
+    "usage_example_refs": [],
+    "content": "typedef enum {\n    ManchesterEventShortLow = 0,\n    ManchesterEventShortHigh = 2,\n    ManchesterEventLongLow = 4,\n    ManchesterEventLongHigh = 6,\n    ManchesterEventReset = 8\n} ManchesterEvent;",
+    "score_breakdown": {
+      "rrf_bm25": 0.016393,
+      "rrf_dense": 0.020149
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_manchester_encoder_h_L23_26_003",
+    "score": 0.035859,
+    "rank": 4,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/manchester_encoder.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 23,
+    "end_line": 26,
+    "primary_symbol": "manchester_encoder_advance",
+    "defined_symbols": [
+      "manchester_encoder_advance"
+    ],
+    "signature": "bool manchester_encoder_advance( ManchesterEncoderState* state, const bool curr_bit, ManchesterEncoderResult* result)",
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/manchester_encoder.h:L23-L26"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/manchester_encoder.c:L9-L52"
+    ],
+    "usage_example_refs": [],
+    "content": "bool manchester_encoder_advance(\n    ManchesterEncoderState* state,\n    const bool curr_bit,\n    ManchesterEncoderResult* result);",
+    "score_breakdown": {
+      "rrf_bm25": 0.014085,
+      "rrf_dense": 0.021774
+    }
+  },
+  {
+    "chunk_id": "momentum_d3f89dfe_lib_toolbox_manchester_decoder_h_L23_27_002",
+    "score": 0.033113,
+    "rank": 5,
+    "retrieval_channel": "hybrid_rrf",
+    "source_path": "lib/toolbox/manchester_decoder.h",
+    "repo_key": "momentum",
+    "git_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+    "firmware_flavor": "momentum",
+    "is_ofw_backfill": false,
+    "bucket": "C",
+    "source_type": "library_header",
+    "chunk_kind": "c_function_decl",
+    "start_line": 23,
+    "end_line": 27,
+    "primary_symbol": "manchester_advance",
+    "defined_symbols": [
+      "manchester_advance"
+    ],
+    "signature": "bool manchester_advance( ManchesterState state, ManchesterEvent event, ManchesterState* next_state, bool* data)",
+    "doxygen_comment": null,
+    "export_status": "exported",
+    "header_exported_in_sdk": true,
+    "resolution_status": "resolved_unique",
+    "declaration_refs": [
+      "lib/toolbox/manchester_decoder.h:L23-L27"
+    ],
+    "implementation_refs": [
+      "lib/toolbox/manchester_decoder.c:L7-L34"
+    ],
+    "usage_example_refs": [],
+    "content": "bool manchester_advance(\n    ManchesterState state,\n    ManchesterEvent event,\n    ManchesterState* next_state,\n    bool* data);",
+    "score_breakdown": {
+      "rrf_bm25": 0.012658,
+      "rrf_dense": 0.020455
+    }
+  }
+]

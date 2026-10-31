@@ -1,0 +1,13 @@
+{
+  "request_id": "b011_test_format_01:with_rag",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "request_sha256": "b188f754df43b0e275d09ccc34102ed717ad54fc93c4eae1a1202aff1d6babb2",
+  "assistant_text": "# application.fam\n\n```json\n{\n    \"entry_point\": \"flipper_format_string_app\",\n    \"icon\": \"assets/flipper_format_string_app.png\",\n    \"name\": \"FlipperFormat String Test\",\n    \"version\": \"0.1.0\",\n    \"stack_size\": 1024\n}\n```\n\n# main.c\n\n```c\n#include <furi.h>\n#include <flipper_format/flipper_format.h>\n#include <stream/stream.h>\n#include <stream/stream_file.h>\n#include <stream/stream_string.h>\n\nvoid flipper_format_string_app(void* context) {\n    FuriString* string = furi_string_alloc_set(\"test\");\n    Stream* stream = stream_string_alloc(string);\n    FlipperFormat* flipper_format = flipper_format_alloc();\n    flipper_format_set_stream(flipper_format, stream);\n\n    FuriString* value1 = furi_string_alloc_set(\"value1\");\n    FuriString* value2 = furi_string_alloc_set(\"value2\");\n    flipper_format_write_string(flipper_format, \"key1\", value1);\n    flipper_format_write_string(flipper_format, \"key2\", value2);\n\n    bool key1_exists = flipper_format_has_key(flipper_format, \"key1\");\n    bool key2_exists = flipper_format_has_key(flipper_format, \"key2\");\n    uint32_t key1_count = 0;\n    flipper_format_get_value_count(flipper_format, \"key1\", &key1_count);\n\n    furi_check(key1_exists);\n    furi_check(key2_exists);\n    furi_check(key1_count == 1);\n\n    furi_string_free(value1);\n    furi_string_free(value2);\n    flipper_format_free(flipper_format);\n    stream_free(stream);\n    furi_string_free(string);\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1195,
+    "completion_tokens": 422
+  },
+  "elapsed_seconds": 46.44073335600001,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32"
+}

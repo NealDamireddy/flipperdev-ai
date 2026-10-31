@@ -1,0 +1,147 @@
+{
+  "request_id": "b011_test_format_01:no_rag",
+  "stages": {
+    "manifest_syntax": {
+      "status": "pass",
+      "source": "harness"
+    },
+    "manifest_profile": {
+      "status": "pass",
+      "errors": [],
+      "source": "harness"
+    },
+    "response_format": {
+      "status": "pass",
+      "errors": [],
+      "recovered_files": [
+        "main.c"
+      ]
+    },
+    "generation_complete": {
+      "status": "pass",
+      "finish_reason": "stop"
+    },
+    "c_syntax": {
+      "status": "pass"
+    },
+    "entry_point": {
+      "status": "pass",
+      "expected": "baseline_app",
+      "definition_count": 1,
+      "required_signature": "int32_t baseline_app(void* context)"
+    },
+    "assets": {
+      "status": "pass",
+      "referenced_assets": []
+    },
+    "api_names": {
+      "status": "fail",
+      "audit": {
+        "total_call_sites": 10,
+        "exported_sdk_calls": [
+          "flipper_format_free",
+          "furi_check"
+        ],
+        "private_sdk_calls": [],
+        "hallucinated_sdk_calls": [
+          "flipper_format_alloc",
+          "flipper_format_get_num_values",
+          "flipper_format_has_key",
+          "flipper_format_string_write"
+        ],
+        "unavailable_api_calls": [
+          "flipper_format_alloc",
+          "flipper_format_get_num_values",
+          "flipper_format_has_key",
+          "flipper_format_string_write"
+        ],
+        "unavailable_api_count": 4
+      },
+      "limitation": "Prefix-filtered function-name audit; not proof of complete API or signature validity."
+    },
+    "compilation": {
+      "status": "fail",
+      "build": {
+        "success": false,
+        "returncode": 2,
+        "timed_out": false,
+        "isolation_mode": "macos_seatbelt_no_network+sanitized_env+rlimit",
+        "elapsed_ms": 543.85,
+        "fap_artifacts": [],
+        "error_count": 5,
+        "warning_count": 0,
+        "diagnostics": [
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+            "line": 6,
+            "column": 25,
+            "severity": "error",
+            "message": "implicit declaration of function 'flipper_format_alloc'; did you mean 'flipper_format_tell'?",
+            "warning_flag": "-Werror=implicit-function-declaration"
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+            "line": 6,
+            "column": 25,
+            "severity": "error",
+            "message": "initialization of 'FlipperFormat *' from 'int' makes pointer from integer without a cast",
+            "warning_flag": "-Werror=int-conversion"
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+            "line": 7,
+            "column": 5,
+            "severity": "error",
+            "message": "implicit declaration of function 'flipper_format_string_write'; did you mean 'flipper_format_string_alloc'?",
+            "warning_flag": "-Werror=implicit-function-declaration"
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+            "line": 9,
+            "column": 24,
+            "severity": "error",
+            "message": "implicit declaration of function 'flipper_format_has_key'; did you mean 'flipper_format_read_hex'?",
+            "warning_flag": "-Werror=implicit-function-declaration"
+          },
+          {
+            "file": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c",
+            "line": 11,
+            "column": 27,
+            "severity": "error",
+            "message": "implicit declaration of function 'flipper_format_get_num_values'; did you mean 'flipper_format_get_value_count'?",
+            "warning_flag": "-Werror=implicit-function-declaration"
+          }
+        ],
+        "compiler_output_tail": "scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'\n\tCC\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c\n\tCDB\t/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/.vscode/compile_commands.json\n\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c: In function 'baseline_app':\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:6:25: error: implicit declaration of function 'flipper_format_alloc'; did you mean 'flipper_format_tell'? [-Werror=implicit-function-declaration]\n    6 |     FlipperFormat* ff = flipper_format_alloc();\n      |                         ^~~~~~~~~~~~~~~~~~~~\n      |                         flipper_format_tell\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:6:25: error: initialization of 'FlipperFormat *' from 'int' makes pointer from integer without a cast [-Werror=int-conversion]\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:7:5: error: implicit declaration of function 'flipper_format_string_write'; did you mean 'flipper_format_string_alloc'? [-Werror=implicit-function-declaration]\n    7 |     flipper_format_string_write(ff, \"key1\", \"value1\");\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     flipper_format_string_alloc\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:9:24: error: implicit declaration of function 'flipper_format_has_key'; did you mean 'flipper_format_read_hex'? [-Werror=implicit-function-declaration]\n    9 |     bool key1_exists = flipper_format_has_key(ff, \"key1\");\n      |                        ^~~~~~~~~~~~~~~~~~~~~~\n      |                        flipper_format_read_hex\n/Users/nealdamireddy/Documents/ChatGPT/flipper zero/evidence/four_pillars_20261030_scaffold_v2/staged_generations/f761cdaa6e50f1d5436f9cfd9b6a2163d853cfe522d8c3acd715d823587ff824/workspace/main.c:11:27: error: implicit declaration of function 'flipper_format_get_num_values'; did you mean 'flipper_format_get_value_count'? [-Werror=implicit-function-declaration]\n   11 |     uint32_t key1_count = flipper_format_get_num_values(ff, \"key1\");\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                           flipper_format_get_value_count\ncc1: all warnings being treated as errors\nscons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/eval_b011_test_format_01/main.o] Error 1"
+      }
+    },
+    "resources": {
+      "status": "pass",
+      "analysis": {
+        "analyzed_files": [
+          "main.c"
+        ],
+        "findings": [],
+        "passed_under_assumptions": true,
+        "documented_assumptions": [
+          "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
+          "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
+          "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*."
+        ],
+        "documented_limitations": [
+          "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
+          "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
+          "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed."
+        ]
+      }
+    }
+  },
+  "manifest_owner": "harness",
+  "behavioral_correctness": "not_executed",
+  "file_sha256": {
+    "application.fam": "1306ad6fdd2354c871ee1e4db76bbbecd69ded89b8831bbde09ce3c6d1453faa",
+    "main.c": "ec08ac26416d6214cab2320af410a4ef57f02f2c743fa97ef4f6f61681cb7391"
+  },
+  "build_and_static_checks_passed": false,
+  "diagnostic_build_success": false
+}

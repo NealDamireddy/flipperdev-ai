@@ -1,0 +1,13 @@
+{
+  "request_id": "b007_test_version_01:with_rag",
+  "model_resource": "projects/858144719257/locations/us-west1/models/3003016944107388928@1",
+  "request_sha256": "4bcea432172bacd94a0acbdd153432c3f918b2bf49926981b7b0c55cec1d824a",
+  "assistant_text": "# application.fam\n\n```json\n{\n    \"entry_point\": \"version_stability_app\",\n    \"icon\": \"version_stability_app.png\",\n    \"name\": \"Version Stability Check\",\n    \"version\": \"1.0.0\",\n    \"stack_size\": 1024\n}\n```\n\n# main.c\n\n```c\n#include <furi.h>\n#include <toolbox/version.h>\n#include <string.h>\n\nint32_t version_stability_app(void* context) {\n    FURI_UNUSED(context);\n\n    // 1. Get the current Version handle twice\n    const Version* v1 = version_get();\n    const Version* v2 = version_get();\n\n    // 2. Verify it is nonnull\n    if(v1 == NULL || v2 == NULL) {\n        furi_crash(\"Version handle is NULL\");\n    }\n\n    // 3. Verify it is stable (same pointer)\n    if(v1 != v2) {\n        furi_crash(\"Version handle is not stable\");\n    }\n\n    // 4. Get githash and gitbranch with explicit handle\n    const char* githash_explicit = version_get_githash(v1);\n    const char* gitbranch_explicit = version_get_gitbranch(v1);\n\n    // 5. Get githash and gitbranch with NULL handle\n    const char* githash_null = version_get_githash(NULL);\n    const char* gitbranch_null = version_get_gitbranch(NULL);\n\n    // 6. Verify they return the same strings\n    if(githash_explicit == NULL || gitbranch_explicit == NULL || githash_null == NULL ||\n       gitbranch_null == NULL) {\n        furi_crash(\"Version metadata string is NULL\");\n    }\n\n    if(strcmp(githash_explicit, githash_null) != 0) {\n        furi_crash(\"Githash mismatch between explicit and NULL handle\");\n    }\n\n    if(strcmp(gitbranch_explicit, gitbranch_null) != 0) {\n        furi_crash(\"Gitbranch mismatch between explicit and NULL handle\");\n    }\n\n    // All checks passed\n    return 0;\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1244,
+    "completion_tokens": 489
+  },
+  "elapsed_seconds": 53.71536332200003,
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32"
+}

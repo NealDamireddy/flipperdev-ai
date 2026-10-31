@@ -1,6 +1,6 @@
 # FlipperDev AI
 
-Flipper Zero application development on pinned **Momentum firmware**: a source-aware retrieval system, a compiler-backed coding harness, and a planned verified-data/fine-tuning experiment.
+Flipper Zero application development on pinned **Momentum firmware**: a source-aware retrieval system, a compiler-backed coding harness, and verified-data/fine-tuning experiments.
 
 ## Which document to open
 
@@ -11,6 +11,7 @@ Flipper Zero application development on pinned **Momentum firmware**: a source-a
 | The full gate checklist | [Implementation plan §5](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) | Creating focused tickets and closing milestones |
 | Evidence behind the Milestone 2 corrections | [Dated review](MILESTONE_2_REVIEW.md) and [benchmark JSON](MILESTONE_2_BENCHMARK_REVIEW.json) | Reproductions and the original review baseline; recheck against current code |
 | The exact firmware/SDK versions | [Firmware pin](configs/firmware_pin.yaml) | Reproducible corpus, builds, and evaluations |
+| Current tuned-model RAG results and remaining failures | [V1/v2 comparison](evidence/four_pillars_20261030_scaffold_v2/comparison_v1_v2.json) | Eight paired diagnostic tasks, staged compiler checks, and cost receipts |
 
 The plans formerly assigned different work to “Milestone 2.” The master plan now defines it as **firmware knowledge and RAG**; verified dataset generation is Milestone 5. Development agents may work in parallel; the initial product harness remains a single agent.
 
@@ -23,18 +24,47 @@ The plans formerly assigned different work to “Milestone 2.” The master plan
 | 3. Baseline coding harness | Implemented; 8 harness tests pass (`make gate-3`) |
 | 4. Held-out base-model coding benchmark | Historical A/B scorecard exists; trace mismatches and failed runs prevent effectiveness conclusions |
 | 5. Verified data | Pilot checks complete; resumable native-Luna production dataset in progress |
-| 6. First QLoRA comparison | Not run; training and reliable A/B/C/D evaluation remain pending |
-| 7–8. Scaling, optional ablation, optional inference-agent expansion | Dataset scaling in progress; model training, ablation, and inference-agent expansion remain pending |
+| 6. First fine-tuned model comparison | One-epoch managed LoRA checkpoint evaluated on eight diagnostic tasks; full base/RAG/adapter/adapter-plus-RAG ablation remains pending |
+| 7–8. Scaling, optional ablation, optional inference-agent expansion | Dataset scaling in progress; further training, ablation, and inference-agent expansion remain pending |
 
-Implementation and demonstration builds do not establish model quality. Milestone 4 compares the unmodified model on the same held-out coding tasks **without RAG (A)** and **with corrected RAG (B)**. Pilot training follows that baseline.
+Implementation and demonstration builds do not establish model quality. Milestone 4 targets the unmodified model on the same held-out coding tasks **without RAG (A)** and **with corrected RAG (B)**. The current-checkpoint diagnostics below do not complete that base-model comparison.
 
-The [synthetic pilot](data/synthetic_pilot_v1/README.md) contains 12 train, 3 validation, and 3 test rows with separate source families. Its test split checks pipeline behavior; it is not an untouched final evaluation set. The [public-source intake](data/public_source_intake_v1/README.md) records five sources and ten downloaded files, kept separate from training and retrieval pending verification. The [comparison plan](data/synthetic_pilot_v1/comparison_plan.json) specifies base, RAG, adapter, and adapter-plus-RAG arms; no training or comparison scores have been produced.
+The [synthetic pilot](data/synthetic_pilot_v1/README.md) contains 12 train, 3 validation, and 3 test rows with separate source families. Its test split checks pipeline behavior; it is not an untouched final evaluation set. The [public-source intake](data/public_source_intake_v1/README.md) records five sources and ten downloaded files, kept separate from training and retrieval pending verification. The [comparison plan](data/synthetic_pilot_v1/comparison_plan.json) specifies base, RAG, adapter, and adapter-plus-RAG arms; that four-arm comparison remains incomplete.
 
 The [second synthetic batch](data/synthetic_batch_v2/README.md) adds three new programs: one training, one validation, and one test family. Independent Luna review and fresh pinned builds accepted all three after one semantic defect was rejected and corrected. This is a historical checkpoint; its runtime limits remain recorded in the batch evidence.
 
 The [resumable dataset pipeline](DATASET_PIPELINE.md) now supports checkpointed replay or local Ollama generation, pinned technical/provenance gates, independent review receipts, and deterministic release export. Its three-program replay pilot passed real-compiler pause/resume and two-run byte-identical dataset checks. The optional Ollama generation interface has mocked-test coverage; current production uses saved outputs from native Luna agents, with no Qwen generation.
 
 The [production dataset](data/luna_dataset_1800/README.md) targets 1,800 independently accepted examples with fixed train/validation/test families. [Progress](data/luna_dataset_1800/progress.json) identifies the current accepted snapshot, selected batch revisions, and remaining work. Failed candidates and reviews remain preserved; host checks do not imply device or GUI execution.
+
+## Current-checkpoint RAG diagnostics — October 30, 2026
+
+The successful [one-epoch tuning control](data/google_cloud_tuning/oom_diagnostic_results.md) used 381 training and 98 validation examples. Further fine-tuning is paused while the RAG pipeline is evaluated. Both baseline runs used the same exported BF16 checkpoint, firmware pin, container image, decoding settings, and retrieved evidence. Neither inference job trained or quantized the model.
+
+| Build and static checks passed | Without RAG | With RAG |
+| --- | ---: | ---: |
+| [V1: model generates manifest and C](evidence/four_pillars_20261030_v1/model_scorecard.json) | 0/8 | 1/8 |
+| [V2: harness supplies manifest; model generates C](evidence/four_pillars_20261030_scaffold_v2/staged_scorecard.json) | 0/8 | 3/8 |
+
+V2 passed response-format and entry-point checks for all 16 generations. The RAG passes were event-flag repair, Manchester encoding, and firmware-version metadata. The remaining RAG compiler blockers were two missing headers, event-flag constants/arguments, the `compress_alloc` signature, and initializer braces under warnings-as-errors. V2 uses a supplied manifest, so the version-to-version change includes the scaffold/output-contract intervention. These are compilation/static results; application behavior was not executed. The eight cases are exposed diagnostic regressions, not a pristine holdout or a population estimate.
+
+The [four-pillar audit](evidence/four_pillars_20261030_v1/results_summary.json) found reproducible indexing, a packed-typedef ingestion defect, development Hit@5 improving from 74% to 88% with hybrid retrieval, and only 31.7% mean required-definition coverage with zero complete bundles across the eight tasks. That coverage is a conservative symbol-definition proxy, not semantic sufficiency. The [manifest audit](evidence/four_pillars_20261030_v1/manifest_audit.json) verified correct `App(...)` syntax in all 381 training and 98 validation targets; generated JSON/YAML manifests were genuine inference failures. The API-name audit remains prefix-filtered, so a zero count does not prove valid signatures, constants, or absence of hallucinations.
+
+Next work is complete SDK dependency bundles: valid include spellings, signatures, option/error enums, and full struct/union definitions. Add oracle-context and behavioral checks before deciding on further fine-tuning. The [comparison](evidence/four_pillars_20261030_scaffold_v2/comparison_v1_v2.json), [local checks](evidence/four_pillars_20261030_scaffold_v2/local_checks.json), [fresh 24-build SDK replay](evidence/four_pillars_20261030_scaffold_v2/git_replay_checks.json), and [budget ledger](evidence/four_pillars_20261030_scaffold_v2/budget_ledger.json) retain the evidence. Both GPU jobs finished; the conservative combined compute estimate was $6.76 against the approved $15 total. Final billing and ancillary charges were not reconciled.
+
+After the SDK setup below, local replay uses no model or cloud calls. Choose a fresh output directory; preparation compiles eight scaffold smoke fixtures and scoring compiles the recorded model C against them:
+
+```bash
+uv run python -m pytest tests/test_four_pillars.py tests/test_checkpoint_baseline.py tests/test_scaffolded_baseline.py tests/test_fam_parser.py -q
+uv run python -m flipperdev.evaluation.scaffolded_baseline prepare \
+  --source-run evidence/four_pillars_20261030_v1 \
+  --out /tmp/flipperdev-scaffold-replay
+uv run python -m flipperdev.evaluation.scaffolded_baseline score \
+  --run /tmp/flipperdev-scaffold-replay \
+  --responses evidence/four_pillars_20261030_scaffold_v2/attempt_01/responses.jsonl
+```
+
+The frozen 570-row source export, tuning inputs, model responses, reference contexts, source files, and verification receipts are retained with source/license attribution. SDK caches, compiled binaries, editor caches, and account/billing setup screenshots stay local. Original local snapshots include hashes of those omitted artifacts; the comparison script explicitly reports which optional files are unavailable when replayed from Git. No GPU launch is part of the local replay commands.
 
 ## Setup and verification
 

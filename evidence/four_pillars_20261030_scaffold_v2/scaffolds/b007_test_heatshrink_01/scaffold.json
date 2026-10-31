@@ -1,0 +1,6 @@
+{
+  "application.fam": "App(\n    appid=\"eval_b007_test_heatshrink_01\",\n    name=\"Baseline\",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point=\"baseline_app\",\n    stack_size=4096,\n)\n",
+  "entry_point": "baseline_app",
+  "sha256": "c7dffa5751e677e8952efdd797cf44c11cb87a561469a956a982e1635f22f928",
+  "origin": "task_independent_template"
+}
