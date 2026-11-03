@@ -60,3 +60,94 @@ A follow-up might ask: “Add a reset action on a long OK press while retaining 
 Set a task budget before starting work: cap model calls/tokens, tool calls, build attempts, elapsed time and any approved spend. A reasonable starting point for a small app is 10–12 reasoning turns, about 25 tool calls and up to five repair builds, then review the diagnostics and task scope. These are planning recommendations, not workbench-enforced CLI limits; model budgets and cost depend on the external assistant/provider. The existing programmatic agent loop has its own configurable budgets, which do not automatically govern a person or assistant calling this CLI.
 
 Stop and surface a concrete blocker when the pinned SDK is missing, the same failure repeats without new evidence, the workspace changes unexpectedly, or independent behavior cannot be tested. If runtime or hardware checks are unavailable, hand off the compiled artifact with that limitation instead of reporting a complete behavioral pass.
+
+## Implemented workflow for the evaluated checkpoint
+
+The production entry point reuses `FlipperCodingAgent` with `BuildWorkflowExecutor`.
+The tuned model owns bounded implementation and repair. Exact pinned SDK headers
+are loaded before its first turn; indexed dependency retrieval is additionally
+available with `--rag`. Use task `sdk_headers` to name the full declarations a task
+needs (physical paths relative to `f7_sdk`, including queue/mutex headers for GUI
+work). Missing required headers stop initialization. Large projects should be
+split into bounded tasks; the initial header packet is capped at 48,000 characters.
+
+The capability profile motivates these boundaries: the model passed six small C
+semantics cases and repaired three missing-header cases with compiler feedback,
+but only four of nine initial SDK variants compiled. Compiling string variants
+still got a length wrong; GUI variants missed long-press or mutex-failure behavior.
+The corrected tool-loop evaluation passed two of two cases. Two earlier runs had
+an evaluator parser defect and are not model failures. These are small samples,
+not estimates of general reliability.
+
+Every production task requires a trusted, self-contained Python behavior driver
+outside the writable application directory, pinned by SHA256. It compiles/tests
+an immutable source copy and emits JSON with `passed` and named boolean `checks`.
+All required checks must exist and pass. Exit status, source identity, SDK identity,
+and fixture identity also gate acceptance. Source changes invalidate cached results.
+Drivers must write binaries and temporary files in their working directory, not
+inside the supplied `--workspace`. The included length oracle catches the observed
+22-versus-23 failure; project-specific drivers must cover the actual requirements,
+including input events, queue failure, mutex timeout, and cleanup where relevant.
+A passing example oracle does not validate an arbitrary application.
+
+Models create files with `write_file`, then edit existing files using hash-guarded
+`patch_file`. A successful FAP build plus independent host behavior checks and
+static checks are required for completion. Hardware remains explicitly untested;
+nonempty `device_requirements` prevent verified completion until device support
+is added. Source copies, resource limits and process timeouts are not a complete
+OS/filesystem sandbox. Execute untrusted native applications in a dedicated
+container/VM for stronger isolation. Drivers are trusted operator code.
+
+`ask_frontier` sends the original task, bounded source excerpts, SDK evidence,
+build failures and behavior results to a separately configured specialist. It has
+no tools and cannot change acceptance. The existing loop also escalates repeated
+identical build/completion failures. Default limits: two specialist attempts,
+1,500 output tokens each, 24,000 characters of input; failures consume an attempt.
+Oversized packets fail explicitly rather than dropping arbitrary JSON. Advice
+returns to the tuned model, which must patch, rebuild, and pass the same checks.
+Provider refusals/errors remain visible; this is debugging assistance, not a
+mechanism for bypassing provider rules. Evidence records specialist calls and
+usage separately from primary usage.
+
+### Running
+
+From the repository root, check SDK and fixture readiness without API spending:
+
+```sh
+.venv/bin/python -m flipperdev.harness.workflow \
+  --task examples/build_workflow/task.json \
+  --suite examples/build_workflow/suite.json \
+  --workspace /tmp/flipper-length-app \
+  --evidence /tmp/flipper-workflow-evidence --check
+```
+
+Set `FLIPPER_MODEL_BASE_URL` to your cloud serving base URL including `/v1`, and
+`FLIPPER_MODEL_ID` to the server's model alias. Optional authentication uses
+`FLIPPER_MODEL_API_KEY`. Remove `--check` to run. Add `--frontier` after setting
+`FLIPPER_FRONTIER_BASE_URL`, `FLIPPER_FRONTIER_MODEL_ID`, and optionally
+`FLIPPER_FRONTIER_API_KEY` for an explicitly selected Chat Completions-compatible
+frontier service. Credentials are read from the environment, never included in
+source packets or evidence. Other provider protocols can inject existing
+`ModelAdapter` implementations directly through the Python executor interface.
+There is no automatic endpoint deployment or default paid provider.
+
+The Qwen adapter requests greedy nonthinking generation, matching the evaluation.
+Configure the serving runtime to return structured `tool_calls`; raw XML and
+truncated proposals fail closed. See the upstream [Qwen3.5 serving recipe](https://github.com/vllm-project/recipes/blob/main/Qwen/Qwen3.5.md)
+and verify parser support in the version you deploy. No inference endpoint is
+assumed from a checkpoint storage URI. The fresh cloud model/frontier run remains
+pending the user's serving endpoint and provider selection.
+
+Each invocation creates a unique evidence directory with SDK context, append-only
+behavior/frontier records, and the existing four-layer agent trace and summary.
+Run regression checks with:
+
+```sh
+.venv/bin/pytest -q tests/test_build_workflow.py tests/test_harness_milestone3.py \
+  tests/test_workbench.py tests/test_workbench_tools.py \
+  tests/test_dependency_retrieval.py tests/test_type_extraction_regression.py
+```
+
+The full-loop regression uses a scripted model with the real pinned SDK compiler
+and a real host C behavioral test. It verifies orchestration, not fresh model
+quality. It skips only when the pinned SDK header tree is absent.
