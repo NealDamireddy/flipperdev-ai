@@ -87,6 +87,9 @@ class CodingTaskSpec(BaseModel):
     required_c_symbols: list[str] = Field(default_factory=list)
     forbidden_c_symbols: list[str] = Field(default_factory=list)
     require_clean_resource_diagnostics: bool = True
+    require_behavior: bool = False  # Legacy benchmark mode; production workflow sets True.
+    sdk_headers: list[str] = Field(default_factory=lambda: ["furi/furi.h"])
+    device_requirements: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -148,6 +151,9 @@ class VerifiedOutcomeSnapshot(BaseModel):
     forbidden_symbols_present: list[str] = Field(default_factory=list)
     workspace_source_digest: str
     verification_notes: list[str] = Field(default_factory=list)
+    behavioral_verification: dict[str, Any] = Field(default_factory=dict)
+    verification_scope: str = "build_and_static_only"
+    device_verification: str = "not_run"
 
 
 class TraceStepEntry(BaseModel):
@@ -177,6 +183,8 @@ class AgentRunResult(BaseModel):
     total_prompt_tokens: int
     total_completion_tokens: int
     total_elapsed_ms: float
+    frontier_calls: int = 0
+    frontier_tokens: int = 0
     final_verification: VerifiedOutcomeSnapshot
     trace_jsonl_path: str
     trace_summary_path: str
@@ -322,6 +330,25 @@ def evaluate_workspace_verification(
         err_findings = [f.rule_id + ":" + f.acquire_symbol for f in diag_report.findings if f.severity.value == "ERROR"]
         notes.append(f"Resource-lifecycle diagnostic errors remain: {err_findings}")
 
+    behavior: dict[str, Any] = {}
+    behavior_ok = not task.require_behavior
+    if task.require_behavior:
+        if not hasattr(executor, "verify_behavior"):
+            notes.append("Independent behavior executor is not configured.")
+        elif build_ok:
+            if not executor.build_is_current():
+                build_ok = False
+                notes.append("Build snapshot or pinned SDK identity is stale; rebuild before acceptance.")
+            else:
+                behavior = executor.verify_behavior()
+                behavior_ok = behavior.get("passed") is True
+                if not behavior_ok:
+                    notes.append("Independent host behavior checks failed: " + json.dumps(behavior))
+        else:
+            notes.append("Behavior acceptance requires a fresh successful SDK build.")
+    if task.device_requirements:
+        notes.append("Device checks remain unrun: " + ", ".join(task.device_requirements))
+
     verified_pass = (
         (not missing_files)
         and (not missing_symbols)
@@ -329,6 +356,8 @@ def evaluate_workspace_verification(
         and build_ok
         and (len(fap_artifacts) > 0)
         and res_ok
+        and behavior_ok
+        and not task.device_requirements
     )
 
     return (
@@ -345,6 +374,8 @@ def evaluate_workspace_verification(
             forbidden_symbols_present=forbidden_present,
             workspace_source_digest=current_digest,
             verification_notes=notes,
+            behavioral_verification=behavior,
+            verification_scope="build_static_and_host_behavior" if task.require_behavior else "build_and_static_only",
         ),
         fresh_build_ran,
     )
@@ -365,7 +396,9 @@ class FlipperCodingAgent:
         use_dense_rag: bool = True,
         enable_rag: bool = True,
         rag_policy: str = DEPENDENCY_RETRIEVAL_POLICY,
+        executor_factory=None,
     ):
+        self.executor_factory = executor_factory or HarnessToolExecutor
         self.adapter = adapter
         self.budget = budget or AgentBudgetConfig()
         self.use_dense_rag = use_dense_rag
@@ -385,7 +418,7 @@ class FlipperCodingAgent:
         trace_summary_path = trace_dir / "trace_summary.json"
         trace_jsonl_path.unlink(missing_ok=True)
 
-        executor = HarnessToolExecutor(
+        executor = self.executor_factory(
             workspace_dir,
             use_dense_rag=self.use_dense_rag,
             enable_rag=self.enable_rag,
@@ -394,7 +427,12 @@ class FlipperCodingAgent:
         try:
             # Seed initial files for repair tasks or starter templates
             for rel_path, content in task.initial_files.items():
-                executor.sandbox.write_file(rel_path, content, overwrite=True)
+                target = executor.sandbox.validate_path(rel_path)
+                if target.exists():
+                    if target.read_text() != content:
+                        raise ValueError(f"Initial file would overwrite existing work: {rel_path}")
+                else:
+                    executor.sandbox.write_file(rel_path, content, overwrite=False)
 
             tool_specs = executor.get_tool_specs(enable_rag=self.enable_rag)
             messages: list[ConversationMessage] = [
@@ -402,6 +440,20 @@ class FlipperCodingAgent:
                 ConversationMessage(role=Role.USER, content=task.user_prompt),
             ]
 
+            if hasattr(executor, "prepare_context"):
+                messages.append(ConversationMessage(role=Role.USER, content=executor.prepare_context(task)))
+
+            def consult(reason: str) -> bool:
+                helper = getattr(executor, "request_frontier_help", None)
+                if helper is None:
+                    return False
+                assistance = helper(task, reason)
+                if assistance.get("available"):
+                    messages.append(ConversationMessage(role=Role.USER, content="FRONTIER ADVISORY (not execution or acceptance evidence): " + json.dumps(assistance)))
+                    return True
+                return False
+
+            rejection_signatures: list[str] = []
             iterations_used = 0
             tool_calls_used = 0
             repair_iterations_used = 0
@@ -412,13 +464,16 @@ class FlipperCodingAgent:
             stop_reason: StopReason | None = None
 
             while iterations_used < self.budget.max_iterations:
+                if total_prompt_tokens + total_completion_tokens >= self.budget.max_total_tokens:
+                    stop_reason = StopReason.TOKEN_BUDGET_EXHAUSTED
+                    break
                 iterations_used += 1
 
                 turn_req = ModelTurnRequest(
                     messages=messages,
                     tools=tool_specs,
                     temperature=self.budget.temperature,
-                    max_output_tokens=self.budget.max_output_tokens_per_turn,
+                    max_output_tokens=min(self.budget.max_output_tokens_per_turn, self.budget.max_total_tokens-total_prompt_tokens-total_completion_tokens),
                 )
 
                 try:
@@ -539,6 +594,15 @@ class FlipperCodingAgent:
                         + "\nPlease fix the issues and run `compile_with_ufbt` to verify before finishing."
                     )
                     messages.append(ConversationMessage(role=Role.USER, content=feedback_msg))
+                    failure_signature = hashlib.sha256(json.dumps([snap.workspace_source_digest, snap.verification_notes], sort_keys=True).encode()).hexdigest()
+                    rejection_signatures.append(failure_signature)
+                    k = self.budget.max_repeated_identical_failures
+                    if len(rejection_signatures) >= k and len(set(rejection_signatures[-k:])) == 1:
+                        if consult(feedback_msg):
+                            rejection_signatures.clear()
+                        else:
+                            stop_reason = StopReason.REPEATED_FAILURE_DETECTED
+                            break
                     if (total_prompt_tokens + total_completion_tokens) >= self.budget.max_total_tokens:
                         stop_reason = StopReason.TOKEN_BUDGET_EXHAUSTED
                         break
@@ -607,8 +671,11 @@ class FlipperCodingAgent:
                                 len(consecutive_failure_signatures) >= k
                                 and len(set(consecutive_failure_signatures[-k:])) == 1
                             ):
-                                stop_reason = StopReason.REPEATED_FAILURE_DETECTED
-                                break
+                                if consult("Repeated compiler failure: " + json.dumps(build_info.get("diagnostics", []))):
+                                    consecutive_failure_signatures.clear()
+                                else:
+                                    stop_reason = StopReason.REPEATED_FAILURE_DETECTED
+                                    break
 
                             if repair_iterations_used >= self.budget.max_repair_iterations:
                                 stop_reason = StopReason.MAX_REPAIR_ITERATIONS_REACHED
@@ -673,6 +740,8 @@ class FlipperCodingAgent:
                 total_prompt_tokens=total_prompt_tokens,
                 total_completion_tokens=total_completion_tokens,
                 total_elapsed_ms=round(elapsed_ms, 2),
+                frontier_calls=getattr(executor, "frontier_calls", 0),
+                frontier_tokens=getattr(executor, "frontier_tokens", 0),
                 final_verification=final_snap,
                 trace_jsonl_path=str(trace_jsonl_path),
                 trace_summary_path=str(trace_summary_path),
