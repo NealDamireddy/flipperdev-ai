@@ -42,6 +42,7 @@ from flipperdev.harness.model_contract import (
 )
 from flipperdev.harness.resource_diagnostics import ResourceDiagnosticReport, analyze_workspace_resources
 from flipperdev.harness.sandbox_tools import (
+    DEPENDENCY_RETRIEVAL_POLICY,
     FileMutationRecord,
     HarnessToolExecutor,
     PermissionStatus,
@@ -363,11 +364,13 @@ class FlipperCodingAgent:
         budget: AgentBudgetConfig | None = None,
         use_dense_rag: bool = True,
         enable_rag: bool = True,
+        rag_policy: str = DEPENDENCY_RETRIEVAL_POLICY,
     ):
         self.adapter = adapter
         self.budget = budget or AgentBudgetConfig()
         self.use_dense_rag = use_dense_rag
         self.enable_rag = enable_rag
+        self.rag_policy = rag_policy
 
     def run_task(
         self,
@@ -386,6 +389,7 @@ class FlipperCodingAgent:
             workspace_dir,
             use_dense_rag=self.use_dense_rag,
             enable_rag=self.enable_rag,
+            rag_policy=self.rag_policy,
         )
         try:
             # Seed initial files for repair tasks or starter templates

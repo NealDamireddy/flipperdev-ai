@@ -107,6 +107,10 @@ class RetrievedHit:
     usage_example_refs: list[str]
     content: str
     score_breakdown: dict[str, float] = field(default_factory=dict)
+    # Optional retrieval-policy metadata; historical SQLite indexes remain readable.
+    sdk_include: str | None = None
+    dependency_of: list[str] = field(default_factory=list)
+    required_dependency_ids: list[str] = field(default_factory=list)
 
     @property
     def location_ref(self) -> str:
