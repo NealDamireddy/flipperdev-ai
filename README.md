@@ -4,6 +4,11 @@ Standalone Python tools for observing a Flipper Zero over USB, building and
 installing a test app, and checking device behavior with explicit assertions.
 The harness runs locally and needs no model service or API key.
 
+Version 0.2 adds bounded test-data access and a completed public-app experiment:
+[Coach Watch hardware results](evidence/COACH_WATCH_ACCEPTANCE.md). The experiment
+reproduces failed-save data loss, verifies a local repair on the Flipper, and
+preserves original source, build artifacts, logs, screenshots, and independent review.
+
 ## Setup
 
 Use Python 3.11 or later in this repository.

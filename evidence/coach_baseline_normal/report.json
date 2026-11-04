@@ -1,0 +1,1321 @@
+{
+  "revision": "baseline",
+  "namespace": "normal",
+  "purpose": "Public Coach Watch hardware persistence and save-failure experiment",
+  "steps": [
+    {
+      "id": "probe",
+      "result": {
+        "status": "ok",
+        "port": "/dev/cu.usbmodemflip_Risamipl1",
+        "identity": {
+          "format.major": "3",
+          "format.minor": "3",
+          "hardware.model": "Flipper Zero",
+          "hardware.uid": "7B99520127E18000",
+          "hardware.otp.ver": "2",
+          "hardware.timestamp": "1698116983",
+          "hardware.ver": "12",
+          "hardware.target": "7",
+          "hardware.body": "9",
+          "hardware.connect": "6",
+          "hardware.display": "1",
+          "hardware.color": "2",
+          "hardware.region.builtin": "4",
+          "hardware.region.provisioned": "US",
+          "hardware.name": "Risamipl",
+          "firmware.commit.hash": "9e810dc3",
+          "firmware.commit.dirty": "false",
+          "firmware.branch.name": "1.5.1",
+          "firmware.branch.num": "0",
+          "firmware.version": "1.5.1",
+          "firmware.build.date": "15-10-2026",
+          "firmware.target": "7",
+          "firmware.api.major": "88",
+          "firmware.api.minor": "2",
+          "firmware.origin.fork": "Official",
+          "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+          "radio.alive": "true",
+          "radio.mode": "Stack",
+          "radio.fus.major": "1",
+          "radio.fus.minor": "2",
+          "radio.fus.sub": "0",
+          "radio.fus.sram2b": "16K",
+          "radio.fus.sram2a": "0K",
+          "radio.fus.flash": "24K",
+          "radio.stack.type": "3",
+          "radio.stack.major": "1",
+          "radio.stack.minor": "20",
+          "radio.stack.sub": "0",
+          "radio.stack.branch": "0",
+          "radio.stack.release": "2",
+          "radio.stack.sram2b": "19K",
+          "radio.stack.sram2a": "14K",
+          "radio.stack.sram1": "0K",
+          "radio.stack.flash": "116K",
+          "radio.ble.mac": "7B995227E180",
+          "enclave.keys.valid": "10",
+          "enclave.valid": "true",
+          "system.debug": "0",
+          "system.lock": "0",
+          "system.orient": "0",
+          "system.sleep.legacy": "0",
+          "system.stealth": "0",
+          "system.heap.track": "0",
+          "system.boot": "0",
+          "system.locale.time": "0",
+          "system.locale.date": "0",
+          "system.locale.unit": "0",
+          "system.log.level": "0",
+          "protobuf.version.major": "0",
+          "protobuf.version.minor": "25"
+        },
+        "diagnostics": {
+          "help": {
+            "status": "ok",
+            "command": "help",
+            "output": "Available commands:\nbt                            crypto                        loader                        \njs                            nfc                           exit                          \nbuzzer                        input                         neofetch                      \nlog                           echo                          onewire                       \ndevice_info                   free_blocks                   top                           \nfactory_reset                 uptime                        ?                             \nvibro                         storage                       ikey                          \n!                             start_rpc_session             power                         \nsubshell_demo                 i2c                           subghz                        \nir                            update                        reload_ext_cmds               \nhello_world                   rfid                          sleep                         \nhelp                          info                          sysctl                        \ngpio                          date                          led                           \nfree                          \nIf you added a new external command and can't see it above, run `reload_ext_cmds`\nFind out more: https://docs.flipper.net/zero/development/cli",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0002-cli.bin",
+              "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+              "bytes": 1416
+            },
+            "started_at": "2026-11-04T21:04:42.925647+00:00",
+            "elapsed_seconds": 0.012819875031709671,
+            "prompt_seen": true
+          },
+          "info device": {
+            "status": "ok",
+            "command": "info device",
+            "output": "format.major                  : 3\nformat.minor                  : 3\nhardware.model                : Flipper Zero\nhardware.uid                  : 7B99520127E18000\nhardware.otp.ver              : 2\nhardware.timestamp            : 1698116983\nhardware.ver                  : 12\nhardware.target               : 7\nhardware.body                 : 9\nhardware.connect              : 6\nhardware.display              : 1\nhardware.color                : 2\nhardware.region.builtin       : 4\nhardware.region.provisioned   : US\nhardware.name                 : Risamipl\nfirmware.commit.hash          : 9e810dc3\nfirmware.commit.dirty         : false\nfirmware.branch.name          : 1.5.1\nfirmware.branch.num           : 0\nfirmware.version              : 1.5.1\nfirmware.build.date           : 15-10-2026\nfirmware.target               : 7\nfirmware.api.major            : 88\nfirmware.api.minor            : 2\nfirmware.origin.fork          : Official\nfirmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware\nradio.alive                   : true\nradio.mode                    : Stack\nradio.fus.major               : 1\nradio.fus.minor               : 2\nradio.fus.sub                 : 0\nradio.fus.sram2b              : 16K\nradio.fus.sram2a              : 0K\nradio.fus.flash               : 24K\nradio.stack.type              : 3\nradio.stack.major             : 1\nradio.stack.minor             : 20\nradio.stack.sub               : 0\nradio.stack.branch            : 0\nradio.stack.release           : 2\nradio.stack.sram2b            : 19K\nradio.stack.sram2a            : 14K\nradio.stack.sram1             : 0K\nradio.stack.flash             : 116K\nradio.ble.mac                 : 7B995227E180\nenclave.keys.valid            : 10\nenclave.valid                 : true\nsystem.debug                  : 0\nsystem.lock                   : 0\nsystem.orient                 : 0\nsystem.sleep.legacy           : 0\nsystem.stealth                : 0\nsystem.heap.track             : 0\nsystem.boot                   : 0\nsystem.locale.time            : 0\nsystem.locale.date            : 0\nsystem.locale.unit            : 0\nsystem.log.level              : 0\nprotobuf.version.major        : 0\nprotobuf.version.minor        : 25",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0003-cli.bin",
+              "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+              "bytes": 2288
+            },
+            "started_at": "2026-11-04T21:04:42.938475+00:00",
+            "elapsed_seconds": 0.038826458039693534,
+            "prompt_seen": true,
+            "parsed": {
+              "format.major": "3",
+              "format.minor": "3",
+              "hardware.model": "Flipper Zero",
+              "hardware.uid": "7B99520127E18000",
+              "hardware.otp.ver": "2",
+              "hardware.timestamp": "1698116983",
+              "hardware.ver": "12",
+              "hardware.target": "7",
+              "hardware.body": "9",
+              "hardware.connect": "6",
+              "hardware.display": "1",
+              "hardware.color": "2",
+              "hardware.region.builtin": "4",
+              "hardware.region.provisioned": "US",
+              "hardware.name": "Risamipl",
+              "firmware.commit.hash": "9e810dc3",
+              "firmware.commit.dirty": "false",
+              "firmware.branch.name": "1.5.1",
+              "firmware.branch.num": "0",
+              "firmware.version": "1.5.1",
+              "firmware.build.date": "15-10-2026",
+              "firmware.target": "7",
+              "firmware.api.major": "88",
+              "firmware.api.minor": "2",
+              "firmware.origin.fork": "Official",
+              "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+              "radio.alive": "true",
+              "radio.mode": "Stack",
+              "radio.fus.major": "1",
+              "radio.fus.minor": "2",
+              "radio.fus.sub": "0",
+              "radio.fus.sram2b": "16K",
+              "radio.fus.sram2a": "0K",
+              "radio.fus.flash": "24K",
+              "radio.stack.type": "3",
+              "radio.stack.major": "1",
+              "radio.stack.minor": "20",
+              "radio.stack.sub": "0",
+              "radio.stack.branch": "0",
+              "radio.stack.release": "2",
+              "radio.stack.sram2b": "19K",
+              "radio.stack.sram2a": "14K",
+              "radio.stack.sram1": "0K",
+              "radio.stack.flash": "116K",
+              "radio.ble.mac": "7B995227E180",
+              "enclave.keys.valid": "10",
+              "enclave.valid": "true",
+              "system.debug": "0",
+              "system.lock": "0",
+              "system.orient": "0",
+              "system.sleep.legacy": "0",
+              "system.stealth": "0",
+              "system.heap.track": "0",
+              "system.boot": "0",
+              "system.locale.time": "0",
+              "system.locale.date": "0",
+              "system.locale.unit": "0",
+              "system.log.level": "0",
+              "protobuf.version.major": "0",
+              "protobuf.version.minor": "25"
+            }
+          },
+          "free": {
+            "status": "ok",
+            "command": "free",
+            "output": "Free heap size: 130976\nTotal heap size: 190208\nMinimum heap size: 114968\nMaximum heap block: 129824\nPool free: 4200\nMaximum pool block: 3584",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0004-cli.bin",
+              "sha256": "aacf95bb6d35986048700a25b54bd729587e5cfa8464ecb139a961c2e7827804",
+              "bytes": 158
+            },
+            "started_at": "2026-11-04T21:04:42.977336+00:00",
+            "elapsed_seconds": 0.005819040932692587,
+            "prompt_seen": true
+          },
+          "loader info": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "No application is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0005-cli.bin",
+              "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+              "bytes": 45
+            },
+            "started_at": "2026-11-04T21:04:42.983155+00:00",
+            "elapsed_seconds": 0.005022249999456108,
+            "prompt_seen": true,
+            "parsed": {
+              "application": null
+            }
+          }
+        },
+        "mode": "cli"
+      }
+    },
+    {
+      "id": "initial_idle",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0006-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T21:04:42.988189+00:00",
+        "elapsed_seconds": 0.005002040998078883,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    {
+      "id": "install",
+      "result": {
+        "status": "ok",
+        "local_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/experiments/coach_watch/builds/baseline_normal_heartbeat/hw_verify_coach_base.fap",
+        "remote_path": "/ext/apps/Tools/hw_verify_coach_base.fap",
+        "bytes": 8728,
+        "sha256": "bd74f8c495493d062efb96ed32a2a93cf58820ebd79f368a4deff061f5741fe6",
+        "remote_md5": "b6c512739c70f8198759ef161bd324b2",
+        "verified": true,
+        "application": "Coach Verify Base",
+        "command_id": 5,
+        "rpc_status": 0,
+        "at": "2026-11-04T21:04:43.135605+00:00"
+      }
+    },
+    {
+      "id": "list_absent",
+      "path": "/ext/apps_data/hw_verify_coach_normal",
+      "error": {
+        "code": "rpc_status",
+        "message": "Device rejected RPC command 7",
+        "details": {
+          "command_id": 7,
+          "rpc_status": 7
+        }
+      }
+    },
+    {
+      "id": "launch",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_coach_base.fap",
+        "application": "Coach Verify Base",
+        "remote_md5": "b6c512739c70f8198759ef161bd324b2",
+        "installed_this_session": true,
+        "command_id": 4,
+        "rpc_status": 0,
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0009-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-04T21:04:43.157431+00:00",
+          "elapsed_seconds": 0.004852333106100559,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Coach Verify Base\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0012-cli.bin",
+            "sha256": "0dfda2b8cb1c5b8a7b597ca8caf1066289c10d503abe9f7f6a6b742f085fc1fc",
+            "bytes": 62
+          },
+          "started_at": "2026-11-04T21:04:43.291639+00:00",
+          "elapsed_seconds": 0.004814750049263239,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Coach Verify Base"
+          }
+        },
+        "at": "2026-11-04T21:04:43.296776+00:00"
+      }
+    },
+    {
+      "id": "initial",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/initial.png",
+        "sha256": "db15d3c1a4da3539f1f34b1e01fe3636b58a19623d5aefd35f713b7fa7346fea",
+        "bytes": 610,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0014-framebuffer.bin",
+          "sha256": "94af2adf1086090db2d656b21903f82bebfa4a0ffd9a8cd8466259f4e2fcc323",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T21:04:43.352333+00:00",
+        "command_id": 4,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "press_ok",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 5,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 6,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 7,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:43.370514+00:00"
+      }
+    },
+    {
+      "id": "running_cli_logs",
+      "result": {
+        "status": "ok",
+        "command": "log debug",
+        "level": "debug",
+        "seconds": 2,
+        "started_at": "2026-11-04T21:04:43.646646+00:00",
+        "ended_at": "2026-11-04T21:04:45.672979+00:00",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0017-logs.bin",
+          "sha256": "0afe813b4398e61d00e465a74b85bde6283bbae4db5b24b1fc89b1eac4af2fd5",
+          "bytes": 227
+        },
+        "output": "Current log level: debug\nUse <log ?> to list available log levels\nPress CTRL+C to stop...\n5142936 [D][CoachVerify] running ms=903 splits=0\n5143938 [D][CoachVerify] running ms=1905 splits=0",
+        "cancellation": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0016-cli-cancel.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "bytes": 5
+        },
+        "capture_gap": "Log streaming occupies CLI mode until cancellation."
+      }
+    },
+    {
+      "id": "press_right",
+      "result": {
+        "status": "ok",
+        "key": "right",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:45.718573+00:00"
+      }
+    },
+    {
+      "id": "press_ok",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 6,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 7,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 8,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:46.595504+00:00"
+      }
+    },
+    {
+      "id": "paused",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/paused.png",
+        "sha256": "4c6b62e3f953465067279c5435f5892dfef0ad431b090983cc4469dcda20826c",
+        "bytes": 744,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0019-framebuffer.bin",
+          "sha256": "4fb19ec589c178994553229757101ce42bb57b9d113bd1eaf6ec1fb33bca04e1",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T21:04:46.876999+00:00",
+        "command_id": 10,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "press_ok",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 11,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 12,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 13,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:46.894275+00:00"
+      }
+    },
+    {
+      "id": "after_reset",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/after_reset.png",
+        "sha256": "4c6b62e3f953465067279c5435f5892dfef0ad431b090983cc4469dcda20826c",
+        "bytes": 744,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0020-framebuffer.bin",
+          "sha256": "4fb19ec589c178994553229757101ce42bb57b9d113bd1eaf6ec1fb33bca04e1",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T21:04:47.190197+00:00",
+        "command_id": 15,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "list",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_coach_normal",
+        "entries": [
+          {
+            "name": "20261104_160447.txt",
+            "type": "file",
+            "size": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:47.290460+00:00",
+        "command_id": 16,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "read",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_coach_normal/20261104_160447.txt",
+        "bytes": 69,
+        "sha256": "3857986a359bff646a8dd7e5931a5b8bdc586f1781bff710c12e803df00cbf4d",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0021-fixture.bin",
+          "sha256": "3857986a359bff646a8dd7e5931a5b8bdc586f1781bff710c12e803df00cbf4d",
+          "bytes": 69
+        },
+        "at": "2026-11-04T21:04:47.322650+00:00",
+        "command_id": 18,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "press_back",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 19,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 20,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 21,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:47.341425+00:00"
+      }
+    },
+    {
+      "id": "exit_idle",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0023-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T21:04:47.612303+00:00",
+        "elapsed_seconds": 0.0053990000160411,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    {
+      "id": "relaunch",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_coach_base.fap",
+        "application": "Coach Verify Base",
+        "remote_md5": "b6c512739c70f8198759ef161bd324b2",
+        "installed_this_session": true,
+        "command_id": 4,
+        "rpc_status": 0,
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0024-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-04T21:04:47.617782+00:00",
+          "elapsed_seconds": 0.005839249934069812,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Coach Verify Base\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0027-cli.bin",
+            "sha256": "0dfda2b8cb1c5b8a7b597ca8caf1066289c10d503abe9f7f6a6b742f085fc1fc",
+            "bytes": 62
+          },
+          "started_at": "2026-11-04T21:04:47.754075+00:00",
+          "elapsed_seconds": 0.007049583946354687,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Coach Verify Base"
+          }
+        },
+        "at": "2026-11-04T21:04:47.766130+00:00"
+      }
+    },
+    {
+      "id": "press_up",
+      "result": {
+        "status": "ok",
+        "key": "up",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:47.803106+00:00"
+      }
+    },
+    {
+      "id": "reopened_history",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/reopened_history.png",
+        "sha256": "426a26a013aa47c81f68c01d9068ae5860dddcb9f91615c7ca72fc37b0d52076",
+        "bytes": 534,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0029-framebuffer.bin",
+          "sha256": "7660532f93465a0251bc7b21d6344796e23cfbcf2705ed6a1cbbde4475f55fba",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T21:04:48.077601+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "press_ok",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 8,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 9,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 10,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:48.094420+00:00"
+      }
+    },
+    {
+      "id": "reopened_detail",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/reopened_detail.png",
+        "sha256": "e2b3ba54882250e80b9ff83a5ca8a36f852ca38d38214109c0fbaa205c8e7e19",
+        "bytes": 611,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0030-framebuffer.bin",
+          "sha256": "7006c26b3c54024a62ba0bcc1115c8d0735fdacdd7192db861c8a71c5e536e62",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T21:04:48.373312+00:00",
+        "command_id": 12,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "press_back",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 13,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 14,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 15,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:48.389798+00:00"
+      }
+    },
+    {
+      "id": "press_back",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 16,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 17,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 18,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:48.662299+00:00"
+      }
+    },
+    {
+      "id": "press_back",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 19,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 20,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 21,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:04:48.932693+00:00"
+      }
+    },
+    {
+      "id": "final_idle",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0032-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T21:04:49.201770+00:00",
+        "elapsed_seconds": 0.005615124944597483,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    {
+      "id": "list",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_coach_normal",
+        "entries": [
+          {
+            "name": "20261104_160447.txt",
+            "type": "file",
+            "size": 69
+          }
+        ],
+        "at": "2026-11-04T21:04:49.234931+00:00",
+        "command_id": 3,
+        "rpc_status": 0
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "initial_idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "running_heartbeat_logged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "exactly_one_new_session",
+      "passed": true,
+      "detail": [
+        "20261104_160447.txt"
+      ]
+    },
+    {
+      "id": "session_filename",
+      "passed": true,
+      "detail": "20261104_160447.txt"
+    },
+    {
+      "id": "session_structure",
+      "passed": true,
+      "detail": "2026-11-04 16:04:47\ntotal 00:03.22\nsplits 1\n1 00:02.34  lap 00:02.34\n"
+    },
+    {
+      "id": "exit_idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "final_idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "history_did_not_change_files",
+      "passed": false,
+      "detail": null
+    }
+  ],
+  "status": "ERROR",
+  "log_limit": "CLI logging and RPC actions are separate; no claim of continuous save-event logs.",
+  "saved_session": {
+    "name": "20261104_160447.txt",
+    "text": "2026-11-04 16:04:47\ntotal 00:03.22\nsplits 1\n1 00:02.34  lap 00:02.34\n"
+  },
+  "error": {
+    "type": "AssertionError",
+    "message": "history_did_not_change_files"
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T21:04:42.766287+00:00",
+      "monotonic": 1014596.953207916,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T21:04:42.925633+00:00",
+      "monotonic": 1014597.11220625,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:43.012238+00:00",
+      "monotonic": 1014597.19881,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0007-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:43.157422+00:00",
+      "monotonic": 1014597.343996541,
+      "command_id": 8,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0008-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:43.181388+00:00",
+      "monotonic": 1014597.367962041,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0010-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:43.291625+00:00",
+      "monotonic": 1014597.478203125,
+      "command_id": 5,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0011-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:43.316845+00:00",
+      "monotonic": 1014597.503423791,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0013-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:43.646610+00:00",
+      "monotonic": 1014597.833201041,
+      "command_id": 8,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0015-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:45.701214+00:00",
+      "monotonic": 1014599.887788708,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0018-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:47.612267+00:00",
+      "monotonic": 1014601.798848541,
+      "command_id": 22,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0022-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:47.643324+00:00",
+      "monotonic": 1014601.829901958,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0025-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:47.754050+00:00",
+      "monotonic": 1014601.940624208,
+      "command_id": 5,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0026-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:47.786770+00:00",
+      "monotonic": 1014601.973334541,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0028-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:49.201750+00:00",
+      "monotonic": 1014603.388315541,
+      "command_id": 22,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0031-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:04:49.226951+00:00",
+      "monotonic": 1014603.413520125,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0033-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:04:49.251724+00:00",
+      "monotonic": 1014603.438289375,
+      "command_id": 4,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0034-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T21:04:49.259489+00:00",
+      "monotonic": 1014603.446052375,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0036-serial-rx.bin",
+          "sha256": "a402ad0270486601bd724b134301d28833b4561753f9d5405fd31951a2f87d82",
+          "bytes": 11567,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_baseline_normal/0037-serial-tx.bin",
+          "sha256": "7b7aa905c2e6c1283c90c633b170c7030ce49d653882a2c60bb34d24996bb37f",
+          "bytes": 11493,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [],
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "bytes": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+      "bytes": 1416
+    },
+    {
+      "path": "0003-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "bytes": 2288
+    },
+    {
+      "path": "0004-cli.bin",
+      "sha256": "aacf95bb6d35986048700a25b54bd729587e5cfa8464ecb139a961c2e7827804",
+      "bytes": 158
+    },
+    {
+      "path": "0005-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0006-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0007-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0008-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0009-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0010-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0011-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0012-cli.bin",
+      "sha256": "0dfda2b8cb1c5b8a7b597ca8caf1066289c10d503abe9f7f6a6b742f085fc1fc",
+      "bytes": 62
+    },
+    {
+      "path": "0013-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0014-framebuffer.bin",
+      "sha256": "94af2adf1086090db2d656b21903f82bebfa4a0ffd9a8cd8466259f4e2fcc323",
+      "bytes": 1024
+    },
+    {
+      "path": "0015-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0016-cli-cancel.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0017-logs.bin",
+      "sha256": "0afe813b4398e61d00e465a74b85bde6283bbae4db5b24b1fc89b1eac4af2fd5",
+      "bytes": 227
+    },
+    {
+      "path": "0018-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0019-framebuffer.bin",
+      "sha256": "4fb19ec589c178994553229757101ce42bb57b9d113bd1eaf6ec1fb33bca04e1",
+      "bytes": 1024
+    },
+    {
+      "path": "0020-framebuffer.bin",
+      "sha256": "4fb19ec589c178994553229757101ce42bb57b9d113bd1eaf6ec1fb33bca04e1",
+      "bytes": 1024
+    },
+    {
+      "path": "0021-fixture.bin",
+      "sha256": "3857986a359bff646a8dd7e5931a5b8bdc586f1781bff710c12e803df00cbf4d",
+      "bytes": 69
+    },
+    {
+      "path": "0022-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0023-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0024-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0025-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0026-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0027-cli.bin",
+      "sha256": "0dfda2b8cb1c5b8a7b597ca8caf1066289c10d503abe9f7f6a6b742f085fc1fc",
+      "bytes": 62
+    },
+    {
+      "path": "0028-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0029-framebuffer.bin",
+      "sha256": "7660532f93465a0251bc7b21d6344796e23cfbcf2705ed6a1cbbde4475f55fba",
+      "bytes": 1024
+    },
+    {
+      "path": "0030-framebuffer.bin",
+      "sha256": "7006c26b3c54024a62ba0bcc1115c8d0735fdacdd7192db861c8a71c5e536e62",
+      "bytes": 1024
+    },
+    {
+      "path": "0031-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0032-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0033-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0034-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0035-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0036-serial-rx.bin",
+      "sha256": "a402ad0270486601bd724b134301d28833b4561753f9d5405fd31951a2f87d82",
+      "bytes": 11567
+    },
+    {
+      "path": "0037-serial-tx.bin",
+      "sha256": "7b7aa905c2e6c1283c90c633b170c7030ce49d653882a2c60bb34d24996bb37f",
+      "bytes": 11493
+    },
+    {
+      "path": "after_reset.png",
+      "sha256": "4c6b62e3f953465067279c5435f5892dfef0ad431b090983cc4469dcda20826c",
+      "bytes": 744
+    },
+    {
+      "path": "initial.png",
+      "sha256": "db15d3c1a4da3539f1f34b1e01fe3636b58a19623d5aefd35f713b7fa7346fea",
+      "bytes": 610
+    },
+    {
+      "path": "paused.png",
+      "sha256": "4c6b62e3f953465067279c5435f5892dfef0ad431b090983cc4469dcda20826c",
+      "bytes": 744
+    },
+    {
+      "path": "reopened_detail.png",
+      "sha256": "e2b3ba54882250e80b9ff83a5ca8a36f852ca38d38214109c0fbaa205c8e7e19",
+      "bytes": 611
+    },
+    {
+      "path": "reopened_history.png",
+      "sha256": "426a26a013aa47c81f68c01d9068ae5860dddcb9f91615c7ca72fc37b0d52076",
+      "bytes": 534
+    }
+  ]
+}
