@@ -1,0 +1,26 @@
+scons: Entering directory `/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/current/scripts/ufbt'
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/helpers/notification_manager.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/helpers/notifications.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/helpers/time.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/modules/flipp_pomodoro.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/modules/flipp_pomodoro_settings.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/modules/flipp_pomodoro_statistics.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/scenes/flipp_pomodoro_scene.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/scenes/flipp_pomodoro_scene_config.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/scenes/flipp_pomodoro_scene_info.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/scenes/flipp_pomodoro_scene_timer.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/views/flipp_pomodoro_config_view.c
+	ICONS	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro/hw_verify_pomodoro_icons.c
+	CDB	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/.vscode/compile_commands.json
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro/hw_verify_pomodoro_icons.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/views/flipp_pomodoro_info_view.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/views/flipp_pomodoro_timer_view.c
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/flipp_pomodoro_app.c
+	LINK	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro_d.elf
+	INSTALL	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/dist/debug/hw_verify_pomodoro_d.elf
+	APPMETA	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro.fap
+	FAP	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro.fap
+	FASTFAP	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro.fap
+	INSTALL	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/app/dist/hw_verify_pomodoro.fap
+	APPCHK	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-rznq934c/ufbt/build/hw_verify_pomodoro.fap
+		Target: 7, API: 88.2

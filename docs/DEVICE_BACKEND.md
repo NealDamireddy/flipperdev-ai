@@ -1,6 +1,6 @@
 # Flipper hardware backend
 
-`Device(port, evidence_dir, timeout=5.0)` owns one USB serial lease for the duration of its context. `port=None` selects a single discovered Flipper. If several devices are present, pass the selected port from `discover_devices()`. Device actions return JSON-serializable receipts with `status="ok"` or raise `HarnessError` with a code, message, and details. The lease requires a POSIX host with `lsof`, `flock`, and the serial exclusivity ioctl. A USB serial identity deduplicates callout, dial-in, and symlink aliases. The harness checks for owners before opening the serial port and again after applying OS exclusivity. Disconnect other clients, including qFlipper and Flipper Lab, before taking the lease.
+`Device(port, evidence_dir, timeout=5.0, *, fixture_roots=None)` owns one USB serial lease for the duration of its context. `port=None` selects a single discovered Flipper. If several devices are present, pass the selected port from `discover_devices()`. Device actions return JSON-serializable receipts with `status="ok"` or raise `HarnessError` with a code, message, and details. The lease requires a POSIX host with `lsof`, `flock`, and the serial exclusivity ioctl. A USB serial identity deduplicates callout, dial-in, and symlink aliases. The harness checks for owners before opening the serial port and again after applying OS exclusivity. Disconnect other clients, including qFlipper and Flipper Lab, before taking the lease.
 
 The startup banner establishes a text CLI boundary. Diagnostics use an allowlist. Streaming logs require the firmware's activation text and end with Ctrl+C and a confirmed prompt. RPC begins at an observed prompt with the `start_rpc_session` echo followed by a matched binary ping and a protocol 0.25 version response. CLI resumes only after a matched RPC stop acknowledgment and a text prompt. A NUL wake after the stop acknowledgment lets the pinned firmware leave its blocking pipe receive. A failed transition falls back to DTR cleanup on lease exit.
 
@@ -12,23 +12,29 @@ Launch checks that the loader is idle and starts the FAP with ordinary arguments
 
 Receipts carry raw artifacts and SHA-256 hashes for text commands, logs, and screenshots. Session events capture CLI/RPC transitions, log coverage gaps, and cleanup outcomes. On context exit, the backend records separate RX and TX byte streams, capped at 24 MiB per direction with a dropped-byte count. Those streams can contain device identifiers and installed FAP contents. Retain or share them accordingly.
 
-## Scoped Coach Watch test data (v0.2)
+## Scoped fixture data
 
-`list_fixture(path)`, `read_fixture(path)`, `write_new_fixture(path, bytes)`, and
-`remove_fixture_file(path, expected_sha256)` support only the exact
+`list_fixture(path)`, `read_fixture(path)`, `write_new_fixture(path, bytes)`,
+`remove_fixture_file(path, expected_sha256)` and `remove_fixture_directory(path)`
+accept configured fixture roots and their validated descendants. The defaults are
 `/ext/apps_data/hw_verify_coach_normal` and `/ext/apps_data/hw_verify_coach_failure`
-namespaces and validated descendants. Reads are limited to 64 KiB and listings to
-128 entries. Read receipts preserve bytes and SHA-256. Directory sizes reflect
-enumeration metadata; one hardware run reported zero until a subsequent stat/read
-returned the complete 69-byte file. Use read receipts to verify content.
+for Coach Watch. Pass `fixture_roots=(root,)` to `Device` to replace those defaults.
+An explicit tuple or list contains exact `/ext/apps_data/hw_verify_` paths with a
+suffix of 1 to 54 ASCII letters, digits, or underscores. An empty collection
+disables fixture access. Reads are limited to 64 KiB and listings to 128 entries.
+Read receipts preserve bytes and SHA-256. One Coach Watch run reported a zero file
+size during enumeration. A subsequent stat and read returned the complete
+69-byte file. Use read receipts to verify content.
 
 Mutations require the pinned firmware. Write-new checks absence, writes, and verifies
-the bytes. Removal requires a regular file whose SHA-256 matches, sends a
-nonrecursive delete, and verifies absence. Firmware has no atomic conditional RPC
-write/delete: callers must coordinate these operations with device-side writers.
-The experiment creates its fault while idle and removes it while the same app is
-paused after a failed save, with no background writer. These methods are Python
-APIs; they are not added as general scenario or CLI actions.
+the bytes. File removal requires a regular file whose SHA-256 matches. Directory
+removal requires a directory with an empty listing. Both send nonrecursive
+deletes and verify absence. A directory already absent returns
+`removed=False` and `verified_absent=True`. Callers must exclude concurrent
+device-side writers during these operations because the firmware has no atomic
+conditional write or delete. The Coach Watch experiment creates its fault while
+idle and removes it while the app is paused after a failed save, with no
+background writer. Fixture operations are available through the Python API.
 
 ## App cleanup
 

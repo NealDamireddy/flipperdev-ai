@@ -31,7 +31,8 @@ COMMANDS = {
 }
 LOG_LEVELS = {"default", "error", "warn", "info", "debug", "trace"}
 APP_PATH = re.compile(r"/ext/apps/Tools/(?:hw_verify_|hardware_harness/)[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.fap")
-FIXTURE_ROOTS = {"/ext/apps_data/hw_verify_coach_normal", "/ext/apps_data/hw_verify_coach_failure"}
+FIXTURE_ROOTS = frozenset({"/ext/apps_data/hw_verify_coach_normal", "/ext/apps_data/hw_verify_coach_failure"})
+FIXTURE_ROOT = re.compile(r"/ext/apps_data/hw_verify_[A-Za-z0-9_]{1,54}")
 FIXTURE_COMPONENT = re.compile(r"[A-Za-z0-9_-](?:[A-Za-z0-9_.-]{0,62}[A-Za-z0-9_-])?")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 CLI_ERROR = re.compile(
@@ -56,14 +57,14 @@ def _app_path(path: str) -> str:
     return path
 
 
-def _fixture_path(path: str) -> str:
+def _fixture_path(path: str, roots: frozenset[str]) -> str:
     if isinstance(path, str) and len(path) <= 255:
         parts = path.split("/")
-        if "/".join(parts[:4]) in FIXTURE_ROOTS and all(
+        if "/".join(parts[:4]) in roots and all(
             FIXTURE_COMPONENT.fullmatch(part) for part in parts[4:]
         ):
             return path
-    raise HarnessError("invalid_remote_path", "Expected a canonical path in a Coach fixture namespace")
+    raise HarnessError("invalid_remote_path", "Expected a canonical path in a configured fixture namespace")
 
 
 def _cli_output(raw: bytes, command: str) -> str:
@@ -129,9 +130,19 @@ def _screen_png(data: bytes, orientation: int) -> tuple[bytes, tuple[int, int]]:
 
 
 class Device:
-    def __init__(self, port: str | None, evidence_dir: Path, timeout: float = 5.0):
+    def __init__(self, port: str | None, evidence_dir: Path, timeout: float = 5.0, *,
+                 fixture_roots: tuple[str, ...] | list[str] | None = None):
         if not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or not math.isfinite(timeout) or not 0 < timeout <= 120:
             raise HarnessError("invalid_timeout", "Device timeout must be greater than 0 and at most 120 seconds")
+        if fixture_roots is None:
+            self._fixture_roots = FIXTURE_ROOTS
+        else:
+            if not isinstance(fixture_roots, (tuple, list)):
+                raise HarnessError("invalid_fixture_roots", "Expected fixture roots as a tuple or list")
+            roots = tuple(fixture_roots)
+            if any(not isinstance(root, str) or not FIXTURE_ROOT.fullmatch(root) for root in roots):
+                raise HarnessError("invalid_fixture_roots", "Expected canonical /ext/apps_data/hw_verify_ fixture roots")
+            self._fixture_roots = frozenset(roots)
         self.port = port
         self.evidence_dir = Path(evidence_dir)
         self.timeout = timeout
@@ -491,7 +502,7 @@ class Device:
 
     def list_fixture(self, remote_path: str) -> dict:
         """Return directory metadata as reported by firmware at enumeration time."""
-        path = _fixture_path(remote_path)
+        path = _fixture_path(remote_path, self._fixture_roots)
         client = self._enter_rpc()
         entries = client.storage_list(path, MAX_FIXTURE_ENTRIES)
         return {"status": "ok", "remote_path": path, "entries": entries, "at": _timestamp(),
@@ -520,12 +531,12 @@ class Device:
                 "rpc_status": client.last_reply.status}
 
     def read_fixture(self, remote_path: str) -> dict:
-        path = _fixture_path(remote_path)
+        path = _fixture_path(remote_path, self._fixture_roots)
         return self._read_fixture(self._enter_rpc(), path)
 
     def write_new_fixture(self, remote_path: str, data: bytes) -> dict:
         """Create a fixture with no concurrent device-side writer in the namespace."""
-        path = _fixture_path(remote_path)
+        path = _fixture_path(remote_path, self._fixture_roots)
         if not isinstance(data, bytes) or len(data) > MAX_FIXTURE_BYTES:
             raise HarnessError("invalid_fixture_data", "Expected bounded fixture bytes")
         self._check_target()
@@ -547,7 +558,7 @@ class Device:
 
     def remove_fixture_file(self, remote_path: str, expected_sha256: str) -> dict:
         """Delete a matching fixture file with no concurrent device-side writer."""
-        path = _fixture_path(remote_path)
+        path = _fixture_path(remote_path, self._fixture_roots)
         if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", expected_sha256):
             raise HarnessError("invalid_fixture_digest", "Expected a SHA-256 hex digest")
         self._check_target()
@@ -563,6 +574,28 @@ class Device:
         return {"status": "ok", "remote_path": path, "removed": True, "verified": True,
                 "observed_before": observed, "command_id": reply.command_id, "rpc_status": reply.status,
                 "at": _timestamp()}
+
+    def remove_fixture_directory(self, remote_path: str) -> dict:
+        """Remove an empty fixture directory with no concurrent device-side writer."""
+        path = _fixture_path(remote_path, self._fixture_roots)
+        self._check_target()
+        client = self._enter_rpc()
+        entry = client.storage_stat(path)
+        reply = client.last_reply
+        removed = entry is not None
+        if removed:
+            if entry[0] != "directory":
+                raise HarnessError("fixture_not_directory", "Fixture path is not a directory",
+                                   details={"remote_path": path})
+            if client.storage_list(path, MAX_FIXTURE_ENTRIES):
+                raise HarnessError("fixture_directory_not_empty", "Fixture directory contains entries",
+                                   details={"remote_path": path})
+            reply = client.request(rpc.STORAGE_DELETE, rpc.blob(1, path.encode()) + rpc.uint(2, 0))
+            if client.storage_stat(path) is not None:
+                raise HarnessError("fixture_remove_unverified", "Fixture path remains after deletion",
+                                   details={"remote_path": path, "command_id": reply.command_id})
+        return {"status": "ok", "remote_path": path, "removed": removed, "verified_absent": True,
+                "command_id": reply.command_id, "rpc_status": reply.status, "at": _timestamp()}
 
     def install(self, local_path: Path, remote_path: str) -> dict:
         path = _app_path(remote_path)
