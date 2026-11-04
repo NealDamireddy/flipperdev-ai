@@ -1,0 +1,56 @@
+{
+  "status": "FAIL",
+  "job_state": "FAIL",
+  "persisted_state": "FAIL",
+  "job_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/controller_live/negative/job",
+  "active": false,
+  "manifest": {
+    "version": 1,
+    "name": "Deliberately failing counter assertion",
+    "created": {
+      "wall": "2026-11-04T22:47:13.114347+00:00",
+      "monotonic_ns": 1020747273355958
+    },
+    "max_attempts": 2,
+    "max_recoveries": 2,
+    "source_spec": {
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/controller_live/negative/proposal-001.verify.json",
+      "sha256": "be989283238b0c5e021c51c41fec84af2da959b1d6be130b1cf4d10e429f95fc"
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "1d3dd13b35dacb60e38e39d98acdeb5dfdaa0b2b1faa6c98e0a9848cc97aa189"
+    },
+    "artifact": {
+      "path": "app.fap",
+      "sha256": "c0c210efbb9b66bb721a179cbdd99015a684faa3c919d6e6a5817ec055459516",
+      "size": 3096,
+      "application": "HW Verify Counter"
+    }
+  },
+  "device_uid": "7B99520127E18000",
+  "test_verdict": "FAIL",
+  "attempts": [
+    {
+      "number": 1,
+      "attempt": 1,
+      "state": "FAIL",
+      "started": {
+        "wall": "2026-11-04T22:47:13.121377+00:00",
+        "monotonic_ns": 1020747280384625
+      },
+      "finished": {
+        "wall": "2026-11-04T22:47:15.104108+00:00",
+        "monotonic_ns": 1020749263106916
+      },
+      "checkpoint": "attempt_finished",
+      "evidence_dir": "attempts/0001",
+      "status": "FAIL",
+      "test_verdict": "FAIL",
+      "cleanup_errors": []
+    }
+  ],
+  "recoveries": [],
+  "remaining_attempts": 1,
+  "remaining_recoveries": 2
+}

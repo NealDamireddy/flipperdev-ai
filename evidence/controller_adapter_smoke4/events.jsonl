@@ -1,0 +1,4 @@
+{"type":"thread.started"}
+{"type": "item.completed", "item_type": "error", "warning": "missing_model_metadata"}
+{"type":"turn.started"}
+{"type":"error"}

@@ -1,0 +1,1 @@
+{"rationale":"The existing baseline already verifies launch, initial counter rendering, increment behavior, rejection of an unrelated key, clean exit, lifecycle reset after relaunch, and final idle state. No extension is needed.","steps":[],"assertions":[]}

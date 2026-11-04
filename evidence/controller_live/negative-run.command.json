@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-controller-m3-95o_in63/venv/bin/flipper-hw",
+    "controller-run",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/controller_live/negative",
+    "--codex",
+    "/Users/nealdamireddy/.local/bin/codex",
+    "--model",
+    "gpt-5.6-sol",
+    "--port",
+    "/dev/cu.usbmodemflip_Risamipl1"
+  ],
+  "returncode": 1,
+  "expected_exit_code": 1
+}
