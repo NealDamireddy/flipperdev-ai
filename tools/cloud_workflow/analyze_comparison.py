@@ -13,10 +13,11 @@ def summarize(root):
             for obs in step['environment_observations']:
                 name=obs['tool_name'];calls.append(name)
                 if obs['side_effects_occurred'] and name=='scaffold_application' and first_template is None:first_template=step['step_index']
-                if obs['side_effects_occurred'] and name in ('write_file','patch_file') and first_edit is None:first_edit=step['step_index']
-                if first_c_edit is None and name in ('write_file','patch_file') and any(m['rel_path'].endswith(('.c','.h')) for m in obs['file_mutations']):first_c_edit=step['step_index']
+                if obs['side_effects_occurred'] and name in ('write_file','patch_file','write_source') and first_edit is None:first_edit=step['step_index']
+                if first_c_edit is None and name in ('write_file','patch_file','write_source') and any(m['rel_path'].endswith(('.c','.h')) for m in obs['file_mutations']):first_c_edit=step['step_index']
                 if first_build is None and name=='compile_with_ufbt' and obs['output_summary'].get('build',{}).get('success'):first_build=step['step_index']
                 if not obs['success']:errors.append({'step':step['step_index'],'tool':name,'output':obs['output_summary']})
+            if first_build is None and step['verified_outcome']['build_succeeded']:first_build=step['step_index']
             if first_pass is None and step['verified_outcome']['verified_pass']:first_pass=step['step_index']
             for action in step['harness_actions']:
                 if action['tool_name'] in ('search_api_symbols','search_firmware_docs','read_sdk_header'):
@@ -27,7 +28,7 @@ def summarize(root):
             response=p.with_name(p.name.replace('.request.json','.response.json'))
             if response.exists():prompts.append(json.loads(response.read_text())['usage']['prompt_tokens'])
         counts=collections.Counter(calls)
-        rows.append({'run':folder.name,'status':result.get('stop_reason','IN_PROGRESS' if not (folder/'error.json').exists() else 'RUNNER_ERROR'),'passed':result.get('verified_success',False),'turns':len(steps),'first_model_edit_turn':first_edit,'first_c_edit_turn':first_c_edit,'first_successful_build_turn':first_build,'first_verified_turn':first_pass,'first_scaffold_turn':first_template,'retrieval_calls':len(queries),'repeated_identical_retrievals':len(queries)-len(set(queries)),'tool_counts':dict(counts),'tool_errors':errors,'prompt_tokens':result.get('total_prompt_tokens',sum(prompts)),'output_tokens':result.get('total_completion_tokens'),'largest_prompt_tokens':max(prompts,default=0),'normalized_request_chars':sum(sent_chars),'frontier_calls':result.get('frontier_calls',0),'final_verification':result.get('final_verification',{}),'elapsed_ms':result.get('total_elapsed_ms')})
+        rows.append({'run':folder.name,'status':result.get('stop_reason','IN_PROGRESS' if not (folder/'error.json').exists() else 'RUNNER_ERROR'),'passed':result.get('verified_success',False),'turns':len(steps),'first_model_edit_turn':first_edit,'first_c_edit_turn':first_c_edit,'first_successful_build_turn':first_build,'first_verified_turn':first_pass,'first_scaffold_turn':first_template,'retrieval_calls':len(queries),'repeated_identical_retrievals':len(queries)-len(set(queries)),'tool_counts':dict(counts),'tool_errors':errors,'prompt_tokens':result.get('total_prompt_tokens',sum(prompts)),'output_tokens':result.get('total_completion_tokens'),'largest_prompt_tokens':max(prompts,default=0),'normalized_request_chars':sum(sent_chars),'frontier_calls':result.get('frontier_calls',0),'controller_builds':result.get('controller_builds',0),'final_verification':result.get('final_verification',{}),'elapsed_ms':result.get('total_elapsed_ms')})
     return rows
 
 if __name__=='__main__':

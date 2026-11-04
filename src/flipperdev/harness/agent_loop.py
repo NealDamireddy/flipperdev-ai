@@ -702,7 +702,7 @@ class FlipperCodingAgent:
 
                 if controlled and snap.verified_pass:
                     stop_reason = StopReason.COMPLETED_VERIFIED
-                if controlled and executor.verification_count > self.budget.max_repair_iterations + 1 and stop_reason is None:
+                if controlled and executor.verification_count >= self.budget.max_repair_iterations + 1 and stop_reason is None:
                     stop_reason = StopReason.MAX_REPAIR_ITERATIONS_REACHED
                 if stop_reason is not None:
                     break
@@ -737,7 +737,7 @@ class FlipperCodingAgent:
                 verified_success=verified_success,
                 iterations_used=iterations_used,
                 tool_calls_used=tool_calls_used,
-                repair_iterations_used=repair_iterations_used,
+                repair_iterations_used=max(0, executor.verification_count - 1) if controlled else repair_iterations_used,
                 total_prompt_tokens=total_prompt_tokens,
                 total_completion_tokens=total_completion_tokens,
                 total_elapsed_ms=round(elapsed_ms, 2),

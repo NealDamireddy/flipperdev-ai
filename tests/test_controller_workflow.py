@@ -95,3 +95,14 @@ def test_controller_defers_scaffold_build_and_deduplicates_sdk_evidence(tmp_path
         assert 'FuriWaitForever' in state['retrieved_evidence'][0]['content']
         assert all('content' not in r['output'] for r in state['recent_tool_results'])
     finally:ex.close()
+
+
+def test_controller_repair_budget_does_not_allow_extra_build(tmp_path):
+    folder=ROOT/'examples/build_workflow'
+    task=CodingTaskSpec.model_validate_json((folder/'task.json').read_text()).model_copy(update={'require_behavior':True})
+    primary=DeterministicReplayAdapter([turn('write_source',{'rel_path':'logic.c','content':'#include <stddef.h>\nsize_t label_length(const char*s){(void)s;return 22;}','expected_sha256':None})])
+    factory=partial(ControllerWorkflowExecutor,behavior_suite=suite_at(folder),evidence_dir=tmp_path/'evidence')
+    result=FlipperCodingAgent(primary,budget=AgentBudgetConfig(max_iterations=3,max_repair_iterations=0),executor_factory=factory,enable_rag=False,use_dense_rag=False).run_task(task,tmp_path/'workspace',tmp_path/'evidence')
+    assert not result.verified_success
+    assert result.stop_reason.value=='MAX_REPAIR_ITERATIONS_REACHED'
+    assert result.controller_builds==1 and result.iterations_used==1
