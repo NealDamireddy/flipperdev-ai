@@ -1,5 +1,6 @@
 from collections import deque
 import hashlib
+import json
 import struct
 from pathlib import Path
 from time import monotonic, sleep
@@ -155,6 +156,34 @@ def test_capture_logs_cancels_and_allows_followup(wire, tmp_path):
         assert device.capture_logs(seconds=0.01)["output"].endswith("Debug sample")
         assert device.command("loader info")["parsed"]["application"] is None
     assert b"\x03" in wire.writes
+
+
+def test_log_cancel_timeout_serializes_primary_and_cleanup_evidence(wire, tmp_path):
+    banner = b"log debug\r\nCurrent log level: debug\r\nPress CTRL+C to stop...\r\n"
+    wire.responses[b"log debug\r"] = [banner]
+    wire.responses[b"\x03"] = []
+    device = backend.Device(None, tmp_path, 0.05)
+    with pytest.raises(HarnessError) as error:
+        with device:
+            device.capture_logs(seconds=0.01)
+
+    report = json.loads(json.dumps({
+        "error": error.value.as_dict(),
+        "cleanup_errors": device.cleanup_errors,
+        "session_events": device.session_events,
+    }))
+    primary = report["error"]
+    assert primary["code"] == "timeout"
+    assert primary["message"] == "Timed out waiting for CLI boundary"
+    assert Path(primary["details"]["raw"]["path"]).read_bytes() == b""
+    assert Path(primary["details"]["capture_raw"]["path"]).read_bytes() == banner
+    cleanup, = report["cleanup_errors"]
+    assert primary["details"]["cleanup_errors"] == [cleanup]
+    assert cleanup["details"]["capture_raw"] == primary["details"]["capture_raw"]
+    assert "cleanup_errors" not in cleanup["details"]
+    assert report["session_events"][-1]["previous_mode"] == "cli_unconfirmed"
+    assert wire.writes == [b"log debug\r", b"\x03"]
+    assert wire.closed
 
 
 def test_screenshot_rpc_roundtrip_and_screen_packing(wire, tmp_path):

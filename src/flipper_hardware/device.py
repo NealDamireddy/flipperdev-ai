@@ -426,8 +426,8 @@ class Device:
             cancellation = self._cancel_cli()
         except HarnessError as exc:
             self._mode = "cli_unconfirmed"
-            self._cleanup_error(exc)
             self._failure_artifact(exc, "capture_raw", "logs-failed.bin", raw)
+            self._cleanup_error(exc)
             raise
         output = _cli_output(bytes(raw), command)
         artifact = self._save("logs.bin", raw)

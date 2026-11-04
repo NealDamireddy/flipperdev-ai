@@ -147,12 +147,10 @@ def main():
                 press("back")
                 screenshot("before_natural_expiry")
 
-                # No RPC input during the real-time completion window. Capture in
-                # bounded chunks so the host can report progress while running.
-                logs = []
-                for index in range(3):
-                    logs.append(step(f"timer_logs_{index}", lambda: device.capture_logs(22, "debug"))["output"])
-                check("natural_focus_completion_logged", "Focus stage completed" in "\n".join(logs))
+                # No RPC input during the real-time completion window. A single
+                # bounded window avoids unnecessary CLI stop/start transitions.
+                logs = step("timer_logs", lambda: device.capture_logs(60, "debug"))["output"]
+                check("natural_focus_completion_logged", "Focus stage completed" in logs)
                 screenshot("after_natural_expiry")
                 press("back")
                 stats = screenshot("statistics_one_completed")
