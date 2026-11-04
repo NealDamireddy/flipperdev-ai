@@ -1,0 +1,119 @@
+"""JSON command line interface for agents and interactive callers."""
+
+import argparse
+import json
+from pathlib import Path
+
+from .build import build_app
+from .device import Device
+from .runner import (
+    COMMANDS, KEYS, KINDS, LOG_LEVELS, _app_path, _fap_path, _number,
+    error_record, file_record, prepare_evidence, require_ok, run_case, stamp, write_json,
+)
+from .transport import discover_devices
+
+
+class JsonParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError(message)
+
+
+def _parser():
+    parser = JsonParser(prog="flipper-hw")
+    sub = parser.add_subparsers(dest="operation", required=True)
+    sub.add_parser("discover", help="list eligible USB serial ports without claiming them")
+    for name in ("probe", "command", "logs", "screenshot", "press", "install", "launch", "run-case"):
+        operation = sub.add_parser(name)
+        operation.add_argument("--port")
+        operation.add_argument("--timeout", type=float, default=5)
+        operation.add_argument("--evidence-dir", type=Path, required=True)
+        if name == "command":
+            operation.add_argument("name", choices=COMMANDS)
+        elif name == "logs":
+            operation.add_argument("--seconds", type=float, default=3)
+            operation.add_argument("--level", choices=LOG_LEVELS, default="default")
+        elif name == "press":
+            operation.add_argument("key", choices=KEYS)
+            operation.add_argument("--kind", choices=KINDS, default="short")
+        elif name == "install":
+            operation.add_argument("local", type=Path)
+            operation.add_argument("remote")
+        elif name == "launch":
+            operation.add_argument("remote")
+        elif name == "run-case":
+            operation.add_argument("case", type=Path)
+    build = sub.add_parser("build")
+    build.add_argument("--project", type=Path, required=True)
+    build.add_argument("--ufbt", type=Path, required=True)
+    build.add_argument("--sdk-dir", type=Path, required=True)
+    build.add_argument("--evidence-dir", type=Path, required=True)
+    build.add_argument("--timeout", type=float, default=120)
+    return parser
+
+
+def _device_operation(args):
+    name = args.operation
+    _number(args.timeout, 0.1, 60, "timeout")
+    if name in ("install", "launch"):
+        _app_path(args.remote)
+    if name == "install":
+        _fap_path(args.local)
+    if name == "logs":
+        _number(args.seconds, 0.1, 30, "log duration")
+    directory = prepare_evidence(args.evidence_dir)
+    report = {"status": "ERROR", "operation": name, "started": stamp()}
+    session = None
+    try:
+        session = Device(args.port, directory, timeout=args.timeout)
+        with session as device:
+            if name == "probe":
+                result = device.probe()
+            elif name == "command":
+                result = device.command(args.name)
+            elif name == "logs":
+                result = device.capture_logs(args.seconds, args.level)
+            elif name == "screenshot":
+                result = device.screenshot(directory / "screen.png")
+            elif name == "press":
+                result = device.press(args.key, args.kind)
+            elif name == "install":
+                result = device.install(args.local.resolve(), args.remote)
+            else:
+                result = device.launch(args.remote)
+            report["result"] = result
+            require_ok(result)
+        report["status"] = "OK"
+    except Exception as exc:
+        report["error"] = error_record(exc)
+    except KeyboardInterrupt:
+        report["error"] = {"code": "cancelled", "message": "operation interrupted"}
+    finally:
+        if session is not None:
+            report["session_events"] = list(getattr(session, "session_events", ()))
+            report["cleanup_errors"] = list(getattr(session, "cleanup_errors", ()))
+            if report["cleanup_errors"]:
+                report["status"] = "ERROR"
+        report["finished"] = stamp()
+        report["artifacts"] = [
+            file_record(path, directory) for path in sorted(directory.rglob("*"))
+            if path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(directory)
+        ]
+        write_json(directory / "operation.json", report)
+    return report
+
+
+def main(argv=None):
+    try:
+        args = _parser().parse_args(argv)
+        if args.operation == "discover":
+            result = {"status": "OK", "devices": discover_devices()}
+        elif args.operation == "run-case":
+            result = run_case(args.case, args.evidence_dir, port=args.port, timeout=args.timeout)
+        elif args.operation == "build":
+            result = build_app(args.project, args.ufbt, args.sdk_dir, args.evidence_dir, timeout=args.timeout)
+        else:
+            result = _device_operation(args)
+    except Exception as exc:
+        result = {"status": "ERROR", "error": error_record(exc)}
+    print(json.dumps(result, allow_nan=False))
+    return {"OK": 0, "BUILT": 0, "PASS": 0, "FAIL": 1, "ERROR": 2, "OBSERVATION": 3}[result["status"]]

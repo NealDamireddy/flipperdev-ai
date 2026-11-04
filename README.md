@@ -1,0 +1,127 @@
+# Flipper hardware harness
+
+Standalone Python tools for observing a Flipper Zero over USB, building and
+installing a test app, and checking device behavior with explicit assertions.
+The harness runs locally and needs no model service or API key.
+
+## Setup
+
+Use Python 3.11 or later in this repository.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[test]'
+python -m pytest
+```
+
+With uv, install the locked environment using
+`uv sync --frozen --extra test --extra build` and run tests with
+`uv run --frozen --extra test --extra build pytest`.
+
+The test suite and CI use fake transports and synthetic screen captures. Live
+checks are separate and require an attached device on a local or self-hosted
+runner. Close qFlipper, Flipper Lab and other serial clients before claiming a
+device. If multiple devices are present, select a port from discovery with
+`--port`. Device operations use a lease and release it after completion.
+
+## Read-only device operations
+
+```sh
+flipper-hw discover
+flipper-hw probe --evidence-dir evidence/my-probe
+flipper-hw command free --evidence-dir evidence/my-memory
+flipper-hw logs --seconds 3 --level info --evidence-dir evidence/my-logs
+flipper-hw screenshot --evidence-dir evidence/my-screen
+```
+
+Use a new or empty evidence directory for every command. Operations return JSON
+on stdout and write an operation receipt with timestamps, raw artifacts and
+SHA-256 hashes. `python -m flipper_hardware` exposes the same commands.
+See [CLI and protocol reference](docs/CLI_REFERENCE.md) for the firmware pins,
+observed differences and command behavior.
+
+Log capture uses the device CLI. Screenshots, button gestures and binary
+installation use RPC. A CLI log stream ends before any RPC transition, so
+events during a screenshot or button gesture may fall in a log capture gap.
+The device session receipts identify mode transitions and gaps.
+
+## Build and install the counter app
+
+Install the optional uFBT wrapper with `python -m pip install -e '.[test,build]'`.
+Provision an SDK and toolchain explicitly before building. The SDK directory is
+the uFBT home containing `current/` and `toolchain/` for your platform. Pick
+an SDK matching the device's firmware API. Use a trusted local uFBT executable,
+SDK, toolchain and application project. The wrapper supports macOS and Linux.
+The [Official 1.5.1 SDK pin](evidence/official_sdk_pin.json) records the SDK
+archive URL, SHA-256 and API used for the included fixture. To provision a
+verified local SDK archive, run `ufbt-bootstrap --ufbt-home "$PWD/.local/ufbt"
+update --hw-target f7 --local /path/to/sdk.zip` and provision the matching
+uFBT toolchain under `.local/ufbt/toolchain/` before using the harness build.
+
+```sh
+flipper-hw build --project examples/counter_app \
+  --ufbt .venv/bin/ufbt --sdk-dir .local/ufbt \
+  --evidence-dir evidence/my-counter-build
+
+flipper-hw install evidence/my-counter-build/hw_verify_counter.fap \
+  /ext/apps/Tools/hw_verify_counter.fap --evidence-dir evidence/my-counter-install
+
+flipper-hw run-case examples/cases/counter.json --evidence-dir evidence/my-counter-run
+```
+
+The build wrapper compiles in a temporary source snapshot with a fresh build
+state. It requires an already provisioned SDK and toolchain and bypasses the
+uFBT toolchain downloader. Its receipt records the source snapshot manifest,
+SDK metadata and API manifest hashes, compiler hash and log, and generated FAP hash. A
+`BUILT` result is a compile result with hardware verification `not_run`.
+Installation uses project-owned paths and records device-side content
+verification. A successful installation establishes which bytes were written.
+A launch receipt identifies the device-side FAP by its MD5. Cases can use an
+install step before launch to verify in the same session that the bytes match.
+The counter case verifies visible behavior after launch, including individual
+OK increments, an ignored Up gesture, saturation, and reset after Back and
+relaunch.
+
+A direct `launch` is scoped to a single device session. Use a case to keep
+the lease across launch, input, assertions and cleanup.
+
+## Cases and verdicts
+
+A case is a versioned JSON object with a name, ordered steps and assertions.
+Each step has an `id`, an `action` and an `args` object. Each assertion has
+a `step` ID, a `check` and an `expected` value. The whole case validates
+before any device is claimed.
+
+| Action | Arguments |
+|---|---|
+| `probe`, `screenshot`, `close_app` | Empty object |
+| `command` | `name`, one of `help`, `info`, `info device`, `device_info`, `free`, `free_blocks`, `loader_info`, `loader info` |
+| `logs` | `seconds` (0.1–30), `level` (`default`, `error`, `warn`, `info`, `debug`, `trace`) |
+| `press` | `key` (`up`, `down`, `left`, `right`, `ok`, `back`), `kind` (`short`, `long`) |
+| `install` | `local` FAP path relative to the case file or absolute, `remote` project-owned FAP path |
+| `launch` | `remote` project-owned FAP path |
+| `wait` | `seconds` (0–3) |
+
+Use `output_contains` or `output_equals` with a textual expected value.
+Use `pixels` with a list of points such as
+`{"x": 5, "y": 20, "value": 0}` (0 black, 255 white).
+The fixture-specific `counter_count` checks the contrast and geometry of all
+eight cells using pixels from the associated PNG. The independent test suite
+also checks the fixture geometry with a separate oracle.
+
+The case stops after a failed assertion or action. Its `report.json` retains
+the original case SHA-256, observed device identity, completed and failed
+steps, evaluated assertions, session events, cleanup state and artifact hashes.
+Use exit codes to distinguish results.
+
+| Code | Result |
+|---|---|
+| 0 | Successful individual operation, build, or case with passing assertions |
+| 1 | Case assertion failed |
+| 2 | Validation, device, build, or cleanup error |
+| 3 | Observation-only case, verification `not_run` |
+
+The [diagnostic case](examples/cases/diagnostic.json) deliberately has no
+assertions. Use the [counter case](examples/cases/counter.json) for a test
+verdict. Offline fixtures and live receipts are separate evidence.
