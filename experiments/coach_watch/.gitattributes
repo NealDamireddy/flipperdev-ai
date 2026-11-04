@@ -1,0 +1,2 @@
+# Unified diff context lines contain a significant leading space.
+*.diff -whitespace
