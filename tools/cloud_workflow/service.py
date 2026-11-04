@@ -9,6 +9,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import subprocess
@@ -123,9 +124,9 @@ def worker(prefix,runtime_seconds=5400):
             except (OSError,urllib.error.URLError):time.sleep(3)
         else:raise TimeoutError('Startup deadline')
         upload('status.json',{'state':'ready','started_unix':started,'expires_unix':started+deadline_seconds,'ready_unix':time.time(),'checkpoint_sha256':EXPECTED,'command':cmd})
-        seen=set()
-        while time.time()-started<deadline_seconds and len(seen)<80:
-            if stopped():break
+        seen=set();last_activity=time.time()
+        while time.time()-started<deadline_seconds and len(seen)<180:
+            if stopped() or time.time()-last_activity>300:break
             for blob in client.list_blobs(BUCKET,prefix=prefix+'/requests/'):
                 rid=Path(blob.name).stem
                 if rid in seen:continue
@@ -136,11 +137,12 @@ def worker(prefix,runtime_seconds=5400):
                     if payload.get('model')!='flipper-tuned' or payload.get('stream'):raise ValueError('Unsupported request')
                     if not 1<=payload.get('max_tokens',0)<=4096:raise ValueError('Output budget outside 1..4096')
                     req=urllib.request.Request('http://127.0.0.1:8000/v1/chat/completions',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
-                    with urllib.request.urlopen(req,timeout=min(240,max(1,deadline_seconds-(time.time()-started)))) as r:result={'status':r.status,'body':json.load(r)}
+                    with urllib.request.urlopen(req,timeout=min(600,max(1,deadline_seconds-(time.time()-started)))) as r:result={'status':r.status,'body':json.load(r)}
                 except urllib.error.HTTPError as e:result={'status':e.code,'body':{'error':e.read(8000).decode(errors='replace')}}
                 except Exception as e:result={'status':500,'body':{'error':type(e).__name__+': '+str(e)}}
                 result['elapsed_seconds']=time.time()-t
                 upload('responses/'+rid+'.json',result)
+                last_activity=time.time()
             time.sleep(.5)
     except Exception as e:
         upload('failure.json',{'error':type(e).__name__,'detail':str(e)})
@@ -173,23 +175,34 @@ def gateway(prefix,port,evidence):
             if self.path!='/v1/chat/completions':return self.reply(404,{})
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<=1000000:return self.reply(413,{'error':'request too large'})
-            rid=uuid.uuid4().hex;t=time.time()
+            rid=self.headers.get('X-Request-ID') or uuid.uuid4().hex;t=time.time()
+            if not re.fullmatch(r'[a-zA-Z0-9_-]{1,100}',rid):return self.reply(400,{'error':'Invalid request ID'})
             try:
-                state=health()
-                if state.get('state')!='ready':return self.reply(503,{'error':'Cloud worker not ready','worker':state})
-                body=json.loads(self.rfile.read(length));request={'created_unix':t,'body':body}
-                try:
-                    put(prefix+'/requests/'+rid+'.json',request)
-                except urllib.error.HTTPError:
-                    # Reconcile an ambiguous create; never enqueue another inference.
-                    if get(prefix+'/requests/'+rid+'.json') != request:raise
-                while time.time()-t<270:
+                body=json.loads(self.rfile.read(length))
+                existing=get(prefix+'/requests/'+rid+'.json')
+                if existing and existing['body']!=body:return self.reply(409,{'error':'Request ID payload mismatch'})
+                result=get(prefix+'/responses/'+rid+'.json') if existing else None
+                if result is not None:
+                    (evidence/(rid+'.json')).write_text(json.dumps({'request':existing,'response':result,'gateway_elapsed_seconds':time.time()-t,'recovered':True},indent=2))
+                    return self.reply(result['status'],result['body'])
+                if existing:
+                    request=existing
+                else:
+                    state=health()
+                    if state.get('state')!='ready':return self.reply(503,{'error':'Cloud worker not ready','worker':state})
+                    request={'created_unix':time.time(),'body':body}
+                    try:
+                        put(prefix+'/requests/'+rid+'.json',request)
+                    except urllib.error.HTTPError:
+                        if get(prefix+'/requests/'+rid+'.json') != request:raise
+                    (evidence/(rid+'.pending.json')).write_text(json.dumps(request,indent=2))
+                while time.time()-t<630:
                     result=get(prefix+'/responses/'+rid+'.json')
                     if result is not None:
                         (evidence/(rid+'.json')).write_text(json.dumps({'request':request,'response':result,'gateway_elapsed_seconds':time.time()-t},indent=2))
                         return self.reply(result['status'],result['body'])
                     time.sleep(.8)
-                return self.reply(504,{'error':'Cloud worker response timeout'})
+                return self.reply(504,{'error':'Cloud worker response timeout','request_id':rid})
             except Exception as e:
                 error={'request_id':rid,'error':type(e).__name__,'elapsed_seconds':time.time()-t}
                 if isinstance(e,urllib.error.HTTPError):error.update(upstream_status=e.code,detail=e.read(2000).decode(errors='replace'))
