@@ -1,0 +1,10 @@
+{
+  "driver": "check_draw_snapshot_v2.py",
+  "sha256": "5bb7d6e82d99137f40d57ec32f19301db684cf91e5c1fe038c706a6246b426e5",
+  "required_checks": [
+    "event_semantics",
+    "mutex_timeout",
+    "draw_snapshot_consistency"
+  ],
+  "timeout_seconds": 45
+}
