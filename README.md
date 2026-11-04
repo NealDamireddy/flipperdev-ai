@@ -4,12 +4,29 @@ Standalone Python tools for observing a Flipper Zero over USB, building and
 installing a test app, and checking device behavior with explicit assertions.
 The harness runs locally and needs no model service or API key.
 
-Version 0.3 adds opt-in fixture namespaces, verified empty-directory cleanup,
-and a fix for an observed RPC-to-CLI wake race. Public-app evaluations include
+Version 0.4 adds a standalone `validate` / `verify` workflow driven by a JSON
+specification. It can build or stage an app, verify installation, execute tests,
+write `report.json` and `summary.md`, and verify cleanup. It runs from a normal
+terminal without Codex or a model service. See the [verification guide](docs/VERIFICATION.md)
+and [staged roadmap](docs/ROADMAP.md) toward an independent agent controller.
+
+Public-app evaluations include
 [Coach Watch](evidence/COACH_WATCH_ACCEPTANCE.md) and the more complex
 [Flipp Pomodoro campaign](evidence/POMODORO_ACCEPTANCE.md). Each preserves pinned
 source, build artifacts, logs, screenshots, and independent review. The Pomodoro
 report also documents an unresolved intermittent CLI log-cancellation timeout.
+
+```sh
+.venv/bin/flipper-hw validate cases/counter.verify.json
+.venv/bin/flipper-hw verify cases/counter.verify.json \
+  --ufbt .venv/bin/ufbt --sdk-dir .local/ufbt \
+  --evidence-dir evidence/my_counter_verification
+```
+
+Use a fresh evidence directory, close other USB clients, and leave the device on
+its home screen. Verification refuses existing target apps or fixture namespaces.
+The current profile is clean Official 1.5.1/API 88.2. uFBT and its matching SDK must
+be provisioned separately for source builds; the verifier does not download them.
 
 ## Setup
 

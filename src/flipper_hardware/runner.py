@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import re
 import time
 from datetime import datetime, timezone
@@ -9,7 +10,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from .device import APP_PATH, MAX_FAP_BYTES, Device, _fap_name
+from .device import (
+    APP_PATH, FIXTURE_ROOT, FIXTURE_ROOTS, MAX_FAP_BYTES, MAX_FIXTURE_BYTES, Device,
+    _fap_name, _fixture_path,
+)
 from .errors import HarnessError
 
 
@@ -57,6 +61,13 @@ def _strict_object(pairs):
 
 def _invalid_constant(value):
     raise ValueError(f"invalid JSON constant {value}")
+
+
+def _finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        _invalid_constant(value)
+    return number
 
 
 def _members(value, keys, label):
@@ -110,44 +121,92 @@ ACTION_ARGS = {
     "close_app": (),
     "wait": ("seconds",),
 }
+FIXTURE_ACTION_ARGS = {
+    "read_fixture": ("remote_path",),
+    "write_new_fixture": ("remote_path", "hex"),
+    "remove_fixture_file": ("remote_path", "expected_sha256"),
+}
 OUTPUT_ACTIONS = ("command", "logs")
+FILE_CHECKS = ("file_hex", "file_sha256", "file_size")
+V1_CHECKS = ("output_contains", "output_equals", "pixels", "counter_count")
 
 
-def _validate_action(step, case_dir):
+def _fixture_hex(value, label):
+    if (not isinstance(value, str) or len(value) > 2 * MAX_FIXTURE_BYTES
+            or len(value) % 2 or re.fullmatch(r"[0-9a-fA-F]*", value) is None):
+        raise ValueError(f"{label} must be even-length hex encoding at most {MAX_FIXTURE_BYTES} bytes")
+
+
+def _fixture_sha256(value, label):
+    if not isinstance(value, str) or re.fullmatch(r"[0-9a-fA-F]{64}", value) is None:
+        raise ValueError(f"{label} must be a SHA-256 hex digest")
+
+
+def _validate_action(step, case_dir, version, fixture_roots):
     _members(step, ("id", "action", "args"), "step")
     step_id, action, args = step["id"], step["action"], step["args"]
     if not isinstance(step_id, str) or IDENTIFIER.fullmatch(step_id) is None:
         raise ValueError("step id must be 1–64 ASCII letters, digits, hyphens or underscores")
-    _choice(action, ACTION_ARGS, f"{step_id} action")
-    _members(args, ACTION_ARGS[action], f"{step_id} args")
+    actions = ACTION_ARGS if version == 1 else ACTION_ARGS | FIXTURE_ACTION_ARGS
+    _choice(action, actions, f"{step_id} action")
+    _members(args, actions[action], f"{step_id} args")
     if action == "command":
         _choice(args["name"], COMMANDS, f"{step_id} command")
     elif action == "logs":
-        _number(args["seconds"], 0.1, 30, f"{step_id} seconds")
+        _number(args["seconds"], 0.1, 30 if version == 1 else 60, f"{step_id} seconds")
         _choice(args["level"], LOG_LEVELS, f"{step_id} log level")
     elif action == "press":
         _choice(args["key"], KEYS, f"{step_id} key")
         _choice(args["kind"], KINDS, f"{step_id} kind")
     elif action == "wait":
-        _number(args["seconds"], 0, 3, f"{step_id} seconds")
+        _number(args["seconds"], 0, 3 if version == 1 else 60, f"{step_id} seconds")
     elif action in ("install", "launch"):
         _app_path(args["remote"])
         if action == "install":
             _text(args["local"], f"{step_id} local path", max_length=4096)
             _fap_path(case_dir / args["local"])
+    elif action in FIXTURE_ACTION_ARGS:
+        remote_path = _fixture_path(args["remote_path"], fixture_roots)
+        if remote_path in fixture_roots:
+            raise ValueError(f"{step_id} remote_path must name a file under a fixture namespace")
+        if action == "write_new_fixture":
+            _fixture_hex(args["hex"], f"{step_id} hex")
+        elif action == "remove_fixture_file":
+            _fixture_sha256(args["expected_sha256"], f"{step_id} expected_sha256")
 
 
-def _validate_assertion(assertion, steps):
+def _validate_assertion(assertion, steps, version):
     _members(assertion, ("step", "check", "expected"), "assertion")
     step, check, expected = assertion["step"], assertion["check"], assertion["expected"]
     _choice(step, steps, "assertion step")
-    _choice(check, ("output_contains", "output_equals", "pixels", "counter_count"), "assertion check")
+    checks = V1_CHECKS if version == 1 else (*V1_CHECKS, *FILE_CHECKS, "screen_region_equals")
+    _choice(check, checks, "assertion check")
+    action, position = steps[step]
     if check.startswith("output_"):
-        if steps[step] not in OUTPUT_ACTIONS:
+        if action not in OUTPUT_ACTIONS:
             raise ValueError(f"{check} requires an output-producing step")
         _text(expected, "expected output")
-    elif steps[step] != "screenshot":
+    elif check in FILE_CHECKS:
+        if action != "read_fixture":
+            raise ValueError(f"{check} requires a read_fixture step")
+        if check == "file_hex":
+            _fixture_hex(expected, "expected file hex")
+        elif check == "file_sha256":
+            _fixture_sha256(expected, "expected file SHA-256")
+        else:
+            _integer(expected, 0, MAX_FIXTURE_BYTES, "expected file size")
+    elif action != "screenshot":
         raise ValueError(f"{check} requires a screenshot step")
+    elif check == "screen_region_equals":
+        _members(expected, ("step", "x", "y", "width", "height"), "screen region")
+        _choice(expected["step"], steps, "reference screenshot step")
+        reference_action, reference_position = steps[expected["step"]]
+        if reference_action != "screenshot" or reference_position >= position:
+            raise ValueError("screen region reference must be an earlier screenshot step")
+        _integer(expected["x"], 0, 127, "region x")
+        _integer(expected["y"], 0, 63, "region y")
+        _integer(expected["width"], 1, 128 - expected["x"], "region width")
+        _integer(expected["height"], 1, 64 - expected["y"], "region height")
     elif check == "counter_count":
         _integer(expected, 0, 8, "expected counter value")
     else:
@@ -166,23 +225,48 @@ def _validate_assertion(assertion, steps):
             seen.add(coordinate)
 
 
-def _parse_case(raw, case_dir):
-    case = json.loads(raw.decode("utf-8"), object_pairs_hook=_strict_object, parse_constant=_invalid_constant)
+def _parse_case(raw, case_dir, *, fixture_roots=None):
+    if len(raw) > MAX_CASE_BYTES:
+        raise ValueError("case is larger than 1 MB")
+    case = json.loads(
+        raw.decode("utf-8"), object_pairs_hook=_strict_object,
+        parse_constant=_invalid_constant, parse_float=_finite_float,
+    )
     _members(case, ("version", "name", "steps", "assertions"), "case")
-    _integer(case["version"], 1, 1, "case version")
+    version = case["version"]
+    _integer(version, 1, 2, "case version")
     _text(case["name"], "case name", max_length=128)
-    if not isinstance(case["steps"], list) or not 1 <= len(case["steps"]) <= 100:
-        raise ValueError("case must have between 1 and 100 steps")
-    if not isinstance(case["assertions"], list) or len(case["assertions"]) > 200:
-        raise ValueError("case assertions must be a list of at most 200 assertions")
+    max_steps, max_assertions = (100, 200) if version == 1 else (500, 500)
+    if not isinstance(case["steps"], list) or not 1 <= len(case["steps"]) <= max_steps:
+        raise ValueError(f"case must have between 1 and {max_steps} steps")
+    if not isinstance(case["assertions"], list) or len(case["assertions"]) > max_assertions:
+        raise ValueError(f"case assertions must be a list of at most {max_assertions} assertions")
+    if fixture_roots is None:
+        fixture_roots = FIXTURE_ROOTS
+    else:
+        fixture_roots = tuple(fixture_roots)
+        if any(not isinstance(root, str) or not FIXTURE_ROOT.fullmatch(root) for root in fixture_roots):
+            raise ValueError("expected canonical /ext/apps_data/hw_verify_ fixture roots")
+        fixture_roots = frozenset(fixture_roots)
     steps = {}
-    for step in case["steps"]:
-        _validate_action(step, case_dir)
+    screenshot_names = set()
+    durations = []
+    for position, step in enumerate(case["steps"]):
+        _validate_action(step, case_dir, version, fixture_roots)
         if step["id"] in steps:
             raise ValueError(f"duplicate step id {step['id']}")
-        steps[step["id"]] = step["action"]
+        steps[step["id"]] = (step["action"], position)
+        if version == 2 and step["action"] == "screenshot":
+            name = step["id"].lower()
+            if name in screenshot_names:
+                raise ValueError(f"duplicate screenshot artifact name for step {step['id']}")
+            screenshot_names.add(name)
+        if step["action"] in ("wait", "logs"):
+            durations.append(step["args"]["seconds"])
+    if version == 2 and math.fsum(durations) > 600:
+        raise ValueError("case wait and log durations must total at most 600 seconds")
     for assertion in case["assertions"]:
-        _validate_assertion(assertion, steps)
+        _validate_assertion(assertion, steps, version)
     return case
 
 
@@ -196,6 +280,8 @@ def _perform(device, action, args, screenshot, case_dir):
     if action == "wait":
         time.sleep(args["seconds"])
         return {"status": "ok", "seconds": args["seconds"]}
+    if action == "write_new_fixture":
+        return device.write_new_fixture(args["remote_path"], bytes.fromhex(args["hex"]))
     method = "capture_logs" if action == "logs" else action
     return getattr(device, method)(**args)
 
@@ -203,6 +289,21 @@ def _perform(device, action, args, screenshot, case_dir):
 def require_ok(result):
     if not isinstance(result, dict) or result.get("status") != "ok":
         raise ValueError(f"device operation did not report success: {result!r}")
+
+
+def _fixture_bytes(entry, evidence_dir):
+    raw = entry["result"].get("raw")
+    if not isinstance(raw, dict) or not isinstance(raw.get("path"), str):
+        raise ValueError("read_fixture did not report a raw artifact path")
+    path = evidence_dir / raw["path"]
+    new_artifacts = {evidence_dir / record["path"] for record in entry["artifacts"]}
+    if path not in new_artifacts or path.resolve() != path:
+        raise ValueError("read_fixture did not produce a new raw artifact inside the evidence directory")
+    with path.open("rb") as stream:
+        data = stream.read(MAX_FIXTURE_BYTES + 1)
+    if len(data) > MAX_FIXTURE_BYTES:
+        raise ValueError("read_fixture raw artifact exceeds the fixture size limit")
+    return data
 
 
 def _assertion_observation(assertion, entry, evidence_dir):
@@ -213,6 +314,14 @@ def _assertion_observation(assertion, entry, evidence_dir):
             raise ValueError("asserted step did not return textual output")
         matched = expected in observed if check == "output_contains" else expected == observed
         return matched, observed
+    if check in FILE_CHECKS:
+        data = _fixture_bytes(entry, evidence_dir)
+        if check == "file_hex":
+            return data.hex() == expected.lower(), data.hex()
+        if check == "file_sha256":
+            observed = hashlib.sha256(data).hexdigest()
+            return observed == expected.lower(), observed
+        return len(data) == expected, len(data)
 
     with Image.open(evidence_dir / f"{entry['id']}.png", formats=["PNG"]) as image:
         if image.size != (128, 64):
@@ -224,6 +333,18 @@ def _assertion_observation(assertion, entry, evidence_dir):
             for point in expected
         ]
         return all(point["rgb"] == (target["value"],) * 3 for point, target in zip(actual, expected)), actual
+    if check == "screen_region_equals":
+        x, y = expected["x"], expected["y"]
+        box = (x, y, x + expected["width"], y + expected["height"])
+        with Image.open(evidence_dir / f"{expected['step']}.png", formats=["PNG"]) as image:
+            if image.size != (128, 64):
+                return False, {"reference_image_size": list(image.size)}
+            reference = image.convert("RGB").crop(box).tobytes()
+        current = pixels.crop(box).tobytes()
+        return current == reference, {
+            "sha256": hashlib.sha256(current).hexdigest(),
+            "reference_sha256": hashlib.sha256(reference).hexdigest(),
+        }
 
     background = pixels.getpixel((14, 40))
     foreground = pixels.getpixel((4, 35))
@@ -262,6 +383,51 @@ def finish_evidence(path, report):
     (path.parent / EVIDENCE_RESERVATION).rmdir()
 
 
+def execute_steps(case, device, evidence_dir, case_dir, report):
+    """Execute a prevalidated case on a claimed device, recording each outcome."""
+    evidence_dir = Path(evidence_dir).resolve()
+    steps = report.setdefault("steps", [])
+    assertions = report.setdefault("assertions", [])
+    checks_by_step = {}
+    for assertion in case["assertions"]:
+        checks_by_step.setdefault(assertion["step"], []).append(assertion)
+    for step in case["steps"]:
+        entry = {**step, "started": stamp()}
+        steps.append(entry)
+        before = _artifacts(evidence_dir)
+        screenshot = evidence_dir / f"{step['id']}.png"
+        try:
+            entry["result"] = _perform(device, step["action"], step["args"], screenshot, case_dir)
+            require_ok(entry["result"])
+            if step["action"] == "screenshot" and screenshot not in _artifacts(evidence_dir) - before:
+                raise ValueError("screenshot did not produce a new PNG artifact")
+            entry["status"] = "OK"
+        except Exception as exc:
+            entry.update(status="ERROR", error=error_record(exc))
+            raise
+        except KeyboardInterrupt:
+            entry.update(status="ERROR", error={"code": "cancelled", "message": "step interrupted"})
+            raise
+        finally:
+            entry["finished"] = stamp()
+            entry["artifacts"] = [
+                file_record(path, evidence_dir) for path in sorted(_artifacts(evidence_dir) - before)
+            ]
+        failed = False
+        for assertion in checks_by_step.get(step["id"], ()):
+            check = {**assertion, "checked": stamp()}
+            assertions.append(check)
+            try:
+                matched, observed = _assertion_observation(assertion, entry, evidence_dir)
+                check.update(status="PASS" if matched else "FAIL", observed=observed)
+                failed |= not matched
+            except Exception as exc:
+                check.update(status="ERROR", error=error_record(exc))
+                raise
+        if failed:
+            return
+
+
 def run_case(case_path, evidence_dir, *, port=None, timeout=5, device_factory=None):
     """Validate the whole case, then return and persist a JSON-compatible receipt."""
     case_path = Path(case_path).resolve()
@@ -297,41 +463,7 @@ def run_case(case_path, evidence_dir, *, port=None, timeout=5, device_factory=No
                 report["probe_artifacts"] = [
                     file_record(path, evidence_dir) for path in sorted(_artifacts(evidence_dir) - initial_files)
                 ]
-            for step in case["steps"]:
-                entry = {**step, "started": stamp()}
-                report["steps"].append(entry)
-                before = _artifacts(evidence_dir)
-                screenshot = evidence_dir / f"{step['id']}.png"
-                try:
-                    entry["result"] = _perform(device, step["action"], step["args"], screenshot, case_path.parent)
-                    require_ok(entry["result"])
-                    if step["action"] == "screenshot" and screenshot not in _artifacts(evidence_dir) - before:
-                        raise ValueError("screenshot did not produce a new PNG artifact")
-                    entry["status"] = "OK"
-                except Exception as exc:
-                    entry.update(status="ERROR", error=error_record(exc))
-                    raise
-                except KeyboardInterrupt:
-                    entry.update(status="ERROR", error={"code": "cancelled", "message": "step interrupted"})
-                    raise
-                finally:
-                    entry["finished"] = stamp()
-                    entry["artifacts"] = [
-                        file_record(path, evidence_dir) for path in sorted(_artifacts(evidence_dir) - before)
-                    ]
-                for assertion in case["assertions"]:
-                    if assertion["step"] != step["id"]:
-                        continue
-                    check = {**assertion, "checked": stamp()}
-                    report["assertions"].append(check)
-                    try:
-                        matched, observed = _assertion_observation(assertion, entry, evidence_dir)
-                        check.update(status="PASS" if matched else "FAIL", observed=observed)
-                    except Exception as exc:
-                        check.update(status="ERROR", error=error_record(exc))
-                        raise
-                if any(check["status"] == "FAIL" for check in report["assertions"]):
-                    break
+            execute_steps(case, device, evidence_dir, case_path.parent, report)
         if any(check["status"] == "FAIL" for check in report["assertions"]):
             report.update(status="FAIL", verdict="fail")
         elif report["assertions"]:

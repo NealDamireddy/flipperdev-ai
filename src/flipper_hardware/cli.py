@@ -11,6 +11,7 @@ from .runner import (
     error_record, file_record, finish_evidence, prepare_evidence, require_ok, run_case, stamp,
 )
 from .transport import discover_devices
+from .verification import validate_spec, verify
 
 
 class JsonParser(argparse.ArgumentParser):
@@ -48,6 +49,16 @@ def _parser():
     build.add_argument("--sdk-dir", type=Path, required=True)
     build.add_argument("--evidence-dir", type=Path, required=True)
     build.add_argument("--timeout", type=float, default=120)
+    validation = sub.add_parser("validate", help="validate a verification specification without hardware")
+    validation.add_argument("spec", type=Path)
+    verification = sub.add_parser("verify", help="build or stage, test and clean up one app")
+    verification.add_argument("spec", type=Path)
+    verification.add_argument("--evidence-dir", type=Path, required=True)
+    verification.add_argument("--port")
+    verification.add_argument("--timeout", type=float, default=5)
+    verification.add_argument("--ufbt", type=Path)
+    verification.add_argument("--sdk-dir", type=Path)
+    verification.add_argument("--build-timeout", type=float, default=120)
     return parser
 
 
@@ -109,6 +120,13 @@ def main(argv=None):
             result = {"status": "OK", "devices": discover_devices()}
         elif args.operation == "run-case":
             result = run_case(args.case, args.evidence_dir, port=args.port, timeout=args.timeout)
+        elif args.operation == "validate":
+            result = validate_spec(args.spec)
+        elif args.operation == "verify":
+            result = verify(
+                args.spec, args.evidence_dir, port=args.port, timeout=args.timeout,
+                ufbt=args.ufbt, sdk_dir=args.sdk_dir, build_timeout=args.build_timeout,
+            )
         elif args.operation == "build":
             result = build_app(args.project, args.ufbt, args.sdk_dir, args.evidence_dir, timeout=args.timeout)
         else:
