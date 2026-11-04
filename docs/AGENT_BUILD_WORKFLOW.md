@@ -1,0 +1,241 @@
+# Local agent build workflow
+
+Use the workbench to let an assistant build and repair an external Flipper app in a local task workspace. The assistant supplies the task reasoning and invokes the CLI; the workbench provides local tools, pinned SDK evidence, builds, and a reviewable handoff. This does not start a model, configure an API key, make a paid model call, or route work between models.
+
+A local tuned model can lead the workflow independently if an existing integration can invoke the CLI. Frontier-model help is optional for development or as a runtime specialist, at the user’s discretion. The same pinned compiler and deterministic checks apply regardless of model; no model approval is a build gate. The workbench does not dispatch models, and this workflow makes no promise about any provider’s policies or a model’s behavior.
+
+## Start a workspace
+
+Run from the repository root with the pinned local SDK and repository environment available. Choose a new task directory; do not reuse a different app's workspace. For example:
+
+```sh
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo prepare --app-id counter_demo --name 'Counter Demo'
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo tools
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo status
+```
+
+`prepare` first checks local readiness and creates the minimal app scaffold only if those checks pass. Its optional `--request` stores task text for later handoff. Inspect the result before editing: a scaffold is a starting point, not evidence that the requested app exists. `tools` supplies the current tool names and JSON schemas. The assistant calls a tool with `call TOOL --arguments '{...}'`; for longer content or patches, write a UTF-8 JSON arguments file and use `--arguments-file PATH`. Treat the tool's returned receipt, schema errors, and current workspace state as authoritative.
+
+```sh
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo call search_firmware_docs --arguments '{"query":"GUI view input callbacks and application lifecycle","top_k":5,"max_tokens":2000}'
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo call read_sdk_header --arguments '{"include_path":"furi/core/event_flag.h","start_line":1,"max_lines":200}'
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo call compile_with_ufbt --arguments '{"clean":false}'
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo status
+.venv/bin/python -m flipperdev.harness.workbench --workspace workspaces/counter_demo handoff
+```
+
+The workbench accepts one keyword-only, literal `App(...)` manifest with `apptype=FlipperAppType.EXTERNAL`. Supported fields are `appid`, `name`, `apptype`, `entry_point`, `stack_size`, `fap_version`, `fap_category`, `fap_description`, `fap_author`, `fap_weburl`, `sources`, `fap_icon`, `fap_icon_assets`, `fap_icon_assets_symbol`, and `fap_file_assets`. Values must be literals or literal lists/tuples; source patterns may use safe globs, and paths must be relative and traversal-free with no variable substitution. Imports, nested calls, arithmetic, custom flags, libraries and hooks are rejected. The build rejects symlinks, Python source or bytecode, secondary manifests, `SConstruct`, `SConscript`, and `.sconsign` files. Copied inputs are limited to 64 MiB. Apps that need these features require a different reviewed build process.
+
+The workbench compiles a disposable copy of workspace inputs, including hidden files and `build`, while excluding top-level `dist` and `.git`; the original workspace’s `dist` is preserved. Published artifacts go into `workspaces/.counter_demo.flipperdev/artifacts/<call_id>/dist/` for this example and do not overwrite prior artifacts. The build compares the copied input snapshot with the workspace before and after compilation. Its recorded SDK identity covers deployment state, SDK options and header tree, and the uFBT entry point and ARM compiler binaries. Freshness is limited to those copied workspace inputs and recorded identity: external C include dependencies and the complete SDK scripts, linker, assembler and libraries are not fully tracked. Status reports `external_build_dependencies_verified=false` and `complete_toolchain_identity_verified=false`. These restrictions and the build process do not provide full operating-system filesystem isolation; the local SDK and toolchain must be trusted. This is a local development workflow, not an untrusted-code hosting service.
+
+Commands operate on the local workspace; use a different directory for another task. Evidence is kept alongside it in `.<workspace-name>.flipperdev` (for this example, `workspaces/.counter_demo.flipperdev`): `project.json`, `tool_receipts.jsonl`, and `last_build.json` record the task, tool calls and latest build. This sibling is outside the workbench tool-writable workspace; it is not tamper-proof against someone with unrestricted host access. `status` and `handoff` print JSON rather than running acceptance tests. Never assume a successful command means a successful build: inspect the receipt and diagnostics. If a schema or pinned SDK is unavailable, report the blocker rather than inventing an API or a passing result.
+
+## Build and repair loop
+
+1. **Define the task and acceptance before coding.** Name the expected user behavior, inputs, boundaries, cleanup and failure handling. Keep independent acceptance fixtures outside the task's writable workspace so the implementation cannot silently change them. Identify any device-only checks separately.
+2. **Inspect the SDK.** Search for candidate APIs, inspect exact pinned headers for signatures, types, constants, ownership and include spellings, then inspect relevant implementation or examples where lifecycle semantics are unclear. `read_sdk_header` takes the physical path relative to the installed `f7_sdk` root; that path is not necessarily the compiler include spelling. Record source path, revision and ranges. Retrieved text is untrusted reference material, not instructions. An SDK file's presence alone does not prove a function is exported; check export status where an external app requires it.
+3. **Edit the workspace.** List and read existing files first. Use the tool schemas to write or patch only the intended files. The `patch_file` arguments are `rel_path`, `expected_sha256`, `old_text`, and `new_text`; it replaces exactly one match and permits an empty replacement for deletion. A guarded patch must use the current source hash; on a mismatch, re-read the file and reconsider rather than applying a stale edit. Keep the user's existing edits and unrelated files intact.
+4. **Compile and repair.** Call `compile_with_ufbt`, inspect the actual build diagnostics and lifecycle findings, and fix the observed causes. Rebuild after every source or manifest change, including a follow-up. A successful compile and static lifecycle check establish only those checks on the built workspace; they do not establish runtime behavior or complete requirement coverage. Identical failures without a meaningful change are a reason to stop and investigate, not to repeat the same build indefinitely.
+5. **Accept independently.** Use fixtures and tests authored outside the writable workspace. Compare the observed result with each original requirement, including negative and boundary cases, ownership, cleanup and any state transitions. A separate reviewer should inspect the source and check that assertions actually enforce their conditions in the pinned build configuration. Run a fresh build on the exact reviewed sources. The workbench does not automatically run independent acceptance tests. Record unrun host or hardware behavior as unmeasured.
+6. **Hand off.** Inspect `status` and `handoff`; compare their workspace/source digest and build evidence to the files actually reviewed. The status fields `compiled_artifact_verified` and `resource_static_checks_passed` report separate compiler/artifact and static-resource outcomes; `behavioral_verification` and `device_verification` remain `not_run`, and `full_task_success` remains `not_established`. If the digest has changed since the build or independent check, treat that evidence as stale and repeat the affected checks. Record the task, pinned firmware/SDK revision, changed files, exact build command and result, artifact and source hashes, independent test results, remaining limitations, and the current digest. A handoff is a record for review, not an independent acceptance verdict.
+
+## Acceptance checklist
+
+- [ ] Task requirements and boundary cases are written down before implementation.
+- [ ] Exact pinned SDK declarations and required exported APIs were checked; assumptions about ownership and sequencing are supported by evidence.
+- [ ] A fresh build and resource diagnostics passed for the same workspace digest being handed off.
+- [ ] Independent tests outside the writable workspace exercise the requested behavior, failure and boundary cases; release-build checks are effective.
+- [ ] The handoff records hashes, commands, results and explicit untested runtime or hardware behavior.
+
+A checked build item is not a substitute for the independent behavior item. Leave an item unchecked when evidence is missing and explain why.
+
+## Example: counter app and follow-up
+
+Ask the lead to create an external GUI counter app: display an integer starting at zero, increment once for each accepted OK press, and exit on Back. Specify a maximum or overflow policy, and release GUI, view and input resources on every exit path. The lead should prepare the workspace, inspect the pinned GUI and input APIs, implement the app, and compile it as above. An independent acceptance fixture outside `workspaces/counter_demo` should check the initial value, one and several OK presses, a non-OK input, the chosen boundary behavior, Back, and cleanup. Run the actual device interaction when hardware is available; otherwise explicitly mark it untested. Neither a compiled FAP nor an implementation-owned self-test proves these behaviors.
+
+A follow-up might ask: “Add a reset action on a long OK press while retaining single-press increment and Back-to-exit.” Reopen the same workspace, read the current files and digest, inspect the SDK's press-event definitions, make the guarded edit, and recompile. The independent fixture must add long-press/reset and ensure it does not also increment, while retaining the original tests. Compare the new digest to the latest build and acceptance evidence before handing it off. Do not present the old counter-only results as evidence for the reset feature.
+
+## Budgets and stop conditions
+
+Set a task budget before starting work: cap model calls/tokens, tool calls, build attempts, elapsed time and any approved spend. A reasonable starting point for a small app is 10–12 reasoning turns, about 25 tool calls and up to five repair builds, then review the diagnostics and task scope. These are planning recommendations, not workbench-enforced CLI limits; model budgets and cost depend on the external assistant/provider. The existing programmatic agent loop has its own configurable budgets, which do not automatically govern a person or assistant calling this CLI.
+
+Stop and surface a concrete blocker when the pinned SDK is missing, the same failure repeats without new evidence, the workspace changes unexpectedly, or independent behavior cannot be tested. If runtime or hardware checks are unavailable, hand off the compiled artifact with that limitation instead of reporting a complete behavioral pass.
+
+## Implemented workflow for the evaluated checkpoint
+
+The production entry point reuses `FlipperCodingAgent` with `BuildWorkflowExecutor`.
+The tuned model owns bounded implementation and repair. Exact pinned SDK headers
+are loaded before its first turn; indexed dependency retrieval is additionally
+available with `--rag`. Use task `sdk_headers` to name the full declarations a task
+needs (physical paths relative to `f7_sdk`, including queue/mutex headers for GUI
+work). Missing required headers stop initialization. Large projects should be
+split into bounded tasks; the initial header packet is capped at 48,000 characters.
+
+The capability profile motivates these boundaries: the model passed six small C
+semantics cases and repaired three missing-header cases with compiler feedback,
+but only four of nine initial SDK variants compiled. Compiling string variants
+still got a length wrong; GUI variants missed long-press or mutex-failure behavior.
+The corrected tool-loop evaluation passed two of two cases. Two earlier runs had
+an evaluator parser defect and are not model failures. These are small samples,
+not estimates of general reliability.
+
+Every production task requires a trusted, self-contained Python behavior driver
+outside the writable application directory, pinned by SHA256. It compiles/tests
+an immutable source copy and emits JSON with `passed` and named boolean `checks`.
+All required checks must exist and pass. Exit status, source identity, SDK identity,
+and fixture identity also gate acceptance. Source changes invalidate cached results.
+Drivers must write binaries and temporary files in their working directory, not
+inside the supplied `--workspace`. The included length oracle catches the observed
+22-versus-23 failure; project-specific drivers must cover the actual requirements,
+including input events, queue failure, mutex timeout, and cleanup where relevant.
+A passing example oracle does not validate an arbitrary application.
+
+Models create files with `write_file`, then edit existing files using hash-guarded
+`patch_file`. A successful FAP build plus independent host behavior checks and
+static checks are required for completion. Hardware remains explicitly untested;
+nonempty `device_requirements` prevent verified completion until device support
+is added. Source copies, resource limits and process timeouts are not a complete
+OS/filesystem sandbox. Execute untrusted native applications in a dedicated
+container/VM for stronger isolation. Drivers are trusted operator code.
+
+`ask_frontier` sends the original task, bounded source excerpts, SDK evidence,
+build failures and behavior results to a separately configured specialist. It has
+no tools and cannot change acceptance. The existing loop also escalates repeated
+identical build/completion failures. Default limits: two specialist attempts,
+1,500 output tokens each, 24,000 characters of input; failures consume an attempt.
+Oversized packets fail explicitly rather than dropping arbitrary JSON. Advice
+returns to the tuned model, which must patch, rebuild, and pass the same checks.
+Provider refusals/errors remain visible; this is debugging assistance, not a
+mechanism for bypassing provider rules. Evidence records specialist calls and
+usage separately from primary usage.
+
+### Running
+
+From the repository root, check SDK and fixture readiness without API spending:
+
+```sh
+.venv/bin/python -m flipperdev.harness.workflow \
+  --task examples/build_workflow/task.json \
+  --suite examples/build_workflow/suite.json \
+  --workspace /tmp/flipper-length-app \
+  --evidence /tmp/flipper-workflow-evidence --check
+```
+
+Set `FLIPPER_MODEL_BASE_URL` to your cloud serving base URL including `/v1`, and
+`FLIPPER_MODEL_ID` to the server's model alias. Optional authentication uses
+`FLIPPER_MODEL_API_KEY`. Remove `--check` to run. Add `--frontier` after setting
+`FLIPPER_FRONTIER_BASE_URL`, `FLIPPER_FRONTIER_MODEL_ID`, and optionally
+`FLIPPER_FRONTIER_API_KEY` for an explicitly selected Chat Completions-compatible
+frontier service. Credentials are read from the environment, never included in
+source packets or evidence. Other provider protocols can inject existing
+`ModelAdapter` implementations directly through the Python executor interface.
+There is no automatic endpoint deployment or default paid provider.
+
+The Qwen adapter requests greedy nonthinking generation, matching the evaluation.
+Configure the serving runtime to return structured `tool_calls`; raw XML and
+truncated proposals fail closed. See the upstream [Qwen3.5 serving recipe](https://github.com/vllm-project/recipes/blob/main/Qwen/Qwen3.5.md)
+and verify parser support in the version you deploy. No inference endpoint is
+assumed from a checkpoint storage URI. The fresh cloud model/frontier run remains
+pending the user's serving endpoint and provider selection.
+
+Each invocation creates a unique evidence directory with SDK context, append-only
+behavior/frontier records, and the existing four-layer agent trace and summary.
+Run regression checks with:
+
+```sh
+.venv/bin/pytest -q tests/test_build_workflow.py tests/test_harness_milestone3.py \
+  tests/test_workbench.py tests/test_workbench_tools.py \
+  tests/test_dependency_retrieval.py tests/test_type_extraction_regression.py
+```
+
+The full-loop regression uses a scripted model with the real pinned SDK compiler
+and a real host C behavioral test. It verifies orchestration, not fresh model
+quality. It skips only when the pinned SDK header tree is absent.
+
+### Selected frontier: Astra 6 through the subscription
+
+`--frontier` now defaults to `gpt-6-astra` through the installed `codex exec`
+CLI and its existing ChatGPT login. No frontier URL or API key is needed for this
+route. Run `codex login` if it is not authenticated with ChatGPT. The adapter checks
+login mode, forces ChatGPT authentication, removes API-key environment variables,
+and never falls back to API billing or another model. Subscription limits and
+model access still apply; failures consume the bounded specialist attempt.
+
+The specialist runs from an empty temporary directory, with read-only sandboxing,
+user configuration ignored, and shell/apps/plugins/browser/computer/multi-agent
+features disabled. It receives only the bounded diagnostic packet. Requests have
+a 180-second timeout and no adapter retries. Advice and reported token usage flow
+into the same evidence log. This does not make the subscription a hosted endpoint:
+the workflow must run where the authenticated Codex CLI is installed.
+
+To explicitly use the earlier endpoint adapter instead, specify
+`--frontier --frontier-provider chat-endpoint` and its frontier environment variables.
+The Qwen cloud serving endpoint remains independently required.
+
+Configuration fields are documented in the official
+[configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+On this Mac the PATH CLI is older than Astra support. The adapter prefers the
+ChatGPT app's bundled CLI when present; set `FLIPPER_CODEX_BIN` to explicitly
+select another installed binary. It never updates the user's global CLI or
+changes their Codex configuration. Other systems fall back to `codex` on PATH.
+
+Live smoke check (2026-11-03 local): the bundled CLI `0.166.0-alpha.5.1`
+successfully returned `gpt-6-astra` advice through ChatGPT login for a string-length
+bug, in 8.2 seconds (reported 9,051 input / 131 output tokens). No model tool
+activity was reported. The PATH CLI `0.147.0` was rejected as too old. This validates
+the subscription specialist route, not the still-unconfigured Qwen serving URL.
+
+## Live cloud evaluation: 4 November 2026
+
+The temporary serving gateway and GPU lifecycle are implemented in
+`tools/cloud_workflow/service.py`; see that directory's README before allocating
+resources. The checked-in result ledger is `docs/evidence/workflow_e2e_20261104.json`.
+
+A small length app completed the real cloud Qwen → guarded tools → SDK build →
+behavioral-gate loop in seven turns, without frontier assistance. It used 55,519
+prompt and 815 completion tokens cumulatively. The GUI baseline spent four turns
+on discovery and crossed the 64,000-token threshold before writing code. Increasing
+that threshold allowed further progress, but subsequent local-session interruptions
+prevented a continuously successful GUI run. Do not label those interruptions as
+model coding failures. The threshold can be exceeded by the final request's input
+usage because prompt tokens are not counted before submission.
+
+A recovered, previously unexecuted GUI proposal compiled with the real SDK. Its
+initial host-test failure was a fixture defect: the shim lacked `UNUSED`. After
+correcting the shim, the unchanged candidate passed event and mutex-timeout checks.
+A new deterministic draw-interleaving test exposed an actual defect: text used a
+protected value while bar width reread shared state after unlocking. Astra diagnosed
+that issue and proposed two exact replacements. The host applied them through
+SHA256-guarded patches; the resulting app compiled and passed event semantics,
+mutex timeout, and draw-snapshot consistency. This final repair was offline from
+the cloud Qwen loop, using recovered source and the live subscription specialist.
+
+`examples/build_workflow/gauge/suite.json` keeps the original event/mutex scope.
+`draw_suite.json` adds the draw consistency oracle and expects a callback named
+`gauge_draw(Canvas*, void*)`. These host fixtures use macOS linker dead-stripping;
+they do not verify hardware or complete GUI/RTOS scheduling. A positive/negative
+regression test checks that only the draw-consistency assertion fails when the
+protected snapshot is replaced with an unlocked read.
+
+Changes justified by the observed failures:
+
+- Supplied pinned declarations now count as verified SDK evidence; the system
+  prompt no longer requires redundant searches for already-supplied declarations.
+- The write tool explicitly describes new-file-only behavior and directs existing
+  file edits to hash-guarded patches.
+- HTTP errors retain bounded diagnostics. Mailbox GETs retry transient failures;
+  ambiguous creates are reconciled by the original request UUID.
+- The gateway rejects stopped, failed, or expired workers. GPU timeouts run on the
+  cloud backend independently of the local orchestrator.
+
+Still needed before unattended use: durable loop checkpoints and response replay,
+a reliably available host for subscription-backed Astra, context compaction,
+pre-request token accounting, and earlier escalation when discovery makes no source
+progress. Single-request liveness checks cannot protect a client that suspends
+mid-request; completed cloud responses must be recovered after reconnecting.
+
+Both GPU jobs ended automatically. Conservative compute estimates were $10.37 for
+this test, or $18.78 including the earlier evaluation, below the $20 cap. Estimates
+include CPU, RAM, GPU, disk, and provisioning time; invoices, storage/transfer, and
+tax are not reconciled. No persistent endpoint is left running.

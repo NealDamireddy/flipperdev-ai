@@ -1,0 +1,8 @@
+{
+  "driver": "check_length.py",
+  "sha256": "27e99c381430506b3c2008c85eff236af75f06efa78b188c614cd32fea4a8f31",
+  "required_checks": [
+    "length_boundaries"
+  ],
+  "timeout_seconds": 30
+}
