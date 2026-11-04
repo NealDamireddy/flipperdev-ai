@@ -239,3 +239,75 @@ Both GPU jobs ended automatically. Conservative compute estimates were $10.37 fo
 this test, or $18.78 including the earlier evaluation, below the $20 cap. Estimates
 include CPU, RAM, GPU, disk, and provisioning time; invoices, storage/transfer, and
 tax are not reconciled. No persistent endpoint is left running.
+
+## Controlled context comparison — 2026-11-04
+
+The [comparison ledger](evidence/retrieval_comparison_20261104.json) records ten
+fresh multi-turn GUI gauge runs of the same tuned checkpoint: five conditions,
+two runs each, 12 model turns and 256,000 cumulative tokens per run. Every run
+received the same eight pinned SDK headers, acceptance interface, scaffold tool,
+compiler and external host tests. Astra was disabled to avoid masking Qwen's errors.
+This is one task with exploratory repeats, not a general capability benchmark.
+
+| Condition | Verified inside loop | Final files pass separate verification | Mean input tokens |
+| --- | ---: | ---: | ---: |
+| Legacy search instruction | 1/2 | 2/2 | 181,736 |
+| Supplied declarations count as verified | 2/2 | 2/2 | 182,612 |
+| Same context, lookup tools removed | 0/2 | 0/2 | 205,249 |
+| Compact lookup/compiler responses | 2/2 | 2/2 | 176,790 |
+| Compact responses, shorter task wording | 0/2 | 2/2 | 184,729 |
+
+All ten runs made **zero live SDK lookups**. They wrote C by turn 5 or 6. The new
+initial packet differs from the earlier end-to-end experiment, so this does not
+isolate the cause of the earlier search loop. Changing the search sentence alone
+did not materially reduce cost. Removing tools changes generation even when those
+tools would not have been called; the fixed-packet failures do not establish that
+missing retrieved knowledge caused the logic errors. Compact responses reduced
+mean input tokens by about 3.2% relative to full responses. Cumulative input usage
+counts history resent each turn; the largest individual prompt was 25,149 tokens.
+
+Five runs finished verified in the loop. Three additional final applications
+passed unchanged-source build and behavior checks afterward: both short-prompt
+runs exhausted their turns on a correct repair, while one legacy run was delayed
+by a host shim missing valid `canvas_width`/`canvas_height` APIs. Its exact earlier
+source also passes with the corrected shim. Both fixed-packet runs still fail event
+semantics. Never merge these post-run checks into the autonomous completion score.
+
+Evaluator defects are part of the findings. An initial pilot was excluded because
+its draw test assumed an unstated bar width. Frozen `draw_suite_v2.json` uses a
+layout-independent race check. The default `draw_suite.json` now uses the v3 shim
+with canvas dimensions; the comparison's v2 protocol and raw scores are preserved.
+These tests still cover a constrained callback interface, not full device behavior.
+
+### Architecture priorities supported by this evidence
+
+These are follow-up changes, not claims that the production loop already does them:
+
+1. **Controller-owned setup:** generate and preserve the manifest; eight runs added
+   a `requires` field rejected by this harness. Treat this as a harness contract
+   mismatch, not proof that the firmware SDK rejects that field.
+2. **Simpler guarded editing:** offer file replacement tied to the last observed
+   source version. Keep concurrency/hash checks in the executor. Train exact tool
+   schemas; unsupported arguments and attempted overwrites wasted turns.
+3. **Current-state context:** carry the task, relevant declarations, current source
+   versions and latest diagnostic/counterexample. Store old patches, full receipts
+   and provenance outside model context. Deduplicate targeted lookups; do not ban
+   lookup when a concrete compiler error identifies a missing declaration.
+4. **Controller-owned verification:** combine compile and behavior feedback into
+   one compact result and always reserve a final verification pass after the last
+   edit. Return semantic counterexamples such as “short OK at 0 must remain 0.”
+5. **Evidence-triggered Astra assistance:** escalate repeated failure of the same
+   requirement or repeated no-progress edits. Send current relevant code, the
+   failing counterexample and attempted fixes, not the entire transcript. Apply
+   advice through guarded tools and rerun independent checks. No Astra calls were
+   made in this controlled comparison; prior assisted repair evidence is separate.
+
+Prioritize fine-tuning on schema-valid tool trajectories, correct event semantics,
+repair from counterexamples and knowing when to request help. The evidence does
+not support adding a large agent team or more broad documentation searches first.
+
+The cloud job ended `JOB_STATE_SUCCEEDED`; gateway and watchdog are stopped.
+Estimated compute including provisioning was **$8.63 of the additional $20 cap**.
+This is a catalog-price estimate, not a reconciled invoice. The transport now
+recovers responses by stable request ID; full agent-process checkpoint/resume
+remains unimplemented. No persistent endpoint is left running.

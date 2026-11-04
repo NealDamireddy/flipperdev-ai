@@ -1,0 +1,8 @@
+App(
+    appid="gauge",
+    name="Gauge",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="gauge_app",
+    stack_size=4096,
+    fap_category="Tools",
+)

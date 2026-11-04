@@ -38,10 +38,10 @@ def test_comparison_executor_accepts_verified_gui_control(tmp_path,monkeypatch):
 
 
 def test_draw_oracle_accepts_other_width_and_rejects_race(tmp_path):
-    spec=importlib.util.spec_from_file_location('draw_v2',ROOT/'examples/build_workflow/gauge/check_draw_snapshot_v2.py')
+    spec=importlib.util.spec_from_file_location('draw_v3',ROOT/'examples/build_workflow/gauge/check_draw_snapshot_v3.py')
     driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
     for name,filename,expected in [('correct','gui_gauge_after_astra.c',0),('race','gui_gauge_before_astra.c',1)]:
-        source=tmp_path/(name+'.c');source.write_text((ROOT/'docs/evidence'/filename).read_text().replace('108','46'))
+        source=tmp_path/(name+'.c');source.write_text((ROOT/'docs/evidence'/filename).read_text().replace('108','46').replace('canvas_clear(canvas);', 'canvas_clear(canvas); UNUSED(canvas_width(canvas)); UNUSED(canvas_height(canvas));'))
         result=driver.run(source,tmp_path/name)
         assert result['compile_returncode']==0,result['compile_stderr']
         assert result['runs'][2]['returncode']==expected
