@@ -119,3 +119,27 @@ def test_read_timeout_retries_but_mutation_timeout_does_not(monkeypatch):
     calls.clear()
     with pytest.raises(TimeoutError):service.api('https://example.invalid/create','POST',{})
     assert calls==['POST']
+
+
+def test_session_cap_and_cloud_absolute_deadline(monkeypatch,tmp_path):
+    import json,time,sys
+    now=time.time()
+    (tmp_path/'fresh_price_check.json').write_text(json.dumps({'observed_unix':now,'hourly_usd':6}))
+    (tmp_path/'checkpoint_preflight.json').write_text(json.dumps({'sha256':service.EXPECTED,'matches':True}))
+    argv=['service.py','submit','--prefix','studio-test','--evidence',str(tmp_path),'--runtime-seconds','1800','--prior-spend-usd','0','--compute-cap-usd']
+    monkeypatch.setattr(sys,'argv',argv+['2'])
+    with pytest.raises(ValueError,match='Budget'):service.main()
+    calls=[]
+    def api(url,method='GET',body=None):
+        calls.append((method,body))
+        return {} if method=='GET' else {'name':'projects/test/jobs/1','state':'JOB_STATE_PENDING'}
+    monkeypatch.setattr(service,'api',api)
+    monkeypatch.setattr(sys,'argv',argv+['5'])
+    service.main()
+    job=json.loads((tmp_path/'job_spec.json').read_text())
+    args=job['jobSpec']['workerPoolSpecs'][0]['containerSpec']['args']
+    assert now+1700<float(args[-1])<time.time()+1800
+    assert 'float(sys.argv[3])-time.time()' in args[1]
+    assert json.loads((tmp_path/'submit_intent.json').read_text())['compute_cap_usd']==5
+    assert len([c for c in calls if c[0]=='POST'])==1
+    with pytest.raises(ValueError,match='already attempted'):service.main()

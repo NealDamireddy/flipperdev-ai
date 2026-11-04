@@ -117,3 +117,35 @@ def test_gauge_fixture_supports_declared_canvas_color_api(tmp_path):
         result=ex.verify_behavior()
         assert result['passed'],result
     finally:ex.close()
+
+
+def test_source_patch_and_noop_guards(tmp_path):
+    ex=ControllerWorkflowExecutor(tmp_path/'workspace',behavior_suite=None,evidence_dir=tmp_path/'evidence',enable_rag=False,use_dense_rag=False)
+    task=CodingTaskSpec(task_id='patch_demo',title='Patch demo',task_kind='synthesis',user_prompt='A minimal app')
+    try:
+        ex.prepare_context(task)
+        old=ex.sandbox.read_file('main.c')
+        same=ex.execute_tool_call(NormalizedToolCall(call_id='same',tool_name='write_source',arguments={'rel_path':'main.c','content':old['content'],'expected_sha256':old['sha256']}))
+        assert not same.tool_result.success
+        patch=ex.execute_tool_call(NormalizedToolCall(call_id='patch',tool_name='patch_source',arguments={'rel_path':'main.c','expected_sha256':old['sha256'],'old_text':old['content'],'new_text':old['content']+'\n/* repair */\n'}))
+        assert patch.tool_result.success,patch
+        assert patch.tool_name=='patch_source'
+        assert not ex.verify_behavior()['passed']
+        fam=ex.sandbox.read_file('application.fam')
+        blocked=ex.execute_tool_call(NormalizedToolCall(call_id='blocked',tool_name='patch_source',arguments={'rel_path':'application.fam','expected_sha256':fam['sha256'],'old_text':fam['content'],'new_text':'bad'}))
+        assert not blocked.tool_result.success
+    finally:ex.close()
+
+
+def test_cancelled_response_does_not_apply_source(tmp_path):
+    cancelled=[False]
+    primary=DeterministicReplayAdapter([])
+    def generate(request):
+        cancelled[0]=True
+        return turn('write_source',{'rel_path':'unexpected.c','content':'bad','expected_sha256':None})
+    primary.generate_turn=generate
+    task=CodingTaskSpec(task_id='cancel_demo',title='Cancel',task_kind='synthesis',user_prompt='Test cancellation')
+    factory=partial(ControllerWorkflowExecutor,behavior_suite=None,evidence_dir=tmp_path/'evidence')
+    result=FlipperCodingAgent(primary,executor_factory=factory,enable_rag=False,use_dense_rag=False,should_stop=lambda:cancelled[0]).run_task(task,tmp_path/'workspace',tmp_path/'evidence')
+    assert result.stop_reason.value=='USER_CANCELLED'
+    assert not (tmp_path/'workspace/unexpected.c').exists()
