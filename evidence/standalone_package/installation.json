@@ -1,0 +1,71 @@
+{
+  "scratch": "/tmp/flipper-standalone-m1-id3j97zf",
+  "workspace": "/tmp/flipper-standalone-m1-id3j97zf/workspace",
+  "venv": "/tmp/flipper-standalone-m1-id3j97zf/venv",
+  "wheel": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/standalone_package/flipper_hardware_harness-0.4.0-py3-none-any.whl",
+  "wheel_sha256": "7bc16c9ff8984befdb5a3920ea57b2d6d46f6bc50cdd7d0c0bb8aba117a5eca2",
+  "pythonpath_removed": true,
+  "runtime": {
+    "module_path": "/tmp/flipper-standalone-m1-id3j97zf/venv/lib/python3.12/site-packages/flipper_hardware/__init__.py",
+    "version": "0.4.0",
+    "dependencies": [
+      "pyserial>=3.5",
+      "Pillow>=10",
+      "pytest>=8; extra == \"test\"",
+      "ufbt==0.2.6; extra == \"build\""
+    ]
+  },
+  "validation": [
+    {
+      "case": "counter-negative.verify.json",
+      "exit_code": 0,
+      "stdout": {
+        "status": "OK",
+        "name": "Deliberately failing counter assertion",
+        "app": {
+          "project": "../examples/counter_app",
+          "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+        },
+        "fixture_roots": [],
+        "steps": 18,
+        "assertions": 6
+      },
+      "stderr": ""
+    },
+    {
+      "case": "counter.verify.json",
+      "exit_code": 0,
+      "stdout": {
+        "status": "OK",
+        "name": "Counter build and hardware lifecycle",
+        "app": {
+          "project": "../examples/counter_app",
+          "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+        },
+        "fixture_roots": [],
+        "steps": 18,
+        "assertions": 6
+      },
+      "stderr": ""
+    },
+    {
+      "case": "pomodoro.verify.json",
+      "exit_code": 0,
+      "stdout": {
+        "status": "OK",
+        "name": "Public Pomodoro settings lifecycle",
+        "app": {
+          "artifact": "../experiments/flipp_pomodoro/builds/official_1_5_1_final/hw_verify_pomodoro.fap",
+          "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+          "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap"
+        },
+        "fixture_roots": [
+          "/ext/apps_data/hw_verify_pomodoro"
+        ],
+        "steps": 33,
+        "assertions": 8
+      },
+      "stderr": ""
+    }
+  ]
+}
