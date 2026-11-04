@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .device import APP_PATH, MAX_FAP_BYTES, Device
+from .device import APP_PATH, MAX_FAP_BYTES, Device, _fap_name
 from .errors import HarnessError
 
 
@@ -19,6 +19,7 @@ KINDS = ("short", "long")
 LOG_LEVELS = ("default", "error", "warn", "info", "debug", "trace")
 IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,64}")
 MAX_CASE_BYTES = 1_000_000
+EVIDENCE_RESERVATION = ".capture-in-progress"
 
 
 def stamp():
@@ -89,11 +90,13 @@ def _app_path(remote):
 
 
 def _fap_path(local):
-    if local.suffix != ".fap" or not local.is_file() or not 4 <= local.stat().st_size <= MAX_FAP_BYTES:
-        raise ValueError("local path must point to a FAP of at most 8 MiB")
+    if local.suffix != ".fap" or not local.is_file():
+        raise HarnessError("invalid_fap", "Local path must point to a regular .fap file")
     with local.open("rb") as stream:
-        if stream.read(4) != b"\x7fELF":
-            raise ValueError("local path must contain a FAP ELF header")
+        data = stream.read(MAX_FAP_BYTES + 1)
+    if len(data) > MAX_FAP_BYTES:
+        raise HarnessError("invalid_fap", "FAP exceeds the 8 MiB size limit")
+    _fap_name(data)
 
 
 ACTION_ARGS = {
@@ -243,15 +246,26 @@ def _artifacts(directory):
 def prepare_evidence(path):
     directory = Path(path).resolve()
     directory.mkdir(parents=True, exist_ok=True)
-    if any(directory.iterdir()):
+    reservation = directory / EVIDENCE_RESERVATION
+    try:
+        reservation.mkdir()
+    except FileExistsError as exc:
+        raise ValueError(f"evidence directory is already reserved: {directory}") from exc
+    if any(entry != reservation for entry in directory.iterdir()):
+        reservation.rmdir()
         raise ValueError(f"evidence directory must be empty: {directory}")
     return directory
 
 
+def finish_evidence(path, report):
+    write_json(path, report)
+    (path.parent / EVIDENCE_RESERVATION).rmdir()
+
+
 def run_case(case_path, evidence_dir, *, port=None, timeout=5, device_factory=None):
     """Validate the whole case, then return and persist a JSON-compatible receipt."""
-    evidence_dir = prepare_evidence(evidence_dir)
     case_path = Path(case_path).resolve()
+    evidence_dir = prepare_evidence(evidence_dir)
     report = {
         "status": "ERROR", "verdict": "error", "started": stamp(), "device": None,
         "steps": [], "assertions": [], "cleanup_errors": [],
@@ -341,5 +355,5 @@ def run_case(case_path, evidence_dir, *, port=None, timeout=5, device_factory=No
                 report.update(status="ERROR", verdict="error")
         report["finished"] = stamp()
         report["artifacts"] = [file_record(path, evidence_dir) for path in sorted(_artifacts(evidence_dir))]
-        write_json(evidence_dir / "report.json", report)
+        finish_evidence(evidence_dir / "report.json", report)
     return report

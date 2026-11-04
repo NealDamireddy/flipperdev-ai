@@ -8,7 +8,7 @@ from .build import build_app
 from .device import Device
 from .runner import (
     COMMANDS, KEYS, KINDS, LOG_LEVELS, _app_path, _fap_path, _number,
-    error_record, file_record, prepare_evidence, require_ok, run_case, stamp, write_json,
+    error_record, file_record, finish_evidence, prepare_evidence, require_ok, run_case, stamp,
 )
 from .transport import discover_devices
 
@@ -98,7 +98,7 @@ def _device_operation(args):
             file_record(path, directory) for path in sorted(directory.rglob("*"))
             if path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(directory)
         ]
-        write_json(directory / "operation.json", report)
+        finish_evidence(directory / "operation.json", report)
     return report
 
 

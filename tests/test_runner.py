@@ -1,11 +1,13 @@
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 from PIL import Image, ImageDraw
 
-from flipper_hardware.runner import run_case
+from flipper_hardware.runner import finish_evidence, prepare_evidence, run_case
 
 
 class FakeDevice:
@@ -80,6 +82,51 @@ def test_invalid_later_step_prevents_device_factory(tmp_path):
     report = run_case(source, tmp_path / "evidence", device_factory=lambda *a, **kw: pytest.fail("device opened"))
     assert report["status"] == "ERROR"
     assert "project-owned" in report["error"]["message"]
+
+
+def test_invalid_fap_manifest_prevents_device_factory(tmp_path):
+    (tmp_path / "invalid.fap").write_bytes(b"\x7fELF" + bytes(52))
+    steps = [
+        {"id": "first", "action": "probe", "args": {}},
+        {
+            "id": "install",
+            "action": "install",
+            "args": {"local": "invalid.fap", "remote": "/ext/apps/Tools/hw_verify_counter.fap"},
+        },
+    ]
+    report = run_case(
+        _case(tmp_path, steps, []),
+        tmp_path / "evidence",
+        device_factory=lambda *a, **kw: pytest.fail("device opened with an invalid FAP"),
+    )
+    assert report["status"] == "ERROR"
+    assert report["error"]["code"] == "invalid_fap"
+    assert report["steps"] == []
+
+
+def test_evidence_directory_reservation_prevents_concurrent_writers(tmp_path):
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    ready = Barrier(2)
+
+    def reserve():
+        ready.wait(timeout=5)
+        try:
+            return prepare_evidence(evidence)
+        except ValueError as exc:
+            return str(exc)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(reserve)
+        second = pool.submit(reserve)
+        results = [first.result(timeout=5), second.result(timeout=5)]
+    assert results.count(evidence) == 1
+    assert any("already reserved" in str(result) for result in results)
+    finish_evidence(evidence / "report.json", {"status": "OK"})
+    assert sorted(path.name for path in evidence.iterdir()) == ["report.json"]
+    with pytest.raises(ValueError, match="must be empty"):
+        prepare_evidence(evidence)
+    assert json.loads((evidence / "report.json").read_text()) == {"status": "OK"}
 
 
 def test_no_assertions_yields_observation(tmp_path):

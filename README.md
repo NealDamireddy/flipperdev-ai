@@ -125,3 +125,17 @@ Use exit codes to distinguish results.
 The [diagnostic case](examples/cases/diagnostic.json) deliberately has no
 assertions. Use the [counter case](examples/cases/counter.json) for a test
 verdict. Offline fixtures and live receipts are separate evidence.
+
+## Recorded hardware run
+
+The counter case passed 14 assertions across 42 steps on a Flipper Zero
+running Official 1.5.1. The report includes the screenshots, raw evidence
+hashes and successful lease release. [Counter run report](evidence/live_counter_v1/report.json)
+
+The wrapper build produced the FAP used for the verified install. The earlier
+install attempts recorded an RPC status error and a timeout. Their receipts
+remain alongside the successful install.
+[Build receipt](evidence/live_wrapper_build_v1/build.json) ·
+[Verified install](evidence/live_install_v3/operation.json) ·
+[First attempt](evidence/live_install_v1/operation.json) ·
+[Second attempt](evidence/live_install_v2/operation.json)

@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 from .errors import HarnessError
-from .runner import _number, error_record, file_record, prepare_evidence, stamp, write_json
+from .runner import _number, error_record, file_record, finish_evidence, prepare_evidence, stamp, write_json
 
 
 def _source_snapshot(project, staged):
@@ -145,5 +145,5 @@ def build_app(project, ufbt, sdk_dir, evidence_dir, *, timeout=120):
         report["finished"] = stamp()
         if log.exists():
             report["log"] = file_record(log, evidence_dir)
-        write_json(evidence_dir / "build.json", report)
+        finish_evidence(evidence_dir / "build.json", report)
     return report
