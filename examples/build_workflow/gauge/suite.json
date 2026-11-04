@@ -1,0 +1,9 @@
+{
+  "driver": "check_gauge.py",
+  "sha256": "1076959e7625e2248a2bc11520260f8eb1304f98543c4e9f71c37ce5a4ee1908",
+  "required_checks": [
+    "event_semantics",
+    "mutex_timeout"
+  ],
+  "timeout_seconds": 45
+}

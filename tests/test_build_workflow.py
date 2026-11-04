@@ -1,4 +1,5 @@
 import hashlib
+import sys
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -129,3 +130,55 @@ def test_repeated_behavior_failure_escalates_and_repairs(tmp_path):
     assert specialist.recorded_requests[0].tools == []
     assert 'length_boundaries' in specialist.recorded_requests[0].messages[-1].content
     assert any('FRONTIER ADVISORY' in m.content for r in primary.recorded_requests for m in r.messages)
+
+
+def test_workflow_write_tool_describes_guarded_edit_contract(executor):
+    spec=next(s for s in executor.get_tool_specs(False) if s.name=='write_file')
+    assert 'NEW file only' in spec.description
+    assert 'patch_file' in spec.description
+
+
+def test_cloud_http_error_preserves_diagnostic_status(monkeypatch):
+    import io,urllib.error
+    def fail(*args,**kwargs):raise urllib.error.HTTPError('https://example.invalid',503,'unavailable',{},io.BytesIO(b'{"error":"worker stopped"}'))
+    monkeypatch.setattr('urllib.request.urlopen',fail)
+    response=ChatEndpointAdapter('https://example.invalid/v1','tuned').generate_turn(ModelTurnRequest(messages=[]))
+    assert response.termination_reason==TerminationReason.PROVIDER_ERROR
+    assert 'HTTP 503' in response.error_detail and 'worker stopped' in response.error_detail
+
+
+@pytest.mark.skipif(sys.platform != 'darwin', reason='GUI host oracle currently uses macOS linker dead-stripping')
+def test_draw_oracle_rejects_unprotected_read_after_unlock(tmp_path):
+    raw=json.loads((ROOT/'examples/build_workflow/gauge/draw_suite.json').read_text())
+    raw['driver']=ROOT/'examples/build_workflow/gauge'/raw['driver']
+    suite=BehaviorSuite.model_validate(raw)
+    ex=BuildWorkflowExecutor(tmp_path/'workspace',behavior_suite=suite,evidence_dir=tmp_path/'evidence',enable_rag=False,use_dense_rag=False)
+    ex.sdk_identity=lambda:{'revision':'test-sdk'}
+    source='''#include <furi.h>
+typedef struct {int value; FuriMutex* mutex; ViewPort* viewport;} GaugeApp;
+static int gauge_process_event(GaugeApp*a,const InputEvent*e){
+ if(e->key==InputKeyBack&&e->type==InputTypeShort)return 1;
+ bool reset=e->key==InputKeyOk&&e->type==InputTypeLong;
+ int delta=e->type==InputTypeShort?(e->key==InputKeyUp?5:e->key==InputKeyDown?-5:0):0;
+ if(!reset&&!delta)return 0;
+ if(furi_mutex_acquire(a->mutex,0)!=FuriStatusOk)return 0;
+ int v=reset?50:a->value+delta;a->value=v<0?0:v>100?100:v;
+ furi_mutex_release(a->mutex);view_port_update(a->viewport);return 0;
+}
+static void gauge_draw(Canvas*c,void*ctx){
+ GaugeApp*a=ctx;if(furi_mutex_acquire(a->mutex,0)!=FuriStatusOk)return;
+ int value=a->value;furi_mutex_release(a->mutex);
+ char text[16];snprintf(text,sizeof(text),"%d",value);
+ canvas_draw_str_aligned(c,64,20,AlignCenter,AlignCenter,text);
+ canvas_draw_box(c,10,52,108*value/100,4);
+}
+'''
+    try:
+        ex.sandbox.write_file('main.c',source)
+        assert ex.verify_behavior()['passed']
+        ex.sandbox.write_file('main.c',source.replace('108*value/100','108*a->value/100'))
+        bad=ex.verify_behavior()
+        assert not bad['passed']
+        checks={c['name']:c['passed'] for c in bad['report']['checks']}
+        assert checks=={'event_semantics':True,'mutex_timeout':True,'draw_snapshot_consistency':False}
+    finally:ex.close()

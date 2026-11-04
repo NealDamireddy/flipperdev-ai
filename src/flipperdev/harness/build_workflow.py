@@ -51,7 +51,9 @@ class BuildWorkflowExecutor(WorkbenchToolExecutor):
         self.task = None
 
     def get_tool_specs(self, enable_rag=True):
-        return [*super().get_tool_specs(enable_rag),
+        specs = super().get_tool_specs(enable_rag)
+        specs = [spec.model_copy(update={"description": "Create a NEW file only. Existing paths are rejected: read_file then patch_file with the current SHA256. Never use write_file to replace a scaffolded file."}) if spec.name == "write_file" else spec for spec in specs]
+        return [*specs,
                 ToolSpec(name="run_behavior_tests", description="Run the trusted independent host acceptance suite against the current source. Inspect every failed check; source changes invalidate previous results.", parameters_json_schema=EmptyArgs.model_json_schema()),
                 ToolSpec(name="ask_frontier", description="Ask a bounded, read-only frontier specialist for help with a specific unresolved failure. Advice cannot approve completion or edit files. Apply justified changes with guarded patches and rerun both build and tests.", parameters_json_schema=AskFrontier.model_json_schema())]
 
