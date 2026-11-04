@@ -239,3 +239,171 @@ Both GPU jobs ended automatically. Conservative compute estimates were $10.37 fo
 this test, or $18.78 including the earlier evaluation, below the $20 cap. Estimates
 include CPU, RAM, GPU, disk, and provisioning time; invoices, storage/transfer, and
 tax are not reconciled. No persistent endpoint is left running.
+
+## Controlled context comparison — 2026-11-04
+
+The [comparison ledger](evidence/retrieval_comparison_20261104.json) records ten
+fresh multi-turn GUI gauge runs of the same tuned checkpoint: five conditions,
+two runs each, 12 model turns and 256,000 cumulative tokens per run. Every run
+received the same eight pinned SDK headers, acceptance interface, scaffold tool,
+compiler and external host tests. Astra was disabled to avoid masking Qwen's errors.
+This is one task with exploratory repeats, not a general capability benchmark.
+
+| Condition | Verified inside loop | Final files pass separate verification | Mean input tokens |
+| --- | ---: | ---: | ---: |
+| Legacy search instruction | 1/2 | 2/2 | 181,736 |
+| Supplied declarations count as verified | 2/2 | 2/2 | 182,612 |
+| Same context, lookup tools removed | 0/2 | 0/2 | 205,249 |
+| Compact lookup/compiler responses | 2/2 | 2/2 | 176,790 |
+| Compact responses, shorter task wording | 0/2 | 2/2 | 184,729 |
+
+All ten runs made **zero live SDK lookups**. They wrote C by turn 5 or 6. The new
+initial packet differs from the earlier end-to-end experiment, so this does not
+isolate the cause of the earlier search loop. Changing the search sentence alone
+did not materially reduce cost. Removing tools changes generation even when those
+tools would not have been called; the fixed-packet failures do not establish that
+missing retrieved knowledge caused the logic errors. Compact responses reduced
+mean input tokens by about 3.2% relative to full responses. Cumulative input usage
+counts history resent each turn; the largest individual prompt was 25,149 tokens.
+
+Five runs finished verified in the loop. Three additional final applications
+passed unchanged-source build and behavior checks afterward: both short-prompt
+runs exhausted their turns on a correct repair, while one legacy run was delayed
+by a host shim missing valid `canvas_width`/`canvas_height` APIs. Its exact earlier
+source also passes with the corrected shim. Both fixed-packet runs still fail event
+semantics. Never merge these post-run checks into the autonomous completion score.
+
+Evaluator defects are part of the findings. An initial pilot was excluded because
+its draw test assumed an unstated bar width. Frozen `draw_suite_v2.json` uses a
+layout-independent race check. The default `draw_suite.json` now uses the v3 shim
+with canvas dimensions; the comparison's v2 protocol and raw scores are preserved.
+These tests still cover a constrained callback interface, not full device behavior.
+
+### Architecture priorities supported by this evidence
+
+These are follow-up changes, not claims that the production loop already does them:
+
+1. **Controller-owned setup:** generate and preserve the manifest; eight runs added
+   a `requires` field rejected by this harness. Treat this as a harness contract
+   mismatch, not proof that the firmware SDK rejects that field.
+2. **Simpler guarded editing:** offer file replacement tied to the last observed
+   source version. Keep concurrency/hash checks in the executor. Train exact tool
+   schemas; unsupported arguments and attempted overwrites wasted turns.
+3. **Current-state context:** carry the task, relevant declarations, current source
+   versions and latest diagnostic/counterexample. Store old patches, full receipts
+   and provenance outside model context. Deduplicate targeted lookups; do not ban
+   lookup when a concrete compiler error identifies a missing declaration.
+4. **Controller-owned verification:** combine compile and behavior feedback into
+   one compact result and always reserve a final verification pass after the last
+   edit. Return semantic counterexamples such as “short OK at 0 must remain 0.”
+5. **Evidence-triggered Astra assistance:** escalate repeated failure of the same
+   requirement or repeated no-progress edits. Send current relevant code, the
+   failing counterexample and attempted fixes, not the entire transcript. Apply
+   advice through guarded tools and rerun independent checks. No Astra calls were
+   made in this controlled comparison; prior assisted repair evidence is separate.
+
+Prioritize fine-tuning on schema-valid tool trajectories, correct event semantics,
+repair from counterexamples and knowing when to request help. The evidence does
+not support adding a large agent team or more broad documentation searches first.
+
+The cloud job ended `JOB_STATE_SUCCEEDED`; gateway and watchdog are stopped.
+Estimated compute including provisioning was **$8.63 of the additional $20 cap**.
+This is a catalog-price estimate, not a reconciled invoice. The transport now
+recovers responses by stable request ID; full agent-process checkpoint/resume
+remains unimplemented. No persistent endpoint is left running.
+
+## Controller-owned workflow — implemented 2026-11-04
+
+`flipperdev.harness.workflow` now selects `ControllerWorkflowExecutor` while
+retaining `FlipperCodingAgent` and the existing pinned uFBT/behavior runners.
+Legacy evaluators can still explicitly select `BuildWorkflowExecutor`.
+
+The controller creates and protects `application.fam`, supplies current source
+and hashes, and exposes `write_source` for version-checked C/header replacement.
+Build/test/scaffold/manifest-edit tools are absent from Qwen's tool list and are
+also blocked at execution. After each turn that changes source, the controller
+invokes the uFBT CLI on an isolated copy, then independently verifies behavior
+when the build succeeds. It verifies the last edit even on the final model turn,
+and immediately completes when all gates pass. Read-only turns do not rebuild
+unchanged source; a generated empty scaffold is not compiled before source work.
+
+Model context is rebuilt from the task, pinned headers, current files, bounded
+retrieved references, recent compact outcomes, latest verification and frontier
+advice. Old patches and full receipts stay outside context. This uses character
+budgets, not exact pre-request token accounting. Full captured compiler output
+and structured receipts are saved under `evidence/logs/`; `read_run_log` exposes
+bounded slices by registered ID. `controller.jsonl` distinguishes controller
+builds from model calls, and run results expose `controller_builds` and
+`controller_log_path`. Evidence-driven assistance uses the existing read-only
+frontier adapter, after repeated failed requirements or no source progress.
+
+A root-cause correction to the earlier audit: the legacy system prompt itself
+listed `requires=[...]` in its manifest example, while the executor rejected that
+field. Those edits were prompted by our harness, not evidence of an inherent
+model weakness. That contradictory example is removed. The controller-owned
+manifest further avoids this interaction entirely.
+
+Example (existing configured cloud endpoint and ChatGPT subscription login):
+
+```sh
+python -m flipperdev.harness.workflow \
+  --task examples/build_workflow/gauge/task.json \
+  --suite examples/build_workflow/gauge/draw_suite.json \
+  --workspace /absolute/path/to/fresh-gauge-workspace \
+  --evidence /absolute/path/to/gauge-evidence \
+  --app-id gui_gauge --rag --frontier \
+  --max-total-tokens 160000 --max-iterations 10
+```
+
+The endpoint is supplied through `FLIPPER_MODEL_BASE_URL` and `FLIPPER_MODEL_ID`.
+Primary inference defaults to a 650-second request timeout, configurable with
+`FLIPPER_MODEL_TIMEOUT_SECONDS`; no service is automatically provisioned by this
+CLI. Astra uses the existing subscription adapter when `--frontier` is enabled.
+`--check` prepares the project and validates SDK/context/test configuration without
+calling a model. It does not certify runtime behavior. A remote RPC wrapper around
+uFBT is unnecessary for the current local controller and is not implemented.
+
+### Live controller validation results
+
+[Evidence ledger and generated sources](evidence/controller_workflow_20261104.json):
+
+| Case | Live result | Qwen turns | Qwen input tokens | Controller builds | Astra calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Detailed GUI gauge | Verified | 4 | 58,416 | 3 | 1 |
+| Short GUI request | Verified | 1 | 13,266 | 1 | 0 |
+| Repair prior event-semantics failure | Verified | 1 | 14,341 | 1 | 0 |
+
+All six model tool calls were `write_source`. The controller performed every SDK
+build and behavioral check. The selected SDK packet was sufficient: there were
+no live lookup calls. The detailed case initially implemented short OK reset
+instead of long OK, repeated one unchanged source write (no redundant build),
+and still failed event semantics after another edit. The controller automatically
+requested Astra through the subscription adapter. Astra supplied a diagnosis and
+replacement handler; Qwen wrote the repair, and the controller verified it. No
+host/operator edits to generated application source were needed.
+
+These are engineering validation cases, not a controlled attribution experiment.
+Setup, editing tools, prompt, selected SDK headers and verification timing changed.
+Input history and model turns were reduced, but latency is not uniformly improved:
+the detailed case took 8.75 minutes due to repeated whole-file output and specialist
+assistance; the short and repair cases took 2.25 and 2.40 minutes. Guarded small
+patches and better repair trajectories are possible future latency improvements.
+
+The frozen live protocol used the v3 host oracle. During review, the declared
+`canvas_set_color` stub was found to lack an implementation. The default v4 oracle
+now implements it and matches the SDK color constants. All three unchanged final
+sources passed separate fresh SDK builds and v4 host checks; these checks did not
+rescue any failed live run. Hardware and full RTOS behavior remain untested.
+
+Local validation: **106 tests passed**, followed by **26 passing focused checks**
+after the fixture/example adjustments. The default CLI configuration check passed.
+The public gauge example includes the same nine SDK headers used in the live test.
+
+The initial cloud startup was cancelled after a transient readiness timeout, before
+any model trial. Read-only readiness/status retries now tolerate transient failures
+within a startup deadline; resource-creation POSTs are never blindly retried.
+The replacement job completed all three cases and shut down. Both allocations are
+terminal, and the local gateway/watchdog processes exited. Estimated compute for
+this implementation test was **$3.68**, including the cancelled startup. Combined
+with the previous comparison, the additional allowance is **$12.31 / $20**. These
+are catalog-price estimates including provisioning, not reconciled invoices.

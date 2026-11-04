@@ -70,3 +70,52 @@ def test_submission_preserves_existing_remote_evidence(monkeypatch,tmp_path):
     monkeypatch.setattr(service,'api',read_only)
     with pytest.raises(ValueError,match='Remote prefix already used'):service.main()
     assert calls==['GET'] and not (tmp_path/'submit_intent.json').exists()
+
+
+def test_gateway_recovers_response_after_worker_stopped(monkeypatch,tmp_path):
+    import json,threading,urllib.request,urllib.error
+    from http.server import ThreadingHTTPServer
+    ready=threading.Event();servers=[];writes=[]
+    def server(address,handler):
+        instance=ThreadingHTTPServer(('127.0.0.1',0),handler);servers.append(instance);ready.set();return instance
+    request={'created_unix':1,'body':{}}
+    result={'status':200,'body':{'choices':[{'message':{'content':'previously generated'}}]},'elapsed_seconds':10}
+    def get(key):
+        if key.endswith('/requests/stable.json'):return request
+        if key.endswith('/responses/stable.json'):return result
+        if key.endswith('/stopped.json'):return {'stopped_unix':2}
+        return None
+    monkeypatch.setattr(service,'ThreadingHTTPServer',server);monkeypatch.setattr(service,'get',get);monkeypatch.setattr(service,'put',lambda *a:writes.append(a))
+    thread=threading.Thread(target=service.gateway,args=('prefix',0,tmp_path),daemon=True);thread.start();assert ready.wait(3)
+    instance=servers[0];url='http://127.0.0.1:'+str(instance.server_port)+'/v1/chat/completions'
+    try:
+        req=urllib.request.Request(url,data=b'{}',headers={'X-Request-ID':'stable','Content-Type':'application/json'})
+        with urllib.request.urlopen(req) as response:assert json.load(response)==result['body']
+        assert not writes
+        assert json.loads((tmp_path/'stable.json').read_text())['recovered']
+        mismatch=urllib.request.Request(url,data=b'{"different":true}',headers={'X-Request-ID':'stable','Content-Type':'application/json'})
+        with pytest.raises(urllib.error.HTTPError) as error:urllib.request.urlopen(mismatch)
+        assert error.value.code==409 and not writes
+    finally:instance.shutdown();instance.server_close();thread.join(3)
+
+
+def test_read_timeout_retries_but_mutation_timeout_does_not(monkeypatch):
+    import time
+    monkeypatch.setattr(service,'_token','test-only-placeholder')
+    monkeypatch.setattr(service,'_token_time',time.time())
+    monkeypatch.setattr(service.time,'sleep',lambda seconds:None)
+    calls=[]
+    class Response:
+        def __enter__(self):return self
+        def __exit__(self,*args):pass
+        def read(self):return b'{"ok":true}'
+    def send(request,**kwargs):
+        calls.append(request.method)
+        if len(calls)==1:raise TimeoutError('temporary network stall')
+        return Response()
+    monkeypatch.setattr(service.urllib.request,'urlopen',send)
+    assert service.api('https://example.invalid/status')=={'ok':True}
+    assert calls==['GET','GET']
+    calls.clear()
+    with pytest.raises(TimeoutError):service.api('https://example.invalid/create','POST',{})
+    assert calls==['POST']

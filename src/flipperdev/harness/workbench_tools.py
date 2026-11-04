@@ -303,7 +303,8 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
             # Only the temporary copy reaches SCons. Validation occurred on the
             # exact copied manifest bytes, not an earlier mutable source version.
             effects["occurred"] = True
-            build = run_isolated_ufbt_build(build_root, state_dir=self.ufbt_state_dir, clean=args.clean)
+            log_options = {"log_path": self.build_log_path(call_id)} if hasattr(self, "build_log_path") else {}
+            build = run_isolated_ufbt_build(build_root, state_dir=self.ufbt_state_dir, clean=args.clean, **log_options)
             try:
                 after = self.sdk_identity()
                 same_sdk = after == identity

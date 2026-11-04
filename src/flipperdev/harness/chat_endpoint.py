@@ -22,6 +22,7 @@ class ChatEndpointAdapter(ModelAdapter):
         self.api_key = api_key
         self.qwen = qwen
         self.timeout = timeout
+        self.request_headers = {}
 
     @property
     def model_id(self):
@@ -47,7 +48,7 @@ class ChatEndpointAdapter(ModelAdapter):
             body['tool_choice'] = 'auto'
         if self.qwen:
             body['chat_template_kwargs'] = {'enable_thinking': False}
-        headers = {'Content-Type': 'application/json'}
+        headers = {'Content-Type': 'application/json', **self.request_headers}
         if self.api_key:
             headers['Authorization'] = 'Bearer ' + self.api_key
         try:

@@ -390,6 +390,7 @@ def run_isolated_ufbt_build(
     state_dir: Path = DEFAULT_UFBT_STATE_DIR,
     clean: bool = False,
     timeout_sec: int = 90,
+    log_path: Path | None = None,
 ) -> dict[str, Any]:
     """Execute ``ufbt`` inside an isolated environment with network access denied."""
     workspace_root = Path(os.path.realpath(workspace_root))
@@ -468,6 +469,9 @@ def run_isolated_ufbt_build(
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     combined = f"{stdout}\n{stderr}"
+    if log_path is not None:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(combined, encoding="utf-8")
     diagnostics = parse_gcc_diagnostics(combined)
     faps = sorted(workspace_root.rglob("*.fap"))
     fap_artifacts: list[dict[str, Any]] = []

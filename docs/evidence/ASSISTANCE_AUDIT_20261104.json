@@ -1,0 +1,18 @@
+{
+  "scope": "Cloud Qwen workflow tests and controlled follow-up",
+  "model": "Frozen tuned checkpoint; BF16 greedy nonthinking serving",
+  "outside_llm_and_retrieval": [
+    {"component": "Task specification and fixture interface", "assistance": "Human-selected task requirements, callback names and structure fields make the task more constrained than a one-line product request."},
+    {"component": "Scaffold tool", "assistance": "Generates a starter C entry point and valid manifest when requested. Scaffolded bytes are not independently authored by the model."},
+    {"component": "Filesystem executor", "assistance": "Restricts paths and rejects stale hashes or overwrites; protects existing work and supplies exact file contents."},
+    {"component": "Pinned SDK compiler", "assistance": "Builds the actual FAP and supplies concrete diagnostics that drive repairs."},
+    {"component": "Static resource checks", "assistance": "Checks resource lifecycle patterns; heuristic evidence rather than proof of runtime correctness."},
+    {"component": "Trusted behavioral oracle", "assistance": "Runs independent native C tests, including negative controls and simulated mutex/draw interleavings. May run automatically at the completion gate even without an explicit model test call."},
+    {"component": "Completion and budget controller", "assistance": "Rejects unsupported completion, requires fresh source/build/test identities, and enforces bounded work."},
+    {"component": "Cloud transport and lifecycle", "assistance": "Loads frozen weights, authenticates requests, records outputs and terminates GPUs independently of the local machine."},
+    {"component": "Frontier specialist", "assistance": "Supplies diagnoses/patch advice. Disabled during the causal comparison; previously invoked for recovery and the offline draw repair."},
+    {"component": "Human/host intervention in earlier test", "assistance": "Recovered a cloud proposal, corrected the test shim, created a stronger draw oracle, and applied Astra's exact patch through guarded tools. The final repaired GUI was not a fully autonomous Qwen run."}
+  ],
+  "comparison_controls": "All five arms share the same frozen SDK packet, tools except explicitly disabled lookup tools, compiler, behavioral suite and budgets. The planned contrasts isolate search instruction, lookup availability, response metadata, and user prompt wording.",
+  "no_hidden_success_claim": "Passing this workflow is assisted software construction. It is not evidence of unaided model coding or physical-device validation."
+}
