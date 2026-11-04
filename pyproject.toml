@@ -23,6 +23,7 @@ rag = [
 ]
 
 [project.scripts]
+flipperdev-studio = "flipperdev.studio.server:main"
 flipperdev-audit = "flipperdev.data_pipeline.audit_and_extract:main"
 flipperdev-ufbt-smoke = "flipperdev.verification.ufbt_env:main"
 flipperdev-chunk = "flipperdev.rag.structural_chunker:main"

@@ -1,5 +1,20 @@
 # Local agent build workflow
 
+## Local browser Studio (2026-11-04)
+
+Run `./start-studio.command` from this checkout (or `.venv/bin/python -m flipperdev.studio.server --open`). The local browser UI is at http://127.0.0.1:8787. Existing Python environment, pinned uFBT SDK, authenticated gcloud, and Codex subscription login are prerequisites. No GPU starts when the UI opens.
+
+1. Enter a per-session estimated compute cap ($4–$20, default $5), then click **Start session**. Fresh official pricing and checkpoint integrity are checked before submission. Cold startup can take 10–20 minutes. Wait for `ready`.
+2. Describe an application and click **Build application**. Qwen produces a short plan, then edits C/header source. The existing controller handles SDK retrieval, compilation, static diagnostics, and the selected independent behavior suite. Astra uses the existing Codex subscription adapter when enabled.
+3. Inspect progress, plan, source, results, compiler logs and verified `.fap` downloads. **Custom app** means build/static verification only; **Gauge demo** runs the fixed trusted gauge suite, including drawing consistency. Neither constitutes on-device verification.
+4. Select a saved run, enter a change, and click **Continue selected run**. This creates a new bounded run from saved source and accumulated requirements, preserving the previous evidence; it does not resume an in-flight model request.
+5. **Stop run** takes effect after the current inference request and prevents returned edits from being applied. **Stop cloud** requests native Vertex cancellation. Closing the browser alone does not stop the cloud session.
+
+State and evidence are local in `.local/studio/`. One server per state directory and one active run are allowed. The cloud supervisor is independent of the browser server. A cloud-side absolute bootstrap deadline, native job runtime limit, host cancellation supervisor, and five-minute worker idle timeout limit runtime. Quotes reserve $0.50 plus 15% headroom; displayed cost is an estimate, not a billing guarantee, and persistent storage is outside the compute cap. Each new session has a separate cap; the UI does not enforce a lifetime account budget. An interrupted submission blocks a new allocation; **Reconnect supervisor** reconciles the existing submission instead of blindly resubmitting.
+
+Validation: local HTTP/CSRF/path checks, cap calculations, source patch/no-op guards, cancellation before tool execution, and a replayed model run through the real pinned SDK compiler and artifact publication. Existing cloud-service and controller/Astra orchestration regression tests also pass. This Studio UI has not yet been exercised with a fresh paid GPU session; previous live controller tests are documented below.
+
+
 Use the workbench to let an assistant build and repair an external Flipper app in a local task workspace. The assistant supplies the task reasoning and invokes the CLI; the workbench provides local tools, pinned SDK evidence, builds, and a reviewable handoff. This does not start a model, configure an API key, make a paid model call, or route work between models.
 
 A local tuned model can lead the workflow independently if an existing integration can invoke the CLI. Frontier-model help is optional for development or as a runtime specialist, at the user’s discretion. The same pinned compiler and deterministic checks apply regardless of model; no model approval is a build gate. The workbench does not dispatch models, and this workflow makes no promise about any provider’s policies or a model’s behavior.

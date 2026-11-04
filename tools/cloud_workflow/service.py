@@ -217,7 +217,7 @@ def gateway(prefix,port,evidence):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['worker','preflight','submit','gateway','status','stop','watchdog']);p.add_argument('--prefix',required=True);p.add_argument('--evidence',type=Path,default=Path('.'));p.add_argument('--port',type=int,default=8766);p.add_argument('--runtime-seconds',type=int,default=5400);p.add_argument('--prior-spend-usd',type=float,default=8.41);a=p.parse_args();a.evidence.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['worker','preflight','submit','gateway','status','stop','watchdog']);p.add_argument('--prefix',required=True);p.add_argument('--evidence',type=Path,default=Path('.'));p.add_argument('--port',type=int,default=8766);p.add_argument('--runtime-seconds',type=int,default=5400);p.add_argument('--compute-cap-usd',type=float,default=20);p.add_argument('--prior-spend-usd',type=float,default=8.41);a=p.parse_args();a.evidence.mkdir(parents=True,exist_ok=True)
     receipt=a.evidence/'submission.json'
     if not 600<=a.runtime_seconds<=5400:raise ValueError('Runtime must be 600..5400 seconds')
     if a.mode=='preflight':print(json.dumps(preflight(a.evidence)));return
@@ -227,16 +227,16 @@ def main():
         if receipt.exists() or (a.evidence/'submit_intent.json').exists():raise ValueError('Submission already attempted; reconcile instead of retrying')
         # Read-only current price and checkpoint checks must be supplied before spending.
         quote=json.loads((a.evidence/'fresh_price_check.json').read_text())
-        if time.time()-quote['observed_unix']>3600 or quote['hourly_usd']*a.runtime_seconds/3600+a.prior_spend_usd>19.5 or not 0<=a.prior_spend_usd<20:raise ValueError('Budget or quote age gate failed')
+        if time.time()-quote['observed_unix']>3600 or quote['hourly_usd']*a.runtime_seconds/3600+a.prior_spend_usd>a.compute_cap_usd-0.5 or not 0<=a.prior_spend_usd<a.compute_cap_usd or not 1<=a.compute_cap_usd<=20:raise ValueError('Budget or quote age gate failed')
         checkpoint=json.loads((a.evidence/'checkpoint_preflight.json').read_text())
         if checkpoint.get('sha256')!=EXPECTED or not checkpoint.get('matches'):raise ValueError('Checkpoint preflight required')
         existing=api('https://storage.googleapis.com/storage/v1/b/'+BUCKET+'/o?'+urllib.parse.urlencode({'prefix':a.prefix.rstrip('/')+'/', 'maxResults':1}))
         if existing.get('items'):raise ValueError('Remote prefix already used; preserve evidence and choose a new prefix')
         code=base64.b64encode(Path(__file__).read_bytes()).decode()
-        bootstrap="import base64,pathlib,subprocess,sys; p=pathlib.Path('/tmp/service.py'); p.write_bytes(base64.b64decode('"+code+"')); subprocess.run([sys.executable,str(p),'worker','--prefix',sys.argv[1],'--runtime-seconds',sys.argv[2]],check=True,timeout=int(sys.argv[2])-100)"
-        spec={'displayName':'flipper-workflow-e2e-20261103','labels':{'experiment':'workflow-e2e-20261103'},'jobSpec':{'workerPoolSpecs':[{'replicaCount':'1','machineSpec':{'machineType':'a2-ultragpu-1g','acceleratorType':'NVIDIA_A100_80GB','acceleratorCount':1},'diskSpec':{'bootDiskType':'pd-ssd','bootDiskSizeGb':200},'containerSpec':{'imageUri':IMAGE,'command':['python'],'args':['-c',bootstrap,a.prefix,str(a.runtime_seconds)]}}],'scheduling':{'timeout':str(a.runtime_seconds)+'s','restartJobOnWorkerRestart':False,'disableRetries':True}}}
+        bootstrap="import base64,pathlib,subprocess,sys,time; p=pathlib.Path('/tmp/service.py'); p.write_bytes(base64.b64decode('"+code+"')); subprocess.run([sys.executable,str(p),'worker','--prefix',sys.argv[1],'--runtime-seconds',sys.argv[2]],check=True,timeout=max(1,min(int(sys.argv[2])-100,float(sys.argv[3])-time.time())))"
+        spec={'displayName':'flipper-workflow-e2e-20261103','labels':{'experiment':'workflow-e2e-20261103'},'jobSpec':{'workerPoolSpecs':[{'replicaCount':'1','machineSpec':{'machineType':'a2-ultragpu-1g','acceleratorType':'NVIDIA_A100_80GB','acceleratorCount':1},'diskSpec':{'bootDiskType':'pd-ssd','bootDiskSizeGb':200},'containerSpec':{'imageUri':IMAGE,'command':['python'],'args':['-c',bootstrap,a.prefix,str(a.runtime_seconds),str(time.time()+a.runtime_seconds-60)]}}],'scheduling':{'timeout':str(a.runtime_seconds)+'s','restartJobOnWorkerRestart':False,'disableRetries':True}}}
         (a.evidence/'job_spec.json').write_text(json.dumps(spec,indent=2))
-        intent={'submitted_unix':time.time(),'prefix':a.prefix,'hourly_usd':quote['hourly_usd'],'max_running_seconds':a.runtime_seconds,'prior_compute_estimate_usd':a.prior_spend_usd,'compute_cap_usd':20}
+        intent={'submitted_unix':time.time(),'prefix':a.prefix,'hourly_usd':quote['hourly_usd'],'max_running_seconds':a.runtime_seconds,'prior_compute_estimate_usd':a.prior_spend_usd,'compute_cap_usd':a.compute_cap_usd}
         (a.evidence/'submit_intent.json').write_text(json.dumps(intent,indent=2))
         result=api(f'https://{REGION}-aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/{REGION}/customJobs','POST',spec)
         receipt.write_text(json.dumps(result,indent=2));print(json.dumps({'job_name':result['name'],'state':result['state']}));return

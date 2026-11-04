@@ -52,6 +52,7 @@ from flipperdev.harness.sandbox_tools import (
 
 class StopReason(str, Enum):
     COMPLETED_VERIFIED = "COMPLETED_VERIFIED"
+    USER_CANCELLED = "USER_CANCELLED"
     MAX_ITERATIONS_REACHED = "MAX_ITERATIONS_REACHED"
     MAX_TOOL_CALLS_REACHED = "MAX_TOOL_CALLS_REACHED"
     MAX_REPAIR_ITERATIONS_REACHED = "MAX_REPAIR_ITERATIONS_REACHED"
@@ -399,7 +400,9 @@ class FlipperCodingAgent:
         enable_rag: bool = True,
         rag_policy: str = DEPENDENCY_RETRIEVAL_POLICY,
         executor_factory=None,
+        should_stop=None,
     ):
+        self.should_stop = should_stop or (lambda: False)
         self.executor_factory = executor_factory or HarnessToolExecutor
         self.adapter = adapter
         self.budget = budget or AgentBudgetConfig()
@@ -473,6 +476,9 @@ class FlipperCodingAgent:
                 return evaluate_workspace_verification(task, executor, **kwargs)
 
             while iterations_used < self.budget.max_iterations:
+                if self.should_stop():
+                    stop_reason = StopReason.USER_CANCELLED
+                    break
                 if total_prompt_tokens + total_completion_tokens >= self.budget.max_total_tokens:
                     stop_reason = StopReason.TOKEN_BUDGET_EXHAUSTED
                     break
@@ -509,6 +515,12 @@ class FlipperCodingAgent:
                     latency_ms=turn_resp.latency_ms,
                     error_detail=turn_resp.error_detail,
                 )
+
+                if self.should_stop():
+                    snap, _ = verify(last_compiled_digest=last_compiled_digest)
+                    self._append_trace_step(trace_jsonl_path, TraceStepEntry(step_index=iterations_used, timestamp_utc=datetime.now(timezone.utc).isoformat(), model_proposal=proposal_record, harness_actions=[], environment_observations=[], verified_outcome=snap))
+                    stop_reason = StopReason.USER_CANCELLED
+                    break
 
                 if turn_resp.termination_reason in (
                     TerminationReason.PROVIDER_ERROR,
