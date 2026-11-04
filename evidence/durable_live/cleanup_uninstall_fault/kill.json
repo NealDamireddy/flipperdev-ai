@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-durable-m2-tk8nmcs9/venv/bin/python",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/scripts/durable_fault_worker.py",
+    "cleanup_uninstall",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/durable_live/cleanup_uninstall",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/durable_live/cleanup_uninstall_fault",
+    "--port",
+    "/dev/cu.usbmodemflip_Risamipl1"
+  ],
+  "pid": 79593,
+  "barrier_reached": false,
+  "returncode": 2,
+  "signal": null,
+  "worker_sha256": "0374fb164d97e41dbd9c5fcefdf4fe05941533651846cc027b460270c05d1c2a",
+  "time_ns": 1793831181413294000
+}

@@ -1,0 +1,31 @@
+{
+  "mode": "cleanup_uninstall",
+  "pid": 79646,
+  "time_ns": 1793831210397287000,
+  "details": {
+    "uninstall_result": {
+      "status": "ok",
+      "remote_path": "/ext/apps/Tools/hw_verify_job_cleanup_uninstall.fap",
+      "removed": true,
+      "verified_absent": true,
+      "observed_before": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/durable_live/cleanup_uninstall/attempts/0002/0059-uninstall-fap.bin",
+        "sha256": "210dc8feb41bfea6d853bcff4c99d430aa81a5d077ddf28edf5cdd339c69f265",
+        "bytes": 3096
+      },
+      "command_id": 5,
+      "rpc_status": 0,
+      "at": "2026-11-04T22:26:50.396704+00:00"
+    }
+  },
+  "artifacts": {
+    "barrier-rx.bin": {
+      "bytes": 35721,
+      "sha256": "57e3a8e8a7261268303cb71388aaeffe068a5b9f2c952e6e8220178abaa47eaa"
+    },
+    "barrier-tx.bin": {
+      "bytes": 6506,
+      "sha256": "9b343dd00b2e6f63b984bc909f700c6c38a40ccbb15109ae01e4833da14b49eb"
+    }
+  }
+}

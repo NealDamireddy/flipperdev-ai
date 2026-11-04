@@ -1,0 +1,21 @@
+{
+  "mode": "partial_upload",
+  "pid": 79299,
+  "time_ns": 1793831110491819000,
+  "details": {
+    "path": "/ext/apps/Tools/hw_verify_job_partial_upload.fap",
+    "artifact_bytes": 3096,
+    "sent_payload_bytes": 512,
+    "has_next": true
+  },
+  "artifacts": {
+    "barrier-rx.bin": {
+      "bytes": 4972,
+      "sha256": "05614af2837cb47be5e71fc89f822fca9b99b4252cacc45c923f9fe39c7ea519"
+    },
+    "barrier-tx.bin": {
+      "bytes": 786,
+      "sha256": "bbc931fbfd61a224ddcd5789a2e1e5c7dab20ef3f99fd38bb583152692487624"
+    }
+  }
+}
