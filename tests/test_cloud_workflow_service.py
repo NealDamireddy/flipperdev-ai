@@ -97,3 +97,25 @@ def test_gateway_recovers_response_after_worker_stopped(monkeypatch,tmp_path):
         with pytest.raises(urllib.error.HTTPError) as error:urllib.request.urlopen(mismatch)
         assert error.value.code==409 and not writes
     finally:instance.shutdown();instance.server_close();thread.join(3)
+
+
+def test_read_timeout_retries_but_mutation_timeout_does_not(monkeypatch):
+    import time
+    monkeypatch.setattr(service,'_token','test-only-placeholder')
+    monkeypatch.setattr(service,'_token_time',time.time())
+    monkeypatch.setattr(service.time,'sleep',lambda seconds:None)
+    calls=[]
+    class Response:
+        def __enter__(self):return self
+        def __exit__(self,*args):pass
+        def read(self):return b'{"ok":true}'
+    def send(request,**kwargs):
+        calls.append(request.method)
+        if len(calls)==1:raise TimeoutError('temporary network stall')
+        return Response()
+    monkeypatch.setattr(service.urllib.request,'urlopen',send)
+    assert service.api('https://example.invalid/status')=={'ok':True}
+    assert calls==['GET','GET']
+    calls.clear()
+    with pytest.raises(TimeoutError):service.api('https://example.invalid/create','POST',{})
+    assert calls==['POST']

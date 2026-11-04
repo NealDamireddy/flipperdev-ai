@@ -1,5 +1,5 @@
 """Fresh cloud tests of controller-owned verification with optional subscription Astra."""
-import argparse,hashlib,json,subprocess,sys,time,urllib.request
+import argparse,hashlib,json,subprocess,sys,time,urllib.request,urllib.error
 from functools import partial
 from pathlib import Path
 from flipperdev.harness.agent_loop import AgentBudgetConfig,CodingTaskSpec,FlipperCodingAgent
@@ -20,7 +20,7 @@ def prepare(out):
     original['required_c_symbols']=list(dict.fromkeys(original['required_c_symbols']+['gauge_draw']))
     original['sdk_headers']+=['applications/services/gui/canvas.h','targets/f7/furi_hal/furi_hal_resources.h','furi/core/base.h']
     original['require_behavior']=True
-    protocol={'cases':CASES,'task':original,'short_prompt':SIMPLE+'\n'+contract,'suite':raw,'budget':dict(max_iterations=10,max_tool_calls=25,max_repair_iterations=7,max_total_tokens=160000,max_output_tokens_per_turn=3072),'frontier':'gpt-6-astra via subscription','app_id':'gui_gauge','purpose':'End-to-end engineering validation, not a single-variable causal comparison with prior runs. Setup, tools, context, verification schedule and oracle changed.','prior_allowance_spend_usd':8.628422945339322,'additional_cap_usd':20,'physical_device_tested':False}
+    protocol={'cases':CASES,'task':original,'short_prompt':SIMPLE+'\n'+contract,'suite':raw,'budget':dict(max_iterations=10,max_tool_calls=25,max_repair_iterations=7,max_total_tokens=160000,max_output_tokens_per_turn=3072),'frontier':'gpt-6-astra via subscription','app_id':'gui_gauge','purpose':'End-to-end engineering validation, not a single-variable causal comparison with prior runs. Setup, tools, context, verification schedule and oracle changed.','previous_comparison_spend_usd':8.628422945339322,'additional_cap_usd':20,'physical_device_tested':False}
     (out/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n')
 
 
@@ -47,7 +47,13 @@ def batch(out,cloud,prefix):
     started=time.time();last=None
     intent=json.loads((cloud/'submit_intent.json').read_text());submission_deadline=intent['submitted_unix']+intent['max_running_seconds']-90
     while time.time()-started<1800:
-        with urllib.request.urlopen('http://127.0.0.1:8766/health',timeout=60) as response:state=json.load(response)
+        try:
+            with urllib.request.urlopen('http://127.0.0.1:8766/health',timeout=60) as response:state=json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429,500,502,503,504):raise
+            print('Transient readiness HTTP failure; retrying',exc.code,flush=True);time.sleep(5);continue
+        except (TimeoutError,urllib.error.URLError,ConnectionError):
+            print('Transient readiness transport failure; retrying within startup deadline',flush=True);time.sleep(5);continue
         if state.get('state')!=last:print(state.get('state'),flush=True);last=state.get('state')
         if last=='ready':break
         if last in ('failed','stopped','expired'):raise RuntimeError(str(state))

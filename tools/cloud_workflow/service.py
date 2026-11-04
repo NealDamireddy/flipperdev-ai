@@ -45,6 +45,9 @@ def api(url,method='GET',body=None,raw=None):
         except urllib.error.HTTPError as exc:
             if method!='GET' or exc.code not in (429,500,502,503,504) or attempt==2:raise
             time.sleep(1+attempt)
+        except (TimeoutError, urllib.error.URLError, ConnectionError):
+            if method != 'GET' or attempt == 2:raise
+            time.sleep(1+attempt)
 
 
 
