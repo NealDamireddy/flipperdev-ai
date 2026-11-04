@@ -30,6 +30,15 @@ The experiment creates its fault while idle and removes it while the same app is
 paused after a failed save, with no background writer. These methods are Python
 APIs; they are not added as general scenario or CLI actions.
 
+## App cleanup
+
+`uninstall(remote_path, expected_sha256)` removes an installed FAP in the existing
+harness path allowlist. It requires the pinned firmware and an idle loader,
+downloads the bounded regular file to verify SHA-256, deletes nonrecursively, and
+checks absence. Already absent files are a successful no-op. It retains app data
+and refuses changed bytes. As with fixture removal, callers must exclude concurrent
+device-side filesystem writers; the protocol has no conditional delete.
+
 ## Source pins
 
 - Firmware source at [Official 1.5.1 commit `9e810dc399e027e48ce07751df72168abbb19065`](https://github.com/flipperdevices/flipperzero-firmware/tree/9e810dc399e027e48ce07751df72168abbb19065). The implementation uses the CLI, RPC, loader, and FAP manifest behavior at this revision.

@@ -65,8 +65,26 @@ done
 
 [`builds/`](builds/) records compile receipts, compiler output, and each staged source
 manifest. Use `baseline_*_heartbeat` and `repaired_*_final` for the current
-builds. Other directories preserve earlier local builds. The harness reports
+builds. Six superseded builds were removed from the working tree after acceptance;
+they remain recoverable from Git tag `v0.2.0`. The harness reports
 these builds as `BUILT` with hardware verification `not_run`. The host
 regression test compiles the repaired handlers against a deterministic storage
 double for failed open, short write, failed close, timestamp collision, failed
 cleanup, and successful retry.
+
+## Device cleanup
+
+Return the Flipper to its home screen, then run:
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/cleanup_coach_apps.py \
+  --evidence-dir evidence/coach_cleanup_new
+```
+
+This removes the two baseline apps and the repaired failure-test app only after
+their installed bytes match the selected build receipts. It retains the repaired
+normal app and saved sessions. Cleanup refuses a busy loader or changed binary,
+does not recursively delete data, and records verified absence. It is an explicit
+post-experiment step, not automatic cleanup on every exception: a failed run may
+contain unsaved state that is needed for diagnosis. The baseline source remains
+as an intentional regression fixture; failed-run evidence remains for audit.

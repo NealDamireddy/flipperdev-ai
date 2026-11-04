@@ -604,6 +604,40 @@ class Device:
         self._installed[path] = result
         return result
 
+    def uninstall(self, remote_path: str, expected_sha256: str) -> dict:
+        """Remove a hash-matched harness FAP while the loader is idle.
+
+        Caller must exclude device-side filesystem writers; RPC has no conditional delete.
+        Application data is retained.
+        """
+        path = _app_path(remote_path)
+        if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", expected_sha256):
+            raise HarnessError("invalid_fap_digest", "Expected a SHA-256 hex digest")
+        self._check_target()
+        loader = self.command("loader info")
+        if loader["parsed"]["application"] is not None:
+            raise HarnessError("app_busy", "Uninstall requires an idle loader")
+        client = self._enter_rpc()
+        entry = client.storage_stat(path)
+        if entry is None:
+            return {"status": "ok", "remote_path": path, "removed": False,
+                    "verified_absent": True, "at": _timestamp()}
+        kind, size = entry
+        if kind != "file" or not 0 < size <= MAX_FAP_BYTES:
+            raise HarnessError("invalid_fap", "Uninstall target is not a bounded regular FAP")
+        data = client.download(path, MAX_FAP_BYTES)
+        observed = self._save("uninstall-fap.bin", data)
+        if len(data) != size or observed["sha256"] != expected_sha256.lower():
+            raise HarnessError("uninstall_hash_mismatch", "Remote FAP differs from cleanup manifest",
+                               details={"expected_sha256": expected_sha256, "observed": observed})
+        reply = client.request(rpc.STORAGE_DELETE, rpc.blob(1, path.encode()) + rpc.uint(2, 0))
+        if client.storage_stat(path) is not None:
+            raise HarnessError("uninstall_unverified", "FAP remains after deletion")
+        self._installed.pop(path, None)
+        return {"status": "ok", "remote_path": path, "removed": True,
+                "verified_absent": True, "observed_before": observed,
+                "command_id": reply.command_id, "rpc_status": reply.status, "at": _timestamp()}
+
     def _remote_md5(self, client: rpc.Rpc, path: str) -> str:
         response = client.request(rpc.STORAGE_MD5_REQUEST, rpc.blob(1, path.encode()), rpc.STORAGE_MD5_RESPONSE)
         digest = rpc.bytes_field(rpc.fields(response.payload), 1)
