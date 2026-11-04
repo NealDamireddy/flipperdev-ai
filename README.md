@@ -4,10 +4,12 @@ Standalone Python tools for observing a Flipper Zero over USB, building and
 installing a test app, and checking device behavior with explicit assertions.
 The harness runs locally and needs no model service or API key.
 
-Version 0.2 adds bounded test-data access and a completed public-app experiment:
-[Coach Watch hardware results](evidence/COACH_WATCH_ACCEPTANCE.md). The experiment
-reproduces failed-save data loss, verifies a local repair on the Flipper, and
-preserves original source, build artifacts, logs, screenshots, and independent review.
+Version 0.3 adds opt-in fixture namespaces, verified empty-directory cleanup,
+and a fix for an observed RPC-to-CLI wake race. Public-app evaluations include
+[Coach Watch](evidence/COACH_WATCH_ACCEPTANCE.md) and the more complex
+[Flipp Pomodoro campaign](evidence/POMODORO_ACCEPTANCE.md). Each preserves pinned
+source, build artifacts, logs, screenshots, and independent review. The Pomodoro
+report also documents an unresolved intermittent CLI log-cancellation timeout.
 
 ## Setup
 

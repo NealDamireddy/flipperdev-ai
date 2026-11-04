@@ -1,0 +1,212 @@
+{
+  "status": "ERROR",
+  "kind": "host_reconstructed_failure_summary",
+  "original_report_written": false,
+  "primary_error": "CLI log cancellation timed out after third 22-second window; activation header was present, no bytes arrived after Ctrl+C. Cause unresolved.",
+  "secondary_error": "ValueError: Circular reference detected while JSON-serializing the error report. No original steps/assertions report is available.",
+  "source_commit": "b6d82f1",
+  "recovery": "../pomodoro_recovery_cleanup_v2/report.json",
+  "recovery_provenance": "Recovery used the v1 installation/namespace receipt, verified the current full FAP and config bytes, and removed app/config/directory.",
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "bytes": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "513c98ac643b8383b008f57ed6ee1c43de0906c91e1c88a996e64ef5f0036658",
+      "bytes": 1416
+    },
+    {
+      "path": "0003-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "bytes": 2288
+    },
+    {
+      "path": "0004-cli.bin",
+      "sha256": "7095e3dcac1da6d4ed8a8d616efd8e4bc51ee618ad2e6a7cbc3b42763da163ea",
+      "bytes": 157
+    },
+    {
+      "path": "0005-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0006-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0007-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0008-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0009-cli.bin",
+      "sha256": "da0cfbb4a03f88dff065d08655e693d5d5a1ee6ec5b6be7f2df0a972d81ea4f9",
+      "bytes": 157
+    },
+    {
+      "path": "0010-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0011-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0012-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0013-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "bytes": 60
+    },
+    {
+      "path": "0014-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0015-framebuffer.bin",
+      "sha256": "88a043e91dc8487fabb80ea2f3932c63053c2329355ad5664008414fd290fabb",
+      "bytes": 1024
+    },
+    {
+      "path": "0016-framebuffer.bin",
+      "sha256": "cb611df06c54e2f704a421bfa8c63f463c47f73e262c21601fd474fe7c85eb1d",
+      "bytes": 1024
+    },
+    {
+      "path": "0017-framebuffer.bin",
+      "sha256": "34e6d8f308bf540a89bdbc135ea2002c2cb3154c8c4d0eb6764df7560f6234c4",
+      "bytes": 1024
+    },
+    {
+      "path": "0018-fixture.bin",
+      "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+      "bytes": 4
+    },
+    {
+      "path": "0019-framebuffer.bin",
+      "sha256": "245c5680e7bb516e27ccbbf5a321ad3ce67f7e2d5dc99819a1f80794d29cdd0a",
+      "bytes": 1024
+    },
+    {
+      "path": "0020-framebuffer.bin",
+      "sha256": "0b0acf9cff327ea4ed7221d18003ee58613d2242fd6bcc98b4c99f0d83302615",
+      "bytes": 1024
+    },
+    {
+      "path": "0021-fixture.bin",
+      "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+      "bytes": 4
+    },
+    {
+      "path": "0022-framebuffer.bin",
+      "sha256": "34e6d8f308bf540a89bdbc135ea2002c2cb3154c8c4d0eb6764df7560f6234c4",
+      "bytes": 1024
+    },
+    {
+      "path": "0023-framebuffer.bin",
+      "sha256": "245c5680e7bb516e27ccbbf5a321ad3ce67f7e2d5dc99819a1f80794d29cdd0a",
+      "bytes": 1024
+    },
+    {
+      "path": "0024-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0025-cli-cancel.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0026-logs.bin",
+      "sha256": "4bb42921310f24267c19ff0ab3fb7d52ed70ebd117c6b861d05acce72cb111db",
+      "bytes": 104
+    },
+    {
+      "path": "0027-cli-cancel.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0028-logs.bin",
+      "sha256": "4bb42921310f24267c19ff0ab3fb7d52ed70ebd117c6b861d05acce72cb111db",
+      "bytes": 104
+    },
+    {
+      "path": "0029-cli-cancel-failed.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "0030-logs-failed.bin",
+      "sha256": "4bb42921310f24267c19ff0ab3fb7d52ed70ebd117c6b861d05acce72cb111db",
+      "bytes": 104
+    },
+    {
+      "path": "0031-serial-rx.bin",
+      "sha256": "613fd0281854a34af7d69c4658e62f189d31a0b3b372fe8f4cde7ac0e9e71279",
+      "bytes": 14282
+    },
+    {
+      "path": "0032-serial-tx.bin",
+      "sha256": "ccca86e70835e7e538c267530c80d38a4176f2788801e7a95ef5c8411aeb0777",
+      "bytes": 40599
+    },
+    {
+      "path": "executed_script.py",
+      "sha256": "31b6d79a30ca9db38dd8dc93c0e3c955396ec8926993c0a0671d72eb74352383",
+      "bytes": 13021
+    },
+    {
+      "path": "screen_01_initial_timer.png",
+      "sha256": "b271cc4352fee24ddbeb624cdfab6ce72db14a654b4958b076bb8681eb928f81",
+      "bytes": 1158
+    },
+    {
+      "path": "screen_02_default_settings.png",
+      "sha256": "e05254afc0ee88ae8efdd694d8045032525ae9a00b6899cfac0fa35c57ed1150",
+      "bytes": 813
+    },
+    {
+      "path": "screen_03_configured_settings.png",
+      "sha256": "fa8352438bdc566ed8021b5c501db127efe3a3ea62e41a635e2f11364fb57993",
+      "bytes": 781
+    },
+    {
+      "path": "screen_04_configured_timer.png",
+      "sha256": "a973d970c62e7c88302ea96ad92bbcc8211bc60f9dd4d9599089138ad54ee45a",
+      "bytes": 1139
+    },
+    {
+      "path": "screen_05_unsaved_edit.png",
+      "sha256": "19ff2e80ac67baa71d13ba491d93c6289ca2653db42840a0956a2050efa1f594",
+      "bytes": 801
+    },
+    {
+      "path": "screen_06_discard_reloaded_settings.png",
+      "sha256": "fa8352438bdc566ed8021b5c501db127efe3a3ea62e41a635e2f11364fb57993",
+      "bytes": 781
+    },
+    {
+      "path": "screen_07_before_natural_expiry.png",
+      "sha256": "a973d970c62e7c88302ea96ad92bbcc8211bc60f9dd4d9599089138ad54ee45a",
+      "bytes": 1139
+    }
+  ]
+}

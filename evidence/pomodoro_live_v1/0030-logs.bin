@@ -1,0 +1,6 @@
+log debug
+Current log level: debug
+Use <log ?> to list available log levels
+Press CTRL+C to stop...
+7201140 [0;34m[D][Dolphin] [0mDaily limits reset in 44458000 ms
+7205068 [0;32m[I][FlippPomodoro] [0mFocus stage completed

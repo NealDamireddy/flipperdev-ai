@@ -4,6 +4,23 @@
 
 The startup banner establishes a text CLI boundary. Diagnostics use an allowlist. Streaming logs require the firmware's activation text and end with Ctrl+C and a confirmed prompt. RPC begins at an observed prompt with the `start_rpc_session` echo followed by a matched binary ping and a protocol 0.25 version response. CLI resumes only after a matched RPC stop acknowledgment and a text prompt. A NUL wake after the stop acknowledgment lets the pinned firmware leave its blocking pipe receive. A failed transition falls back to DTR cleanup on lease exit.
 
+The pinned firmware acknowledges RPC stop before setting its CLI close flag. A
+NUL arriving in that interval can be consumed as an invalid protobuf message.
+The backend sends one additional NUL if the exact CLI prompt is still absent
+after 100 ms (or half the remaining timeout for short deadlines). It never
+reissues STOP or accepts the decode-error reply as a CLI boundary. Transition
+receipts record `nul_wake_retries` and raw bytes; exhausted transitions fail
+closed. The original Pomodoro failure and recovery are preserved in
+`evidence/pomodoro_live_v1` and `evidence/pomodoro_recovery_cleanup`.
+
+One subsequent Pomodoro run observed silence after Ctrl+C during CLI log
+cancellation. The cause is unresolved. The harness does not blindly resend
+Ctrl+C: an extra interrupt after the shell resumes could produce a stale prompt.
+It fails closed and preserves raw evidence instead. A fresh lease recovered in
+both observed failed runs. This is not a guarantee for every disconnect.
+Structured error receipts snapshot nested details so adding cleanup diagnostics
+cannot create circular references that prevent JSON evidence from being written.
+
 Screenshots start a temporary RPC screen stream, discard broadcasts ahead of the matching start acknowledgment, capture a complete 1,024-byte screen frame, and stop the stream. Framebuffer bytes are column bits within 8-row pages. The decoder produces black ink on a white background and applies the orientation declared in the frame. Key gestures send separate PRESS, SHORT or LONG, and RELEASE events, matching each command ID.
 
 Input, install, and launch require the observed clean Official 1.5.1 build, commit prefix `9e810dc3`, API 88.2, and CLI and RPC protocol 0.25. Installation accepts ARM ELF32 FAPs with a valid V1 manifest, bounded to 8 MiB. Remote destinations are `/ext/apps/Tools/hw_verify_*.fap` and `/ext/apps/Tools/hardware_harness/*.fap` with simple ASCII names. Installation creates scoped parent directories if needed, writes at most 512 bytes per message under a single command ID, and checks the resulting remote MD5. The host SHA-256 identifies the input artifact. A failed continuous write may leave a partial file at the requested destination, recorded as unverified. Reinstalling replaces the file. A retry remains an explicit operation.

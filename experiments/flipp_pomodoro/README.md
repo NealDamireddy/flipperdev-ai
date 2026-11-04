@@ -36,6 +36,34 @@ build produced the same source manifest. Its FAP differed only in the four-byte
 
 ## Device inputs and files
 
+Run the complete host campaign from the repository root with a fresh evidence
+directory and the device on its home screen:
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/pomodoro_hardware.py \
+  --evidence-dir evidence/pomodoro_next_run
+```
+
+The campaign requires both its app path and data directory to be absent. It
+checks settings save/discard/relaunch, real-time completion and statistics,
+five repeat launches with scene roundtrips, legacy settings migration, and
+truncated-file fallback. It then removes the checksum-matched config, empty
+directory, and installed app. Evidence stays on the host. Screenshots require
+independent visual review; heap readings are observations, not a leak guarantee.
+
+If a connection failure interrupts teardown, a fresh connection can use the
+previous run's verified installation and namespace ownership evidence:
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/cleanup_pomodoro.py \
+  --from-report evidence/pomodoro_next_run/report.json \
+  --evidence-dir evidence/pomodoro_next_recovery
+```
+
+Recovery refuses a changed app binary, unrelated running app, or unexpected
+files. It saves the bytes it removes and verifies absence; it does not flash or
+reset the device.
+
 - Install the selected build at `/ext/apps/Tools/hw_verify_pomodoro.fap`.
 - The app creates only the settings file
   `/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf` and its containing
