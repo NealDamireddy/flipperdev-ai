@@ -17,6 +17,7 @@ from .transport import SerialLease
 
 PROMPT = b"\r\n>: "
 RPC_ECHO = b"start_rpc_session\r\n"
+RPC_WAKE_RETRY_SECONDS = 0.1
 MAX_CLI_BYTES = 256 * 1024
 MAX_FAP_BYTES = 8 * 1024 * 1024
 MAX_WIRE_BYTES = 24 * 1024 * 1024
@@ -192,23 +193,32 @@ class Device:
     def _deadline(self) -> float:
         return monotonic() + self.timeout
 
-    def _until(self, marker: bytes, deadline: float, target: bytearray) -> None:
+    def _until(self, marker: bytes, deadline: float, target: bytearray, *,
+               retry_nul_at: float | None = None) -> int:
+        nul_wake_retries = 0
         while monotonic() < deadline:
             end = self._buffer.find(marker)
             if end != -1:
                 end += len(marker)
                 target.extend(self._buffer[:end])
                 del self._buffer[:end]
-                return
+                return nul_wake_retries
             if len(self._buffer) >= MAX_CLI_BYTES:
                 break
-            self._buffer.extend(self.read(min(4096, MAX_CLI_BYTES - len(self._buffer)), deadline))
+            if retry_nul_at is not None and monotonic() >= retry_nul_at:
+                self.write(b"\x00", deadline)
+                nul_wake_retries = 1
+                retry_nul_at = None
+            read_deadline = deadline if retry_nul_at is None else min(deadline, retry_nul_at)
+            self._buffer.extend(self.read(min(4096, MAX_CLI_BYTES - len(self._buffer)), read_deadline))
         target.extend(self._buffer)
         self._buffer.clear()
         if len(target) >= MAX_CLI_BYTES:
             raise HarnessError("cli_output_limit", "CLI response reached byte limit")
-        raise HarnessError("timeout", "Timed out waiting for CLI boundary",
-                           details={"expected": marker.decode("ascii")})
+        details = {"expected": marker.decode("ascii")}
+        if nul_wake_retries:
+            details["nul_wake_retries"] = nul_wake_retries
+        raise HarnessError("timeout", "Timed out waiting for CLI boundary", details=details)
 
     def __enter__(self):
         if self._lease is not None or self.session_events:
@@ -289,13 +299,20 @@ class Device:
             stopped = client.request(rpc.STOP_SESSION)
             self._mode = "rpc_to_cli"
             deadline = self._deadline()
-            # The pinned RPC pipe can block in receive after sending the stop ACK.
-            # NUL wakes that receive and is ignored by the CLI line editor.
+            # Firmware sends the ACK before setting the CLI pipe's close flag.
+            # An early NUL can reach the RPC decoder. Wake the pipe once more
+            # if the exact CLI prompt has not arrived.
             self.write(b"\x00", deadline)
             raw = bytearray()
-            self._until(PROMPT, deadline, raw)
+            now = monotonic()
+            retry_nul_at = now + min(RPC_WAKE_RETRY_SECONDS, (deadline - now) / 2)
+            try:
+                nul_wake_retries = self._until(PROMPT, deadline, raw, retry_nul_at=retry_nul_at)
+            except HarnessError as exc:
+                self._failure_artifact(exc, "raw", "rpc-return-failed.bin", raw or self._buffer)
+                raise
             self._mode = "cli"
-            self._event("rpc_to_cli", command_id=stopped.command_id,
+            self._event("rpc_to_cli", command_id=stopped.command_id, nul_wake_retries=nul_wake_retries,
                         discarded_upload_replies=client.discarded_upload_replies, raw=self._save("rpc-return.bin", raw))
         except BaseException:
             self._mode = "unknown"

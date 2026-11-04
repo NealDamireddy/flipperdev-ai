@@ -165,10 +165,62 @@ def test_screenshot_rpc_roundtrip_and_screen_packing(wire, tmp_path):
         assert result["height"] == 64
         assert device.command("loader info")["parsed"]["application"] is None
         assert [event["event"] for event in device.session_events][-2:] == ["cli_to_rpc", "rpc_to_cli"]
+        assert device.session_events[-1]["nul_wake_retries"] == 0
     with Image.open(screenshot) as image:
         assert image.getpixel((1, 9)) == 0
         assert image.getpixel((1, 8)) == 255
+    assert wire.writes.count(b"\x00") == 1
     assert wire.closed
+
+
+def test_rpc_return_retries_nul_if_first_wake_reaches_rpc_decoder(wire, tmp_path, monkeypatch):
+    decode_error = b"\x04\x10\x02\x22\x00"
+    write = wire.write
+
+    def race(data, deadline):
+        if data != b"\x00":
+            return write(data, deadline)
+        wire.writes.append(data)
+        if wire.writes.count(data) == 1:
+            wire.reads.append(decode_error)
+        else:
+            wire.reads.extend([backend.PROMPT[:2], backend.PROMPT[2:]])
+
+    monkeypatch.setattr(wire, "write", race)
+    with backend.Device(None, tmp_path, 0.5) as device:
+        device.screenshot(tmp_path / "frame.png")
+        assert device.command("loader info")["parsed"]["application"] is None
+        transition, = [event for event in device.session_events if event["event"] == "rpc_to_cli"]
+        assert transition["nul_wake_retries"] == 1
+        assert Path(transition["raw"]["path"]).read_bytes() == decode_error + backend.PROMPT
+    stop = rpc.encode(5, rpc.STOP_SESSION)
+    assert wire.writes[-4:] == [stop, b"\x00", b"\x00", b"loader info\r"]
+
+
+def test_rpc_return_fails_closed_after_bounded_wakes(wire, tmp_path):
+    decode_error = b"\x04\x10\x02\x22\x00"
+    wire.responses[b"\x00"] = [decode_error]
+    with backend.Device(None, tmp_path, 0.1) as device:
+        device.screenshot(tmp_path / "frame.png")
+        with pytest.raises(HarnessError) as error:
+            device.command("loader info")
+        assert error.value.code == "timeout"
+        assert error.value.details["nul_wake_retries"] == 1
+        assert Path(error.value.details["raw"]["path"]).read_bytes() == decode_error * 2
+        assert device._mode == "unknown"
+    assert wire.writes[-3:] == [rpc.encode(5, rpc.STOP_SESSION), b"\x00", b"\x00"]
+
+
+def test_rpc_return_never_sends_wake_without_matched_stop_ack(wire, tmp_path):
+    stop = rpc.encode(5, rpc.STOP_SESSION)
+    wire.responses[stop] = [rpc.encode(6, rpc.EMPTY)]
+    with backend.Device(None, tmp_path, 0.1) as device:
+        device.screenshot(tmp_path / "frame.png")
+        with pytest.raises(HarnessError) as error:
+            device.command("loader info")
+        assert error.value.code == "rpc_command_id"
+        assert device._mode == "unknown"
+    assert wire.writes[-1] == stop
 
 
 @pytest.mark.parametrize("orientation,position", [(0, (1, 9)), (1, (126, 54)), (2, (54, 1)), (3, (9, 126))])
