@@ -68,26 +68,41 @@ admission are required before running arbitrary downloaded code. The current
 core executes explicitly selected trusted builds and does not provide those
 broader operational features.
 
-## Stage 3 — independent agent controller
+## Stage 3 — standalone agent controller (bounded core in v0.6.0)
 
-Build a separate executable service that accepts a test objective, reads source
-and prior evidence, proposes a test specification, validates it, executes it
-through the core, and analyzes failures within explicit time/action budgets.
-Its persistent jobs and tools must work without a coding-assistant application.
+The [controller](CONTROLLER.md) accepts a natural-language objective, a required
+verification baseline, and explicitly selected source/evidence text. It freezes
+those inputs, obtains an append-only proposal, validates the complete case and
+budgets, executes a durable job, and obtains an evidence-referenced analysis.
+The Python controller owns persistent state and execution. It runs from Terminal
+without a desktop conversation.
 
-The deterministic core owns the serial connection, allowed operations, assertions,
-and evidence. The agent proposes and interprets; it cannot silently change an
-expected result to turn a failure into success. Test-spec revisions and the
-evidence supporting each conclusion remain traceable.
+The temporary reasoning backend uses Codex CLI with the user's ChatGPT login.
+A small provider protocol separates structured model requests from hardware
+operations so another hosted or local model can replace it. The shipped adapter
+uses isolated working directories, explicit tool restrictions, structured output,
+bounded subprocesses, and fail-closed event validation. It has no API billing
+fallback. Model availability is explicit and recorded per call.
 
-Provider choice, local versus hosted models, credentials, cost limits, and model
-deployment are deliberate later decisions. No provider SDK, API key, or billing
-dependency is introduced in stage 1. A model adapter should be replaceable, with
-deterministic execution still usable by itself.
+Baseline actions, expected values, app and cleanup scope cannot be rewritten by
+the model. Deterministic verdicts stay authoritative; model findings cite known
+evidence IDs and remain advisory. Controller resumes preserve spent calls and
+bind to the existing durable job instead of silently starting over.
 
-Acceptance: start the service from Terminal, give it a bounded objective, and
-obtain an independently checkable result or an explicit request for operator
-help. Include a fault that the system identifies without manufacturing a pass.
+Acceptance uses an installed wheel outside the checkout: the model adds a
+source-grounded Counter test, the Flipper passes the resulting checks, and a
+separate deliberately incorrect baseline remains FAIL through analysis. The
+[independent review](../evidence/controller_independent_review.md) checks source,
+crash/adversarial tests, model evidence, raw artifacts, and cleanup. Details and
+runtime limitations are in [acceptance](../evidence/CONTROLLER_ACCEPTANCE.md).
+
+This is a bounded controller, not an unrestricted investigative agent. The user
+still supplies the baseline contract and selected context; autonomous source
+repair, exploratory multi-run planning, screenshot interpretation, scheduling,
+and alternative provider implementations remain follow-on work. Limits are
+per-call and per-operation plus declared actions/waits, not a global deadline or
+a monetary account quota. A killed parent can leave a dispatched reasoning call
+briefly running, but its reservation remains spent and it owns no hardware lease.
 
 ## Stage 4 — comprehensive coverage
 

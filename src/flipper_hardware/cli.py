@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 
 from .build import build_app
+from .controller import controller_status, create_controller, resume_controller, run_controller
 from .device import Device
 from .jobs import create_job, job_status, recover_job, resume_job, run_job
+from .reasoning import DEFAULT_MODEL
 from .runner import (
     COMMANDS, KEYS, KINDS, LOG_LEVELS, _app_path, _fap_path, _number,
     error_record, file_record, finish_evidence, prepare_evidence, require_ok, run_case, stamp,
@@ -79,6 +81,24 @@ def _parser():
         command.add_argument("job_dir", type=Path)
         command.add_argument("--port")
         command.add_argument("--timeout", type=float, default=5)
+    controller_create = sub.add_parser("controller-create", help="freeze a controller objective and baseline")
+    controller_create.add_argument("objective", type=Path)
+    controller_create.add_argument("--controller-dir", type=Path, required=True)
+    controller_create.add_argument("--ufbt", type=Path)
+    controller_create.add_argument("--sdk-dir", type=Path)
+    controller_create.add_argument("--build-timeout", type=float, default=120)
+    controller_status_command = sub.add_parser("controller-status", help="read the durable controller state")
+    controller_status_command.add_argument("controller_dir", type=Path)
+    for name, help_text in (
+        ("controller-run", "propose, verify and analyze a controller objective"),
+        ("controller-resume", "continue an interrupted controller and recover its durable job"),
+    ):
+        command = sub.add_parser(name, help=help_text)
+        command.add_argument("controller_dir", type=Path)
+        command.add_argument("--codex", default="codex", help="Codex CLI executable")
+        command.add_argument("--model", default=DEFAULT_MODEL)
+        command.add_argument("--port")
+        command.add_argument("--timeout", type=float, default=5, help="timeout for individual device operations")
     return parser
 
 
@@ -156,6 +176,17 @@ def main(argv=None):
         elif args.operation in ("job-run", "job-recover", "job-resume"):
             job_operation = {"job-run": run_job, "job-recover": recover_job, "job-resume": resume_job}
             result = job_operation[args.operation](args.job_dir, port=args.port, timeout=args.timeout)
+        elif args.operation == "controller-create":
+            result = create_controller(args.objective, args.controller_dir, ufbt=args.ufbt, sdk_dir=args.sdk_dir,
+                                       build_timeout=args.build_timeout)
+        elif args.operation == "controller-status":
+            result = controller_status(args.controller_dir)
+        elif args.operation in ("controller-run", "controller-resume"):
+            from .reasoning import CodexProvider
+
+            operation = resume_controller if args.operation == "controller-resume" else run_controller
+            result = operation(args.controller_dir, provider=CodexProvider(executable=args.codex, model=args.model),
+                               port=args.port, timeout=args.timeout)
         elif args.operation == "build":
             result = build_app(args.project, args.ufbt, args.sdk_dir, args.evidence_dir, timeout=args.timeout)
         else:

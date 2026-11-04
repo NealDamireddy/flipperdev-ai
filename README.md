@@ -181,3 +181,23 @@ remain alongside the successful install.
 [Verified install](evidence/live_install_v3/operation.json) ·
 [First attempt](evidence/live_install_v1/operation.json) ·
 [Second attempt](evidence/live_install_v2/operation.json)
+
+## Standalone agent controller
+
+Milestone 3 adds a terminal controller that freezes a required baseline and
+selected source context, asks Codex CLI for additional checks, executes a durable
+hardware job, and analyzes the evidence. Baseline assertions remain unchanged;
+model analysis cannot override the deterministic verdict. The reasoning provider
+is replaceable and temporarily uses the existing ChatGPT login through Codex CLI.
+
+```sh
+flipper-hw controller-create controller-counter.objective.json \
+  --controller-dir .local/counter-controller \
+  --ufbt .venv/bin/ufbt --sdk-dir .local/ufbt
+flipper-hw controller-run .local/counter-controller --model gpt-5.6-sol
+flipper-hw controller-status .local/counter-controller
+```
+
+See [controller usage and provider replacement](docs/CONTROLLER.md),
+[implementation plan](docs/CONTROLLER_PLAN.md), and
+[milestone acceptance](evidence/CONTROLLER_ACCEPTANCE.md).
