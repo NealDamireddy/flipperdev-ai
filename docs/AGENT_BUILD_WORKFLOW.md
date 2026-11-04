@@ -311,3 +311,54 @@ Estimated compute including provisioning was **$8.63 of the additional $20 cap**
 This is a catalog-price estimate, not a reconciled invoice. The transport now
 recovers responses by stable request ID; full agent-process checkpoint/resume
 remains unimplemented. No persistent endpoint is left running.
+
+## Controller-owned workflow — implemented 2026-11-04
+
+`flipperdev.harness.workflow` now selects `ControllerWorkflowExecutor` while
+retaining `FlipperCodingAgent` and the existing pinned uFBT/behavior runners.
+Legacy evaluators can still explicitly select `BuildWorkflowExecutor`.
+
+The controller creates and protects `application.fam`, supplies current source
+and hashes, and exposes `write_source` for version-checked C/header replacement.
+Build/test/scaffold/manifest-edit tools are absent from Qwen's tool list and are
+also blocked at execution. After each turn that changes source, the controller
+invokes the uFBT CLI on an isolated copy, then independently verifies behavior
+when the build succeeds. It verifies the last edit even on the final model turn,
+and immediately completes when all gates pass. Read-only turns do not rebuild
+unchanged source; a generated empty scaffold is not compiled before source work.
+
+Model context is rebuilt from the task, pinned headers, current files, bounded
+retrieved references, recent compact outcomes, latest verification and frontier
+advice. Old patches and full receipts stay outside context. This uses character
+budgets, not exact pre-request token accounting. Full captured compiler output
+and structured receipts are saved under `evidence/logs/`; `read_run_log` exposes
+bounded slices by registered ID. `controller.jsonl` distinguishes controller
+builds from model calls, and run results expose `controller_builds` and
+`controller_log_path`. Evidence-driven assistance uses the existing read-only
+frontier adapter, after repeated failed requirements or no source progress.
+
+A root-cause correction to the earlier audit: the legacy system prompt itself
+listed `requires=[...]` in its manifest example, while the executor rejected that
+field. Those edits were prompted by our harness, not evidence of an inherent
+model weakness. That contradictory example is removed. The controller-owned
+manifest further avoids this interaction entirely.
+
+Example (existing configured cloud endpoint and ChatGPT subscription login):
+
+```sh
+python -m flipperdev.harness.workflow \
+  --task examples/build_workflow/gauge/task.json \
+  --suite examples/build_workflow/gauge/draw_suite.json \
+  --workspace /absolute/path/to/fresh-gauge-workspace \
+  --evidence /absolute/path/to/gauge-evidence \
+  --app-id gui_gauge --rag --frontier \
+  --max-total-tokens 160000 --max-iterations 10
+```
+
+The endpoint is supplied through `FLIPPER_MODEL_BASE_URL` and `FLIPPER_MODEL_ID`.
+Primary inference defaults to a 650-second request timeout, configurable with
+`FLIPPER_MODEL_TIMEOUT_SECONDS`; no service is automatically provisioned by this
+CLI. Astra uses the existing subscription adapter when `--frontier` is enabled.
+`--check` prepares the project and validates SDK/context/test configuration without
+calling a model. It does not certify runtime behavior. A remote RPC wrapper around
+uFBT is unnecessary for the current local controller and is not implemented.

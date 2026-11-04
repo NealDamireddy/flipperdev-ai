@@ -60,6 +60,7 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
         self.advice = None
         self.verification_count = 0
         self.last_attempt_key = None
+        self.last_build_receipt = {}
         self.last_failure = None
         self.failure_repeats = 0
         self.last_turn_seen = None
@@ -92,7 +93,8 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
     def prepare_context(self, task):
         self.task = task
         manifest = self.sandbox.validate_path('application.fam')
-        if not manifest.exists():
+        generated_scaffold = not manifest.exists()
+        if generated_scaffold:
             app_id = self.app_id or re.sub(r'[^a-z0-9_]', '_', task.task_id.lower())[:40]
             if self.sandbox.validate_path('main.c').exists():
                 raise ValueError('Existing main.c requires a caller-supplied application.fam; controller will not overwrite it')
@@ -102,6 +104,9 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
                 raise ValueError(str(receipt.tool_result.output_json))
         self._validate_manifest(manifest.read_text())
         self.manifest_hash = hashlib.sha256(manifest.read_bytes()).hexdigest()
+        if generated_scaffold:
+            from flipperdev.harness.agent_loop import compute_workspace_digest
+            self.last_attempt_key = (compute_workspace_digest(self.sandbox.snapshot_source_hashes()), json.dumps(self.sdk_identity(),sort_keys=True))
         headers = []
         for path in task.sdk_headers:
             line = 1
@@ -204,7 +209,7 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
         report = behavior.get('report',{});details = report.get('details',{})
         failures = [c for c in report.get('checks',[]) if not c.get('passed')]
         diagnostic = [{**d,'file':Path(d.get('file') or '').name} for d in build.get('diagnostics',[])][:10]
-        compact = {'passed':snap.verified_pass,'build':{'passed':snap.build_succeeded,'diagnostics':diagnostic,'error':self.last_build_receipt.get('error'),'detail':self.last_build_receipt.get('detail'),'output_tail':build.get('compiler_output_tail','')[-1500:] if not snap.build_succeeded and not diagnostic else None},'behavior':{'passed':behavior.get('passed',False),'failed_checks':failures,'counterexamples':[r.get('stderr','')[:1500] for r in details.get('runs',[]) if r.get('returncode')], 'host_compile_error':details.get('compile_stderr','')[:2500] if details.get('compile_returncode') else None,'error':behavior.get('error'),'detail':behavior.get('detail')},'missing_files':snap.missing_required_files,'missing_symbols':snap.missing_required_symbols,'resource_findings':(self.last_diagnostic_report or {}).get('findings',[])[:8],'device_checks_unrun':task.device_requirements,'log_id':f'verification-{self.verification_count}','build_log_id':f'build-{self.verification_count}','compiler_log_id':f'build-{self.verification_count}-stdout'}
+        compact = {'passed':snap.verified_pass,'build':{'status':'not_run' if self.verification_count==0 else ('passed' if snap.build_succeeded else 'failed'),'passed':snap.build_succeeded,'diagnostics':diagnostic,'error':self.last_build_receipt.get('error'),'detail':self.last_build_receipt.get('detail'),'output_tail':build.get('compiler_output_tail','')[-1500:] if not snap.build_succeeded and not diagnostic else None},'behavior':{'passed':behavior.get('passed',False),'failed_checks':failures,'counterexamples':[r.get('stderr','')[:1500] for r in details.get('runs',[]) if r.get('returncode')], 'host_compile_error':details.get('compile_stderr','')[:2500] if details.get('compile_returncode') else None,'error':behavior.get('error'),'detail':behavior.get('detail')},'missing_files':snap.missing_required_files,'missing_symbols':snap.missing_required_symbols,'resource_findings':(self.last_diagnostic_report or {}).get('findings',[])[:8],'device_checks_unrun':task.device_requirements,'log_id':f'verification-{self.verification_count}','build_log_id':f'build-{self.verification_count}' if f'build-{self.verification_count}' in self.logs else None,'compiler_log_id':f'build-{self.verification_count}-stdout' if f'build-{self.verification_count}-stdout' in self.logs else None}
         self.latest_verification = compact
         self._save_log(compact['log_id'],snap.model_dump(mode='json'))
         if turn != self.last_turn_seen:

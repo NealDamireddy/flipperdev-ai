@@ -185,6 +185,8 @@ class AgentRunResult(BaseModel):
     total_elapsed_ms: float
     frontier_calls: int = 0
     frontier_tokens: int = 0
+    controller_builds: int = 0
+    controller_log_path: str | None = None
     final_verification: VerifiedOutcomeSnapshot
     trace_jsonl_path: str
     trace_summary_path: str
@@ -741,6 +743,8 @@ class FlipperCodingAgent:
                 total_elapsed_ms=round(elapsed_ms, 2),
                 frontier_calls=getattr(executor, "frontier_calls", 0),
                 frontier_tokens=getattr(executor, "frontier_tokens", 0),
+                controller_builds=getattr(executor, "verification_count", 0),
+                controller_log_path=str(executor.evidence_dir / "controller.jsonl") if controlled else None,
                 final_verification=final_snap,
                 trace_jsonl_path=str(trace_jsonl_path),
                 trace_summary_path=str(trace_summary_path),

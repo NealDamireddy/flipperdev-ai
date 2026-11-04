@@ -75,3 +75,23 @@ def test_controller_rejects_manifest_stale_edits_and_model_owned_builds(tmp_path
         assert log.tool_result.success and len(log.tool_result.output_json['untrusted_content'])==10
         assert log.tool_result.output_json['has_more']
     finally:ex.close()
+
+
+def test_controller_defers_scaffold_build_and_deduplicates_sdk_evidence(tmp_path):
+    folder=ROOT/'examples/build_workflow'
+    ex=ControllerWorkflowExecutor(tmp_path/'workspace',behavior_suite=suite_at(folder),evidence_dir=tmp_path/'evidence',enable_rag=False,use_dense_rag=False)
+    task=CodingTaskSpec.model_validate_json((folder/'task.json').read_text()).model_copy(update={'require_behavior':True})
+    try:
+        ex.prepare_context(task)
+        ex.controller_verify(task,1)
+        assert ex.verification_count==0
+        assert ex.latest_verification['build']['status']=='not_run'
+        assert ex.latest_verification['compiler_log_id'] is None
+        for i in range(2):
+            receipt=ex.execute_tool_call(NormalizedToolCall(call_id=str(i),tool_name='read_sdk_header',arguments={'include_path':'furi/core/base.h'}))
+            assert receipt.tool_result.success
+        state=json.loads(ex.model_messages([])[-1].content.split('\n',1)[1])
+        assert len(state['retrieved_evidence'])==1
+        assert 'FuriWaitForever' in state['retrieved_evidence'][0]['content']
+        assert all('content' not in r['output'] for r in state['recent_tool_results'])
+    finally:ex.close()
