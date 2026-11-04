@@ -12,6 +12,24 @@ Launch checks that the loader is idle and starts the FAP with ordinary arguments
 
 Receipts carry raw artifacts and SHA-256 hashes for text commands, logs, and screenshots. Session events capture CLI/RPC transitions, log coverage gaps, and cleanup outcomes. On context exit, the backend records separate RX and TX byte streams, capped at 24 MiB per direction with a dropped-byte count. Those streams can contain device identifiers and installed FAP contents. Retain or share them accordingly.
 
+## Scoped Coach Watch test data (v0.2)
+
+`list_fixture(path)`, `read_fixture(path)`, `write_new_fixture(path, bytes)`, and
+`remove_fixture_file(path, expected_sha256)` support only the exact
+`/ext/apps_data/hw_verify_coach_normal` and `/ext/apps_data/hw_verify_coach_failure`
+namespaces and validated descendants. Reads are limited to 64 KiB and listings to
+128 entries. Read receipts preserve bytes and SHA-256. Directory sizes reflect
+enumeration metadata; one hardware run reported zero until a subsequent stat/read
+returned the complete 69-byte file. Use read receipts to verify content.
+
+Mutations require the pinned firmware. Write-new checks absence, writes, and verifies
+the bytes. Removal requires a regular file whose SHA-256 matches, sends a
+nonrecursive delete, and verifies absence. Firmware has no atomic conditional RPC
+write/delete: callers must coordinate these operations with device-side writers.
+The experiment creates its fault while idle and removes it while the same app is
+paused after a failed save, with no background writer. These methods are Python
+APIs; they are not added as general scenario or CLI actions.
+
 ## Source pins
 
 - Firmware source at [Official 1.5.1 commit `9e810dc399e027e48ce07751df72168abbb19065`](https://github.com/flipperdevices/flipperzero-firmware/tree/9e810dc399e027e48ce07751df72168abbb19065). The implementation uses the CLI, RPC, loader, and FAP manifest behavior at this revision.

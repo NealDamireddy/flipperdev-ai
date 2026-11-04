@@ -20,6 +20,8 @@ RPC_ECHO = b"start_rpc_session\r\n"
 MAX_CLI_BYTES = 256 * 1024
 MAX_FAP_BYTES = 8 * 1024 * 1024
 MAX_WIRE_BYTES = 24 * 1024 * 1024
+MAX_FIXTURE_BYTES = 64 * 1024
+MAX_FIXTURE_ENTRIES = 128
 FIRMWARE_COMMIT = "9e810dc399e027e48ce07751df72168abbb19065"
 PROTOCOL_PIN = "1c84fa48919cbb71d1cc65236fc0ee36740e24c6"
 COMMANDS = {
@@ -29,6 +31,8 @@ COMMANDS = {
 }
 LOG_LEVELS = {"default", "error", "warn", "info", "debug", "trace"}
 APP_PATH = re.compile(r"/ext/apps/Tools/(?:hw_verify_|hardware_harness/)[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.fap")
+FIXTURE_ROOTS = {"/ext/apps_data/hw_verify_coach_normal", "/ext/apps_data/hw_verify_coach_failure"}
+FIXTURE_COMPONENT = re.compile(r"[A-Za-z0-9_-](?:[A-Za-z0-9_.-]{0,62}[A-Za-z0-9_-])?")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 CLI_ERROR = re.compile(
     r"(?im)^(?:\s*(?:error\b|unknown command\b|command\s+[^\r\n]+\s+not found\b|"
@@ -50,6 +54,16 @@ def _app_path(path: str) -> str:
     if not isinstance(path, str) or not APP_PATH.fullmatch(path):
         raise HarnessError("invalid_remote_path", "Expected a harness-owned .fap path under /ext/apps/Tools")
     return path
+
+
+def _fixture_path(path: str) -> str:
+    if isinstance(path, str) and len(path) <= 255:
+        parts = path.split("/")
+        if "/".join(parts[:4]) in FIXTURE_ROOTS and all(
+            FIXTURE_COMPONENT.fullmatch(part) for part in parts[4:]
+        ):
+            return path
+    raise HarnessError("invalid_remote_path", "Expected a canonical path in a Coach fixture namespace")
 
 
 def _cli_output(raw: bytes, command: str) -> str:
@@ -474,6 +488,81 @@ class Device:
                     exc.details.setdefault("cleanup_errors", []).append(cleanup.as_dict())
             raise
         return {"status": "ok", "key": key, "kind": kind, "events": replies, "at": _timestamp()}
+
+    def list_fixture(self, remote_path: str) -> dict:
+        """Return directory metadata as reported by firmware at enumeration time."""
+        path = _fixture_path(remote_path)
+        client = self._enter_rpc()
+        entries = client.storage_list(path, MAX_FIXTURE_ENTRIES)
+        return {"status": "ok", "remote_path": path, "entries": entries, "at": _timestamp(),
+                "command_id": client.last_reply.command_id, "rpc_status": client.last_reply.status}
+
+    def _read_fixture(self, client: rpc.Rpc, path: str) -> dict:
+        entry = client.storage_stat(path)
+        if entry is None:
+            raise HarnessError("rpc_status", "Fixture path does not exist",
+                               details={"remote_path": path, "command_id": client.last_reply.command_id,
+                                        "rpc_status": rpc.STORAGE_NOT_EXIST})
+        kind, size = entry
+        if kind != "file":
+            raise HarnessError("fixture_not_file", "Fixture path is not a regular file",
+                               details={"remote_path": path})
+        if size > MAX_FIXTURE_BYTES:
+            raise HarnessError("rpc_storage_size", "Fixture file exceeds read bounds",
+                               details={"remote_path": path, "size": size, "limit": MAX_FIXTURE_BYTES})
+        data = client.download(path, MAX_FIXTURE_BYTES)
+        raw = self._save("fixture.bin", data)
+        if len(data) != size:
+            raise HarnessError("fixture_changed", "Fixture size changed between stat and read",
+                               details={"remote_path": path, "expected_bytes": size, "raw": raw})
+        return {"status": "ok", "remote_path": path, "bytes": raw["bytes"], "sha256": raw["sha256"],
+                "raw": raw, "at": _timestamp(), "command_id": client.last_reply.command_id,
+                "rpc_status": client.last_reply.status}
+
+    def read_fixture(self, remote_path: str) -> dict:
+        path = _fixture_path(remote_path)
+        return self._read_fixture(self._enter_rpc(), path)
+
+    def write_new_fixture(self, remote_path: str, data: bytes) -> dict:
+        """Create a fixture with no concurrent device-side writer in the namespace."""
+        path = _fixture_path(remote_path)
+        if not isinstance(data, bytes) or len(data) > MAX_FIXTURE_BYTES:
+            raise HarnessError("invalid_fixture_data", "Expected bounded fixture bytes")
+        self._check_target()
+        client = self._enter_rpc()
+        # Firmware implements upload with CREATE_ALWAYS, so require absence under the lease first.
+        if client.storage_stat(path) is not None:
+            raise HarnessError("fixture_exists", "Fixture path already exists", details={"remote_path": path})
+        try:
+            reply = client.upload(path, data)
+            observed = self._read_fixture(client, path)
+        except HarnessError as exc:
+            exc.details.update(remote_path=path, remote_state="unverified_after_write_failure")
+            raise
+        expected = hashlib.sha256(data).hexdigest()
+        if observed["sha256"] != expected:
+            raise HarnessError("fixture_hash_mismatch", "Written fixture differs from expected bytes",
+                               details={"expected_sha256": expected, "observed": observed})
+        return {**observed, "verified": True, "write_command_id": reply.command_id}
+
+    def remove_fixture_file(self, remote_path: str, expected_sha256: str) -> dict:
+        """Delete a matching fixture file with no concurrent device-side writer."""
+        path = _fixture_path(remote_path)
+        if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", expected_sha256):
+            raise HarnessError("invalid_fixture_digest", "Expected a SHA-256 hex digest")
+        self._check_target()
+        client = self._enter_rpc()
+        observed = self._read_fixture(client, path)
+        if observed["sha256"] != expected_sha256.lower():
+            raise HarnessError("fixture_hash_mismatch", "Fixture does not match expected SHA-256",
+                               details={"expected_sha256": expected_sha256.lower(), "observed": observed})
+        reply = client.request(rpc.STORAGE_DELETE, rpc.blob(1, path.encode()) + rpc.uint(2, 0))
+        if client.storage_stat(path) is not None:
+            raise HarnessError("fixture_remove_unverified", "Fixture path remains after deletion",
+                               details={"remote_path": path, "command_id": reply.command_id})
+        return {"status": "ok", "remote_path": path, "removed": True, "verified": True,
+                "observed_before": observed, "command_id": reply.command_id, "rpc_status": reply.status,
+                "at": _timestamp()}
 
     def install(self, local_path: Path, remote_path: str) -> dict:
         path = _app_path(remote_path)

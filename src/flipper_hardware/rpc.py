@@ -7,14 +7,18 @@ from .errors import HarnessError
 
 EMPTY = 4
 PING_REQUEST, PING_RESPONSE = 5, 6
+STORAGE_LIST_REQUEST, STORAGE_LIST_RESPONSE = 7, 8
 STORAGE_READ_REQUEST, STORAGE_READ_RESPONSE = 9, 10
 STORAGE_WRITE = 11
+STORAGE_DELETE = 12
 STORAGE_MKDIR = 13
 STORAGE_MD5_REQUEST, STORAGE_MD5_RESPONSE = 14, 15
 APP_START = 16
 STOP_SESSION = 19
 SCREEN_START, SCREEN_STOP, SCREEN_FRAME, GUI_INPUT = 20, 21, 22, 23
+STORAGE_STAT_REQUEST, STORAGE_STAT_RESPONSE = 24, 25
 VERSION_REQUEST, VERSION_RESPONSE = 39, 40
+STORAGE_NOT_EXIST = 7
 ASYNC = {SCREEN_FRAME, 58, 70}
 MAX_FRAME = 8192
 KEYS = {"up": 0, "down": 1, "right": 2, "left": 3, "ok": 4, "back": 5}
@@ -52,7 +56,7 @@ def _varint(data, start: int, limit: int = 10):
     raise HarnessError("rpc_decode", "Protobuf varint is out of range")
 
 
-def fields(data: bytes) -> dict:
+def fields(data: bytes, *, repeated_bytes: int | None = None) -> dict:
     parsed = {}
     pos = 0
     while pos < len(data):
@@ -61,8 +65,10 @@ def fields(data: bytes) -> dict:
             raise HarnessError("rpc_decode", "Truncated protobuf field key")
         number, pos = key
         field, wire = divmod(number, 8)
-        if not field or field in parsed:
+        if not field or (field in parsed and field != repeated_bytes):
             raise HarnessError("rpc_decode", "Invalid or duplicated protobuf field")
+        if field == repeated_bytes and wire != 2:
+            raise HarnessError("rpc_decode", "Expected repeated protobuf byte field")
         if wire == 0:
             decoded = _varint(data, pos)
             if decoded is None:
@@ -76,7 +82,11 @@ def fields(data: bytes) -> dict:
             end = pos + length
             if end > len(data):
                 raise HarnessError("rpc_decode", "Truncated protobuf byte field")
-            parsed[field], pos = data[pos:end], end
+            if field == repeated_bytes:
+                parsed.setdefault(field, []).append(data[pos:end])
+            else:
+                parsed[field] = data[pos:end]
+            pos = end
         else:
             raise HarnessError("rpc_decode", f"Unsupported protobuf wire type {wire}")
     return parsed
@@ -108,6 +118,13 @@ class Reply:
     has_next: bool
     tag: int
     payload: bytes
+
+
+def _storage_entry(data: bytes) -> tuple[str, int]:
+    kind = integer(data, 1)
+    if kind not in (0, 1):
+        raise HarnessError("rpc_decode", "Unknown storage entry type")
+    return ("file", "directory")[kind], integer(data, 3)
 
 
 class Rpc:
@@ -222,6 +239,49 @@ class Rpc:
     def input_event(self, key: str, event: str) -> Reply:
         return self.request(GUI_INPUT, uint(1, KEYS[key]) + uint(2, EVENTS[event]))
 
+    def storage_stat(self, path: str) -> tuple[str, int] | None:
+        try:
+            reply = self.request(STORAGE_STAT_REQUEST, blob(1, path.encode()), STORAGE_STAT_RESPONSE)
+        except HarnessError as exc:
+            if exc.code == "rpc_status" and exc.details["rpc_status"] == STORAGE_NOT_EXIST:
+                return None
+            raise
+        return _storage_entry(fields(bytes_field(fields(reply.payload), 1)))
+
+    def storage_list(self, path: str, limit: int) -> list[dict]:
+        deadline = monotonic() + self.timeout
+        command_id = self.next_id()
+        self.transport.write(encode(command_id, STORAGE_LIST_REQUEST, blob(1, path.encode())), deadline)
+        entries = []
+        exceeded = False
+        while True:
+            reply = self._matching_reply(command_id, deadline)
+            if reply.tag != STORAGE_LIST_RESPONSE:
+                raise HarnessError("rpc_response", "Unexpected RPC storage list response",
+                                   details={"command_id": command_id, "received_tag": reply.tag})
+            if not exceeded:
+                page = fields(reply.payload, repeated_bytes=1).get(1, [])
+                if not page and reply.has_next:
+                    raise HarnessError("rpc_decode", "Empty continuation in RPC storage list response")
+                exceeded = len(entries) + len(page) > limit
+                if not exceeded:
+                    for item in page:
+                        file = fields(item)
+                        kind, size = _storage_entry(file)
+                        raw_name = bytes_field(file, 2)
+                        try:
+                            name = raw_name.decode("utf-8")
+                        except UnicodeDecodeError as exc:
+                            raise HarnessError("rpc_decode", "Invalid UTF-8 storage entry name") from exc
+                        if not 0 < len(raw_name) <= 255 or not name.isprintable() or "/" in name or "\\" in name:
+                            raise HarnessError("rpc_decode", "Invalid storage entry name")
+                        entries.append({"name": name, "type": kind, "size": size})
+            if not reply.has_next:
+                if exceeded:
+                    raise HarnessError("rpc_storage_size", "Storage list exceeds entry limit",
+                                       details={"command_id": command_id, "limit": limit})
+                return entries
+
     def download(self, path: str, limit: int) -> bytes:
         deadline = monotonic() + self.timeout
         command_id = self.next_id()
@@ -235,7 +295,7 @@ class Rpc:
             file = bytes_field(fields(reply.payload), 1)
             chunk = bytes_field(fields(file), 4)
             if len(chunk) > 512 or (not chunk and reply.has_next) or len(data) + len(chunk) > limit:
-                raise HarnessError("rpc_storage_size", "Remote FAP exceeds storage read bounds",
+                raise HarnessError("rpc_storage_size", "Remote file exceeds storage read bounds",
                                    details={"command_id": command_id, "limit": limit})
             data.extend(chunk)
             if not reply.has_next:
