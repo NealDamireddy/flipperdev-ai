@@ -49,6 +49,24 @@ runner. Close qFlipper, Flipper Lab and other serial clients before claiming a
 device. If multiple devices are present, select a port from discovery with
 `--port`. Device operations use a lease and release it after completion.
 
+## Durable verification jobs
+
+Version 0.5 adds jobs that keep frozen inputs and an attempt journal across
+process interruptions. Create a job without claiming USB, then run it when the
+device is available.
+
+```sh
+flipper-hw job-create cases/counter.verify.json --job-dir .local/counter-job \
+  --ufbt .venv/bin/ufbt --sdk-dir .local/ufbt
+flipper-hw job-status .local/counter-job
+flipper-hw job-run .local/counter-job
+```
+
+After an interrupted or errored attempt, use `job-recover` to check and clean up
+the prior attempt, then `job-run` to run the full case again if eligible.
+`job-resume` combines those two steps. See the [durable jobs guide](docs/JOBS.md)
+for device binding, budgets, states, and the interruption evidence.
+
 ## Read-only device operations
 
 ```sh

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .build import build_app
 from .device import Device
+from .jobs import create_job, job_status, recover_job, resume_job, run_job
 from .runner import (
     COMMANDS, KEYS, KINDS, LOG_LEVELS, _app_path, _fap_path, _number,
     error_record, file_record, finish_evidence, prepare_evidence, require_ok, run_case, stamp,
@@ -59,6 +60,25 @@ def _parser():
     verification.add_argument("--ufbt", type=Path)
     verification.add_argument("--sdk-dir", type=Path)
     verification.add_argument("--build-timeout", type=float, default=120)
+    create = sub.add_parser("job-create", help="freeze a verification specification and FAP without hardware")
+    create.add_argument("spec", type=Path)
+    create.add_argument("--job-dir", type=Path, required=True)
+    create.add_argument("--ufbt", type=Path)
+    create.add_argument("--sdk-dir", type=Path)
+    create.add_argument("--build-timeout", type=float, default=120)
+    create.add_argument("--max-attempts", type=int, default=3)
+    create.add_argument("--max-recoveries", type=int, default=5)
+    status = sub.add_parser("job-status", help="read the durable state of a verification job")
+    status.add_argument("job_dir", type=Path)
+    for name, help_text in (
+        ("job-run", "start one fresh verification attempt"),
+        ("job-recover", "reconcile an interrupted attempt without rerunning the case"),
+        ("job-resume", "recover the prior attempt and start a fresh one when eligible"),
+    ):
+        command = sub.add_parser(name, help=help_text)
+        command.add_argument("job_dir", type=Path)
+        command.add_argument("--port")
+        command.add_argument("--timeout", type=float, default=5)
     return parser
 
 
@@ -127,6 +147,15 @@ def main(argv=None):
                 args.spec, args.evidence_dir, port=args.port, timeout=args.timeout,
                 ufbt=args.ufbt, sdk_dir=args.sdk_dir, build_timeout=args.build_timeout,
             )
+        elif args.operation == "job-create":
+            result = create_job(args.spec, args.job_dir, ufbt=args.ufbt, sdk_dir=args.sdk_dir,
+                                build_timeout=args.build_timeout, max_attempts=args.max_attempts,
+                                max_recoveries=args.max_recoveries)
+        elif args.operation == "job-status":
+            result = job_status(args.job_dir)
+        elif args.operation in ("job-run", "job-recover", "job-resume"):
+            job_operation = {"job-run": run_job, "job-recover": recover_job, "job-resume": resume_job}
+            result = job_operation[args.operation](args.job_dir, port=args.port, timeout=args.timeout)
         elif args.operation == "build":
             result = build_app(args.project, args.ufbt, args.sdk_dir, args.evidence_dir, timeout=args.timeout)
         else:

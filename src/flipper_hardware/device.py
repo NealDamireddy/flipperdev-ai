@@ -130,6 +130,20 @@ def _screen_png(data: bytes, orientation: int) -> tuple[bytes, tuple[int, int]]:
     return png.getvalue(), image.size
 
 
+def require_pinned_profile(identity: dict) -> None:
+    commit = identity.get("firmware.commit.hash", "").lower()
+    if (
+        identity.get("firmware.origin.fork") != "Official"
+        or identity.get("firmware.version") != "1.5.1"
+        or identity.get("firmware.commit.dirty") != "false"
+        or len(commit) < 8 or not FIRMWARE_COMMIT.startswith(commit)
+        or tuple(identity.get(f"firmware.api.{key}") for key in ("major", "minor")) != ("88", "2")
+        or tuple(identity.get(f"protobuf.version.{key}") for key in ("major", "minor")) != ("0", "25")
+    ):
+        raise HarnessError("firmware_mismatch", "Write actions require pinned Official 1.5.1 firmware",
+                           details={"identity": identity, "expected_commit": FIRMWARE_COMMIT})
+
+
 class Device:
     def __init__(self, port: str | None, evidence_dir: Path, timeout: float = 5.0, *,
                  fixture_roots: tuple[str, ...] | list[str] | None = None):
@@ -442,18 +456,7 @@ class Device:
     def _check_target(self) -> None:
         if self._identity is None:
             self.command("info device")
-        identity = self._identity
-        commit = identity.get("firmware.commit.hash", "").lower()
-        if (
-            identity.get("firmware.origin.fork") != "Official"
-            or identity.get("firmware.version") != "1.5.1"
-            or identity.get("firmware.commit.dirty") != "false"
-            or len(commit) < 8 or not FIRMWARE_COMMIT.startswith(commit)
-            or tuple(identity.get(f"firmware.api.{key}") for key in ("major", "minor")) != ("88", "2")
-            or tuple(identity.get(f"protobuf.version.{key}") for key in ("major", "minor")) != ("0", "25")
-        ):
-            raise HarnessError("firmware_mismatch", "Write actions require pinned Official 1.5.1 firmware",
-                               details={"identity": identity, "expected_commit": FIRMWARE_COMMIT})
+        require_pinned_profile(self._identity)
 
     def _enter_rpc(self) -> rpc.Rpc:
         if self._mode == "rpc":

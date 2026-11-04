@@ -4,11 +4,12 @@ import hashlib
 import json
 import os
 import re
+from copy import deepcopy
 from pathlib import Path
 from time import monotonic, sleep
 
 from .build import build_app
-from .device import FIXTURE_ROOT, MAX_FAP_BYTES, Device, _fap_name, _fixture_path
+from .device import FIXTURE_ROOT, MAX_FAP_BYTES, Device, _fap_name, _fixture_path, require_pinned_profile
 from .errors import HarnessError
 from .runner import (
     EVIDENCE_RESERVATION, MAX_CASE_BYTES, _app_path, _artifacts, _integer, _invalid_constant, _members,
@@ -128,6 +129,34 @@ def _checkpoint(directory, report):
     os.replace(temp, directory / "report.json")
 
 
+class _Journal:
+    def __init__(self, directory, observer):
+        self.directory = directory
+        self.observer = observer
+        self.failure = None
+
+    def __call__(self, event, report):
+        if self.failure is not None:
+            raise self.failure
+        if self.observer is None:
+            return
+        try:
+            _checkpoint(self.directory, report)
+            self.observer(event, deepcopy(report))
+        except (Exception, KeyboardInterrupt) as exc:
+            self.failure = HarnessError("journal_failed", f"Could not persist {event}",
+                                        details={"cause": _error(exc)})
+            raise self.failure from exc
+
+
+def _device_uid(identity):
+    uid = identity.get("hardware.uid") if isinstance(identity, dict) else None
+    if not isinstance(uid, str) or not uid.strip():
+        raise HarnessError("device_identity", "Durable hardware operations require hardware.uid")
+    require_pinned_profile(identity)
+    return uid
+
+
 def _checked(result):
     require_ok(result)
     return result
@@ -169,7 +198,7 @@ def _assert_current_app_file(device, path, expected_sha):
 
 
 class _CaseDevice:
-    def __init__(self, device, remote, fap, back_presses, report):
+    def __init__(self, device, remote, fap, back_presses, report, journal, *, recovery_back_actions=None):
         self.device = device
         self.remote = remote
         self.name = fap[1]
@@ -177,6 +206,8 @@ class _CaseDevice:
         self.md5 = hashlib.md5(fap[0], usedforsecurity=False).hexdigest()
         self.back_remaining = back_presses
         self.report = report
+        self.journal = journal
+        self.recovery_back_actions = recovery_back_actions
         self.launched = False
 
     def __getattr__(self, name):
@@ -206,21 +237,31 @@ class _CaseDevice:
         _assert_current_app_file(self.device, self.remote, self.sha)
         _require_idle(self.device, {})
         self.launched = False
+        intent = {"status": "STARTED", "remote": remote, "application": self.name, "sha256": self.sha}
+        if self.journal.observer is not None:
+            self.report["setup"].setdefault("launch_intents", []).append(intent)
+            self.journal("launch_started", self.report)
+        result = None
         try:
             result = _checked(self.device.launch(remote))
-        except (Exception, KeyboardInterrupt):
+            if (result.get("remote_path") != self.remote or result.get("application") != self.name
+                    or result.get("installed_this_session") is not True or result.get("remote_md5") != self.md5):
+                raise HarnessError("app_ownership", "Launch receipt does not match the verified installation")
+            self.launched = True
+            intent.update(status="OK", receipt=result)
+            return result
+        except (Exception, KeyboardInterrupt) as exc:
+            intent.update(status="ERROR", error=_error(exc))
             # Device records ownership immediately after a successful APP_START reply.
             # A subsequent loader read can fail before launch returns its receipt.
-            if (isinstance(self.device, Device) and self.device._owned_app == remote
+            if (result is None and isinstance(self.device, Device) and self.device._owned_app == remote
                     and self.device._owned_name == self.name):
                 self.launched = True
                 self.report["setup"]["launch_ack_without_receipt"] = {"remote": remote, "application": self.name}
+                intent["status"] = "ACKNOWLEDGED"
             raise
-        if (result.get("remote_path") != self.remote or result.get("application") != self.name
-                or result.get("installed_this_session") is not True or result.get("remote_md5") != self.md5):
-            raise HarnessError("app_ownership", "Launch receipt does not match the verified installation")
-        self.launched = True
-        return result
+        finally:
+            self.journal("launch_finished", self.report)
 
     def _settle_after_back(self):
         # The input RPC acknowledges delivery before the app can finish exiting.
@@ -252,11 +293,27 @@ class _CaseDevice:
                 self.back_remaining -= 1
                 event = {"status": "STARTED"}
                 record["back_events"].append(event)
-                event["result"] = _checked(self.device.press("back"))
-                event["status"] = "OK"
+                if self.recovery_back_actions is not None:
+                    self.recovery_back_actions.append(event)
+                self.journal("cleanup_back_started", self.report)
+                try:
+                    event["result"] = _checked(self.device.press("back"))
+                    event["status"] = "OK"
+                except (Exception, KeyboardInterrupt) as exc:
+                    event.update(status="ERROR", error=_error(exc))
+                    raise
+                finally:
+                    self.journal("cleanup_back_finished", self.report)
                 event["loader_after"], current = self._settle_after_back()
             self.launched = False
             record["status"] = "OK"
+            if self.recovery_back_actions is not None:
+                self.report["owned_app_closed"] = True
+            else:
+                intents = self.report["setup"].get("launch_intents", [])
+                if intents:
+                    intents[-1]["closed"] = True
+            self.journal("cleanup_close_finished", self.report)
             return {"status": "ok", "closed": bool(record["back_events"]), "loader": record}
         except (Exception, KeyboardInterrupt) as exc:
             record.update(status="ERROR", error=_error(exc))
@@ -269,15 +326,21 @@ def _error(exc):
     return error_record(exc)
 
 
-def _cleanup_action(report, action, path, operation):
+def _cleanup_action(report, action, path, operation, *, journal=None):
     record = {"action": action, "path": path}
     report["cleanup"]["actions"].append(record)
+    if journal is not None:
+        record["status"] = "STARTED"
+        journal(f"cleanup_{action}_started", report)
     try:
         operation(record)
         record["status"] = "OK"
     except (Exception, KeyboardInterrupt) as exc:
         record.update(status="ERROR", error=_error(exc))
         report["cleanup_errors"].append({"action": action, "path": path, **record["error"]})
+    finally:
+        if journal is not None:
+            journal(f"cleanup_{action}_finished", report)
 
 
 def _delete_file(device, path, record):
@@ -313,31 +376,36 @@ def _check_root_absent(device, path, record):
         raise HarnessError("fixture_residual", "Fixture namespace remains after declared cleanup")
 
 
-def _teardown(device, case_device, spec, sha, report, *, install_attempted, case_started):
+def _teardown(device, case_device, spec, sha, report, *, install_attempted, case_started, journal):
     remote = spec["app"]["remote"]
     if case_started:
         try:
             case_device.close_app()
         except (Exception, KeyboardInterrupt) as exc:
+            if journal.failure is not None:
+                raise
             report["cleanup_errors"].append({"action": "close_app", **_error(exc)})
         cleanup = spec["cleanup"]
         for path in cleanup["files"]:
-            _cleanup_action(report, "remove_file", path, lambda record: _delete_file(device, path, record))
+            _cleanup_action(report, "remove_file", path, lambda record: _delete_file(device, path, record), journal=journal)
         for path in sorted(cleanup["directories"], key=lambda path: -path.count("/")):
-            _cleanup_action(report, "remove_directory", path, lambda record: _delete_directory(device, path, record))
+            _cleanup_action(report, "remove_directory", path, lambda record: _delete_directory(device, path, record), journal=journal)
         for root in spec["fixture_roots"]:
             _cleanup_action(report, "check_fixture_root", root, lambda record: _check_root_absent(device, root, record))
     if install_attempted:
-        _cleanup_action(report, "uninstall", remote, lambda record: _uninstall(device, remote, sha, record))
+        _cleanup_action(report, "uninstall", remote, lambda record: _uninstall(device, remote, sha, record), journal=journal)
 
 
-def _run_on_device(device, spec, fap, staged, directory, case_dir, report):
+def _run_on_device(device, spec, fap, staged, directory, case_dir, report, journal):
     remote = spec["app"]["remote"]
-    case_device = _CaseDevice(device, remote, fap, spec["cleanup"]["back_presses"], report)
+    case_device = _CaseDevice(device, remote, fap, spec["cleanup"]["back_presses"], report, journal)
     install_attempted = case_started = False
     try:
         report["probe"] = _checked(device.probe())
         report["device"] = report["probe"].get("identity")
+        if journal.observer is not None:
+            _device_uid(report["device"])
+            journal("identity_proven", report)
         setup = report["setup"]
         _require_idle(device, setup)
         setup["remote"] = _stat(device, remote)
@@ -346,33 +414,47 @@ def _run_on_device(device, spec, fap, staged, directory, case_dir, report):
         if not setup["remote"]["absent"] or any(not root["absent"] for root in setup["fixture_roots"]):
             raise HarnessError("preexisting_path", "App or fixture namespace already exists",
                                details={"app": setup["remote"], "fixture_roots": setup["fixture_roots"]})
+        journal("absence_proven", report)
         report["phase"] = "install"
         setup["install_intent"] = {"path": remote, "sha256": fap[2]}
         _checkpoint(directory, report)
+        journal("install_started", report)
         install_attempted = True
-        setup["install"] = receipt = _checked(device.install(staged, remote))
-        if (receipt.get("verified") is not True or receipt.get("remote_path") != remote
-                or receipt.get("sha256") != fap[2] or receipt.get("application") != fap[1]
-                or receipt.get("remote_md5") != case_device.md5):
-            raise HarnessError("install_unverified", "Install receipt does not match the verification input")
-        setup["owned_fixture_roots"] = list(spec["fixture_roots"])
+        try:
+            setup["install"] = receipt = _checked(device.install(staged, remote))
+            if (receipt.get("verified") is not True or receipt.get("remote_path") != remote
+                    or receipt.get("sha256") != fap[2] or receipt.get("application") != fap[1]
+                    or receipt.get("remote_md5") != case_device.md5):
+                raise HarnessError("install_unverified", "Install receipt does not match the verification input")
+            setup["owned_fixture_roots"] = list(spec["fixture_roots"])
+        except (Exception, KeyboardInterrupt) as exc:
+            setup["install_error"] = _error(exc)
+            raise
+        finally:
+            journal("install_finished", report)
         report["phase"] = "case"
         _checkpoint(directory, report)
         case_started = True
         try:
-            execute_steps(spec["case"], case_device, directory, case_dir, report)
-        except (Exception, KeyboardInterrupt):
+            execute_steps(spec["case"], case_device, directory, case_dir, report,
+                          observer=journal if journal.observer is not None else None)
+        except (Exception, KeyboardInterrupt) as exc:
             report["test_verdict"] = "ERROR"
+            report["error"] = _error(exc)
+            if journal.failure is None:
+                journal("case_finished", report)
             raise
         checks = report["assertions"]
         verdict = "FAIL" if any(check["status"] == "FAIL" for check in checks) else (
             "PASS" if checks else "OBSERVATION"
         )
         report.update(status=verdict, test_verdict=verdict)
+        journal("case_finished", report)
     finally:
         try:
-            _teardown(device, case_device, spec, fap[2], report,
-                      install_attempted=install_attempted, case_started=case_started)
+            if journal.failure is None:
+                _teardown(device, case_device, spec, fap[2], report,
+                          install_attempted=install_attempted, case_started=case_started, journal=journal)
         finally:
             # The lifecycle has already attempted close. Leave transport release to Device
             # without giving its generic context cleanup another chance to send Back.
@@ -419,10 +501,11 @@ def _write_summary(directory, report):
 
 
 def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=None,
-           build_timeout=120, device_factory=None, build_factory=None):
+           build_timeout=120, device_factory=None, build_factory=None, observer=None):
     """Run a standalone verification and persist a machine-readable lifecycle receipt."""
     path = Path(spec_path).resolve()
     directory = prepare_evidence(evidence_dir)
+    journal = _Journal(directory, observer)
     report = {
         "status": "ERROR", "test_verdict": "NOT_RUN", "phase": "preflight", "started": stamp(), "device": None,
         "setup": {"fixture_roots": []}, "steps": [], "assertions": [],
@@ -468,7 +551,7 @@ def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=
         session = (device_factory or Device)(port, directory, timeout=timeout, fixture_roots=spec["fixture_roots"])
         with session as device:
             report["connection"]["after"] = "claimed"
-            _run_on_device(device, spec, fap, staged, directory, path.parent, report)
+            _run_on_device(device, spec, fap, staged, directory, path.parent, report, journal)
     except (Exception, KeyboardInterrupt) as exc:
         report["status"] = "ERROR"
         report["error"] = _error(exc)

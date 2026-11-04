@@ -383,7 +383,7 @@ def finish_evidence(path, report):
     (path.parent / EVIDENCE_RESERVATION).rmdir()
 
 
-def execute_steps(case, device, evidence_dir, case_dir, report):
+def execute_steps(case, device, evidence_dir, case_dir, report, *, observer=None):
     """Execute a prevalidated case on a claimed device, recording each outcome."""
     evidence_dir = Path(evidence_dir).resolve()
     steps = report.setdefault("steps", [])
@@ -394,6 +394,9 @@ def execute_steps(case, device, evidence_dir, case_dir, report):
     for step in case["steps"]:
         entry = {**step, "started": stamp()}
         steps.append(entry)
+        if observer is not None:
+            entry["status"] = "STARTED"
+            observer("step_started", report)
         before = _artifacts(evidence_dir)
         screenshot = evidence_dir / f"{step['id']}.png"
         try:
@@ -413,6 +416,8 @@ def execute_steps(case, device, evidence_dir, case_dir, report):
             entry["artifacts"] = [
                 file_record(path, evidence_dir) for path in sorted(_artifacts(evidence_dir) - before)
             ]
+            if observer is not None:
+                observer("step_finished", report)
         failed = False
         for assertion in checks_by_step.get(step["id"], ()):
             check = {**assertion, "checked": stamp()}
