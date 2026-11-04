@@ -2,14 +2,14 @@
 import argparse,json,os,subprocess,sys,time,urllib.request
 from pathlib import Path
 
-p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--prefix',required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--prefix',required=True);p.add_argument('--runner',choices=['comparison','run_controller'],default='comparison');p.add_argument('--prior-spend-usd',type=float,default=0);a=p.parse_args()
 root=Path(__file__).resolve().parents[2];cloud=a.out/'cloud';cloud.mkdir(parents=True,exist_ok=True)
-service=root/'tools/cloud_workflow/service.py';comparison=root/'tools/cloud_workflow/comparison.py'
+service=root/'tools/cloud_workflow/service.py';comparison=root/'tools/cloud_workflow'/(a.runner+'.py')
 def call(mode,*extra):return subprocess.run([sys.executable,str(service),mode,'--prefix',a.prefix,'--evidence',str(cloud),*extra],check=True)
 call('preflight')
 children=[]
 try:
-    call('submit','--runtime-seconds','5400','--prior-spend-usd','0')
+    call('submit','--runtime-seconds','5400','--prior-spend-usd',str(a.prior_spend_usd))
     for mode in ('watchdog','gateway'):
         log=(cloud/(mode+'.log')).open('a')
         proc=subprocess.Popen([sys.executable,str(service),mode,'--prefix',a.prefix,'--evidence',str(cloud)],stdout=log,stderr=subprocess.STDOUT)
