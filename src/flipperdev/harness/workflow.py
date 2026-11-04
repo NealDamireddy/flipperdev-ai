@@ -10,6 +10,7 @@ from flipperdev.harness.agent_loop import AgentBudgetConfig, CodingTaskSpec, Fli
 from flipperdev.harness.behavior import BehaviorSuite
 from flipperdev.harness.build_workflow import BuildWorkflowExecutor, FrontierBudget
 from flipperdev.harness.chat_endpoint import ChatEndpointAdapter
+from flipperdev.harness.codex_subscription import CodexSubscriptionAdapter
 
 
 def endpoint(prefix, qwen=False):
@@ -27,7 +28,8 @@ def main():
     parser.add_argument('--suite', type=Path, required=True)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--evidence', type=Path, required=True)
-    parser.add_argument('--frontier', action='store_true')
+    parser.add_argument('--frontier', action='store_true', help='Enable frontier assistance (default: Astra 6 via Codex subscription)')
+    parser.add_argument('--frontier-provider', choices=['codex-subscription', 'chat-endpoint'], default='codex-subscription')
     parser.add_argument('--rag', action='store_true', help='Also query the existing indexed documentation corpus')
     parser.add_argument('--check', action='store_true', help='Validate SDK and suite without model API calls')
     args = parser.parse_args()
@@ -46,7 +48,9 @@ def main():
             executor.close()
         return
     primary = endpoint('FLIPPER_MODEL', qwen=True)
-    frontier = endpoint('FLIPPER_FRONTIER') if args.frontier else None
+    frontier = None
+    if args.frontier:
+        frontier = CodexSubscriptionAdapter(executable=os.environ.get('FLIPPER_CODEX_BIN')) if args.frontier_provider == 'codex-subscription' else endpoint('FLIPPER_FRONTIER')
     factory.keywords['frontier'] = frontier
     agent = FlipperCodingAgent(primary, budget=AgentBudgetConfig(), executor_factory=factory, enable_rag=args.rag, use_dense_rag=False)
     result = agent.run_task(task, args.workspace, evidence)

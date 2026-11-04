@@ -151,3 +151,37 @@ Run regression checks with:
 The full-loop regression uses a scripted model with the real pinned SDK compiler
 and a real host C behavioral test. It verifies orchestration, not fresh model
 quality. It skips only when the pinned SDK header tree is absent.
+
+### Selected frontier: Astra 6 through the subscription
+
+`--frontier` now defaults to `gpt-6-astra` through the installed `codex exec`
+CLI and its existing ChatGPT login. No frontier URL or API key is needed for this
+route. Run `codex login` if it is not authenticated with ChatGPT. The adapter checks
+login mode, forces ChatGPT authentication, removes API-key environment variables,
+and never falls back to API billing or another model. Subscription limits and
+model access still apply; failures consume the bounded specialist attempt.
+
+The specialist runs from an empty temporary directory, with read-only sandboxing,
+user configuration ignored, and shell/apps/plugins/browser/computer/multi-agent
+features disabled. It receives only the bounded diagnostic packet. Requests have
+a 180-second timeout and no adapter retries. Advice and reported token usage flow
+into the same evidence log. This does not make the subscription a hosted endpoint:
+the workflow must run where the authenticated Codex CLI is installed.
+
+To explicitly use the earlier endpoint adapter instead, specify
+`--frontier --frontier-provider chat-endpoint` and its frontier environment variables.
+The Qwen cloud serving endpoint remains independently required.
+
+Configuration fields are documented in the official
+[configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+On this Mac the PATH CLI is older than Astra support. The adapter prefers the
+ChatGPT app's bundled CLI when present; set `FLIPPER_CODEX_BIN` to explicitly
+select another installed binary. It never updates the user's global CLI or
+changes their Codex configuration. Other systems fall back to `codex` on PATH.
+
+Live smoke check (2026-11-03 local): the bundled CLI `0.166.0-alpha.5.1`
+successfully returned `gpt-6-astra` advice through ChatGPT login for a string-length
+bug, in 8.2 seconds (reported 9,051 input / 131 output tokens). No model tool
+activity was reported. The PATH CLI `0.147.0` was rejected as too old. This validates
+the subscription specialist route, not the still-unconfigured Qwen serving URL.
