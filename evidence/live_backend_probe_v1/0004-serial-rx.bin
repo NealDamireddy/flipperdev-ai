@@ -1,0 +1,42 @@
+[38;2;255;130;0m
+              _.-------.._                    -,
+          .-"```"--..,,_/ /`-,               -,  \ 
+       .:"          /:/  /'\  \     ,_...,  `. |  |
+      /       ,----/:/  /`\ _\~`_-"`     _;
+     '      / /`"""'\ \ \.~`_-'      ,-"'/ 
+    |      | |  0    | | .-'      ,/`  /
+   |    ,..\ \     ,.-"`       ,/`    /
+  ;    :    `/`""\`           ,/--==,/-----,
+  |    `-...|        -.___-Z:_______J...---;
+  :         `                           _-'
+ _L_  _     ___  ___  ___  ___  ____--"`___  _     ___
+| __|| |   |_ _|| _ \| _ \| __|| _ \   / __|| |   |_ _|
+| _| | |__  | | |  _/|  _/| _| |   /  | (__ | |__  | |
+|_|  |____||___||_|  |_|  |___||_|_\   \___||____||___|
+
+[97mWelcome to Flipper Zero Command Line Interface!
+Read the manual: https://docs.flipper.net/zero/development/cli
+Run `help` or `?` to list available commands
+
+[0mFirmware version: 1.5.1 1.5.1 (9e810dc3 built on 15-10-2026)
+
+>: help
+Available commands:
+[32mbt                            crypto                        loader                        
+js                            nfc                           exit                          
+buzzer                        input                         neofetch                      
+log                           echo                          onewire                       
+device_info                   free_blocks                   top                           
+factory_reset                 uptime                        ?                             
+vibro                         storage                       ikey                          
+!                             start_rpc_session             power                         
+subshell_demo                 i2c                           subghz                        
+ir                            update                        reload_ext_cmds               
+hello_world                   rfid                          sleep                         
+help                          info                          sysctl                        
+gpio                          date                          led                           
+free                          [0m
+If you added a new external command and can't see it above, run `reload_ext_cmds`[0m
+Find out more: https://docs.flipper.net/zero/development/cli
+>: ^C
+>: 

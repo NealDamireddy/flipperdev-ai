@@ -1,0 +1,49 @@
+{
+  "release": "0.1.0",
+  "code_commit": "733c5558bb143c4966175525a85a4f1f5048ee4c",
+  "target": {
+    "firmware": "Official1.5.1",
+    "firmware_commit": "9e810dc399e027e48ce07751df72168abbb19065",
+    "api": "88.2",
+    "protobuf": "0.25"
+  },
+  "offline_tests": {
+    "passed": 90,
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "live_counter": {
+    "status": "PASS",
+    "steps": 42,
+    "assertions": 14,
+    "report": "evidence/live_counter_final/report.json",
+    "report_sha256": "36aa5de75d906b20414a560f92b9f4d756563b98d20b7752d9886b1ba7b6b4b5",
+    "cleanup_errors": []
+  },
+  "installed_fap": {
+    "path": "/ext/apps/Tools/hw_verify_counter.fap",
+    "archive": "evidence/live_wrapper_build_v1/hw_verify_counter.fap",
+    "sha256": "0002ef9689bb029cf1df716a442cdd6a127e3aba2f1faecde43692933696d888"
+  },
+  "independent_review": {
+    "path": "evidence/independent_review.md",
+    "sha256": "80b3fc1aae70a001136380f60515d7e718373e613b7def48c7cca2e74f8eeb59"
+  },
+  "code_hashes": {
+    "src/flipper_hardware/__init__.py": "86a4aaf4aba5c917b549ef93368e6b5f225cad034dc71ba7f516b7fd01017537",
+    "src/flipper_hardware/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/flipper_hardware/build.py": "982e96671cde32b12250c889616d4ef4cf5dc623459e5e354404228c1f547149",
+    "src/flipper_hardware/cli.py": "9b02c4a3a9a5bcec005f09caacbaa4b51092daff2f9174ec7e93a86799454a67",
+    "src/flipper_hardware/device.py": "ee7c314a2ee1667c77c3e1f12734145a866c547756f9825c1a2d2af0e2355ffd",
+    "src/flipper_hardware/errors.py": "0b9c93b8f85b8d64c68d0700a7a69b1bcc1dba5e2021d67d422bed82ae776a58",
+    "src/flipper_hardware/rpc.py": "54fa5c982906dba4d1e073537f67fb0dfd61b5c7addc6aca50bd0ce200fa1441",
+    "src/flipper_hardware/runner.py": "548998ae31fbac9e3d9208eb2727975b6b78f11ad3c8f7c52499c78d98060e6e",
+    "src/flipper_hardware/transport.py": "12a5863a3510b705e7cfd7b93f3ce19f872ad4d2a7347f098d241f9fcba67583"
+  },
+  "limitations": [
+    "Validated on one observed Official1.5.1 Flipper; write operations pinned to that target.",
+    "CLI logging and RPC screen/input run in separate phases; no continuous simultaneous app logs.",
+    "Hardware checks cover the counter fixture, not every hardware subsystem or arbitrary app correctness.",
+    "Initial failed-upload recovery required physical USB reconnect; failed traces retained.",
+    "Loader app ownership is title-based; apps with identical titles cannot be distinguished through loader info."
+  ]
+}

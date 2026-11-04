@@ -1,0 +1,99 @@
+{
+  "status": "OK",
+  "operation": "logs",
+  "started": {
+    "wall": "2026-11-04T20:31:26.117605+00:00",
+    "monotonic_ns": 1012600308964458
+  },
+  "result": {
+    "status": "ok",
+    "command": "log debug",
+    "level": "debug",
+    "seconds": 2.0,
+    "started_at": "2026-11-04T20:31:26.876415+00:00",
+    "ended_at": "2026-11-04T20:31:28.902711+00:00",
+    "raw": {
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_harness_logs_v1/0003-logs.bin",
+      "sha256": "4bb42921310f24267c19ff0ab3fb7d52ed70ebd117c6b861d05acce72cb111db",
+      "bytes": 104
+    },
+    "output": "Current log level: debug\nUse <log ?> to list available log levels\nPress CTRL+C to stop...",
+    "cancellation": {
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_harness_logs_v1/0002-cli-cancel.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    "capture_gap": "Log streaming occupies CLI mode until cancellation."
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:31:26.711889+00:00",
+      "monotonic": 1012600.903016458,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:31:26.876324+00:00",
+      "monotonic": 1012601.067408416,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_harness_logs_v1/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:31:28.905326+00:00",
+      "monotonic": 1012603.096343541,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_harness_logs_v1/0004-serial-rx.bin",
+          "sha256": "9218e6da7db01b84893b7211d3a5f575cdeed543de214d45ee5354cccddd326c",
+          "bytes": 1059,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_harness_logs_v1/0005-serial-tx.bin",
+          "sha256": "ff8bc5f4f3c2f8678d8441831414ea812163d74c2ec401ec9fd599cf28f6c091",
+          "bytes": 11,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [],
+  "finished": {
+    "wall": "2026-11-04T20:31:28.905362+00:00",
+    "monotonic_ns": 1012603096377875
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli-cancel.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0003-logs.bin",
+      "sha256": "4bb42921310f24267c19ff0ab3fb7d52ed70ebd117c6b861d05acce72cb111db",
+      "size": 104
+    },
+    {
+      "path": "0004-serial-rx.bin",
+      "sha256": "9218e6da7db01b84893b7211d3a5f575cdeed543de214d45ee5354cccddd326c",
+      "size": 1059
+    },
+    {
+      "path": "0005-serial-tx.bin",
+      "sha256": "ff8bc5f4f3c2f8678d8441831414ea812163d74c2ec401ec9fd599cf28f6c091",
+      "size": 11
+    }
+  ]
+}

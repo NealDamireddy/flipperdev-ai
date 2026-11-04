@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:25:39.800034+00:00",
+      "monotonic": 1012253.995558666,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:25:39.960730+00:00",
+      "monotonic": 1012254.155993541,
+      "raw": {
+        "path": "evidence/live_backend_probe_v1/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cleanup_error",
+      "at": "2026-11-04T20:25:47.965814+00:00",
+      "monotonic": 1012262.16101175,
+      "error": {
+        "code": "timeout",
+        "message": "Timed out waiting for CLI boundary",
+        "details": {
+          "expected": "\r\n\r\n>: ",
+          "raw": {
+            "path": "evidence/live_backend_probe_v1/0002-cli-cancel-failed.bin",
+            "sha256": "26be4c5dea0e4e7dcb97703347b898c1139637cfda33b96ad58cb1795bbc83f2",
+            "bytes": 7
+          }
+        }
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:25:47.967941+00:00",
+      "monotonic": 1012262.163088541,
+      "previous_mode": "cli_unconfirmed",
+      "wire": {
+        "rx": {
+          "path": "evidence/live_backend_probe_v1/0004-serial-rx.bin",
+          "sha256": "563c5f8e0816eae59de6d352ee2ec06d7eb378516d77c2d64293cefef841852f",
+          "bytes": 2373,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "evidence/live_backend_probe_v1/0005-serial-tx.bin",
+          "sha256": "6e956a6bf26f40629d49b60a6c22ec512d481467bf462cdc825c753d05575c03",
+          "bytes": 6,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [
+    {
+      "code": "timeout",
+      "message": "Timed out waiting for CLI boundary",
+      "details": {
+        "expected": "\r\n\r\n>: ",
+        "raw": {
+          "path": "evidence/live_backend_probe_v1/0002-cli-cancel-failed.bin",
+          "sha256": "26be4c5dea0e4e7dcb97703347b898c1139637cfda33b96ad58cb1795bbc83f2",
+          "bytes": 7
+        }
+      }
+    }
+  ]
+}

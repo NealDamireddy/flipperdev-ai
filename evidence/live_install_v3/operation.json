@@ -1,0 +1,127 @@
+{
+  "status": "OK",
+  "operation": "install",
+  "started": {
+    "wall": "2026-11-04T20:30:35.280024+00:00",
+    "monotonic_ns": 1012549474368625
+  },
+  "result": {
+    "status": "ok",
+    "local_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_wrapper_build_v1/hw_verify_counter.fap",
+    "remote_path": "/ext/apps/Tools/hw_verify_counter.fap",
+    "bytes": 3096,
+    "sha256": "0002ef9689bb029cf1df716a442cdd6a127e3aba2f1faecde43692933696d888",
+    "remote_md5": "c3ee5b5581ff26b396b042098d3bee5a",
+    "verified": true,
+    "application": "HW Verify Counter",
+    "command_id": 5,
+    "rpc_status": 0,
+    "at": "2026-11-04T20:30:36.512878+00:00"
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:30:35.875867+00:00",
+      "monotonic": 1012550.070059333,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:30:36.037667+00:00",
+      "monotonic": 1012550.231839333,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v3/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:30:36.086953+00:00",
+      "monotonic": 1012550.281117333,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v3/0003-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T20:30:36.529446+00:00",
+      "monotonic": 1012550.723616375,
+      "command_id": 7,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v3/0004-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:30:36.531102+00:00",
+      "monotonic": 1012550.725266458,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v3/0005-serial-rx.bin",
+          "sha256": "3c19cd09c5522310eabd6357f522989b5af4c86231866b03cde8f1fcf704243c",
+          "bytes": 3354,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v3/0006-serial-tx.bin",
+          "sha256": "db7f8709c96cef212bcdb7bfc6349b39f64104715090fcceddabaa4b3df2380c",
+          "bytes": 3656,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [],
+  "finished": {
+    "wall": "2026-11-04T20:30:36.531128+00:00",
+    "monotonic_ns": 1012550725291166
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0003-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0004-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0005-serial-rx.bin",
+      "sha256": "3c19cd09c5522310eabd6357f522989b5af4c86231866b03cde8f1fcf704243c",
+      "size": 3354
+    },
+    {
+      "path": "0006-serial-tx.bin",
+      "sha256": "db7f8709c96cef212bcdb7bfc6349b39f64104715090fcceddabaa4b3df2380c",
+      "size": 3656
+    }
+  ]
+}

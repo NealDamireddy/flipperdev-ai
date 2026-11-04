@@ -1,0 +1,3553 @@
+{
+  "status": "PASS",
+  "verdict": "pass",
+  "started": {
+    "wall": "2026-11-04T20:32:39.616531+00:00",
+    "monotonic_ns": 1012673807215625
+  },
+  "device": {
+    "format.major": "3",
+    "format.minor": "3",
+    "hardware.model": "Flipper Zero",
+    "hardware.uid": "7B99520127E18000",
+    "hardware.otp.ver": "2",
+    "hardware.timestamp": "1698116983",
+    "hardware.ver": "12",
+    "hardware.target": "7",
+    "hardware.body": "9",
+    "hardware.connect": "6",
+    "hardware.display": "1",
+    "hardware.color": "2",
+    "hardware.region.builtin": "4",
+    "hardware.region.provisioned": "US",
+    "hardware.name": "Risamipl",
+    "firmware.commit.hash": "9e810dc3",
+    "firmware.commit.dirty": "false",
+    "firmware.branch.name": "1.5.1",
+    "firmware.branch.num": "0",
+    "firmware.version": "1.5.1",
+    "firmware.build.date": "15-10-2026",
+    "firmware.target": "7",
+    "firmware.api.major": "88",
+    "firmware.api.minor": "2",
+    "firmware.origin.fork": "Official",
+    "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+    "radio.alive": "true",
+    "radio.mode": "Stack",
+    "radio.fus.major": "1",
+    "radio.fus.minor": "2",
+    "radio.fus.sub": "0",
+    "radio.fus.sram2b": "16K",
+    "radio.fus.sram2a": "0K",
+    "radio.fus.flash": "24K",
+    "radio.stack.type": "3",
+    "radio.stack.major": "1",
+    "radio.stack.minor": "20",
+    "radio.stack.sub": "0",
+    "radio.stack.branch": "0",
+    "radio.stack.release": "2",
+    "radio.stack.sram2b": "19K",
+    "radio.stack.sram2a": "14K",
+    "radio.stack.sram1": "0K",
+    "radio.stack.flash": "116K",
+    "radio.ble.mac": "7B995227E180",
+    "enclave.keys.valid": "10",
+    "enclave.valid": "true",
+    "system.debug": "0",
+    "system.lock": "0",
+    "system.orient": "0",
+    "system.sleep.legacy": "0",
+    "system.stealth": "0",
+    "system.heap.track": "0",
+    "system.boot": "0",
+    "system.locale.time": "0",
+    "system.locale.date": "0",
+    "system.locale.unit": "0",
+    "system.log.level": "0",
+    "protobuf.version.major": "0",
+    "protobuf.version.minor": "25"
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "args": {
+        "remote": "/ext/apps/Tools/hw_verify_counter.fap"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:40.547731+00:00",
+        "monotonic_ns": 1012674738169625
+      },
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_counter.fap",
+        "application": "HW Verify Counter",
+        "remote_md5": "c3ee5b5581ff26b396b042098d3bee5a",
+        "installed_this_session": false,
+        "command_id": 5,
+        "rpc_status": 0,
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0006-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-04T20:32:40.548545+00:00",
+          "elapsed_seconds": 0.005730667035095394,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"HW Verify Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0009-cli.bin",
+            "sha256": "ade3956fc6b82ff2e73401ff330bfcac350a527bf2b34fcdf28a0d725033bb64",
+            "bytes": 62
+          },
+          "started_at": "2026-11-04T20:32:40.701435+00:00",
+          "elapsed_seconds": 0.005722458008676767,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "HW Verify Counter"
+          }
+        },
+        "at": "2026-11-04T20:32:40.707454+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:40.707486+00:00",
+        "monotonic_ns": 1012674897916583
+      },
+      "artifacts": [
+        {
+          "path": "0006-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        },
+        {
+          "path": "0007-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0008-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0009-cli.bin",
+          "sha256": "ade3956fc6b82ff2e73401ff330bfcac350a527bf2b34fcdf28a0d725033bb64",
+          "size": 62
+        }
+      ]
+    },
+    {
+      "id": "initial_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:40.710310+00:00",
+        "monotonic_ns": 1012674900737625
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:40.970937+00:00",
+        "monotonic_ns": 1012675161412208
+      },
+      "artifacts": []
+    },
+    {
+      "id": "initial",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:40.972139+00:00",
+        "monotonic_ns": 1012675162568166
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/initial.png",
+        "sha256": "f586150bae4ab10bfa90a9b18afd43c81b5f6556c455702372eb2601f176b643",
+        "bytes": 534,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0011-framebuffer.bin",
+          "sha256": "c5a6fc6f1e0d6b8bf43a42622749172bd961b742243106234227ea22d4560b60",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:41.073335+00:00",
+        "command_id": 4,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.073770+00:00",
+        "monotonic_ns": 1012675264193500
+      },
+      "artifacts": [
+        {
+          "path": "0010-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0011-framebuffer.bin",
+          "sha256": "c5a6fc6f1e0d6b8bf43a42622749172bd961b742243106234227ea22d4560b60",
+          "size": 1024
+        },
+        {
+          "path": "initial.png",
+          "sha256": "f586150bae4ab10bfa90a9b18afd43c81b5f6556c455702372eb2601f176b643",
+          "size": 534
+        }
+      ]
+    },
+    {
+      "id": "ok_1",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.075044+00:00",
+        "monotonic_ns": 1012675265467666
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 5,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 6,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 7,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:41.089860+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.089866+00:00",
+        "monotonic_ns": 1012675280288250
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_1_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.090451+00:00",
+        "monotonic_ns": 1012675280874541
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.351001+00:00",
+        "monotonic_ns": 1012675541445333
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_1",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:41.353142+00:00",
+        "monotonic_ns": 1012675543575625
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_1.png",
+        "sha256": "0c4458970d207cdf6aab86f326c19ae8982ae88a505aab3b148dab35a9f41971",
+        "bytes": 527,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0012-framebuffer.bin",
+          "sha256": "ec8e87d1cc79f7d47de3a01fe3a524885cb31ece7a4414a544f728ea9de31118",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:41.374570+00:00",
+        "command_id": 9,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.376632+00:00",
+        "monotonic_ns": 1012675567056875
+      },
+      "artifacts": [
+        {
+          "path": "0012-framebuffer.bin",
+          "sha256": "ec8e87d1cc79f7d47de3a01fe3a524885cb31ece7a4414a544f728ea9de31118",
+          "size": 1024
+        },
+        {
+          "path": "count_1.png",
+          "sha256": "0c4458970d207cdf6aab86f326c19ae8982ae88a505aab3b148dab35a9f41971",
+          "size": 527
+        }
+      ]
+    },
+    {
+      "id": "ok_2",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.378676+00:00",
+        "monotonic_ns": 1012675569100208
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 10,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 11,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 12,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:41.392901+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.392927+00:00",
+        "monotonic_ns": 1012675583350791
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_2_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.394491+00:00",
+        "monotonic_ns": 1012675584916833
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.646879+00:00",
+        "monotonic_ns": 1012675837345541
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_2",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:41.649980+00:00",
+        "monotonic_ns": 1012675840408416
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_2.png",
+        "sha256": "fa228483876e1567fccae98574f8cdf4bfe893eb55f33d46e09663c9615a9ef9",
+        "bytes": 535,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0013-framebuffer.bin",
+          "sha256": "30601dbf8b1bfcb40615f2cab6fb808c64b398ba7c466ef5a9404d30ecb84b3e",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:41.670995+00:00",
+        "command_id": 14,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.672344+00:00",
+        "monotonic_ns": 1012675862769083
+      },
+      "artifacts": [
+        {
+          "path": "0013-framebuffer.bin",
+          "sha256": "30601dbf8b1bfcb40615f2cab6fb808c64b398ba7c466ef5a9404d30ecb84b3e",
+          "size": 1024
+        },
+        {
+          "path": "count_2.png",
+          "sha256": "fa228483876e1567fccae98574f8cdf4bfe893eb55f33d46e09663c9615a9ef9",
+          "size": 535
+        }
+      ]
+    },
+    {
+      "id": "ok_3",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.673964+00:00",
+        "monotonic_ns": 1012675864386791
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 15,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 16,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 17,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:41.689947+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.689976+00:00",
+        "monotonic_ns": 1012675880400166
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_3_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.693020+00:00",
+        "monotonic_ns": 1012675883448083
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.947868+00:00",
+        "monotonic_ns": 1012676138303458
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_3",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:41.950080+00:00",
+        "monotonic_ns": 1012676140505583
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_3.png",
+        "sha256": "3e71c0cb94b061084a82ccf9a70b81c9487c4f59f4498b950aef741afc76e018",
+        "bytes": 537,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0014-framebuffer.bin",
+          "sha256": "30c6cff5c6f27d2219ad57902abcaf67b0c249a70a141fe002c160e8864be743",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:41.975393+00:00",
+        "command_id": 19,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.976864+00:00",
+        "monotonic_ns": 1012676167288375
+      },
+      "artifacts": [
+        {
+          "path": "0014-framebuffer.bin",
+          "sha256": "30c6cff5c6f27d2219ad57902abcaf67b0c249a70a141fe002c160e8864be743",
+          "size": 1024
+        },
+        {
+          "path": "count_3.png",
+          "sha256": "3e71c0cb94b061084a82ccf9a70b81c9487c4f59f4498b950aef741afc76e018",
+          "size": 537
+        }
+      ]
+    },
+    {
+      "id": "ok_4",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.978969+00:00",
+        "monotonic_ns": 1012676169389750
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 20,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 21,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 22,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:41.995114+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:41.995153+00:00",
+        "monotonic_ns": 1012676185575416
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_4_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:41.997016+00:00",
+        "monotonic_ns": 1012676187449416
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.258753+00:00",
+        "monotonic_ns": 1012676449187166
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_4",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:42.260332+00:00",
+        "monotonic_ns": 1012676450754500
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_4.png",
+        "sha256": "c0b4790721f0f55b098a5328e77f002694609bb0b719a218626bc11c8f713540",
+        "bytes": 537,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0015-framebuffer.bin",
+          "sha256": "7dba02303d9010e8015df5fb84df7c21c87bbb85532824bda244ca8c4f8ce32e",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:42.280753+00:00",
+        "command_id": 24,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.282985+00:00",
+        "monotonic_ns": 1012676473410208
+      },
+      "artifacts": [
+        {
+          "path": "0015-framebuffer.bin",
+          "sha256": "7dba02303d9010e8015df5fb84df7c21c87bbb85532824bda244ca8c4f8ce32e",
+          "size": 1024
+        },
+        {
+          "path": "count_4.png",
+          "sha256": "c0b4790721f0f55b098a5328e77f002694609bb0b719a218626bc11c8f713540",
+          "size": 537
+        }
+      ]
+    },
+    {
+      "id": "ok_5",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:42.285492+00:00",
+        "monotonic_ns": 1012676475912083
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 25,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 26,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 27,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:42.300023+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.300045+00:00",
+        "monotonic_ns": 1012676490464416
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_5_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:42.302497+00:00",
+        "monotonic_ns": 1012676492922833
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.556403+00:00",
+        "monotonic_ns": 1012676746833375
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_5",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:42.557765+00:00",
+        "monotonic_ns": 1012676748190000
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_5.png",
+        "sha256": "88ee4600eb57211f893b9c46098ad5c68637fa2206699765efaffa2f1395a4ad",
+        "bytes": 543,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0016-framebuffer.bin",
+          "sha256": "5ba398fc598316a56a844f7bc1e3c14ce82945a2b247b409c53f4ef1a685b24d",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:42.578777+00:00",
+        "command_id": 29,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.579677+00:00",
+        "monotonic_ns": 1012676770095500
+      },
+      "artifacts": [
+        {
+          "path": "0016-framebuffer.bin",
+          "sha256": "5ba398fc598316a56a844f7bc1e3c14ce82945a2b247b409c53f4ef1a685b24d",
+          "size": 1024
+        },
+        {
+          "path": "count_5.png",
+          "sha256": "88ee4600eb57211f893b9c46098ad5c68637fa2206699765efaffa2f1395a4ad",
+          "size": 543
+        }
+      ]
+    },
+    {
+      "id": "up",
+      "action": "press",
+      "args": {
+        "key": "up",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:42.580509+00:00",
+        "monotonic_ns": 1012676770926000
+      },
+      "result": {
+        "status": "ok",
+        "key": "up",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 30,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 31,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 32,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:42.589831+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.589841+00:00",
+        "monotonic_ns": 1012676780256916
+      },
+      "artifacts": []
+    },
+    {
+      "id": "unchanged_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:42.590723+00:00",
+        "monotonic_ns": 1012676781142666
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.849319+00:00",
+        "monotonic_ns": 1012677039748208
+      },
+      "artifacts": []
+    },
+    {
+      "id": "unchanged",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:42.851690+00:00",
+        "monotonic_ns": 1012677042112833
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/unchanged.png",
+        "sha256": "88ee4600eb57211f893b9c46098ad5c68637fa2206699765efaffa2f1395a4ad",
+        "bytes": 543,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0017-framebuffer.bin",
+          "sha256": "5ba398fc598316a56a844f7bc1e3c14ce82945a2b247b409c53f4ef1a685b24d",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:42.874462+00:00",
+        "command_id": 34,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.876492+00:00",
+        "monotonic_ns": 1012677066917250
+      },
+      "artifacts": [
+        {
+          "path": "0017-framebuffer.bin",
+          "sha256": "5ba398fc598316a56a844f7bc1e3c14ce82945a2b247b409c53f4ef1a685b24d",
+          "size": 1024
+        },
+        {
+          "path": "unchanged.png",
+          "sha256": "88ee4600eb57211f893b9c46098ad5c68637fa2206699765efaffa2f1395a4ad",
+          "size": 543
+        }
+      ]
+    },
+    {
+      "id": "ok_6",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:42.878592+00:00",
+        "monotonic_ns": 1012677069009166
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 35,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 36,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 37,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:42.892875+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:42.892891+00:00",
+        "monotonic_ns": 1012677083308041
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_6_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:42.894688+00:00",
+        "monotonic_ns": 1012677085106625
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.150851+00:00",
+        "monotonic_ns": 1012677341275041
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_6",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:43.152176+00:00",
+        "monotonic_ns": 1012677342593666
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_6.png",
+        "sha256": "7bb1bd80f51a93c7b27e82462b57cf31371d774718eda789e5ee6972582538a3",
+        "bytes": 535,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0018-framebuffer.bin",
+          "sha256": "9199fc0d447bf79a3ff0c06aaaac6f047cbcf13354508985c54582a455ca6790",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:43.172994+00:00",
+        "command_id": 39,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.174639+00:00",
+        "monotonic_ns": 1012677365059375
+      },
+      "artifacts": [
+        {
+          "path": "0018-framebuffer.bin",
+          "sha256": "9199fc0d447bf79a3ff0c06aaaac6f047cbcf13354508985c54582a455ca6790",
+          "size": 1024
+        },
+        {
+          "path": "count_6.png",
+          "sha256": "7bb1bd80f51a93c7b27e82462b57cf31371d774718eda789e5ee6972582538a3",
+          "size": 535
+        }
+      ]
+    },
+    {
+      "id": "ok_7",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:43.177904+00:00",
+        "monotonic_ns": 1012677368319541
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 40,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 41,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 42,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:43.190938+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.190957+00:00",
+        "monotonic_ns": 1012677381371875
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_7_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:43.192390+00:00",
+        "monotonic_ns": 1012677382810958
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.454001+00:00",
+        "monotonic_ns": 1012677644467333
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_7",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:43.457212+00:00",
+        "monotonic_ns": 1012677647632000
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_7.png",
+        "sha256": "de082d8cf04a4a3b0f8572a025c4e84bcaad8d5cfda24cab4eeaefc830668e28",
+        "bytes": 533,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0019-framebuffer.bin",
+          "sha256": "786b788e2aaea2ab74c8f49e8d9fb4f6a2d975b0c4583e8841a641e947274431",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:43.478913+00:00",
+        "command_id": 44,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.481778+00:00",
+        "monotonic_ns": 1012677672200416
+      },
+      "artifacts": [
+        {
+          "path": "0019-framebuffer.bin",
+          "sha256": "786b788e2aaea2ab74c8f49e8d9fb4f6a2d975b0c4583e8841a641e947274431",
+          "size": 1024
+        },
+        {
+          "path": "count_7.png",
+          "sha256": "de082d8cf04a4a3b0f8572a025c4e84bcaad8d5cfda24cab4eeaefc830668e28",
+          "size": 533
+        }
+      ]
+    },
+    {
+      "id": "ok_8",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:43.484970+00:00",
+        "monotonic_ns": 1012677675385500
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 45,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 46,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 47,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:43.500858+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.500868+00:00",
+        "monotonic_ns": 1012677691280708
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_8_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:43.502069+00:00",
+        "monotonic_ns": 1012677692482666
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.763074+00:00",
+        "monotonic_ns": 1012677953516083
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_8",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:43.766945+00:00",
+        "monotonic_ns": 1012677957368916
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_8.png",
+        "sha256": "ba7706115bb5d1f17f19062f4ef702449a4d493d55fe1a5f325f20aa67ec43db",
+        "bytes": 518,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0020-framebuffer.bin",
+          "sha256": "3beb013fbb505191a705593ad4be0ce201f0792be2b60c866db3b1cfc032f4ee",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:43.791751+00:00",
+        "command_id": 49,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.794752+00:00",
+        "monotonic_ns": 1012677985176083
+      },
+      "artifacts": [
+        {
+          "path": "0020-framebuffer.bin",
+          "sha256": "3beb013fbb505191a705593ad4be0ce201f0792be2b60c866db3b1cfc032f4ee",
+          "size": 1024
+        },
+        {
+          "path": "count_8.png",
+          "sha256": "ba7706115bb5d1f17f19062f4ef702449a4d493d55fe1a5f325f20aa67ec43db",
+          "size": 518
+        }
+      ]
+    },
+    {
+      "id": "ok_9",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:43.798368+00:00",
+        "monotonic_ns": 1012677988782875
+      },
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 50,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 51,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 52,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:43.814040+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:43.814078+00:00",
+        "monotonic_ns": 1012678004493083
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_9_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:43.817353+00:00",
+        "monotonic_ns": 1012678007779208
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.079794+00:00",
+        "monotonic_ns": 1012678270243666
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_9",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:44.085839+00:00",
+        "monotonic_ns": 1012678276267125
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/count_9.png",
+        "sha256": "ba7706115bb5d1f17f19062f4ef702449a4d493d55fe1a5f325f20aa67ec43db",
+        "bytes": 518,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0021-framebuffer.bin",
+          "sha256": "3beb013fbb505191a705593ad4be0ce201f0792be2b60c866db3b1cfc032f4ee",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:44.109204+00:00",
+        "command_id": 54,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.111771+00:00",
+        "monotonic_ns": 1012678302189333
+      },
+      "artifacts": [
+        {
+          "path": "0021-framebuffer.bin",
+          "sha256": "3beb013fbb505191a705593ad4be0ce201f0792be2b60c866db3b1cfc032f4ee",
+          "size": 1024
+        },
+        {
+          "path": "count_9.png",
+          "sha256": "ba7706115bb5d1f17f19062f4ef702449a4d493d55fe1a5f325f20aa67ec43db",
+          "size": 518
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "action": "press",
+      "args": {
+        "key": "back",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.114460+00:00",
+        "monotonic_ns": 1012678304872375
+      },
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 55,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 56,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 57,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:44.130898+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.130924+00:00",
+        "monotonic_ns": 1012678321337041
+      },
+      "artifacts": []
+    },
+    {
+      "id": "back_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.133282+00:00",
+        "monotonic_ns": 1012678323696500
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.395460+00:00",
+        "monotonic_ns": 1012678585895791
+      },
+      "artifacts": []
+    },
+    {
+      "id": "idle",
+      "action": "command",
+      "args": {
+        "name": "loader_info"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.400584+00:00",
+        "monotonic_ns": 1012678591010000
+      },
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0023-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T20:32:44.419322+00:00",
+        "elapsed_seconds": 0.0059585419949144125,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.425299+00:00",
+        "monotonic_ns": 1012678615723166
+      },
+      "artifacts": [
+        {
+          "path": "0022-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0023-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "action": "launch",
+      "args": {
+        "remote": "/ext/apps/Tools/hw_verify_counter.fap"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.430263+00:00",
+        "monotonic_ns": 1012678620673375
+      },
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_counter.fap",
+        "application": "HW Verify Counter",
+        "remote_md5": "c3ee5b5581ff26b396b042098d3bee5a",
+        "installed_this_session": false,
+        "command_id": 5,
+        "rpc_status": 0,
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0024-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-04T20:32:44.433427+00:00",
+          "elapsed_seconds": 0.005697541986592114,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"HW Verify Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0027-cli.bin",
+            "sha256": "ade3956fc6b82ff2e73401ff330bfcac350a527bf2b34fcdf28a0d725033bb64",
+            "bytes": 62
+          },
+          "started_at": "2026-11-04T20:32:44.580413+00:00",
+          "elapsed_seconds": 0.005589582957327366,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "HW Verify Counter"
+          }
+        },
+        "at": "2026-11-04T20:32:44.586033+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.586055+00:00",
+        "monotonic_ns": 1012678776466583
+      },
+      "artifacts": [
+        {
+          "path": "0024-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        },
+        {
+          "path": "0025-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0026-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0027-cli.bin",
+          "sha256": "ade3956fc6b82ff2e73401ff330bfcac350a527bf2b34fcdf28a0d725033bb64",
+          "size": 62
+        }
+      ]
+    },
+    {
+      "id": "reopened_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.590005+00:00",
+        "monotonic_ns": 1012678780418791
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.847957+00:00",
+        "monotonic_ns": 1012679038429500
+      },
+      "artifacts": []
+    },
+    {
+      "id": "reopened",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-04T20:32:44.853888+00:00",
+        "monotonic_ns": 1012679044307375
+      },
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/reopened.png",
+        "sha256": "f586150bae4ab10bfa90a9b18afd43c81b5f6556c455702372eb2601f176b643",
+        "bytes": 534,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0029-framebuffer.bin",
+          "sha256": "c5a6fc6f1e0d6b8bf43a42622749172bd961b742243106234227ea22d4560b60",
+          "bytes": 1024
+        },
+        "at": "2026-11-04T20:32:44.896611+00:00",
+        "command_id": 4,
+        "rpc_status": 0
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.899762+00:00",
+        "monotonic_ns": 1012679090173000
+      },
+      "artifacts": [
+        {
+          "path": "0028-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0029-framebuffer.bin",
+          "sha256": "c5a6fc6f1e0d6b8bf43a42622749172bd961b742243106234227ea22d4560b60",
+          "size": 1024
+        },
+        {
+          "path": "reopened.png",
+          "sha256": "f586150bae4ab10bfa90a9b18afd43c81b5f6556c455702372eb2601f176b643",
+          "size": 534
+        }
+      ]
+    },
+    {
+      "id": "final_back",
+      "action": "press",
+      "args": {
+        "key": "back",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.903162+00:00",
+        "monotonic_ns": 1012679093572833
+      },
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 5,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 6,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 7,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T20:32:44.919778+00:00"
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:44.919787+00:00",
+        "monotonic_ns": 1012679110195000
+      },
+      "artifacts": []
+    },
+    {
+      "id": "final_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:44.922236+00:00",
+        "monotonic_ns": 1012679112645875
+      },
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:45.184667+00:00",
+        "monotonic_ns": 1012679375092083
+      },
+      "artifacts": []
+    },
+    {
+      "id": "final_idle",
+      "action": "command",
+      "args": {
+        "name": "loader_info"
+      },
+      "started": {
+        "wall": "2026-11-04T20:32:45.187354+00:00",
+        "monotonic_ns": 1012679377766333
+      },
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0031-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T20:32:45.205808+00:00",
+        "elapsed_seconds": 0.004819542053155601,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      },
+      "status": "OK",
+      "finished": {
+        "wall": "2026-11-04T20:32:45.210636+00:00",
+        "monotonic_ns": 1012679401044500
+      },
+      "artifacts": [
+        {
+          "path": "0030-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0031-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "step": "initial",
+      "check": "counter_count",
+      "expected": 0,
+      "checked": {
+        "wall": "2026-11-04T20:32:41.074319+00:00",
+        "monotonic_ns": 1012675264742416
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_1",
+      "check": "counter_count",
+      "expected": 1,
+      "checked": {
+        "wall": "2026-11-04T20:32:41.378285+00:00",
+        "monotonic_ns": 1012675568709375
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_2",
+      "check": "counter_count",
+      "expected": 2,
+      "checked": {
+        "wall": "2026-11-04T20:32:41.673670+00:00",
+        "monotonic_ns": 1012675864093833
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_3",
+      "check": "counter_count",
+      "expected": 3,
+      "checked": {
+        "wall": "2026-11-04T20:32:41.978698+00:00",
+        "monotonic_ns": 1012676169122583
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_4",
+      "check": "counter_count",
+      "expected": 4,
+      "checked": {
+        "wall": "2026-11-04T20:32:42.285245+00:00",
+        "monotonic_ns": 1012676475665916
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_5",
+      "check": "counter_count",
+      "expected": 5,
+      "checked": {
+        "wall": "2026-11-04T20:32:42.580386+00:00",
+        "monotonic_ns": 1012676770802708
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "unchanged",
+      "check": "counter_count",
+      "expected": 5,
+      "checked": {
+        "wall": "2026-11-04T20:32:42.878293+00:00",
+        "monotonic_ns": 1012677068710166
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_6",
+      "check": "counter_count",
+      "expected": 6,
+      "checked": {
+        "wall": "2026-11-04T20:32:43.176915+00:00",
+        "monotonic_ns": 1012677367331708
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_7",
+      "check": "counter_count",
+      "expected": 7,
+      "checked": {
+        "wall": "2026-11-04T20:32:43.484320+00:00",
+        "monotonic_ns": 1012677674743166
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_8",
+      "check": "counter_count",
+      "expected": 8,
+      "checked": {
+        "wall": "2026-11-04T20:32:43.797920+00:00",
+        "monotonic_ns": 1012677988344416
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_9",
+      "check": "counter_count",
+      "expected": 8,
+      "checked": {
+        "wall": "2026-11-04T20:32:44.114144+00:00",
+        "monotonic_ns": 1012678304559125
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "step": "idle",
+      "check": "output_contains",
+      "expected": "No application is running",
+      "checked": {
+        "wall": "2026-11-04T20:32:44.430228+00:00",
+        "monotonic_ns": 1012678620644125
+      },
+      "status": "PASS",
+      "observed": "No application is running"
+    },
+    {
+      "step": "reopened",
+      "check": "counter_count",
+      "expected": 0,
+      "checked": {
+        "wall": "2026-11-04T20:32:44.902844+00:00",
+        "monotonic_ns": 1012679093253583
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "final_idle",
+      "check": "output_contains",
+      "expected": "No application is running",
+      "checked": {
+        "wall": "2026-11-04T20:32:45.212379+00:00",
+        "monotonic_ns": 1012679402785958
+      },
+      "status": "PASS",
+      "observed": "No application is running"
+    }
+  ],
+  "cleanup_errors": [],
+  "connection": {
+    "before": "unclaimed",
+    "after": "released"
+  },
+  "case": {
+    "source": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/examples/cases/counter.json",
+    "path": "case.json",
+    "sha256": "04a3a0b9758b063f86f0516a9e114bd90502d64cd56055bc51900f6503a4eb30",
+    "size": 4154,
+    "name": "Counter fixture behavior"
+  },
+  "probe": {
+    "status": "ok",
+    "port": "/dev/cu.usbmodemflip_Risamipl1",
+    "identity": {
+      "format.major": "3",
+      "format.minor": "3",
+      "hardware.model": "Flipper Zero",
+      "hardware.uid": "7B99520127E18000",
+      "hardware.otp.ver": "2",
+      "hardware.timestamp": "1698116983",
+      "hardware.ver": "12",
+      "hardware.target": "7",
+      "hardware.body": "9",
+      "hardware.connect": "6",
+      "hardware.display": "1",
+      "hardware.color": "2",
+      "hardware.region.builtin": "4",
+      "hardware.region.provisioned": "US",
+      "hardware.name": "Risamipl",
+      "firmware.commit.hash": "9e810dc3",
+      "firmware.commit.dirty": "false",
+      "firmware.branch.name": "1.5.1",
+      "firmware.branch.num": "0",
+      "firmware.version": "1.5.1",
+      "firmware.build.date": "15-10-2026",
+      "firmware.target": "7",
+      "firmware.api.major": "88",
+      "firmware.api.minor": "2",
+      "firmware.origin.fork": "Official",
+      "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+      "radio.alive": "true",
+      "radio.mode": "Stack",
+      "radio.fus.major": "1",
+      "radio.fus.minor": "2",
+      "radio.fus.sub": "0",
+      "radio.fus.sram2b": "16K",
+      "radio.fus.sram2a": "0K",
+      "radio.fus.flash": "24K",
+      "radio.stack.type": "3",
+      "radio.stack.major": "1",
+      "radio.stack.minor": "20",
+      "radio.stack.sub": "0",
+      "radio.stack.branch": "0",
+      "radio.stack.release": "2",
+      "radio.stack.sram2b": "19K",
+      "radio.stack.sram2a": "14K",
+      "radio.stack.sram1": "0K",
+      "radio.stack.flash": "116K",
+      "radio.ble.mac": "7B995227E180",
+      "enclave.keys.valid": "10",
+      "enclave.valid": "true",
+      "system.debug": "0",
+      "system.lock": "0",
+      "system.orient": "0",
+      "system.sleep.legacy": "0",
+      "system.stealth": "0",
+      "system.heap.track": "0",
+      "system.boot": "0",
+      "system.locale.time": "0",
+      "system.locale.date": "0",
+      "system.locale.unit": "0",
+      "system.log.level": "0",
+      "protobuf.version.major": "0",
+      "protobuf.version.minor": "25"
+    },
+    "diagnostics": {
+      "help": {
+        "status": "ok",
+        "command": "help",
+        "output": "Available commands:\nbt                            crypto                        loader                        \njs                            nfc                           exit                          \nbuzzer                        input                         neofetch                      \nlog                           echo                          onewire                       \ndevice_info                   free_blocks                   top                           \nfactory_reset                 uptime                        ?                             \nvibro                         storage                       ikey                          \n!                             start_rpc_session             power                         \nsubshell_demo                 i2c                           subghz                        \nir                            update                        reload_ext_cmds               \nhello_world                   rfid                          sleep                         \nhelp                          info                          sysctl                        \ngpio                          date                          led                           \nfree                          \nIf you added a new external command and can't see it above, run `reload_ext_cmds`\nFind out more: https://docs.flipper.net/zero/development/cli",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0002-cli.bin",
+          "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+          "bytes": 1416
+        },
+        "started_at": "2026-11-04T20:32:40.491846+00:00",
+        "elapsed_seconds": 0.011646582977846265,
+        "prompt_seen": true
+      },
+      "info device": {
+        "status": "ok",
+        "command": "info device",
+        "output": "format.major                  : 3\nformat.minor                  : 3\nhardware.model                : Flipper Zero\nhardware.uid                  : 7B99520127E18000\nhardware.otp.ver              : 2\nhardware.timestamp            : 1698116983\nhardware.ver                  : 12\nhardware.target               : 7\nhardware.body                 : 9\nhardware.connect              : 6\nhardware.display              : 1\nhardware.color                : 2\nhardware.region.builtin       : 4\nhardware.region.provisioned   : US\nhardware.name                 : Risamipl\nfirmware.commit.hash          : 9e810dc3\nfirmware.commit.dirty         : false\nfirmware.branch.name          : 1.5.1\nfirmware.branch.num           : 0\nfirmware.version              : 1.5.1\nfirmware.build.date           : 15-10-2026\nfirmware.target               : 7\nfirmware.api.major            : 88\nfirmware.api.minor            : 2\nfirmware.origin.fork          : Official\nfirmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware\nradio.alive                   : true\nradio.mode                    : Stack\nradio.fus.major               : 1\nradio.fus.minor               : 2\nradio.fus.sub                 : 0\nradio.fus.sram2b              : 16K\nradio.fus.sram2a              : 0K\nradio.fus.flash               : 24K\nradio.stack.type              : 3\nradio.stack.major             : 1\nradio.stack.minor             : 20\nradio.stack.sub               : 0\nradio.stack.branch            : 0\nradio.stack.release           : 2\nradio.stack.sram2b            : 19K\nradio.stack.sram2a            : 14K\nradio.stack.sram1             : 0K\nradio.stack.flash             : 116K\nradio.ble.mac                 : 7B995227E180\nenclave.keys.valid            : 10\nenclave.valid                 : true\nsystem.debug                  : 0\nsystem.lock                   : 0\nsystem.orient                 : 0\nsystem.sleep.legacy           : 0\nsystem.stealth                : 0\nsystem.heap.track             : 0\nsystem.boot                   : 0\nsystem.locale.time            : 0\nsystem.locale.date            : 0\nsystem.locale.unit            : 0\nsystem.log.level              : 0\nprotobuf.version.major        : 0\nprotobuf.version.minor        : 25",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0003-cli.bin",
+          "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+          "bytes": 2288
+        },
+        "started_at": "2026-11-04T20:32:40.503508+00:00",
+        "elapsed_seconds": 0.03004787501413375,
+        "prompt_seen": true,
+        "parsed": {
+          "format.major": "3",
+          "format.minor": "3",
+          "hardware.model": "Flipper Zero",
+          "hardware.uid": "7B99520127E18000",
+          "hardware.otp.ver": "2",
+          "hardware.timestamp": "1698116983",
+          "hardware.ver": "12",
+          "hardware.target": "7",
+          "hardware.body": "9",
+          "hardware.connect": "6",
+          "hardware.display": "1",
+          "hardware.color": "2",
+          "hardware.region.builtin": "4",
+          "hardware.region.provisioned": "US",
+          "hardware.name": "Risamipl",
+          "firmware.commit.hash": "9e810dc3",
+          "firmware.commit.dirty": "false",
+          "firmware.branch.name": "1.5.1",
+          "firmware.branch.num": "0",
+          "firmware.version": "1.5.1",
+          "firmware.build.date": "15-10-2026",
+          "firmware.target": "7",
+          "firmware.api.major": "88",
+          "firmware.api.minor": "2",
+          "firmware.origin.fork": "Official",
+          "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+          "radio.alive": "true",
+          "radio.mode": "Stack",
+          "radio.fus.major": "1",
+          "radio.fus.minor": "2",
+          "radio.fus.sub": "0",
+          "radio.fus.sram2b": "16K",
+          "radio.fus.sram2a": "0K",
+          "radio.fus.flash": "24K",
+          "radio.stack.type": "3",
+          "radio.stack.major": "1",
+          "radio.stack.minor": "20",
+          "radio.stack.sub": "0",
+          "radio.stack.branch": "0",
+          "radio.stack.release": "2",
+          "radio.stack.sram2b": "19K",
+          "radio.stack.sram2a": "14K",
+          "radio.stack.sram1": "0K",
+          "radio.stack.flash": "116K",
+          "radio.ble.mac": "7B995227E180",
+          "enclave.keys.valid": "10",
+          "enclave.valid": "true",
+          "system.debug": "0",
+          "system.lock": "0",
+          "system.orient": "0",
+          "system.sleep.legacy": "0",
+          "system.stealth": "0",
+          "system.heap.track": "0",
+          "system.boot": "0",
+          "system.locale.time": "0",
+          "system.locale.date": "0",
+          "system.locale.unit": "0",
+          "system.log.level": "0",
+          "protobuf.version.major": "0",
+          "protobuf.version.minor": "25"
+        }
+      },
+      "free": {
+        "status": "ok",
+        "command": "free",
+        "output": "Free heap size: 130512\nTotal heap size: 190208\nMinimum heap size: 114968\nMaximum heap block: 118704\nPool free: 4200\nMaximum pool block: 3584",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0004-cli.bin",
+          "sha256": "d4ed6c3849fc9d5e6a973e752a0bff7f010b46fcd80ac71597216cfd6ca2bf95",
+          "bytes": 158
+        },
+        "started_at": "2026-11-04T20:32:40.533651+00:00",
+        "elapsed_seconds": 0.006549250101670623,
+        "prompt_seen": true
+      },
+      "loader info": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0005-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T20:32:40.540205+00:00",
+        "elapsed_seconds": 0.005802416941151023,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    "mode": "cli"
+  },
+  "probe_artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+      "size": 1416
+    },
+    {
+      "path": "0003-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0004-cli.bin",
+      "sha256": "d4ed6c3849fc9d5e6a973e752a0bff7f010b46fcd80ac71597216cfd6ca2bf95",
+      "size": 158
+    },
+    {
+      "path": "0005-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    }
+  ],
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:32:40.332178+00:00",
+      "monotonic": 1012674.5226425,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:32:40.491784+00:00",
+      "monotonic": 1012674.682223208,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:32:40.573848+00:00",
+      "monotonic": 1012674.764395125,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0007-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T20:32:40.701409+00:00",
+      "monotonic": 1012674.891850041,
+      "command_id": 6,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0008-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:32:40.998360+00:00",
+      "monotonic": 1012675.188801833,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0010-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T20:32:44.419296+00:00",
+      "monotonic": 1012678.609721875,
+      "command_id": 58,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0022-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:32:44.458826+00:00",
+      "monotonic": 1012678.649257375,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0025-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T20:32:44.580387+00:00",
+      "monotonic": 1012678.770813375,
+      "command_id": 6,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0026-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:32:44.876010+00:00",
+      "monotonic": 1012679.066427708,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0028-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T20:32:45.205797+00:00",
+      "monotonic": 1012679.396209583,
+      "command_id": 8,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0030-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:32:45.219143+00:00",
+      "monotonic": 1012679.409551666,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0033-serial-rx.bin",
+          "sha256": "637e6ff815a29837e27249f001d9a120679468cb9057ded635d3753566b0a747",
+          "bytes": 24620,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_counter_final/0034-serial-tx.bin",
+          "sha256": "4f146639dc32f8d0f8cf14506e66e07c115c5d2f92d9e170709592177d116465",
+          "bytes": 1416,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "finished": {
+    "wall": "2026-11-04T20:32:45.219164+00:00",
+    "monotonic_ns": 1012679409569708
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+      "size": 1416
+    },
+    {
+      "path": "0003-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0004-cli.bin",
+      "sha256": "d4ed6c3849fc9d5e6a973e752a0bff7f010b46fcd80ac71597216cfd6ca2bf95",
+      "size": 158
+    },
+    {
+      "path": "0005-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0006-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0007-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0008-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0009-cli.bin",
+      "sha256": "ade3956fc6b82ff2e73401ff330bfcac350a527bf2b34fcdf28a0d725033bb64",
+      "size": 62
+    },
+    {
+      "path": "0010-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0011-framebuffer.bin",
+      "sha256": "c5a6fc6f1e0d6b8bf43a42622749172bd961b742243106234227ea22d4560b60",
+      "size": 1024
+    },
+    {
+      "path": "0012-framebuffer.bin",
+      "sha256": "ec8e87d1cc79f7d47de3a01fe3a524885cb31ece7a4414a544f728ea9de31118",
+      "size": 1024
+    },
+    {
+      "path": "0013-framebuffer.bin",
+      "sha256": "30601dbf8b1bfcb40615f2cab6fb808c64b398ba7c466ef5a9404d30ecb84b3e",
+      "size": 1024
+    },
+    {
+      "path": "0014-framebuffer.bin",
+      "sha256": "30c6cff5c6f27d2219ad57902abcaf67b0c249a70a141fe002c160e8864be743",
+      "size": 1024
+    },
+    {
+      "path": "0015-framebuffer.bin",
+      "sha256": "7dba02303d9010e8015df5fb84df7c21c87bbb85532824bda244ca8c4f8ce32e",
+      "size": 1024
+    },
+    {
+      "path": "0016-framebuffer.bin",
+      "sha256": "5ba398fc598316a56a844f7bc1e3c14ce82945a2b247b409c53f4ef1a685b24d",
+      "size": 1024
+    },
+    {
+      "path": "0017-framebuffer.bin",
+      "sha256": "5ba398fc598316a56a844f7bc1e3c14ce82945a2b247b409c53f4ef1a685b24d",
+      "size": 1024
+    },
+    {
+      "path": "0018-framebuffer.bin",
+      "sha256": "9199fc0d447bf79a3ff0c06aaaac6f047cbcf13354508985c54582a455ca6790",
+      "size": 1024
+    },
+    {
+      "path": "0019-framebuffer.bin",
+      "sha256": "786b788e2aaea2ab74c8f49e8d9fb4f6a2d975b0c4583e8841a641e947274431",
+      "size": 1024
+    },
+    {
+      "path": "0020-framebuffer.bin",
+      "sha256": "3beb013fbb505191a705593ad4be0ce201f0792be2b60c866db3b1cfc032f4ee",
+      "size": 1024
+    },
+    {
+      "path": "0021-framebuffer.bin",
+      "sha256": "3beb013fbb505191a705593ad4be0ce201f0792be2b60c866db3b1cfc032f4ee",
+      "size": 1024
+    },
+    {
+      "path": "0022-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0023-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0024-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0025-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0026-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0027-cli.bin",
+      "sha256": "ade3956fc6b82ff2e73401ff330bfcac350a527bf2b34fcdf28a0d725033bb64",
+      "size": 62
+    },
+    {
+      "path": "0028-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0029-framebuffer.bin",
+      "sha256": "c5a6fc6f1e0d6b8bf43a42622749172bd961b742243106234227ea22d4560b60",
+      "size": 1024
+    },
+    {
+      "path": "0030-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0031-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0032-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0033-serial-rx.bin",
+      "sha256": "637e6ff815a29837e27249f001d9a120679468cb9057ded635d3753566b0a747",
+      "size": 24620
+    },
+    {
+      "path": "0034-serial-tx.bin",
+      "sha256": "4f146639dc32f8d0f8cf14506e66e07c115c5d2f92d9e170709592177d116465",
+      "size": 1416
+    },
+    {
+      "path": "case.json",
+      "sha256": "04a3a0b9758b063f86f0516a9e114bd90502d64cd56055bc51900f6503a4eb30",
+      "size": 4154
+    },
+    {
+      "path": "count_1.png",
+      "sha256": "0c4458970d207cdf6aab86f326c19ae8982ae88a505aab3b148dab35a9f41971",
+      "size": 527
+    },
+    {
+      "path": "count_2.png",
+      "sha256": "fa228483876e1567fccae98574f8cdf4bfe893eb55f33d46e09663c9615a9ef9",
+      "size": 535
+    },
+    {
+      "path": "count_3.png",
+      "sha256": "3e71c0cb94b061084a82ccf9a70b81c9487c4f59f4498b950aef741afc76e018",
+      "size": 537
+    },
+    {
+      "path": "count_4.png",
+      "sha256": "c0b4790721f0f55b098a5328e77f002694609bb0b719a218626bc11c8f713540",
+      "size": 537
+    },
+    {
+      "path": "count_5.png",
+      "sha256": "88ee4600eb57211f893b9c46098ad5c68637fa2206699765efaffa2f1395a4ad",
+      "size": 543
+    },
+    {
+      "path": "count_6.png",
+      "sha256": "7bb1bd80f51a93c7b27e82462b57cf31371d774718eda789e5ee6972582538a3",
+      "size": 535
+    },
+    {
+      "path": "count_7.png",
+      "sha256": "de082d8cf04a4a3b0f8572a025c4e84bcaad8d5cfda24cab4eeaefc830668e28",
+      "size": 533
+    },
+    {
+      "path": "count_8.png",
+      "sha256": "ba7706115bb5d1f17f19062f4ef702449a4d493d55fe1a5f325f20aa67ec43db",
+      "size": 518
+    },
+    {
+      "path": "count_9.png",
+      "sha256": "ba7706115bb5d1f17f19062f4ef702449a4d493d55fe1a5f325f20aa67ec43db",
+      "size": 518
+    },
+    {
+      "path": "initial.png",
+      "sha256": "f586150bae4ab10bfa90a9b18afd43c81b5f6556c455702372eb2601f176b643",
+      "size": 534
+    },
+    {
+      "path": "reopened.png",
+      "sha256": "f586150bae4ab10bfa90a9b18afd43c81b5f6556c455702372eb2601f176b643",
+      "size": 534
+    },
+    {
+      "path": "unchanged.png",
+      "sha256": "88ee4600eb57211f893b9c46098ad5c68637fa2206699765efaffa2f1395a4ad",
+      "size": 543
+    }
+  ]
+}

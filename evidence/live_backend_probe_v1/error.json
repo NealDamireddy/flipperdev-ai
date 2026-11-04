@@ -1,0 +1,27 @@
+{
+  "code": "timeout",
+  "message": "Timed out waiting for CLI boundary",
+  "details": {
+    "expected": "\r\n\r\n>: ",
+    "raw": {
+      "path": "evidence/live_backend_probe_v1/0003-cli-failed.bin",
+      "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+      "bytes": 1416
+    },
+    "command": "help",
+    "cleanup_errors": [
+      {
+        "code": "timeout",
+        "message": "Timed out waiting for CLI boundary",
+        "details": {
+          "expected": "\r\n\r\n>: ",
+          "raw": {
+            "path": "evidence/live_backend_probe_v1/0002-cli-cancel-failed.bin",
+            "sha256": "26be4c5dea0e4e7dcb97703347b898c1139637cfda33b96ad58cb1795bbc83f2",
+            "bytes": 7
+          }
+        }
+      }
+    ]
+  }
+}

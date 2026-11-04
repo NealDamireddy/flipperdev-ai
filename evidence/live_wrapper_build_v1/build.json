@@ -1,0 +1,62 @@
+{
+  "status": "BUILT",
+  "verification": "not_run",
+  "started": {
+    "wall": "2026-11-04T20:27:19.445660+00:00",
+    "monotonic_ns": 1012353640507291
+  },
+  "sdk": {
+    "home": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt",
+    "metadata": {
+      "hw_target": "f7",
+      "flavor": "C",
+      "version": "1.5.1"
+    },
+    "api_manifests": [
+      {
+        "path": "sdk_headers/f7_sdk/targets/f7/api_symbols.csv",
+        "sha256": "5c9505984a19be218c19400d43ab9c7056996d003e69809945d9db03e95c04bb",
+        "size": 266092
+      }
+    ],
+    "state": {
+      "path": "ufbt_state.json",
+      "sha256": "25aeae285f682de961a39e9356bd97abae28abbbc267db832a5eae0894df20bf",
+      "size": 200
+    },
+    "components": {
+      "path": "components.json",
+      "sha256": "00524ae0da331ae4247ce3d60e3957fac790f100e198cbed19a3474a16ae6d4e",
+      "size": 247
+    },
+    "compiler": {
+      "path": "bin/arm-none-eabi-gcc",
+      "sha256": "25617da37f35fefd8ba57ded45a8e33669c8a84327f7d81ddcc7768eea9db046",
+      "size": 1854496
+    }
+  },
+  "source": {
+    "project": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/examples/counter_app",
+    "path": "sources.json",
+    "sha256": "3022a76e05a9c45830a0665a1810edc234dc0d82812f80b0ccc1bd0beed6daec",
+    "size": 274
+  },
+  "command": [
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.venv/bin/ufbt"
+  ],
+  "returncode": 0,
+  "fap": {
+    "path": "hw_verify_counter.fap",
+    "sha256": "0002ef9689bb029cf1df716a442cdd6a127e3aba2f1faecde43692933696d888",
+    "size": 3096
+  },
+  "finished": {
+    "wall": "2026-11-04T20:27:20.238772+00:00",
+    "monotonic_ns": 1012354433510916
+  },
+  "log": {
+    "path": "build.log",
+    "sha256": "cd0bac56bb28d1535650775b0be869b185b5f6e847c204c8383476ee86489169",
+    "size": 1256
+  }
+}

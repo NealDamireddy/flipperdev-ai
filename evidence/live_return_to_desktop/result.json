@@ -1,0 +1,74 @@
+{
+  "before": {
+    "status": "ok",
+    "command": "loader info",
+    "output": "Application \"Storage\" is running",
+    "raw": {
+      "path": "evidence/live_return_to_desktop/0002-cli.bin",
+      "sha256": "ec1e49674b02dc36509cff49e3bc26cd80cf4bbbc1a5d064fa48abde439edd27",
+      "bytes": 52
+    },
+    "started_at": "2026-11-04T20:26:33.097661+00:00",
+    "elapsed_seconds": 0.005283624981530011,
+    "prompt_seen": true,
+    "parsed": {
+      "application": "Storage"
+    }
+  },
+  "back": {
+    "status": "ok",
+    "key": "back",
+    "kind": "short",
+    "events": [
+      {
+        "event": "press",
+        "command_id": 3,
+        "rpc_status": 0
+      },
+      {
+        "event": "short",
+        "command_id": 4,
+        "rpc_status": 0
+      },
+      {
+        "event": "release",
+        "command_id": 5,
+        "rpc_status": 0
+      }
+    ],
+    "at": "2026-11-04T20:26:33.169133+00:00"
+  },
+  "screen": {
+    "status": "ok",
+    "path": "evidence/live_return_to_desktop/screen.png",
+    "sha256": "a68400c8bfc84350137f519f59b5001e66df1b1b1ae0ab147ed709952604d87a",
+    "bytes": 513,
+    "width": 128,
+    "height": 64,
+    "orientation": 0,
+    "raw": {
+      "path": "evidence/live_return_to_desktop/0005-framebuffer.bin",
+      "sha256": "ba03bc3713e895f54ab8f2fceea7bff78686ea8e1286c936ad93fdb5f64eeece",
+      "bytes": 1024
+    },
+    "at": "2026-11-04T20:26:33.220804+00:00",
+    "command_id": 7,
+    "rpc_status": 0
+  },
+  "after": {
+    "status": "ok",
+    "command": "loader info",
+    "output": "No application is running",
+    "raw": {
+      "path": "evidence/live_return_to_desktop/0007-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    "started_at": "2026-11-04T20:26:33.286705+00:00",
+    "elapsed_seconds": 0.010761041892692447,
+    "prompt_seen": true,
+    "parsed": {
+      "application": null
+    }
+  }
+}
