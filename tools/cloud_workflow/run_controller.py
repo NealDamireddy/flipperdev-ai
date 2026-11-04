@@ -18,7 +18,7 @@ def prepare(out):
     contract=CONTRACT.replace('Do not overwrite existing files: read_file then patch_file with its current SHA256. Compile and run behavior tests before completing.','Use write_source for C/header edits; controller handles compilation and tests.')
     original['user_prompt']=original['user_prompt'].split('\nAcceptance interface:')[0]+'\n'+contract
     original['required_c_symbols']=list(dict.fromkeys(original['required_c_symbols']+['gauge_draw']))
-    original['sdk_headers']+=['applications/services/gui/canvas.h','targets/f7/furi_hal/furi_hal_resources.h','furi/core/base.h']
+    original['sdk_headers']=list(dict.fromkeys(original['sdk_headers']+['applications/services/gui/canvas.h','targets/f7/furi_hal/furi_hal_resources.h','furi/core/base.h']))
     original['require_behavior']=True
     protocol={'cases':CASES,'task':original,'short_prompt':SIMPLE+'\n'+contract,'suite':raw,'budget':dict(max_iterations=10,max_tool_calls=25,max_repair_iterations=7,max_total_tokens=160000,max_output_tokens_per_turn=3072),'frontier':'gpt-6-astra via subscription','app_id':'gui_gauge','purpose':'End-to-end engineering validation, not a single-variable causal comparison with prior runs. Setup, tools, context, verification schedule and oracle changed.','previous_comparison_spend_usd':8.628422945339322,'additional_cap_usd':20,'physical_device_tested':False}
     (out/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n')

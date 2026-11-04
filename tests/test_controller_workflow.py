@@ -106,3 +106,14 @@ def test_controller_repair_budget_does_not_allow_extra_build(tmp_path):
     assert not result.verified_success
     assert result.stop_reason.value=='MAX_REPAIR_ITERATIONS_REACHED'
     assert result.controller_builds==1 and result.iterations_used==1
+
+
+def test_gauge_fixture_supports_declared_canvas_color_api(tmp_path):
+    folder=ROOT/'examples/build_workflow/gauge'
+    ex=ControllerWorkflowExecutor(tmp_path/'workspace',behavior_suite=suite_at(folder,'draw_suite.json'),evidence_dir=tmp_path/'evidence',enable_rag=False,use_dense_rag=False)
+    source=(ROOT/'docs/evidence/gui_gauge_after_astra.c').read_text().replace('canvas_clear(canvas);','canvas_set_color(canvas, ColorBlack); canvas_clear(canvas);')
+    try:
+        ex.sandbox.write_file('main.c',source)
+        result=ex.verify_behavior()
+        assert result['passed'],result
+    finally:ex.close()

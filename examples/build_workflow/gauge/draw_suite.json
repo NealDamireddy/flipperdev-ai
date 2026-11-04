@@ -1,6 +1,6 @@
 {
-  "driver": "check_draw_snapshot_v3.py",
-  "sha256": "ce678835cc233f665d0ca8b93e1c378dde830afd86558ea62b87d8d1b4270b95",
+  "driver": "check_draw_snapshot_v4.py",
+  "sha256": "a300cc04d9ccc7febd83d4b74f82fbc1566f62bde27edd22c9120b2d2c15d17a",
   "required_checks": [
     "event_semantics",
     "mutex_timeout",

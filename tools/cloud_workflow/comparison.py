@@ -79,7 +79,7 @@ class LoggedAdapter(ModelAdapter):
 def prepare(out):
     out.mkdir(parents=True,exist_ok=True)
     profile=json.loads((ROOT/'examples/build_workflow/gauge/task.json').read_text())
-    paths=profile['sdk_headers']+['applications/services/gui/canvas.h','targets/f7/furi_hal/furi_hal_resources.h']
+    paths=list(dict.fromkeys(profile['sdk_headers']+['applications/services/gui/canvas.h','targets/f7/furi_hal/furi_hal_resources.h']))
     sdk=ROOT/'.ufbt/current/sdk_headers/f7_sdk';packet=[]
     for name in paths:
         data=(sdk/name).read_bytes();packet.append({'path':name,'sha256':hashlib.sha256(data).hexdigest(),'content':data.decode()})

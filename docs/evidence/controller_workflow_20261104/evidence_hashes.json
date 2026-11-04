@@ -1,0 +1,218 @@
+[
+  {
+    "path": "runs/gauge_detailed/evidence/logs/build-1.json",
+    "sha256": "ae34a207fa838c83dcae3ce427a7cf3762352af06e4593b62e8e33cdd5b8d4cc"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/build-2.json",
+    "sha256": "cb6591fa28eb810159673ecaaf74cbf2343e1cf6d081c4e2b566bc70055cb4b4"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/build-3.json",
+    "sha256": "c60f7a0f16151280cc3ab21c67408120e58c41a0a5da11b6de28310d55dbcb15"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/setup.json",
+    "sha256": "56c81e0e98683a1503bb331eb513900669bf83bb71ffcbc0a328aafa906cd26f"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/tool-11.json",
+    "sha256": "e261b329e8178543209d7f4a6dafa47cc31c33abca7c699c44627a8d8b637643"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/tool-2.json",
+    "sha256": "881abbbe7128b42ad5ad501a0511209ed21643aa656a2171369395543847dd39"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/tool-6.json",
+    "sha256": "db5428f5ee2491ce5fc42a6c48998115cce6767e306ea6a34ad540e2b110d14b"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/tool-7.json",
+    "sha256": "c872de45b3dbe85c26e30fff8c456d026dc7435a307f81358a267051e25aede9"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/verification-1.json",
+    "sha256": "4faa12b7294ef89d242f526e5337412291334d86d970100de8631114b70e24c7"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/verification-2.json",
+    "sha256": "3a59c9c224c7def60349058972acbede6a9117cdfaa6e62e30d5a4f07e535dee"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/logs/verification-3.json",
+    "sha256": "8f2eaea6250155b958e63f7257010ad153c3cfda780b018aaeda5814d87edf99"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/sdk_context.json",
+    "sha256": "c620abdb69a4a6b59d519cdba60215fd5dbf3cfeda946412dc52ff13c5c81a18"
+  },
+  {
+    "path": "runs/gauge_detailed/evidence/trace_summary.json",
+    "sha256": "081697df7fc954c83fef7609d2649eda83f01b37a9ea6733293489d2f00ff6c0"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/001.attempt0.json",
+    "sha256": "5c88b99f3dd43cb507c2e86fcbef9533d96f8ce8df8dae227775ea918525cfd0"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/001.identity.json",
+    "sha256": "f8a998312dcd15a153bc587d3383988e264200a473ba694639a5a5727ac41dc7"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/001.request.json",
+    "sha256": "278f150f5f337ac8ef5fa4b52a25ac01fb19712692c6475e19c4ef54942ac518"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/001.response.json",
+    "sha256": "5c88b99f3dd43cb507c2e86fcbef9533d96f8ce8df8dae227775ea918525cfd0"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/002.attempt0.json",
+    "sha256": "44f73c818220080ebcc03dc86cd488ce3c65b70a564b589fdae8a2b8cc6691af"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/002.identity.json",
+    "sha256": "02e77daec77bf2631c3c6ca4aa1a310c6158615a3056f160825883a664787a97"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/002.request.json",
+    "sha256": "13ab288ee9f06a8b4f17fb7d2c4fc0bbf0e3c87cc756e3eb21ac77db8cd8ad9c"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/002.response.json",
+    "sha256": "44f73c818220080ebcc03dc86cd488ce3c65b70a564b589fdae8a2b8cc6691af"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/003.attempt0.json",
+    "sha256": "3d7a20e619924a3944713cdde4dac3a3b25f09f24d27d066cc6548c62c9be315"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/003.identity.json",
+    "sha256": "c0754b12f3fd59c8b65ec070c5cc3d736f5137e4b3c3f371b81c951158051aa7"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/003.request.json",
+    "sha256": "a767e79e201c5581828fa406f3e1ebda5ba870238ed68cf05439a211051ce93d"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/003.response.json",
+    "sha256": "3d7a20e619924a3944713cdde4dac3a3b25f09f24d27d066cc6548c62c9be315"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/004.attempt0.json",
+    "sha256": "e72f1e9f31a9ec04f92209fb311db06d20b753e0cea565c3e751e59d8d02b5de"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/004.identity.json",
+    "sha256": "312b9e18fe4f179fed2bdd6e5aaf487c5a17eb25cf8269b209c06b9b051b4b5b"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/004.request.json",
+    "sha256": "9e7b23d9ba4df38ebcd937922da750a1c27628fe67b27e7bfc6590d4e4695ae4"
+  },
+  {
+    "path": "runs/gauge_detailed/model_turns/004.response.json",
+    "sha256": "e72f1e9f31a9ec04f92209fb311db06d20b753e0cea565c3e751e59d8d02b5de"
+  },
+  {
+    "path": "runs/gauge_detailed/result.json",
+    "sha256": "7f63dc0750d2490b71c5fc7c109bd9fb4059275fc3a6cb4d78dffb18eb436855"
+  },
+  {
+    "path": "runs/gauge_detailed/run_protocol.json",
+    "sha256": "738c618bff74b27dd5582e1233b5e3da8871d4b071125d49f1104581f5759978"
+  },
+  {
+    "path": "runs/gauge_short/evidence/logs/build-1.json",
+    "sha256": "c597823175b02b8f55e3289602fc28e251b8666db31fa0a1c3e1f76a300dfa13"
+  },
+  {
+    "path": "runs/gauge_short/evidence/logs/setup.json",
+    "sha256": "2df5e655f8b1f6ee2d9924f41c5b0fd5cfe48bb3bc81ea52b3aa33500b0756b9"
+  },
+  {
+    "path": "runs/gauge_short/evidence/logs/tool-2.json",
+    "sha256": "2283c6fa075a85bf9b5968c06aa6813a49d8fe3567fae72e979f35384363f000"
+  },
+  {
+    "path": "runs/gauge_short/evidence/logs/verification-1.json",
+    "sha256": "5d31837e4c03c0315b97c21e7fc7f04fe8f6624dbd0846000dad0b81e95c9d16"
+  },
+  {
+    "path": "runs/gauge_short/evidence/sdk_context.json",
+    "sha256": "c620abdb69a4a6b59d519cdba60215fd5dbf3cfeda946412dc52ff13c5c81a18"
+  },
+  {
+    "path": "runs/gauge_short/evidence/trace_summary.json",
+    "sha256": "cab9e301ccb14be80b5b3c6e2980e8316ea451315eee98d793f2858f3d3ba247"
+  },
+  {
+    "path": "runs/gauge_short/model_turns/001.attempt0.json",
+    "sha256": "5026b11422c2e3a42a51e36783ea9d2a622e53404571b3edfecbab1954a1ed94"
+  },
+  {
+    "path": "runs/gauge_short/model_turns/001.identity.json",
+    "sha256": "8a34252e47ef11225c8f2a1bfaeea83453d649df2871c6f756e92262370e3d4d"
+  },
+  {
+    "path": "runs/gauge_short/model_turns/001.request.json",
+    "sha256": "b3d3896a9ceaa541f2413ca42c6eceff28a60d2c02585205ba07aae0a9ff013b"
+  },
+  {
+    "path": "runs/gauge_short/model_turns/001.response.json",
+    "sha256": "5026b11422c2e3a42a51e36783ea9d2a622e53404571b3edfecbab1954a1ed94"
+  },
+  {
+    "path": "runs/gauge_short/result.json",
+    "sha256": "3057d75fc506c15313d88d11a620b14ca91628d2c09816fcfb8e7e86b2e94d99"
+  },
+  {
+    "path": "runs/gauge_short/run_protocol.json",
+    "sha256": "69d65d93df8d48f80d5480300cd6dda5df4f1003791f3fe9981c604b8a889e57"
+  },
+  {
+    "path": "runs/repair_event_semantics/evidence/logs/build-1.json",
+    "sha256": "09dc0a2f32e2ea4e136d120b086533e791e35d396497817428b7b5800838c4e3"
+  },
+  {
+    "path": "runs/repair_event_semantics/evidence/logs/tool-1.json",
+    "sha256": "eb9b1f00a5f1275f47aed3cdf6e305527cbb655dae9664e11143b7b118c257c1"
+  },
+  {
+    "path": "runs/repair_event_semantics/evidence/logs/verification-1.json",
+    "sha256": "a0faf53098e117a23c91878514e1191569951b25fa2ba93c29d0b23f0ef92a42"
+  },
+  {
+    "path": "runs/repair_event_semantics/evidence/sdk_context.json",
+    "sha256": "c620abdb69a4a6b59d519cdba60215fd5dbf3cfeda946412dc52ff13c5c81a18"
+  },
+  {
+    "path": "runs/repair_event_semantics/evidence/trace_summary.json",
+    "sha256": "f96345a54da2a5cd932818ec4be86adc1e083d813d3f47c879a7edf82346587e"
+  },
+  {
+    "path": "runs/repair_event_semantics/model_turns/001.attempt0.json",
+    "sha256": "2ca7f145340d3b36db15979e3908c3743b6835173710537909e2619fc76e6d16"
+  },
+  {
+    "path": "runs/repair_event_semantics/model_turns/001.identity.json",
+    "sha256": "9c8afbff87a09a9868e12fc49ff44cb4deabab006421ffec09507016472b2fec"
+  },
+  {
+    "path": "runs/repair_event_semantics/model_turns/001.request.json",
+    "sha256": "96bfa304268f935f773af49a65e4d7fc7e3c9ac3b03b9ee0a51d6ec0ce59dadd"
+  },
+  {
+    "path": "runs/repair_event_semantics/model_turns/001.response.json",
+    "sha256": "2ca7f145340d3b36db15979e3908c3743b6835173710537909e2619fc76e6d16"
+  },
+  {
+    "path": "runs/repair_event_semantics/result.json",
+    "sha256": "52b9015096006529d756924b6b0c69d0501bffd9ed9876c503ae5652cadd8172"
+  },
+  {
+    "path": "runs/repair_event_semantics/run_protocol.json",
+    "sha256": "8bbced8d9fd070da19c1ad4b65f02bb92d40d15c6728052493ad985d5ede9754"
+  }
+]

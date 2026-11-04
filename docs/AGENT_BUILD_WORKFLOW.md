@@ -362,3 +362,48 @@ CLI. Astra uses the existing subscription adapter when `--frontier` is enabled.
 `--check` prepares the project and validates SDK/context/test configuration without
 calling a model. It does not certify runtime behavior. A remote RPC wrapper around
 uFBT is unnecessary for the current local controller and is not implemented.
+
+### Live controller validation results
+
+[Evidence ledger and generated sources](evidence/controller_workflow_20261104.json):
+
+| Case | Live result | Qwen turns | Qwen input tokens | Controller builds | Astra calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Detailed GUI gauge | Verified | 4 | 58,416 | 3 | 1 |
+| Short GUI request | Verified | 1 | 13,266 | 1 | 0 |
+| Repair prior event-semantics failure | Verified | 1 | 14,341 | 1 | 0 |
+
+All six model tool calls were `write_source`. The controller performed every SDK
+build and behavioral check. The selected SDK packet was sufficient: there were
+no live lookup calls. The detailed case initially implemented short OK reset
+instead of long OK, repeated one unchanged source write (no redundant build),
+and still failed event semantics after another edit. The controller automatically
+requested Astra through the subscription adapter. Astra supplied a diagnosis and
+replacement handler; Qwen wrote the repair, and the controller verified it. No
+host/operator edits to generated application source were needed.
+
+These are engineering validation cases, not a controlled attribution experiment.
+Setup, editing tools, prompt, selected SDK headers and verification timing changed.
+Input history and model turns were reduced, but latency is not uniformly improved:
+the detailed case took 8.75 minutes due to repeated whole-file output and specialist
+assistance; the short and repair cases took 2.25 and 2.40 minutes. Guarded small
+patches and better repair trajectories are possible future latency improvements.
+
+The frozen live protocol used the v3 host oracle. During review, the declared
+`canvas_set_color` stub was found to lack an implementation. The default v4 oracle
+now implements it and matches the SDK color constants. All three unchanged final
+sources passed separate fresh SDK builds and v4 host checks; these checks did not
+rescue any failed live run. Hardware and full RTOS behavior remain untested.
+
+Local validation: **106 tests passed**, followed by **26 passing focused checks**
+after the fixture/example adjustments. The default CLI configuration check passed.
+The public gauge example includes the same nine SDK headers used in the live test.
+
+The initial cloud startup was cancelled after a transient readiness timeout, before
+any model trial. Read-only readiness/status retries now tolerate transient failures
+within a startup deadline; resource-creation POSTs are never blindly retried.
+The replacement job completed all three cases and shut down. Both allocations are
+terminal, and the local gateway/watchdog processes exited. Estimated compute for
+this implementation test was **$3.68**, including the cancelled startup. Combined
+with the previous comparison, the additional allowance is **$12.31 / $20**. These
+are catalog-price estimates including provisioning, not reconciled invoices.

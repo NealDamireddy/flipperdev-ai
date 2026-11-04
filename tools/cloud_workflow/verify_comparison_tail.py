@@ -4,12 +4,15 @@ from pathlib import Path
 from flipperdev.harness.behavior import BehaviorSuite
 from flipperdev.harness.build_workflow import BuildWorkflowExecutor
 from flipperdev.harness.model_contract import NormalizedToolCall
-p=argparse.ArgumentParser();p.add_argument('root',type=Path);a=p.parse_args()
-suite=BehaviorSuite.model_validate(json.loads((a.root/'protocol.json').read_text())['suite'])
+p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--include-passed',action='store_true');p.add_argument('--suite',type=Path);a=p.parse_args()
+raw=json.loads((a.root/'protocol.json').read_text())['suite']
+if a.suite:
+    raw=json.loads(a.suite.read_text());raw['driver']=str((a.suite.resolve().parent/raw['driver']).resolve())
+suite=BehaviorSuite.model_validate(raw)
 for run in sorted((a.root/'runs').glob('*')):
     if not (run/'result.json').exists():continue
     result=json.loads((run/'result.json').read_text())
-    if result['verified_success']:continue
+    if result['verified_success'] and not a.include_passed:continue
     out=a.root/'post_run_verification'/run.name
     if out.exists():continue
     out.mkdir(parents=True)
