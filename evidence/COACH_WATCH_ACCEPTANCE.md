@@ -90,3 +90,13 @@ the four accepted runs. Four scoped test apps and their isolated saved sessions
 remain on the SD card. The blocking sentinel was removed. Source changes and
 evidence are local to the standalone harness repository; no upstream PR or remote
 push was performed.
+
+## Post-experiment cleanup
+
+After the user returned the device from NFC to its home screen, the
+[cleanup run](coach_cleanup_completed/report.json) verified the installed SHA-256
+and removed both baseline Coach apps and the repaired failure-test variant.
+All three paths were verified absent. The repaired normal Coach app and saved
+session data were retained. The loader was idle and there were no cleanup errors.
+Six superseded local builds were removed from the working tree; tag `v0.2.0`
+retains them. The four selected regression builds and original evidence remain.
