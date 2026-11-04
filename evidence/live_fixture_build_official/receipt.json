@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "firmware": "Official 1.5.1",
+  "api_version": "88.2",
+  "sdk_sha256": "dfde39df32ba8a9789b26afc1d702579ad8399a1c285770637cfe3287b2e2ffe",
+  "fap_sha256": "6081912d1f4d102e0fb103da477c8948b5105178aee8fb06e1a73e008f72a8d2",
+  "sources": {
+    "counter.c": "64b1afa927f7da270c8dbd2e64d7068b2914bb7f378c58e4f77cb17808dede92",
+    "application.fam": "275feb3ca6b30bc86272ff2080bc3bd77f40c3a27fa3acc11ad3e12dd875adbd"
+  },
+  "device_execution": "not_run"
+}
