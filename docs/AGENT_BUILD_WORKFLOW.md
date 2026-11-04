@@ -185,3 +185,57 @@ successfully returned `gpt-6-astra` advice through ChatGPT login for a string-le
 bug, in 8.2 seconds (reported 9,051 input / 131 output tokens). No model tool
 activity was reported. The PATH CLI `0.147.0` was rejected as too old. This validates
 the subscription specialist route, not the still-unconfigured Qwen serving URL.
+
+## Live cloud evaluation: 4 November 2026
+
+The temporary serving gateway and GPU lifecycle are implemented in
+`tools/cloud_workflow/service.py`; see that directory's README before allocating
+resources. The checked-in result ledger is `docs/evidence/workflow_e2e_20261104.json`.
+
+A small length app completed the real cloud Qwen → guarded tools → SDK build →
+behavioral-gate loop in seven turns, without frontier assistance. It used 55,519
+prompt and 815 completion tokens cumulatively. The GUI baseline spent four turns
+on discovery and crossed the 64,000-token threshold before writing code. Increasing
+that threshold allowed further progress, but subsequent local-session interruptions
+prevented a continuously successful GUI run. Do not label those interruptions as
+model coding failures. The threshold can be exceeded by the final request's input
+usage because prompt tokens are not counted before submission.
+
+A recovered, previously unexecuted GUI proposal compiled with the real SDK. Its
+initial host-test failure was a fixture defect: the shim lacked `UNUSED`. After
+correcting the shim, the unchanged candidate passed event and mutex-timeout checks.
+A new deterministic draw-interleaving test exposed an actual defect: text used a
+protected value while bar width reread shared state after unlocking. Astra diagnosed
+that issue and proposed two exact replacements. The host applied them through
+SHA256-guarded patches; the resulting app compiled and passed event semantics,
+mutex timeout, and draw-snapshot consistency. This final repair was offline from
+the cloud Qwen loop, using recovered source and the live subscription specialist.
+
+`examples/build_workflow/gauge/suite.json` keeps the original event/mutex scope.
+`draw_suite.json` adds the draw consistency oracle and expects a callback named
+`gauge_draw(Canvas*, void*)`. These host fixtures use macOS linker dead-stripping;
+they do not verify hardware or complete GUI/RTOS scheduling. A positive/negative
+regression test checks that only the draw-consistency assertion fails when the
+protected snapshot is replaced with an unlocked read.
+
+Changes justified by the observed failures:
+
+- Supplied pinned declarations now count as verified SDK evidence; the system
+  prompt no longer requires redundant searches for already-supplied declarations.
+- The write tool explicitly describes new-file-only behavior and directs existing
+  file edits to hash-guarded patches.
+- HTTP errors retain bounded diagnostics. Mailbox GETs retry transient failures;
+  ambiguous creates are reconciled by the original request UUID.
+- The gateway rejects stopped, failed, or expired workers. GPU timeouts run on the
+  cloud backend independently of the local orchestrator.
+
+Still needed before unattended use: durable loop checkpoints and response replay,
+a reliably available host for subscription-backed Astra, context compaction,
+pre-request token accounting, and earlier escalation when discovery makes no source
+progress. Single-request liveness checks cannot protect a client that suspends
+mid-request; completed cloud responses must be recovered after reconnecting.
+
+Both GPU jobs ended automatically. Conservative compute estimates were $10.37 for
+this test, or $18.78 including the earlier evaluation, below the $20 cap. Estimates
+include CPU, RAM, GPU, disk, and provisioning time; invoices, storage/transfer, and
+tax are not reconciled. No persistent endpoint is left running.

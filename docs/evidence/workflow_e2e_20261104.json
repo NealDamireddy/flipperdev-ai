@@ -1,0 +1,137 @@
+{
+  "evaluation_date_utc": "2026-11-04",
+  "checkpoint_manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+  "endpoint_kind": "Temporary loopback HTTP gateway, IAM GCS transport, Vertex GPU vLLM server",
+  "endpoint_final_state": "Both GPU jobs terminal; local gateways stopped",
+  "cloud_jobs": [
+    {
+      "createTime": "2026-11-04T01:34:21.029010Z",
+      "endTime": "2026-11-04T02:52:34Z",
+      "conservative_compute_usd": 7.607069949421385,
+      "hourly_usd": 5.8354189438356165,
+      "state": "JOB_STATE_SUCCEEDED",
+      "invoice_verified": false
+    },
+    {
+      "createTime": "2026-11-04T06:12:12.948747Z",
+      "endTime": "2026-11-04T06:40:35Z",
+      "state": "JOB_STATE_SUCCEEDED",
+      "conservative_compute_usd": 2.7589394792042636,
+      "hourly_usd": 5.8354189438356165,
+      "invoice_verified": false
+    }
+  ],
+  "this_test_compute_estimate_usd": 10.366009428625649,
+  "previous_evaluation_compute_estimate_usd": 8.41,
+  "combined_compute_estimate_usd": 18.77600942862565,
+  "approved_gpu_cap_usd": 20,
+  "invoice_verified": false,
+  "pricing_method": "Full create-to-end time at quoted CPU/RAM/A100/200GiB disk rate; includes provisioning time conservatively. Storage/transfer/tax not reconciled.",
+  "runs": [
+    {
+      "run": "gauge_astra_final",
+      "stop_reason": "MODEL_PROVIDER_ERROR",
+      "verified_success": false,
+      "iterations_used": 1,
+      "tool_calls_used": 0,
+      "repair_iterations_used": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "frontier_calls": 1,
+      "frontier_tokens": 16698
+    },
+    {
+      "run": "gauge_astra_recovery",
+      "stop_reason": "MODEL_PROVIDER_ERROR",
+      "verified_success": false,
+      "iterations_used": 1,
+      "tool_calls_used": 0,
+      "repair_iterations_used": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "frontier_calls": 1,
+      "frontier_tokens": 16688
+    },
+    {
+      "run": "gauge_baseline",
+      "stop_reason": "TOKEN_BUDGET_EXHAUSTED",
+      "verified_success": false,
+      "iterations_used": 4,
+      "tool_calls_used": 7,
+      "repair_iterations_used": 0,
+      "total_prompt_tokens": 71104,
+      "total_completion_tokens": 436,
+      "frontier_calls": 0,
+      "frontier_tokens": 0
+    },
+    {
+      "run": "gauge_budget256k",
+      "stop_reason": "MODEL_PROVIDER_ERROR",
+      "verified_success": false,
+      "iterations_used": 6,
+      "tool_calls_used": 8,
+      "repair_iterations_used": 0,
+      "total_prompt_tokens": 81197,
+      "total_completion_tokens": 369,
+      "frontier_calls": 0,
+      "frontier_tokens": 0
+    },
+    {
+      "run": "length_baseline",
+      "stop_reason": "COMPLETED_VERIFIED",
+      "verified_success": true,
+      "iterations_used": 7,
+      "tool_calls_used": 9,
+      "repair_iterations_used": 0,
+      "total_prompt_tokens": 55519,
+      "total_completion_tokens": 815,
+      "frontier_calls": 0,
+      "frontier_tokens": 0
+    }
+  ],
+  "forensic_candidate": {
+    "scope": "Recovered cloud proposal was not executed by its interrupted live loop; operator evaluated exact candidate offline.",
+    "sdk_build_passed": true,
+    "corrected_event_mutex_oracle_passed": true,
+    "extended_draw_oracle_passed_before_repair": false,
+    "failure": "Draw text was captured under mutex; bar width reread shared value after unlock.",
+    "fixture_correction": "Initial host shim omitted UNUSED; corrected and rescored without changing candidate source."
+  },
+  "astra_offline_repair": {
+    "provider": "codex_chatgpt_subscription",
+    "model": "gpt-6-astra",
+    "patch_application": "Host applied exact specialist-proposed edits through SHA256-guarded patch_file, then compiled and tested. Qwen did not perform this final repair.",
+    "sdk_build_passed": true,
+    "host_behavior_passed": true,
+    "checks": [
+      {
+        "name": "event_semantics",
+        "passed": true
+      },
+      {
+        "name": "mutex_timeout",
+        "passed": true
+      },
+      {
+        "name": "draw_snapshot_consistency",
+        "passed": true
+      }
+    ],
+    "source_sha256": "45e717bd048846a77ea43bf39767dc4f0b452cba3d4c9cdf107fe31cdc5a826c",
+    "fap_sha256": "80cde80b92c47c52793767540422a1f33b64b306760132866004e3d412a5f139"
+  },
+  "limitations": [
+    "No uninterrupted successful GUI Qwen-to-Astra live loop was observed; local-session interruptions caused response-delivery failures.",
+    "Only one small app completed autonomously; sample too small for broad capability rates.",
+    "Host stubs and deterministic interleaving checks do not verify physical-device behavior, full RTOS scheduling, or all allocation/queue/lifecycle failures."
+  ],
+  "recommended_architecture": [
+    "Keep Qwen as the bounded implementation worker; retain deterministic SDK build and external behavior gates.",
+    "Use targeted SDK declarations and an explicit discovery budget; supplied declarations count as verified.",
+    "Separate context-window checks from cumulative usage; compact retrieval receipts and reserve repair capacity.",
+    "Persist turn/request IDs, responses, workspace hashes and resume state; recover existing responses before issuing new inference.",
+    "Keep the subscription-backed Astra process on a reliably available host, with lease-aware gateway checks and independent GPU shutdown.",
+    "Escalate exact failed behaviors to Astra and apply only guarded, independently reverified patches.",
+    "Extend tests across callbacks and shared-state ownership; event-handler tests alone missed draw inconsistency."
+  ]
+}
