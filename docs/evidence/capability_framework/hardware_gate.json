@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED_FIRMWARE",
+  "physical_testing_authorized": false,
+  "reason": "User explicitly deferred hardware tests until the previously observed firmware mismatch is resolved.",
+  "prior_observation": {"date": "2026-11-05", "firmware": "Official 1.5.1-rc", "commit": "3c1fa458", "api": "88.2", "protobuf": "0.25"},
+  "required_profile": {"firmware": "Official 1.5.1", "commit_prefix": "9e810dc3"},
+  "new_device_connections": 0,
+  "scope": "Offline contract, compiler, mock execution, packaging and independent review only. No change to the firmware allowlist."
+}

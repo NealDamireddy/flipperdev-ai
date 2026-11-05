@@ -148,9 +148,18 @@ def _validate_action(step, case_dir, version, fixture_roots):
     if not isinstance(step_id, str) or IDENTIFIER.fullmatch(step_id) is None:
         raise ValueError("step id must be 1–64 ASCII letters, digits, hyphens or underscores")
     actions = ACTION_ARGS if version == 1 else ACTION_ARGS | FIXTURE_ACTION_ARGS
+    if version == 3:
+        actions = actions | {"observe_state": ("state_id", "pixels", "timeout_seconds", "poll_interval_seconds", "max_samples", "role")}
     _choice(action, actions, f"{step_id} action")
     _members(args, actions[action], f"{step_id} args")
-    if action == "command":
+    if action == "observe_state":
+        _text(args["state_id"], "state id", 128)
+        _validate_assertion({"step": "screen", "check": "pixels", "expected": args["pixels"]}, {"screen": ("screenshot", 0)}, 2)
+        _number(args["timeout_seconds"], 1, 10, "observation timeout")
+        _number(args["poll_interval_seconds"], .5, .5, "poll interval")
+        _integer(args["max_samples"], 1, 20, "max samples")
+        _choice(args["role"], ("precondition", "expectation"), "observation role")
+    elif action == "command":
         _choice(args["name"], COMMANDS, f"{step_id} command")
     elif action == "logs":
         _number(args["seconds"], 0.1, 30 if version == 1 else 60, f"{step_id} seconds")
@@ -180,9 +189,14 @@ def _validate_assertion(assertion, steps, version):
     step, check, expected = assertion["step"], assertion["check"], assertion["expected"]
     _choice(step, steps, "assertion step")
     checks = V1_CHECKS if version == 1 else (*V1_CHECKS, *FILE_CHECKS, "screen_region_equals")
+    if version == 3:
+        checks = (*checks, "state_matches")
     _choice(check, checks, "assertion check")
     action, position = steps[step]
-    if check.startswith("output_"):
+    if check == "state_matches":
+        if action != "observe_state" or expected is not True:
+            raise ValueError("state_matches requires observe_state and expected true")
+    elif check.startswith("output_"):
         if action not in OUTPUT_ACTIONS:
             raise ValueError(f"{check} requires an output-producing step")
         _text(expected, "expected output")
@@ -234,9 +248,11 @@ def _parse_case(raw, case_dir, *, fixture_roots=None):
     )
     _members(case, ("version", "name", "steps", "assertions"), "case")
     version = case["version"]
-    _integer(version, 1, 2, "case version")
+    _integer(version, 1, 3, "case version")
     _text(case["name"], "case name", max_length=128)
     max_steps, max_assertions = (100, 200) if version == 1 else (500, 500)
+    if version == 3:
+        max_steps, max_assertions = 120, 500
     if not isinstance(case["steps"], list) or not 1 <= len(case["steps"]) <= max_steps:
         raise ValueError(f"case must have between 1 and {max_steps} steps")
     if not isinstance(case["assertions"], list) or len(case["assertions"]) > max_assertions:
@@ -256,7 +272,7 @@ def _parse_case(raw, case_dir, *, fixture_roots=None):
         if step["id"] in steps:
             raise ValueError(f"duplicate step id {step['id']}")
         steps[step["id"]] = (step["action"], position)
-        if version == 2 and step["action"] == "screenshot":
+        if version >= 2 and step["action"] in ("screenshot", "observe_state"):
             name = step["id"].lower()
             if name in screenshot_names:
                 raise ValueError(f"duplicate screenshot artifact name for step {step['id']}")
@@ -265,12 +281,79 @@ def _parse_case(raw, case_dir, *, fixture_roots=None):
             durations.append(step["args"]["seconds"])
     if version == 2 and math.fsum(durations) > 600:
         raise ValueError("case wait and log durations must total at most 600 seconds")
+    if version == 3:
+        observations = [s for s in case["steps"] if s["action"] == "observe_state"]
+        if sum(s["args"]["max_samples"] for s in observations) > 120:
+            raise ValueError("case observations exceed 120 samples")
+        if math.fsum(durations + [s["args"]["timeout_seconds"] for s in observations]) > 120:
+            raise ValueError("case waits and observations exceed 120 seconds")
+        if sum(s["action"] == "press" for s in case["steps"]) > 32:
+            raise ValueError("case exceeds 32 button presses")
     for assertion in case["assertions"]:
         _validate_assertion(assertion, steps, version)
     return case
 
 
+def _pixel_match(path, points):
+    with Image.open(path, formats=["PNG"]) as image:
+        if image.size != (128, 64):
+            raise ValueError("observation screenshot must be 128 by 64 pixels")
+        pixels = image.convert("RGB")
+        return all(pixels.getpixel((p["x"], p["y"])) == (p["value"],) * 3 for p in points)
+
+
+def _observe_state(device, args, screenshot):
+    """Acquire fresh guarded frames; retain partial evidence even on acquisition failure."""
+    directory = screenshot.parent / "observations" / screenshot.stem
+    directory.mkdir(parents=True, exist_ok=False)
+    samples = []
+    started = time.monotonic()
+    deadline = started + args["timeout_seconds"]
+    matched = False
+    for index in range(args["max_samples"]):
+        if index and time.monotonic() >= deadline:
+            break
+        sample = {"index": index, "started": stamp()}
+        samples.append(sample)
+        try:
+            guard = getattr(device, "guard_observation", None)
+            if guard is None:
+                raise HarnessError("observation_ownership", "Observation requires a verification-owned app session")
+            guard()
+            path = directory / f"sample-{index:03d}.png"
+            if path.exists():
+                raise ValueError("observation artifact already exists")
+            sample["result"] = device.screenshot(path)
+            require_ok(sample["result"])
+            if not path.is_file() or path.is_symlink():
+                raise ValueError("observation did not acquire a new screenshot")
+            guard()
+            sample["artifact"] = file_record(path, screenshot.parent)
+            if time.monotonic() > deadline:
+                raise HarnessError("observation_deadline", "Screenshot acquisition exceeded the observation deadline")
+            matched = _pixel_match(path, args["pixels"])
+            sample.update(status="OK", matched=matched)
+        except Exception as exc:
+            sample.update(status="ERROR", error=error_record(exc))
+            raise
+        finally:
+            sample["finished"] = stamp()
+            write_json(directory / "samples.json", {"state_id": args["state_id"], "samples": samples})
+        if matched:
+            break
+        remaining = deadline - time.monotonic()
+        if index + 1 < args["max_samples"] and remaining > 0:
+            time.sleep(min(args["poll_interval_seconds"], remaining))
+    result = {"status": "ok", "state_id": args["state_id"], "matched": matched,
+              "samples": samples, "elapsed_seconds": time.monotonic() - started}
+    if not matched and args["role"] == "precondition":
+        raise HarnessError("navigation_precondition", "Navigation precondition was not observed", details=result)
+    return result
+
+
 def _perform(device, action, args, screenshot, case_dir):
+    if action == "observe_state":
+        return _observe_state(device, args, screenshot)
     if action == "screenshot":
         return device.screenshot(screenshot)
     if action == "install":
@@ -308,6 +391,21 @@ def _fixture_bytes(entry, evidence_dir):
 
 def _assertion_observation(assertion, entry, evidence_dir):
     check, expected = assertion["check"], assertion["expected"]
+    if check == "state_matches":
+        samples = entry["result"].get("samples", [])
+        if not samples or any(sample.get("status") != "OK" for sample in samples):
+            raise ValueError("state assertion requires successful fresh acquisitions")
+        acquired = {record["path"]: record for record in entry["artifacts"]}
+        matched = False
+        for sample in samples:
+            artifact = sample["artifact"]
+            if acquired.get(artifact["path"]) != artifact:
+                raise ValueError("state sample is not a fresh step artifact")
+            path = evidence_dir / artifact["path"]
+            if file_record(path, evidence_dir) != artifact:
+                raise ValueError("state sample artifact changed")
+            matched |= _pixel_match(path, entry["args"]["pixels"])
+        return matched, {"state_id": entry["args"]["state_id"], "matched": matched, "samples": len(samples)}
     if check.startswith("output_"):
         observed = entry["result"].get("output")
         if not isinstance(observed, str):

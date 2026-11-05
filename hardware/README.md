@@ -32,7 +32,7 @@ available. `make test-offline PYTHON=python` supports an already active environm
 ```sh
 uv build
 python3.12 -m venv /tmp/flipper-hardware
-/tmp/flipper-hardware/bin/python -m pip install dist/flipper_hardware_harness-0.6.1-py3-none-any.whl
+/tmp/flipper-hardware/bin/python -m pip install dist/flipper_hardware_harness-0.7.0-py3-none-any.whl
 /tmp/flipper-hardware/bin/flipper-hw --help
 ```
 
@@ -85,3 +85,7 @@ Historical acceptance documents and device captures remain in the parent
 repository's `evidence/` directory or its recorded Git archive. Old build receipts
 retain their original host paths. They are historical records, not local SDK
 configuration. This project can be installed and tested without those records.
+
+## Mandatory capability profiles (0.7.0)
+
+Interactive apps and explicit-save settings now have fixed required-check templates, guarded screen observations, and a navigation-only controller objective v2. See [contracts and examples](contracts/README.md) and the [framework guide](../docs/CAPABILITY_FRAMEWORK.md). Physical acceptance remains blocked by the firmware mismatch; this release has offline validation only.

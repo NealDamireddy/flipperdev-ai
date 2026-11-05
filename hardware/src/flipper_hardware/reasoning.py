@@ -109,8 +109,21 @@ ANALYSIS_SCHEMA = _object(
     findings=_array(_object(observation=STRING, evidence=_array(STRING))),
     next_action=_enum("stop", "operator"),
 )
-SCHEMAS = {"proposal": PROPOSAL_SCHEMA, "analysis": ANALYSIS_SCHEMA}
+NAVIGATION_SCHEMA = _object(
+    rationale=STRING,
+    routes=_array(_object(id=STRING, actions=_array({"anyOf": [
+        _object(key=_enum(*KEYS), kind=_enum("short")), _object(wait_seconds=NUMBER)]}))),
+    ambiguities=_array(_object(requirement_id=STRING, question=STRING, evidence=_array(STRING))),
+)
+SCHEMAS = {"proposal": PROPOSAL_SCHEMA, "analysis": ANALYSIS_SCHEMA, "navigation": NAVIGATION_SCHEMA}
 INSTRUCTIONS = {
+    "navigation": (
+        "Fill only missing contract route actions using short button presses or bounded waits. "
+        "Do not change expected states, requirements, checks, artifact, or cleanup. "
+        "Return only missing routes. If expected behavior is unclear, return ambiguities "
+        "with exact requirement IDs, questions, and supporting evidence; never guess semantics. "
+        "The fixed compiler owns all assertions and observations."
+    ),
     "proposal": (
         "Propose only extra case steps and assertions for the objective. The controller appends "
         "them after the baseline and preserves every baseline expectation. Follow the budget in "
@@ -260,6 +273,12 @@ def _kill(process):
         os.killpg(process.pid, signal.SIGKILL)
     except ProcessLookupError:
         pass
+    except PermissionError:
+        # macOS can report EPERM when the child exits between error handling
+        # and group termination. Reap and confirm exit; never suppress a live
+        # process permission failure.
+        if process.poll() is None:
+            raise
     process.wait()
 
 

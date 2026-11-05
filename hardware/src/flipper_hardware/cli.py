@@ -54,6 +54,11 @@ def _parser():
     build.add_argument("--sdk-dir", type=Path, required=True)
     build.add_argument("--evidence-dir", type=Path, required=True)
     build.add_argument("--timeout", type=float, default=120)
+    contract_validation = sub.add_parser("contract-validate", help="validate capability semantics offline; navigation may be unbound")
+    contract_validation.add_argument("contract", type=Path)
+    compilation = sub.add_parser("contract-compile", help="compile fixed capability checks offline")
+    compilation.add_argument("contract", type=Path)
+    compilation.add_argument("--output", type=Path, required=True)
     validation = sub.add_parser("validate", help="validate a verification specification without hardware")
     validation.add_argument("spec", type=Path)
     verification = sub.add_parser("verify", help="build or stage, test and clean up one app")
@@ -160,6 +165,25 @@ def main(argv=None):
         args = _parser().parse_args(argv)
         if args.operation == "capabilities":
             result = catalog()
+        elif args.operation in ("contract-validate", "contract-compile"):
+            from .capability_contract import load_contract, required_ids
+            from .capability_compile import compile_contract, contract_hash
+            contract = load_contract(args.contract)
+            result = {"status": "OK", "profile": contract["profile"],
+                      "contract_hash": contract_hash(contract), "required_checks": required_ids(contract)}
+            if args.operation == "contract-compile":
+                import os
+                from .verification import _parse_spec
+                for key in ("artifact", "project"):
+                    if key in contract["app"]:
+                        source = (args.contract.resolve().parent / contract["app"][key]).resolve()
+                        contract["app"][key] = os.path.relpath(source, args.output.parent.resolve())
+                compiled = compile_contract(contract)
+                raw = (json.dumps(compiled, indent=2) + "\n").encode()
+                _parse_spec(raw, args.output.parent.resolve())
+                with args.output.open("xb") as stream:
+                    stream.write(raw)
+                result.update(output=str(args.output), contract_hash=contract_hash(contract))
         elif args.operation == "discover":
             result = {"status": "OK", "devices": discover_devices()}
         elif args.operation == "run-case":

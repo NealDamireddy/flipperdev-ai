@@ -1,6 +1,6 @@
 [project]
 name = "flipper-hardware-harness"
-version = "0.6.1"
+version = "0.7.0"
 description = "Standalone Flipper Zero hardware verification, durable jobs, and bounded controller."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -33,7 +33,7 @@ packages = ["src/flipper_hardware"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/src", "/tests", "/cases", "/examples", "/experiments", "/scripts",
+    "/src", "/tests", "/cases", "/contracts", "/examples", "/experiments", "/scripts",
     "/controller-counter*.objective.json", "/README.md", "/Makefile",
     "/pyproject.toml", "/uv.lock", "/.gitignore", "/.gitattributes",
 ]

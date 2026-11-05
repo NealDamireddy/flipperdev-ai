@@ -29,7 +29,10 @@ REGISTRY = {
 
 
 def catalog():
-    return {"status": "OK", "contract_version": 1, "capabilities": deepcopy(REGISTRY)}
+    from .capability_contract import POLICY_VERSION, PROFILES
+    return {"status": "OK", "contract_version": 1, "capabilities": deepcopy(REGISTRY),
+            "legacy_coverage": "DECLARED_OPTIONAL", "policy_version": POLICY_VERSION,
+            "required_profiles": list(PROFILES)}
 
 
 def _require(condition, message):
@@ -41,6 +44,18 @@ def validate_contract(contract, case, cleanup):
     """Return resolved requirements, or reject the complete contract before USB/build."""
     if contract is None:
         return []
+    if isinstance(contract, dict) and contract.get("version") == 2:
+        from .capability_compile import compile_contract
+        _members(contract, ("version", "policy_version", "contract_hash", "contract", "checks"), "capabilities")
+        compiled = compile_contract(contract["contract"])
+        _require(compiled["case"] == case, "compiled case was modified")
+        _require(compiled["cleanup"] == cleanup, "compiled cleanup was modified")
+        _require(compiled["capabilities"] == contract, "compiled policy or mandatory checks were modified")
+        return [{"id": check["id"], "capability": check["id"], "version": 2,
+                 "bindings": {str(i): step for i, step in enumerate(check["steps"])},
+                 "assertion_indices": [i for i, assertion in enumerate(case["assertions"])
+                                       if assertion["step"] in check["steps"]], "coverage": "REQUIRED"}
+                for check in contract["checks"]]
     _members(contract, ("version", "checks"), "capabilities")
     _integer(contract["version"], 1, 1, "capability contract version")
     checks = contract["checks"]
@@ -136,7 +151,13 @@ def validate_contract(contract, case, cleanup):
 def summarize(contract, case, cleanup, report):
     """Derive coverage from original step/assertion receipts, never from model claims."""
     requirements = validate_contract(contract, case, cleanup)
-    steps = {step["id"]: step.get("status") for step in report.get("steps", [])}
+    receipts = report.get("steps", [])
+    steps = {step["id"]: step.get("status") for step in receipts}
+    duplicate_steps = len(steps) != len(receipts)
+    expected_steps = {step["id"]: step for step in case["steps"]}
+    invalid_receipts = {step["id"] for step in receipts
+                        if step["id"] not in expected_steps or any(
+                            step.get(field) != expected_steps[step["id"]][field] for field in ("action", "args"))}
     def key(check):
         return json.dumps({k: check[k] for k in ("step", "check", "expected")}, sort_keys=True)
     observed = {}
@@ -149,5 +170,42 @@ def summarize(contract, case, cleanup, report):
             statuses.extend(observed.get(key(case["assertions"][index]), ["SKIPPED"]))
         status = ("ERROR" if "ERROR" in statuses else "FAIL" if "FAIL" in statuses else
                   "PASS" if all(s in ("OK", "PASS") for s in statuses) else "NOT_RUN")
-        output.append({**requirement, "status": status})
+        if invalid_receipts.intersection(requirement["bindings"].values()):
+            status = "ERROR"
+        if duplicate_steps or any(len(observed.get(key(case["assertions"][i]), [])) != 1
+                                  for i in requirement["assertion_indices"]):
+            status = "ERROR" if duplicate_steps else "NOT_RUN"
+        navigation = any(step.get("error", {}).get("code") == "navigation_precondition"
+                         for step in receipts if step["id"] in requirement["bindings"].values())
+        behavior = "INCONCLUSIVE" if navigation else status if status in ("PASS", "FAIL") else "NOT_RUN"
+        output.append({**requirement, "status": status, "behavior": behavior,
+                       "execution": "ERROR" if "ERROR" in statuses else "COMPLETED" if status in ("PASS", "FAIL") else "NOT_RUN",
+                       "coverage": requirement.get("coverage", "DECLARED_OPTIONAL"),
+                       "reason": "navigation_precondition" if navigation else None})
     return output
+
+
+def summary(contract, checks, report):
+    """Separate behavior, execution, coverage and teardown; fail closed on incomplete checks."""
+    required = bool(contract and contract.get("version") == 2)
+    cleanup = "ERROR" if report.get("cleanup_errors") else "CLEAN" if report.get("connection", {}).get("after") == "released" else "NOT_RUN"
+    behavior = ("FAIL" if any(c["behavior"] == "FAIL" for c in checks) else
+                "INCONCLUSIVE" if any(c["behavior"] == "INCONCLUSIVE" for c in checks) else
+                "PASS" if checks and all(c["behavior"] == "PASS" for c in checks) else "NOT_RUN")
+    execution = "INTERRUPTED" if report.get("error", {}).get("code") == "cancelled" else "ERROR" if report.get("error") else "COMPLETED" if report.get("test_verdict") in ("PASS", "FAIL") else "NOT_RUN"
+    return {"execution": execution, "behavior": behavior, "cleanup": cleanup,
+            "coverage": "REQUIRED" if required else "DECLARED_OPTIONAL",
+            "required_check_ids": [c["id"] for c in checks] if required else [],
+            "complete": required and behavior == "PASS" and cleanup == "CLEAN" and execution == "COMPLETED"}
+
+
+def bind_artifact(spec, app):
+    """Freeze an already validated specification to its verified artifact, preserving policy."""
+    spec["app"] = deepcopy(app)
+    if spec.get("capabilities", {}).get("version") == 2:
+        from .capability_compile import compile_contract
+        contract = deepcopy(spec["capabilities"]["contract"])
+        contract["app"] = deepcopy(app)
+        compiled = compile_contract(contract)
+        spec["capabilities"] = compiled["capabilities"]
+    return spec
