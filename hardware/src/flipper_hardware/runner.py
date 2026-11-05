@@ -400,10 +400,16 @@ def execute_steps(case, device, evidence_dir, case_dir, report, *, observer=None
         before = _artifacts(evidence_dir)
         screenshot = evidence_dir / f"{step['id']}.png"
         try:
+            before_step = getattr(device, "before_step", None)
+            if before_step is not None:
+                before_step(step, entry)
             entry["result"] = _perform(device, step["action"], step["args"], screenshot, case_dir)
             require_ok(entry["result"])
             if step["action"] == "screenshot" and screenshot not in _artifacts(evidence_dir) - before:
                 raise ValueError("screenshot did not produce a new PNG artifact")
+            after_step = getattr(device, "after_step", None)
+            if after_step is not None:
+                after_step(step, entry)
             entry["status"] = "OK"
         except Exception as exc:
             entry.update(status="ERROR", error=error_record(exc))

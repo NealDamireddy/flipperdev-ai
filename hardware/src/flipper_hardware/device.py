@@ -84,8 +84,8 @@ def _loader_state(output: str) -> str | None:
     raise HarnessError("loader_state", "Unrecognized loader status", details={"output": output})
 
 
-def _fap_name(data: bytes) -> str:
-    """Read the Flipper V1 manifest from a little-endian ARM ELF32 file."""
+def fap_metadata(data: bytes) -> dict:
+    """Read the packed V1 FAP manifest; API minor/major and target follow magic/version."""
     try:
         if not data.startswith(b"\x7fELF\x01\x01\x01") or struct.unpack_from("<H", data, 18)[0] != 40:
             raise ValueError("expected ARM ELF32")
@@ -109,10 +109,18 @@ def _fap_name(data: bytes) -> str:
                 name = data[offset + 20:offset + 52].split(b"\0", 1)[0].decode("utf-8")
                 if not name or not name.isprintable():
                     raise ValueError("invalid app name")
-                return name
+                minor, major, target, stack = struct.unpack_from("<HHHH", data, offset + 8)
+                return {"application": name, "api_major": major, "api_minor": minor,
+                        "hardware_target": target, "stack_size": stack,
+                        "app_version": struct.unpack_from("<I", data, offset + 16)[0]}
         raise ValueError("missing FAP manifest")
     except (ValueError, struct.error) as exc:
         raise HarnessError("invalid_fap", f"Invalid FAP: {exc}") from exc
+
+
+def _fap_name(data: bytes) -> str:
+    """Compatibility wrapper retaining the existing structural FAP validation."""
+    return fap_metadata(data)["application"]
 
 
 def _screen_png(data: bytes, orientation: int) -> tuple[bytes, tuple[int, int]]:

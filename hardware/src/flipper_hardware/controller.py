@@ -9,6 +9,7 @@ from . import jobs
 from .build import build_app
 from .controller_store import ControllerStore, decode, digest, json_bytes, read_bytes
 from .errors import HarnessError
+from .policy import artifact_compatibility
 from .job_store import durable_file, sync_directory
 from .runner import MAX_CASE_BYTES, _integer, _members, _number, _text, error_record, stamp
 from .verification import _parse_spec, _read_fap, _read_spec
@@ -133,6 +134,8 @@ def create_controller(objective_path, directory, *, ufbt=None, sdk_dir=None,
             fap = _read_fap(artifact)
             if fap[2] != built["fap"]["sha256"]:
                 raise HarnessError("artifact_hash_mismatch", "Built FAP differs from build receipt")
+        if baseline["version"] == 2:
+            artifact_compatibility(fap[0])
         baseline["app"] = {"artifact": "app.fap", "sha256": fap[2], "remote": baseline["app"]["remote"]}
         frozen = json_bytes(baseline)
         durable_file(directory / "app.fap", fap[0], readonly=True)
@@ -254,6 +257,8 @@ def _view(store, state, active):
         "budgets": state["budgets"], "remaining_model_calls": state["budgets"]["model_calls"] - len(state["calls"]),
         "model_calls": state["calls"], "proposal": state["proposal"],
         "job": job, "job_error": job_error, "test_verdict": job["test_verdict"] if job else "NOT_RUN",
+        "acceptance": job.get("acceptance") if job else None,
+        "acceptance_verdict": job.get("acceptance_verdict", "NOT_RUN") if job else "NOT_RUN",
         "analysis": state["analysis"], "error": state["error"],
     }
 
@@ -294,7 +299,8 @@ def _clip(value, max_bytes=2048):
 
 def _analysis_context(store, job, context):
     attempt = job["attempts"][-1] if job["attempts"] else None
-    result = {"job_state": job["job_state"], "test_verdict": job["test_verdict"]}
+    result = {"job_state": job["job_state"], "test_verdict": job["test_verdict"],
+              "acceptance_verdict": job.get("acceptance_verdict", "NOT_RUN")}
     evidence = {"job-status": result}
     if attempt:
         number = attempt["number"]
@@ -310,6 +316,14 @@ def _analysis_context(store, job, context):
                 "test_verdict": report.get("test_verdict"),
                 "cleanup_error_codes": [item.get("code", "unknown") for item in report.get("cleanup_errors", [])],
             }
+            acceptance = report.get("acceptance", {})
+            if acceptance:
+                evidence["required-acceptance"] = {"policy": acceptance.get("policy"),
+                                                   "verdict": acceptance.get("verdict")}
+                for check in acceptance.get("checks", []):
+                    evidence[f"required-{check['id']}"] = _clip(check)
+            for i, item in enumerate(report.get("capabilities", [])[:32], 1):
+                evidence[f"capability-{i:03d}"] = _clip(item)
             for i, item in enumerate(report.get("assertions", [])[:120], 1):
                 evidence[f"assertion-{i:03d}"] = _clip(
                     {key: item[key] for key in ("step", "check", "expected", "observed", "status") if key in item})

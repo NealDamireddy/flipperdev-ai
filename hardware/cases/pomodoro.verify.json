@@ -638,5 +638,33 @@
         ]
       }
     ]
+  },
+  "capabilities": {
+    "version": 1,
+    "checks": [
+      {
+        "id": "lifecycle",
+        "capability": "interactive.lifecycle",
+        "version": 1,
+        "bindings": {
+          "launch": "launch",
+          "screen": "defaults",
+          "exit": "exit",
+          "idle": "idle"
+        }
+      },
+      {
+        "id": "settings_survive_restart",
+        "capability": "settings.persistence",
+        "version": 1,
+        "bindings": {
+          "saved": "saved",
+          "exit": "exit",
+          "idle": "idle",
+          "relaunch": "relaunch",
+          "restored": "persisted"
+        }
+      }
+    ]
   }
 }

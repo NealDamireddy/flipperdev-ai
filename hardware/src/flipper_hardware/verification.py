@@ -9,8 +9,10 @@ from pathlib import Path
 from time import monotonic, sleep
 
 from .build import build_app
+from .capabilities import validate_contract, summarize as summarize_capabilities
 from .device import FIXTURE_ROOT, MAX_FAP_BYTES, Device, _fap_name, _fixture_path, require_pinned_profile
 from .errors import HarnessError
+from .policy import validate_acceptance, artifact_compatibility, evaluate_acceptance, pending_acceptance
 from .runner import (
     EVIDENCE_RESERVATION, MAX_CASE_BYTES, _app_path, _artifacts, _integer, _invalid_constant, _members,
     _number, _parse_case, _strict_object, _text, error_record, execute_steps,
@@ -45,8 +47,12 @@ def _path_list(values, label):
 
 def _parse_spec(raw, base):
     spec = json.loads(raw.decode("utf-8"), object_pairs_hook=_strict_object, parse_constant=_invalid_constant)
-    _members(spec, ("version", "name", "app", "fixture_roots", "cleanup", "case"), "specification")
-    _integer(spec["version"], 1, 1, "specification version")
+    if not isinstance(spec, dict):
+        raise ValueError("specification must be an object")
+    _integer(spec.get("version"), 1, 2, "specification version")
+    _members(spec, ("version", "name", "app", "fixture_roots", "cleanup", "case") +
+             (("capabilities",) if "capabilities" in spec else ()) +
+             (("acceptance",) if spec["version"] == 2 else ()), "specification")
     _text(spec["name"], "specification name", max_length=128)
     app = spec["app"]
     if not isinstance(app, dict):
@@ -91,7 +97,12 @@ def _parse_spec(raw, base):
         if step["action"] in ("write_new_fixture", "remove_fixture_file") and step["args"]["remote_path"] not in files:
             raise ValueError("fixture mutation targets must be declared in cleanup.files")
     spec["case"] = case
+    if "capabilities" in spec:
+        if spec["capabilities"] is None:
+            raise ValueError("capabilities must be an object")
+        validate_contract(spec["capabilities"], case, cleanup)
 
+    validate_acceptance(spec)
     fap = None
     if artifact:
         if not isinstance(app["sha256"], str) or not re.fullmatch(r"[0-9a-fA-F]{64}", app["sha256"]):
@@ -99,6 +110,8 @@ def _parse_spec(raw, base):
         fap = _read_fap(local)
         if fap[2] != app["sha256"].lower():
             raise HarnessError("artifact_hash_mismatch", "Supplied FAP differs from app.sha256")
+        if spec["version"] == 2:
+            artifact_compatibility(fap[0])
     elif not local.is_dir() or not (local / "application.fam").is_file() or (local / "application.fam").is_symlink():
         raise ValueError("app project must be a directory containing a regular application.fam")
     return spec, local, fap
@@ -120,7 +133,9 @@ def validate_spec(spec_path):
     spec, _, _ = _parse_spec(_read_spec(path), path.parent)
     return {"status": "OK", "name": spec["name"], "app": spec["app"],
             "fixture_roots": spec["fixture_roots"], "steps": len(spec["case"]["steps"]),
-            "assertions": len(spec["case"]["assertions"])}
+            "assertions": len(spec["case"]["assertions"]),
+            "acceptance": pending_acceptance(spec),
+            "capabilities": validate_contract(spec.get("capabilities"), spec["case"], spec["cleanup"])}
 
 
 def _checkpoint(directory, report):
@@ -209,9 +224,39 @@ class _CaseDevice:
         self.journal = journal
         self.recovery_back_actions = recovery_back_actions
         self.launched = False
+        self.acceptance_contract = None
 
     def __getattr__(self, name):
         return getattr(self.device, name)
+
+    def _record_liveness(self, step_id):
+        record = {"status": "STARTED", "at": stamp()}
+        self.report["acceptance_evidence"].setdefault("app_liveness", {})[step_id] = record
+        try:
+            loader, current = _loader(self.device)
+            record.update(loader=loader, application=current)
+            if not self.launched or current != self.name:
+                raise HarnessError("app_not_live", "Required behavior observation needs the owned app running")
+            record["sha256"] = _assert_current_app_file(self.device, self.remote, self.sha)
+            # The hash read takes a separate RPC session; check the loader again.
+            record["loader_after"], current = _loader(self.device)
+            if current != self.name:
+                raise HarnessError("app_not_live", "Owned app exited during the liveness check")
+            record["status"] = "OK"
+        except (Exception, KeyboardInterrupt) as exc:
+            record.update(status="ERROR", error=_error(exc))
+            raise
+
+    def before_step(self, step, entry):
+        if self.acceptance_contract and step["id"] == self.acceptance_contract["exit"]["action"]:
+            self._record_liveness(step["id"])
+
+    def after_step(self, step, entry):
+        contract = self.acceptance_contract
+        if contract and step["id"] in {contract["readiness"]["observation"],
+                                     contract["responsiveness"]["before"],
+                                     contract["responsiveness"]["after"]}:
+            self._record_liveness(step["id"])
 
     def press(self, key, kind):
         _, current = _loader(self.device)
@@ -399,12 +444,16 @@ def _teardown(device, case_device, spec, sha, report, *, install_attempted, case
 def _run_on_device(device, spec, fap, staged, directory, case_dir, report, journal):
     remote = spec["app"]["remote"]
     case_device = _CaseDevice(device, remote, fap, spec["cleanup"]["back_presses"], report, journal)
+    if spec["version"] == 2:
+        case_device.acceptance_contract = spec["acceptance"]["contract"]
     install_attempted = case_started = False
     try:
         report["probe"] = _checked(device.probe())
         report["device"] = report["probe"].get("identity")
-        if journal.observer is not None:
+        if journal.observer is not None or spec["version"] == 2:
             _device_uid(report["device"])
+            if spec["version"] == 2 and report["device"].get("hardware.target") != "7":
+                raise HarnessError("device_identity", "Required acceptance needs hardware target 7")
             journal("identity_proven", report)
         setup = report["setup"]
         _require_idle(device, setup)
@@ -455,6 +504,24 @@ def _run_on_device(device, spec, fap, staged, directory, case_dir, report, journ
             if journal.failure is None:
                 _teardown(device, case_device, spec, fap[2], report,
                           install_attempted=install_attempted, case_started=case_started, journal=journal)
+                if spec["version"] == 2 and install_attempted:
+                    health = {"status": "STARTED"}
+                    report["acceptance_evidence"]["final_health"] = health
+                    try:
+                        health["probe"] = _checked(device.probe())
+                        health["identity"] = health["probe"].get("identity")
+                        if _device_uid(health["identity"]) != _device_uid(report["device"]):
+                            raise HarnessError("device_identity", "Final device identity differs from the initial probe")
+                        if health["identity"].get("hardware.target") != "7":
+                            raise HarnessError("device_identity", "Final device hardware target differs from the required profile")
+                        health["loader"], current = _loader(device)
+                        if current is not None:
+                            raise HarnessError("app_busy", "Final device health requires an idle loader")
+                        health["status"] = "OK"
+                    except (Exception, KeyboardInterrupt) as exc:
+                        health.update(status="ERROR", error=_error(exc))
+                        report["cleanup_errors"].append({"action": "final_device_health", **_error(exc)})
+                    journal("final_health_finished", report)
         finally:
             # The lifecycle has already attempted close. Leave transport release to Device
             # without giving its generic context cleanup another chance to send Back.
@@ -481,6 +548,15 @@ def _write_summary(directory, report):
         "- Assertions " + ", ".join(f"{count} {status.lower()}" for status, count in counts.items()),
         f"- Connection {report['connection']['after']}",
     ]
+    acceptance = report.get("acceptance")
+    if acceptance:
+        lines.extend(("", "## Required acceptance", "", f"- Verdict **{acceptance['verdict']}**"))
+        lines.extend(f"- {check['id']}: **{check['status']}** — {check['reason']}"
+                     for check in acceptance.get("checks", []))
+    if report.get("capabilities"):
+        lines.extend(("", "## Capability checks", ""))
+        lines.extend(f"- {check['id']}: **{check['status']}** ({check['capability']} v{check['version']})"
+                     for check in report["capabilities"])
     if report["cleanup_errors"]:
         lines.extend(("", "## Cleanup errors", ""))
         lines.extend(f"- {json.dumps(error, ensure_ascii=True)}" for error in report["cleanup_errors"])
@@ -511,12 +587,17 @@ def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=
         "setup": {"fixture_roots": []}, "steps": [], "assertions": [],
         "cleanup": {"actions": []}, "cleanup_errors": [],
         "connection": {"before": "unclaimed", "after": "unclaimed"}, "session_events": [],
+        "acceptance": pending_acceptance(None), "acceptance_evidence": {},
     }
-    spec = session = None
+    spec = session = acceptance_spec = None
     try:
         _number(timeout, 0.1, 60, "timeout")
         _number(build_timeout, 0.1, 600, "build timeout")
         raw = _read_spec(path)
+        # Retain the requested policy even when full schema validation rejects it.
+        acceptance_spec = json.loads(raw.decode("utf-8"), object_pairs_hook=_strict_object,
+                                     parse_constant=_invalid_constant)
+        report["acceptance"] = pending_acceptance(acceptance_spec)
         snapshot = directory / "spec.json"
         snapshot.write_bytes(raw)
         report["spec"] = {"source": str(path), **file_record(snapshot, directory)}
@@ -542,6 +623,8 @@ def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=
             fap = _read_fap(artifact)
             if fap[2] != build["fap"]["sha256"]:
                 raise HarnessError("artifact_hash_mismatch", "Built FAP differs from the build receipt")
+        if spec["version"] == 2:
+            report["acceptance_evidence"]["artifact"] = artifact_compatibility(fap[0])
         staged = directory / "install.fap"
         staged.write_bytes(fap[0])
         staged.chmod(0o444)
@@ -558,16 +641,33 @@ def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=
     finally:
         if spec is not None:
             _skipped(spec["case"], report)
+            report["capabilities"] = summarize_capabilities(spec.get("capabilities"), spec["case"], spec["cleanup"], report)
         if session is not None:
             report["session_events"] = events = list(getattr(session, "session_events", ()))
             connection_errors = list(getattr(session, "cleanup_errors", ()))
             report["cleanup_errors"].extend(connection_errors)
-            if report["connection"]["after"] == "claimed" or any(event.get("event") == "released" for event in events):
+            released = any(event.get("event") == "released" for event in events)
+            legacy_release = (not spec or spec["version"] == 1) and report["connection"]["after"] == "claimed"
+            if released or legacy_release:
                 report["connection"]["after"] = "released"
             if connection_errors:
                 report["connection"]["after"] = "cleanup_error"
         if report["cleanup_errors"]:
             report["status"] = "ERROR"
+        report["acceptance"] = evaluate_acceptance(spec or acceptance_spec, report)
+        verdict = report["acceptance"]["verdict"]
+        if verdict in ("ERROR", "INCOMPLETE"):
+            report["status"] = "ERROR"
+        elif verdict == "FAIL" and report["status"] != "ERROR":
+            report["status"] = "FAIL"
+        report["acceptance_verdict"] = verdict
+        if spec is not None and spec["version"] == 2 and journal.failure is None:
+            try:
+                journal("acceptance_finished", report)
+            except (Exception, KeyboardInterrupt) as exc:
+                report["status"] = "ERROR"
+                report["error"] = _error(exc)
+                report["acceptance"]["verdict"] = report["acceptance_verdict"] = "ERROR"
         report["phase"] = "finished"
         report["finished"] = stamp()
         _write_summary(directory, report)

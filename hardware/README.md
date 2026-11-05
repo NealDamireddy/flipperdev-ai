@@ -32,7 +32,7 @@ available. `make test-offline PYTHON=python` supports an already active environm
 ```sh
 uv build
 python3.12 -m venv /tmp/flipper-hardware
-/tmp/flipper-hardware/bin/python -m pip install dist/flipper_hardware_harness-0.6.1-py3-none-any.whl
+/tmp/flipper-hardware/bin/python -m pip install dist/flipper_hardware_harness-0.7.0-py3-none-any.whl
 /tmp/flipper-hardware/bin/flipper-hw --help
 ```
 
@@ -85,3 +85,16 @@ Historical acceptance documents and device captures remain in the parent
 repository's `evidence/` directory or its recorded Git archive. Old build receipts
 retain their original host paths. They are historical records, not local SDK
 configuration. This project can be installed and tested without those records.
+
+## Required app acceptance (v0.7)
+
+Version 2 verification specs opt into a fixed eight-check policy and bind app-specific
+readiness, response, and exit observations. `flipper-hw policies` lists the policy;
+`flipper-hw capabilities` lists optional additional coverage. See
+[required checks and contracts](../docs/REQUIRED_CHECKS.md) and
+[cases/counter.required.verify.json](cases/counter.required.verify.json).
+
+Reports preserve `test_verdict` and separately expose `acceptance.verdict` and
+per-check evidence. Version 1 reports acceptance `NOT_REQUESTED`. Treat an app as
+accepted only when acceptance is `PASS`; successful commands or cleanup alone
+cannot establish acceptance. These checks run deterministically without an LLM.

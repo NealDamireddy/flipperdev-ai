@@ -108,7 +108,7 @@ def _operation_view(operation):
     row["checkpoint"] = operation["event"]
     row["evidence_dir"] = _evidence_path(operation["kind"], operation["number"])
     row.update({key: operation["report"][key] for key in
-                ("status", "test_verdict", "recovery_verdict", "error", "engine_error", "cleanup_errors")
+                ("status", "test_verdict", "acceptance", "acceptance_verdict", "recovery_verdict", "error", "engine_error", "cleanup_errors")
                 if key in operation["report"]})
     return row
 
@@ -129,6 +129,8 @@ def _view(store, snapshot, active=False):
         "status": status, "job_state": state, "persisted_state": persisted_state,
         "job_dir": str(store.directory), "active": active, "manifest": manifest, "device_uid": device_uid,
         "test_verdict": attempts[-1]["report"].get("test_verdict", "NOT_RUN") if attempts else "NOT_RUN",
+        "acceptance": attempts[-1]["report"].get("acceptance") if attempts else None,
+        "acceptance_verdict": attempts[-1]["report"].get("acceptance", {}).get("verdict", "NOT_RUN") if attempts else "NOT_RUN",
         "attempts": [_operation_view(row) for row in attempts],
         "recoveries": [_operation_view(row) for row in recoveries],
         "remaining_attempts": manifest["max_attempts"] - len(attempts),
