@@ -1,0 +1,105 @@
+{
+  "wheel_sha256": "7bc16c9ff8984befdb5a3920ea57b2d6d46f6bc50cdd7d0c0bb8aba117a5eca2",
+  "module_matches": [
+    {
+      "path": "flipper_hardware/__init__.py",
+      "sha256": "86a4aaf4aba5c917b549ef93368e6b5f225cad034dc71ba7f516b7fd01017537"
+    },
+    {
+      "path": "flipper_hardware/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "flipper_hardware/build.py",
+      "sha256": "982e96671cde32b12250c889616d4ef4cf5dc623459e5e354404228c1f547149"
+    },
+    {
+      "path": "flipper_hardware/cli.py",
+      "sha256": "721aff3ec27cb1afbaec448853e116300fbb466834c5ab04df4b6235b2be00fa"
+    },
+    {
+      "path": "flipper_hardware/device.py",
+      "sha256": "8676dda6140a2d9ba5a04d5a9bb407d2aef7321dd3eed9bf955eb841548e7a0e"
+    },
+    {
+      "path": "flipper_hardware/errors.py",
+      "sha256": "30bab45cb89dc7e148ebfb0e74a0abbc03e4df38d6386eb1462b8171fdd4e5d6"
+    },
+    {
+      "path": "flipper_hardware/rpc.py",
+      "sha256": "99dd42c662b05e3eb3685eaecc8141d50479b1b8b227fcfd008f8880c48459d4"
+    },
+    {
+      "path": "flipper_hardware/runner.py",
+      "sha256": "eab51972bf73def87f029630d93b070b0622a293031ae62c622e537f5ad3d722"
+    },
+    {
+      "path": "flipper_hardware/transport.py",
+      "sha256": "12a5863a3510b705e7cfd7b93f3ce19f872ad4d2a7347f098d241f9fcba67583"
+    },
+    {
+      "path": "flipper_hardware/verification.py",
+      "sha256": "09b57b82a4ef1345e6f6d6be83cab080a0b664d267ba98c497d4695cf489ab8f"
+    }
+  ],
+  "validation": [
+    {
+      "spec": "counter-negative.verify.json",
+      "sha256": "5108ec11b4f11597239517fd21079510ba06e786482261ffa16959d0e26d9804",
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "name": "Deliberately failing counter assertion",
+        "app": {
+          "project": "../examples/counter_app",
+          "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+        },
+        "fixture_roots": [],
+        "steps": 18,
+        "assertions": 6
+      },
+      "stderr": ""
+    },
+    {
+      "spec": "counter.verify.json",
+      "sha256": "a1cf2d63d62c65f278e00d8d92b9251425edb728d1ec788c08d4cac3084391b3",
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "name": "Counter build and hardware lifecycle",
+        "app": {
+          "project": "../examples/counter_app",
+          "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+        },
+        "fixture_roots": [],
+        "steps": 18,
+        "assertions": 6
+      },
+      "stderr": ""
+    },
+    {
+      "spec": "pomodoro.verify.json",
+      "sha256": "81b717c9b2e0c8cf496bcaf9aaca20aae1784063cbea062f5151e60ade88a542",
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "name": "Public Pomodoro settings lifecycle",
+        "app": {
+          "artifact": "../experiments/flipp_pomodoro/builds/official_1_5_1_final/hw_verify_pomodoro.fap",
+          "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+          "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap"
+        },
+        "fixture_roots": [
+          "/ext/apps_data/hw_verify_pomodoro"
+        ],
+        "steps": 49,
+        "assertions": 14
+      },
+      "stderr": ""
+    }
+  ],
+  "offline_tests": {
+    "passed": 210
+  },
+  "scratch_cleanup": "removed after validation"
+}

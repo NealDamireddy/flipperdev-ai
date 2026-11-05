@@ -1,0 +1,19 @@
+help
+Available commands:
+[32mbt                            crypto                        loader                        
+js                            nfc                           exit                          
+buzzer                        input                         neofetch                      
+log                           echo                          onewire                       
+device_info                   free_blocks                   top                           
+factory_reset                 uptime                        ?                             
+vibro                         storage                       ikey                          
+!                             start_rpc_session             power                         
+subshell_demo                 i2c                           subghz                        
+ir                            update                        reload_ext_cmds               
+hello_world                   rfid                          sleep                         
+help                          info                          sysctl                        
+gpio                          date                          led                           
+free                          [0m
+If you added a new external command and can't see it above, run `reload_ext_cmds`[0m
+Find out more: https://docs.flipper.net/zero/development/cli
+>: 

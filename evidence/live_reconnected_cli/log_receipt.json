@@ -1,0 +1,9 @@
+{
+  "duration_seconds": 2,
+  "bytes": 109,
+  "prompt_restored": true,
+  "sha256": "813a42cc2e608c078071235a65698a062d61497df5e7db537f934c5897f62d50",
+  "note": "Standalone diagnostic interval; no concurrent RPC screen/input capture.",
+  "capture_bytes": 104,
+  "cleanup_bytes": 5
+}

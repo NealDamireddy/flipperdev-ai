@@ -1,0 +1,12 @@
+['uv', 'venv', '--python', '/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.venv/bin/python', '/tmp/flipper-standalone-m1-id3j97zf/venv']
+Using CPython 3.12.15 interpreter at: .venv/bin/python
+Creating virtual environment at: /tmp/flipper-standalone-m1-id3j97zf/venv
+Activate with: source /tmp/flipper-standalone-m1-id3j97zf/venv/bin/activate
+['uv', 'pip', 'install', '--python', '/tmp/flipper-standalone-m1-id3j97zf/venv/bin/python', '/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/standalone_package/flipper_hardware_harness-0.4.0-py3-none-any.whl', 'pillow==13.0.0', 'pyserial==3.5']
+Using Python 3.12.15 environment at: /tmp/flipper-standalone-m1-id3j97zf/venv
+Resolved 3 packages in 132ms
+Prepared 1 package in 4ms
+Installed 3 packages in 8ms
+ + flipper-hardware-harness==0.4.0 (from file:///Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/standalone_package/flipper_hardware_harness-0.4.0-py3-none-any.whl)
+ + pillow==13.0.0
+ + pyserial==3.5

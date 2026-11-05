@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-controller-m3-95o_in63/venv/bin/flipper-hw",
+    "controller-create",
+    "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-controller-m3-95o_in63/controller-counter.objective.json",
+    "--controller-dir",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/controller_live/positive",
+    "--ufbt",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.venv/bin/ufbt",
+    "--sdk-dir",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt"
+  ],
+  "returncode": 0,
+  "expected_exit_code": 0
+}

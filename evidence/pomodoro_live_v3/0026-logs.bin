@@ -1,0 +1,5 @@
+log debug
+Current log level: debug
+Use <log ?> to list available log levels
+Press CTRL+C to stop...
+7708609 [0;32m[I][FlippPomodoro] [0mFocus stage completed

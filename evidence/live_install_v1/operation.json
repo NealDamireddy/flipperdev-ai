@@ -1,0 +1,140 @@
+{
+  "status": "ERROR",
+  "operation": "install",
+  "started": {
+    "wall": "2026-11-04T20:26:49.464006+00:00",
+    "monotonic_ns": 1012323658958291
+  },
+  "error": {
+    "code": "rpc_status",
+    "message": "Device rejected RPC command 3",
+    "details": {
+      "command_id": 3,
+      "rpc_status": 7,
+      "cleanup_errors": [
+        {
+          "code": "rpc_command_id",
+          "message": "Unexpected RPC command ID",
+          "details": {
+            "expected_id": 4,
+            "received_id": 3,
+            "rpc_status": 7
+          }
+        }
+      ]
+    }
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:26:49.978147+00:00",
+      "monotonic": 1012324.173009541,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:26:50.142075+00:00",
+      "monotonic": 1012324.336918291,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v1/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:26:50.194333+00:00",
+      "monotonic": 1012324.389166291,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v1/0003-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "cleanup_error",
+      "at": "2026-11-04T20:26:50.211154+00:00",
+      "monotonic": 1012324.405998208,
+      "error": {
+        "code": "rpc_command_id",
+        "message": "Unexpected RPC command ID",
+        "details": {
+          "expected_id": 4,
+          "received_id": 3,
+          "rpc_status": 7
+        }
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:26:50.214010+00:00",
+      "monotonic": 1012324.408838625,
+      "previous_mode": "unknown",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v1/0004-serial-rx.bin",
+          "sha256": "773e248984e05396b8844817e3401db1485a8f33d96a9391fec132d577bcb4b2",
+          "bytes": 3302,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v1/0005-serial-tx.bin",
+          "sha256": "f7f0b3296282f7a1e6f1e56f2d6700e4984fcfd3c474402d0fcf2615549b4908",
+          "bytes": 3561,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [
+    {
+      "code": "rpc_command_id",
+      "message": "Unexpected RPC command ID",
+      "details": {
+        "expected_id": 4,
+        "received_id": 3,
+        "rpc_status": 7
+      }
+    }
+  ],
+  "finished": {
+    "wall": "2026-11-04T20:26:50.214079+00:00",
+    "monotonic_ns": 1012324408903750
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0003-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0004-serial-rx.bin",
+      "sha256": "773e248984e05396b8844817e3401db1485a8f33d96a9391fec132d577bcb4b2",
+      "size": 3302
+    },
+    {
+      "path": "0005-serial-tx.bin",
+      "sha256": "f7f0b3296282f7a1e6f1e56f2d6700e4984fcfd3c474402d0fcf2615549b4908",
+      "size": 3561
+    }
+  ]
+}

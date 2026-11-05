@@ -1,0 +1,565 @@
+{
+  "status": "PASS",
+  "from_report": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_live_v1/report.json",
+  "from_report_sha256": "79db9d2faed298bddc18943b5834515c145bad9e482687bb8c41c4a8ec488b0d",
+  "steps": [
+    {
+      "id": "loader",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "Application \"Pomodoro Verify\" is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0002-cli.bin",
+          "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+          "bytes": 60
+        },
+        "started_at": "2026-11-04T21:41:31.271412+00:00",
+        "elapsed_seconds": 0.00578904093708843,
+        "prompt_seen": true,
+        "parsed": {
+          "application": "Pomodoro Verify"
+        }
+      }
+    },
+    {
+      "id": "loader",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "Application \"Pomodoro Verify\" is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0006-cli.bin",
+          "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+          "bytes": 60
+        },
+        "started_at": "2026-11-04T21:41:31.624554+00:00",
+        "elapsed_seconds": 0.005898916977457702,
+        "prompt_seen": true,
+        "parsed": {
+          "application": "Pomodoro Verify"
+        }
+      }
+    },
+    {
+      "id": "back",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:41:31.705159+00:00"
+      }
+    },
+    {
+      "id": "loader",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "Application \"Pomodoro Verify\" is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0010-cli.bin",
+          "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+          "bytes": 60
+        },
+        "started_at": "2026-11-04T21:41:32.129039+00:00",
+        "elapsed_seconds": 0.005420792032964528,
+        "prompt_seen": true,
+        "parsed": {
+          "application": "Pomodoro Verify"
+        }
+      }
+    },
+    {
+      "id": "back",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-04T21:41:32.166410+00:00"
+      }
+    },
+    {
+      "id": "loader",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0013-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T21:41:32.610796+00:00",
+        "elapsed_seconds": 0.005602833931334317,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    {
+      "id": "idle",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0014-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-04T21:41:32.616418+00:00",
+        "elapsed_seconds": 0.0058854169910773635,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    {
+      "id": "list",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_pomodoro",
+        "entries": [
+          {
+            "name": "pomodoro_timer.conf",
+            "type": "file",
+            "size": 4
+          }
+        ],
+        "at": "2026-11-04T21:41:32.660340+00:00",
+        "command_id": 3,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "read_config",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf",
+        "bytes": 4,
+        "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0016-fixture.bin",
+          "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+          "bytes": 4
+        },
+        "at": "2026-11-04T21:41:32.682111+00:00",
+        "command_id": 5,
+        "rpc_status": 0
+      }
+    },
+    {
+      "id": "remove_config",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf",
+        "removed": true,
+        "verified": true,
+        "observed_before": {
+          "status": "ok",
+          "remote_path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf",
+          "bytes": 4,
+          "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0017-fixture.bin",
+            "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+            "bytes": 4
+          },
+          "at": "2026-11-04T21:41:32.692747+00:00",
+          "command_id": 7,
+          "rpc_status": 0
+        },
+        "command_id": 8,
+        "rpc_status": 0,
+        "at": "2026-11-04T21:41:32.706240+00:00"
+      }
+    },
+    {
+      "id": "remove_directory",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps_data/hw_verify_pomodoro",
+        "removed": true,
+        "verified_absent": true,
+        "command_id": 12,
+        "rpc_status": 0,
+        "at": "2026-11-04T21:41:32.728263+00:00"
+      }
+    },
+    {
+      "id": "uninstall",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+        "removed": true,
+        "verified_absent": true,
+        "observed_before": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0021-uninstall-fap.bin",
+          "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+          "bytes": 32860
+        },
+        "command_id": 5,
+        "rpc_status": 0,
+        "at": "2026-11-04T21:41:33.103105+00:00"
+      }
+    }
+  ],
+  "installed_binary": {
+    "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0004-verified-installed-fap.bin",
+    "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+    "bytes": 32860
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T21:41:31.109545+00:00",
+      "monotonic": 1016805.287969333,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T21:41:31.271371+00:00",
+      "monotonic": 1016805.449224541,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:41:31.297750+00:00",
+      "monotonic": 1016805.475603833,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0003-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:41:31.624528+00:00",
+      "monotonic": 1016805.802383958,
+      "command_id": 4,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0005-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:41:31.681898+00:00",
+      "monotonic": 1016805.859751583,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0008-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:41:32.129003+00:00",
+      "monotonic": 1016806.306865375,
+      "command_id": 6,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0009-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:41:32.157025+00:00",
+      "monotonic": 1016806.334884833,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0011-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:41:32.610754+00:00",
+      "monotonic": 1016806.78862,
+      "command_id": 6,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0012-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:41:32.642982+00:00",
+      "monotonic": 1016806.820836458,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0015-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:41:32.767526+00:00",
+      "monotonic": 1016806.945377375,
+      "command_id": 14,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0018-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T21:41:32.794265+00:00",
+      "monotonic": 1016806.972120916,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0020-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T21:41:33.142753+00:00",
+      "monotonic": 1016807.320619291,
+      "command_id": 7,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0022-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T21:41:33.144597+00:00",
+      "monotonic": 1016807.322443,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0023-serial-rx.bin",
+          "sha256": "2e1f2c76aba4c8c00d3e7fa4316c1f6eb6937d1a63f5e4895170c9db953731cf",
+          "bytes": 71680,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/pomodoro_recovery_cleanup/0024-serial-tx.bin",
+          "sha256": "cd2f99aafd8403965408dd7b4ddf3e7b5ecd1eee11e0350a2f1d62634486e0e9",
+          "bytes": 1360,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [],
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "bytes": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "bytes": 60
+    },
+    {
+      "path": "0003-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0004-verified-installed-fap.bin",
+      "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+      "bytes": 32860
+    },
+    {
+      "path": "0005-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0006-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "bytes": 60
+    },
+    {
+      "path": "0007-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "bytes": 2288
+    },
+    {
+      "path": "0008-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0009-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0010-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "bytes": 60
+    },
+    {
+      "path": "0011-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0012-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0013-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0014-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0015-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0016-fixture.bin",
+      "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+      "bytes": 4
+    },
+    {
+      "path": "0017-fixture.bin",
+      "sha256": "1666d9845b241586380fe85194c47f1d1868c4d7d30ba806ecc6d581df9eeadc",
+      "bytes": 4
+    },
+    {
+      "path": "0018-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0019-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "bytes": 45
+    },
+    {
+      "path": "0020-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "bytes": 19
+    },
+    {
+      "path": "0021-uninstall-fap.bin",
+      "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+      "bytes": 32860
+    },
+    {
+      "path": "0022-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "bytes": 5
+    },
+    {
+      "path": "0023-serial-rx.bin",
+      "sha256": "2e1f2c76aba4c8c00d3e7fa4316c1f6eb6937d1a63f5e4895170c9db953731cf",
+      "bytes": 71680
+    },
+    {
+      "path": "0024-serial-tx.bin",
+      "sha256": "cd2f99aafd8403965408dd7b4ddf3e7b5ecd1eee11e0350a2f1d62634486e0e9",
+      "bytes": 1360
+    },
+    {
+      "path": "executed_script.py",
+      "sha256": "eecb6d80b98a9369b8eebe6127589f57ccbada50957ef275fd9fc5460ece59fe",
+      "bytes": 4499
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+Building wheel...
+running egg_info
+writing src/flipper_hardware_harness.egg-info/PKG-INFO
+writing dependency_links to src/flipper_hardware_harness.egg-info/dependency_links.txt
+writing entry points to src/flipper_hardware_harness.egg-info/entry_points.txt
+writing requirements to src/flipper_hardware_harness.egg-info/requires.txt
+writing top-level names to src/flipper_hardware_harness.egg-info/top_level.txt
+reading manifest file 'src/flipper_hardware_harness.egg-info/SOURCES.txt'
+writing manifest file 'src/flipper_hardware_harness.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying src/flipper_hardware/controller.py -> build/lib/flipper_hardware
+copying src/flipper_hardware/controller_store.py -> build/lib/flipper_hardware
+copying src/flipper_hardware/cli.py -> build/lib/flipper_hardware
+copying src/flipper_hardware/reasoning.py -> build/lib/flipper_hardware
+running egg_info
+writing src/flipper_hardware_harness.egg-info/PKG-INFO
+writing dependency_links to src/flipper_hardware_harness.egg-info/dependency_links.txt
+writing entry points to src/flipper_hardware_harness.egg-info/entry_points.txt
+writing requirements to src/flipper_hardware_harness.egg-info/requires.txt
+writing top-level names to src/flipper_hardware_harness.egg-info/top_level.txt
+reading manifest file 'src/flipper_hardware_harness.egg-info/SOURCES.txt'
+writing manifest file 'src/flipper_hardware_harness.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/flipper_hardware
+copying build/lib/flipper_hardware/build.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/runner.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/verification.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/controller.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/transport.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/device.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/controller_store.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/jobs.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/rpc.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/cli.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/reasoning.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/errors.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/job_store.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+copying build/lib/flipper_hardware/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware
+running install_egg_info
+Copying src/flipper_hardware_harness.egg-info to build/bdist.macosx-11.0-arm64/wheel/./flipper_hardware_harness-0.6.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/flipper_hardware_harness-0.6.0.dist-info/WHEEL
+creating '/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/controller_package/.tmp-ombkf2a7/flipper_hardware_harness-0.6.0-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'flipper_hardware/__init__.py'
+adding 'flipper_hardware/__main__.py'
+adding 'flipper_hardware/build.py'
+adding 'flipper_hardware/cli.py'
+adding 'flipper_hardware/controller.py'
+adding 'flipper_hardware/controller_store.py'
+adding 'flipper_hardware/device.py'
+adding 'flipper_hardware/errors.py'
+adding 'flipper_hardware/job_store.py'
+adding 'flipper_hardware/jobs.py'
+adding 'flipper_hardware/reasoning.py'
+adding 'flipper_hardware/recovery.py'
+adding 'flipper_hardware/rpc.py'
+adding 'flipper_hardware/runner.py'
+adding 'flipper_hardware/transport.py'
+adding 'flipper_hardware/verification.py'
+adding 'flipper_hardware_harness-0.6.0.dist-info/METADATA'
+adding 'flipper_hardware_harness-0.6.0.dist-info/WHEEL'
+adding 'flipper_hardware_harness-0.6.0.dist-info/entry_points.txt'
+adding 'flipper_hardware_harness-0.6.0.dist-info/top_level.txt'
+adding 'flipper_hardware_harness-0.6.0.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built evidence/controller_package/flipper_hardware_harness-0.6.0-py3-none-any.whl

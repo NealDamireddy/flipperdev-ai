@@ -1,0 +1,21 @@
+{
+  "mode": "case_wait",
+  "pid": 79450,
+  "time_ns": 1793831149884575000,
+  "details": {
+    "action": "wait",
+    "args": {
+      "seconds": 17
+    }
+  },
+  "artifacts": {
+    "barrier-rx.bin": {
+      "bytes": 144548,
+      "sha256": "2e8e817a3aaeb4be67645128cd40655408810932d15a9f410450c3b8abb852fc"
+    },
+    "barrier-tx.bin": {
+      "bytes": 38599,
+      "sha256": "2de0dbb52aa15d8128d73eb856fa43c509fcc8b2bbd1dcf81cf7d162dcd51347"
+    }
+  }
+}

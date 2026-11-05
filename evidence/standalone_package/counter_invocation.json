@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/tmp/flipper-standalone-m1-id3j97zf/venv/bin/flipper-hw",
+    "verify",
+    "/tmp/flipper-standalone-m1-id3j97zf/workspace/cases/counter.verify.json",
+    "--ufbt",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.venv/bin/ufbt",
+    "--sdk-dir",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt",
+    "--timeout",
+    "8",
+    "--evidence-dir",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/standalone_counter"
+  ],
+  "cwd": "/tmp/flipper-standalone-m1-id3j97zf/workspace",
+  "codex_environment_removed": true,
+  "exit_code": 0,
+  "stderr": "",
+  "elapsed_seconds": 5.397701740264893,
+  "status": "PASS",
+  "test_verdict": "PASS",
+  "error": null,
+  "cleanup_errors": [],
+  "assertions": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+  ]
+}

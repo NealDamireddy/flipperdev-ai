@@ -1,0 +1,6 @@
+log debug
+Current log level: debug
+Use <log ?> to list available log levels
+Press CTRL+C to stop...
+5234504 [0;34m[D][CoachVerify] [0mrunning ms=1003 splits=0
+5235506 [0;34m[D][CoachVerify] [0mrunning ms=2005 splits=0

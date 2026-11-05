@@ -99,3 +99,6 @@ data/luna_dataset_1800/export_auto_*/test.jsonl
 data/luna_dataset_1800/export_curated_*/train.jsonl
 data/luna_dataset_1800/export_curated_*/validation.jsonl
 data/luna_dataset_1800/export_curated_*/test.jsonl
+
+# Editor directories
+.vscode/

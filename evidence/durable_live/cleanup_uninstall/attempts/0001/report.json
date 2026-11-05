@@ -1,0 +1,277 @@
+{
+  "status": "ERROR",
+  "test_verdict": "NOT_RUN",
+  "phase": "finished",
+  "started": {
+    "wall": "2026-11-04T22:26:21.400715+00:00",
+    "monotonic_ns": 1019495565090583
+  },
+  "device": null,
+  "setup": {
+    "fixture_roots": []
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "args": {
+        "remote": "/ext/apps/Tools/hw_verify_job_cleanup_uninstall.fap"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "zero",
+      "action": "screenshot",
+      "args": {},
+      "status": "SKIPPED"
+    },
+    {
+      "id": "increment",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "settle_one",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "one",
+      "action": "screenshot",
+      "args": {},
+      "status": "SKIPPED"
+    },
+    {
+      "id": "unrelated_key",
+      "action": "press",
+      "args": {
+        "key": "up",
+        "kind": "short"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "settle_unchanged",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "unchanged",
+      "action": "screenshot",
+      "args": {},
+      "status": "SKIPPED"
+    },
+    {
+      "id": "exit",
+      "action": "press",
+      "args": {
+        "key": "back",
+        "kind": "short"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "settle_exit",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "idle",
+      "action": "command",
+      "args": {
+        "name": "loader_info"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "relaunch",
+      "action": "launch",
+      "args": {
+        "remote": "/ext/apps/Tools/hw_verify_job_cleanup_uninstall.fap"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "settle_relaunch",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "reset",
+      "action": "screenshot",
+      "args": {},
+      "status": "SKIPPED"
+    },
+    {
+      "id": "final_exit",
+      "action": "press",
+      "args": {
+        "key": "back",
+        "kind": "short"
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "final_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "id": "final_idle",
+      "action": "command",
+      "args": {
+        "name": "loader_info"
+      },
+      "status": "SKIPPED"
+    }
+  ],
+  "assertions": [
+    {
+      "step": "zero",
+      "check": "pixels",
+      "expected": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 255
+        },
+        {
+          "x": 4,
+          "y": 35,
+          "value": 0
+        }
+      ],
+      "status": "SKIPPED"
+    },
+    {
+      "step": "one",
+      "check": "pixels",
+      "expected": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 0
+        },
+        {
+          "x": 24,
+          "y": 40,
+          "value": 255
+        }
+      ],
+      "status": "SKIPPED"
+    },
+    {
+      "step": "unchanged",
+      "check": "screen_region_equals",
+      "expected": {
+        "step": "one",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 64
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "step": "idle",
+      "check": "output_equals",
+      "expected": "No application is running",
+      "status": "SKIPPED"
+    },
+    {
+      "step": "reset",
+      "check": "screen_region_equals",
+      "expected": {
+        "step": "zero",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 64
+      },
+      "status": "SKIPPED"
+    },
+    {
+      "step": "final_idle",
+      "check": "output_equals",
+      "expected": "No application is running",
+      "status": "SKIPPED"
+    }
+  ],
+  "cleanup": {
+    "actions": []
+  },
+  "cleanup_errors": [],
+  "connection": {
+    "before": "unclaimed",
+    "after": "unclaimed"
+  },
+  "session_events": [],
+  "spec": {
+    "source": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/durable_live/cleanup_uninstall/spec.json",
+    "path": "spec.json",
+    "sha256": "932fee53a71ad68388bffc7f606c2c9a8b18e78bf7937200a45d975d29de9152",
+    "size": 2184,
+    "name": "Counter build and hardware lifecycle"
+  },
+  "install_input": {
+    "application": "HW Verify Counter",
+    "path": "install.fap",
+    "sha256": "210dc8feb41bfea6d853bcff4c99d430aa81a5d077ddf28edf5cdd339c69f265",
+    "size": 3096
+  },
+  "error": {
+    "code": "device_busy",
+    "message": "Could not claim /dev/cu.usbmodemflip_Risamipl1: [Errno 35] Resource temporarily unavailable",
+    "details": {
+      "cleanup_errors": []
+    }
+  },
+  "finished": {
+    "wall": "2026-11-04T22:26:21.402573+00:00",
+    "monotonic_ns": 1019495566949291
+  },
+  "artifacts": [
+    {
+      "path": "install.fap",
+      "sha256": "210dc8feb41bfea6d853bcff4c99d430aa81a5d077ddf28edf5cdd339c69f265",
+      "size": 3096
+    },
+    {
+      "path": "spec.json",
+      "sha256": "932fee53a71ad68388bffc7f606c2c9a8b18e78bf7937200a45d975d29de9152",
+      "size": 2184
+    },
+    {
+      "path": "summary.md",
+      "sha256": "11fb7cb85a91293182a54d76ebda6e7acf6a92e48bdf6a69a98b7b1fd7e3436c",
+      "size": 558
+    }
+  ]
+}

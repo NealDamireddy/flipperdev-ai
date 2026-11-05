@@ -1,0 +1,11 @@
+scons: Entering directory `/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/ufbt/current/scripts/ufbt'
+	CC	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/app/counter.c
+	CDB	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/app/.vscode/compile_commands.json
+	LINK	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/ufbt/build/hw_verify_counter_d.elf
+	APPMETA	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/ufbt/build/hw_verify_counter.fap
+	INSTALL	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/app/dist/debug/hw_verify_counter_d.elf
+	FAP	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/ufbt/build/hw_verify_counter.fap
+	FASTFAP	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/ufbt/build/hw_verify_counter.fap
+	INSTALL	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/app/dist/hw_verify_counter.fap
+	APPCHK	/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/flipper-hw-build-7yahrcyc/ufbt/build/hw_verify_counter.fap
+		Target: 7, API: 88.2

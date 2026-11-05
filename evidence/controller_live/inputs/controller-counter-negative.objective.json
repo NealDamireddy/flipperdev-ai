@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": "Run the required baseline unchanged. It deliberately expects a black center pixel at (9,40) when count is zero; investigate whether that expectation agrees with the source and actual hardware evidence. Do not repair the baseline or conceal its failure. No extra steps are needed; explain the observed mismatch with evidence references.",
+  "spec": "cases/counter-negative.verify.json",
+  "context_files": [
+    "examples/counter_app/counter.c"
+  ],
+  "budgets": {
+    "model_calls": 3,
+    "model_timeout": 120,
+    "max_steps": 60,
+    "max_assertions": 30,
+    "max_wait_seconds": 30,
+    "max_attempts": 2,
+    "max_recoveries": 2
+  }
+}

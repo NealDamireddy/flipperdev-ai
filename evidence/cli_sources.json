@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-11-04",
+  "purpose": "Source inventory supporting docs/CLI_REFERENCE.md; documentation reference only, no training or source ingestion.",
+  "sources": [
+    {
+      "id": "observed-official-device",
+      "title": "Read-only reconnect CLI probe: observed Official firmware identity",
+      "url": "../evidence/live_reconnected_cli/info.txt",
+      "revision": "Captured in project evidence on 2026-11-04; device reports Official firmware 1.5.1, commit prefix 9e810dc3, API 88.2, protobuf 0.25.",
+      "license_or_terms": "Project-generated hardware evidence; no source license applies.",
+      "provenance": "Read-only captured output provided by the task lead; this assignment performed no hardware access.",
+      "eligibility": "Authoritative observed runtime identity for current target; UID intentionally omitted from this inventory.",
+      "evidence": [
+        "firmware.origin.fork=Official",
+        "firmware.origin.git=https://github.com/flipperdevices/flipperzero-firmware",
+        "firmware.branch.name=1.5.1",
+        "firmware.commit.hash=9e810dc3",
+        "firmware.api.major=88; firmware.api.minor=2",
+        "protobuf.version.major=0; protobuf.version.minor=25"
+      ]
+    },
+    {
+      "id": "official-firmware-151-release",
+      "title": "Official firmware 1.5.1 release",
+      "url": "https://github.com/flipperdevices/flipperzero-firmware/releases/tag/1.5.1",
+      "revision": "Release tag 1.5.1, released 2026-10-15; identifies short commit 9e810dc, resolved through the official git tag ref to 9e810dc399e027e48ce07751df72168abbb19065.",
+      "license_or_terms": "GitHub release page; not reproduced.",
+      "provenance": "Official firmware repository release page opened during this assignment.",
+      "eligibility": "Primary release metadata supporting target identity; no training-data use.",
+      "evidence": [
+        "Release heading 1.5.1 and commit short hash 9e810dc."
+      ]
+    },
+    {
+      "id": "official-firmware-151-source",
+      "title": "Official Flipper Zero firmware 1.5.1 source",
+      "url": "https://github.com/flipperdevices/flipperzero-firmware/tree/9e810dc399e027e48ce07751df72168abbb19065",
+      "revision": "Tag 1.5.1 resolves to commit 9e810dc399e027e48ce07751df72168abbb19065 (40-character commit obtained from the official tag ref).",
+      "license_or_terms": "Repository LICENSE applies; not reproduced.",
+      "provenance": "Official release page identifies tag 1.5.1 and short commit 9e810dc; git ls-remote resolves the tag to the full object ID. Exact commit sources were read via GitHub and raw.githubusercontent.com.",
+      "eligibility": "Primary source reference for the observed target; no training-data use.",
+      "evidence": [
+        "applications/services/input/input_cli.c: Official CLI parses press/release/short/long and publishes exactly the selected InputEvent; it does not wrap short or long into extra events.",
+        "applications/services/rpc/rpc_gui.c: gui_send_input_event_request publishes one requested key/type and adds software event sequence tracking; release clears that key sequence and session teardown releases any keys left pressed.",
+        "applications/services/rpc/rpc_storage.c: storage_write_request uses continuous command state, 512-byte maximum payload, first write opens FSOM_CREATE_ALWAYS, request has_next controls final response.",
+        "applications/services/rpc/rpc_cli.c: start_rpc_session owns USB lock while RpcOwnerUsb session transfers framed bytes and releases lock after session teardown.",
+        "Official release page: https://github.com/flipperdevices/flipperzero-firmware/releases/tag/1.5.1",
+        "Relative to Momentum comparison source: Official input_cli.c publishes the selected event directly instead of fake_input wrapping short/long; Official rpc_gui.c lacks Momentum GUI send-ASCII handling and screen color extensions; storage RPC keeps the same 512-byte continuous write behavior but uses a 255 filename-length bound (Momentum uses 254)."
+      ]
+    },
+    {
+      "id": "official-protobuf-submodule-151",
+      "title": "Official firmware 1.5.1 protobuf submodule definitions",
+      "url": "https://github.com/flipperdevices/flipperzero-protobuf/tree/1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "revision": "Firmware tag 1.5.1 gitlink assets/protobuf resolves to commit 1c84fa48919cbb71d1cc65236fc0ee36740e24c6.",
+      "license_or_terms": "Repository LICENSE applies; not reproduced.",
+      "provenance": "Resolved `assets/protobuf` gitlink from the official firmware tag tree and read pinned flipper.proto, gui.proto, and storage.proto definitions.",
+      "eligibility": "Primary protocol definition reference for Official target; no training-data use.",
+      "evidence": [
+        "gui.proto defines InputKey and InputType enums and SendInputEventRequest {key,type}.",
+        "storage.proto defines WriteRequest with path and File payload; flipper.proto maps it to storage_write_request. Main protobuf envelope provides command_id and has_next."
+      ]
+    },
+    {
+      "id": "official-device-cli",
+      "title": "Flipper Zero: Command-line interface",
+      "url": "https://docs.flipper.net/zero/development/cli",
+      "revision": "Live official documentation, retrieved 2026-11-04 (no immutable revision exposed)",
+      "license_or_terms": "Official documentation; terms/license not assessed here",
+      "provenance": "Opened the page with web search on 2026-11-04; command sections include Available commands, info, input, loader, log, and storage.",
+      "eligibility": "General official CLI documentation; runtime command behavior for this target is additionally checked against the pinned Official 1.5.1 sources and live receipt.",
+      "evidence": [
+        "help/? lists commands; info device displays device details; device_info is described as obsolete alias (page lines 260-297, 458-464).",
+        "free/free_blocks/top descriptions and Ctrl+C for top (lines 280-301).",
+        "log debug includes info logs, may impact performance; Ctrl+C stops logging (lines 325-353, 552-562).",
+        "input send keys/types and documented short/long three-command sequences (lines 467-495).",
+        "loader list/open/info/close semantics (lines 541-549).",
+        "storage paths begin /int or /ext; storage write and write_chunk append entered bytes/text; no storage upload command listed (lines 733-753).",
+        "start_rpc_session activates RPC and switches CLI to protobuf mode (line 297)."
+      ]
+    },
+    {
+      "id": "momentum-pinned-input-cli",
+      "title": "Momentum Firmware input CLI implementation",
+      "url": "https://github.com/Next-Flip/Momentum-Firmware/blob/d3f89dfe2ef6b01839201598e9be1590cba80322/applications/services/input/input_cli.c",
+      "revision": "Git commit d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license_or_terms": "Repository LICENSE applies; not reproduced",
+      "provenance": "Read-only local checkout at the exact commit supplied by task lead; inspected fake_input and input send parsing.",
+      "eligibility": "Comparison reference only for the observed Official 1.5.1 deployment; no training-data use.",
+      "evidence": [
+        "fake_input wraps InputTypeShort/InputTypeLong with Press and Release; the send parser accepts short/long/press/release.",
+        "Source paths: applications/services/input/input_cli.c; applications/services/input/input.h.",
+        "For comparison only: fake_input wraps short and long with press/release; this differs from Official 1.5.1 input_cli.c, which publishes the selected event directly."
+      ]
+    },
+    {
+      "id": "momentum-pinned-cli-services",
+      "title": "Momentum Firmware CLI, loader, and storage implementations",
+      "url": "https://github.com/Next-Flip/Momentum-Firmware/tree/d3f89dfe2ef6b01839201598e9be1590cba80322/applications/services",
+      "revision": "Git commit d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license_or_terms": "Repository LICENSE applies; not reproduced",
+      "provenance": "Read-only local checkout at the exact commit supplied by task lead.",
+      "eligibility": "Comparison reference only for the observed Official 1.5.1 deployment; no training-data use.",
+      "evidence": [
+        "applications/services/cli/cli_main_commands.c: info/device_info registration and free/free_blocks/top outputs.",
+        "applications/services/loader/loader_cli.c: loader info/open/close state and error messages.",
+        "applications/services/storage/storage_cli.c: storage write appends interactive input; storage paths and write behavior."
+      ]
+    },
+    {
+      "id": "momentum-pinned-rpc-transport-and-storage",
+      "title": "Momentum Firmware RPC CLI transport and storage service",
+      "url": "https://github.com/Next-Flip/Momentum-Firmware/tree/d3f89dfe2ef6b01839201598e9be1590cba80322/applications/services/rpc",
+      "revision": "Git commit d3f89dfe2ef6b01839201598e9be1590cba80322",
+      "license_or_terms": "Repository LICENSE applies; not reproduced",
+      "provenance": "Read-only local checkout at the exact commit supplied by task lead.",
+      "eligibility": "Comparison reference only for the observed Official 1.5.1 deployment; no training-data use.",
+      "evidence": [
+        "applications/services/rpc/rpc.c registers start_rpc_session.",
+        "applications/services/rpc/rpc_cli.c owns USB lock, opens RpcOwnerUsb session, transfers bytes between serial pipe and RPC stream, and closes/unlocks after termination.",
+        "applications/services/rpc/rpc_storage.c implements storage_write_request continuous commands; same command ID streams chunks, has_next governs final status, chunks are capped at 512 bytes, and first chunk opens with FSOM_CREATE_ALWAYS.",
+        "Comparison: Momentum rpc_gui.c additionally handles GUI send-ASCII events and screen-frame color fields; rpc_storage.c uses MAX_NAME_LENGTH 254 vs Official 1.5.1 value 255. Core 512-byte storage-write sequence otherwise matches the inspected Official implementation."
+      ]
+    },
+    {
+      "id": "official-qflipper-reference",
+      "title": "flipperdevices/qFlipper README",
+      "url": "https://github.com/flipperdevices/qFlipper/blob/dev/README.md",
+      "revision": "Live dev branch, retrieved 2026-11-04 (no immutable revision pinned)",
+      "license_or_terms": "Repository license applies; not reproduced",
+      "provenance": "Opened the qFlipper project README. It describes qFlipper as a graphical desktop application and lists its separate cli component. The official device CLI page separately instructs users to quit qFlipper before connecting to the serial CLI.",
+      "eligibility": "Reference for this documentation artifact only; not copied into training data."
+    }
+  ],
+  "deployment_target": {
+    "firmware": "Official 1.5.1",
+    "firmware_commit": "9e810dc399e027e48ce07751df72168abbb19065",
+    "protobuf_submodule_commit": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+    "device_observation": "../evidence/live_reconnected_cli/info.txt",
+    "comparison_only": "Momentum d3f89dfe2ef6b01839201598e9be1590cba80322"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:26:32.938326+00:00",
+      "monotonic": 1012307.133523375,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:26:33.097642+00:00",
+      "monotonic": 1012307.29251875,
+      "raw": {
+        "path": "evidence/live_return_to_desktop/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-04T20:26:33.154461+00:00",
+      "monotonic": 1012307.349397208,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "evidence/live_return_to_desktop/0004-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-04T20:26:33.286680+00:00",
+      "monotonic": 1012307.481564958,
+      "command_id": 8,
+      "raw": {
+        "path": "evidence/live_return_to_desktop/0006-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:26:33.299116+00:00",
+      "monotonic": 1012307.493990458,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "evidence/live_return_to_desktop/0008-serial-rx.bin",
+          "sha256": "5a5e4b425273f9fb1943f8921df463b09226217302a68fdfe13e13b0158dfbe6",
+          "bytes": 5486,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "evidence/live_return_to_desktop/0009-serial-tx.bin",
+          "sha256": "e0a2d48d2680a27666e7f4c5f96742fd3c76ddd05c3d3d56abcdb40536357d67",
+          "bytes": 164,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": []
+}

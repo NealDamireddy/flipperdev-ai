@@ -1,0 +1,1 @@
+App(appid="hw_verify_counter", name="HW Verify Counter", apptype=FlipperAppType.EXTERNAL, entry_point="hw_verify_counter_app", stack_size=2048, fap_category="Tools", fap_version=(1, 0))

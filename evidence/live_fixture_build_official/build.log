@@ -1,0 +1,11 @@
+scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt/current/scripts/ufbt'
+	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/examples/counter_app/counter.c
+	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/examples/counter_app/.vscode/compile_commands.json
+	LINK	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt/build/hw_verify_counter_d.elf
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/examples/counter_app/dist/debug/hw_verify_counter_d.elf
+	APPMETA	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt/build/hw_verify_counter.fap
+	FAP	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt/build/hw_verify_counter.fap
+	FASTFAP	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt/build/hw_verify_counter.fap
+	INSTALL	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/examples/counter_app/dist/hw_verify_counter.fap
+	APPCHK	/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt/build/hw_verify_counter.fap
+		Target: 7, API: 88.2

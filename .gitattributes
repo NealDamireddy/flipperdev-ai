@@ -1,0 +1,5 @@
+# Preserve exact wire and device evidence; CRLF and terminal spaces are data.
+evidence/**/*.bin binary
+evidence/**/*.fap binary
+evidence/**/*.png binary
+evidence/**/*.txt -text -whitespace

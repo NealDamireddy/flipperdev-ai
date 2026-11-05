@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/tmp/flipper-standalone-m1-id3j97zf/venv/bin/flipper-hw",
+    "verify",
+    "/tmp/flipper-standalone-m1-id3j97zf/workspace/cases/pomodoro.verify.json",
+    "--timeout",
+    "8",
+    "--evidence-dir",
+    "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/standalone_pomodoro_v2"
+  ],
+  "cwd": "/tmp/flipper-standalone-m1-id3j97zf/workspace",
+  "codex_environment_removed": true,
+  "exit_code": 0,
+  "stderr": "",
+  "elapsed_seconds": 20.148555994033813,
+  "status": "PASS",
+  "test_verdict": "PASS",
+  "error": null,
+  "cleanup_errors": [],
+  "assertions": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+  ]
+}

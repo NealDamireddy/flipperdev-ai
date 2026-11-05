@@ -1,0 +1,65 @@
+{
+  "status": "ERROR",
+  "manifest": [
+    {
+      "path": "/ext/apps/Tools/hw_verify_coach_base.fap",
+      "sha256": "bd74f8c495493d062efb96ed32a2a93cf58820ebd79f368a4deff061f5741fe6"
+    },
+    {
+      "path": "/ext/apps/Tools/hw_verify_coach_base_fail.fap",
+      "sha256": "00ba659d1b40b720002356cc2cddd362cca66514f7421016f5b27fbe3cdf9d1c"
+    },
+    {
+      "path": "/ext/apps/Tools/hw_verify_coach_fixed_fail.fap",
+      "sha256": "2d6f62dfe1fffc037d7bc068afecedbac09c1cb90f6a9aaee443b4e19534f4f6"
+    }
+  ],
+  "removed": [],
+  "retained": "/ext/apps/Tools/hw_verify_coach_fixed.fap",
+  "application_data": "retained",
+  "error": {
+    "code": "app_busy",
+    "message": "Uninstall requires an idle loader",
+    "details": {}
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T21:18:21.842664+00:00",
+      "monotonic": 1015416.027824125,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T21:18:22.004166+00:00",
+      "monotonic": 1015416.188401875,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_cleanup/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T21:18:22.041571+00:00",
+      "monotonic": 1015416.225808541,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_cleanup/0004-serial-rx.bin",
+          "sha256": "db99fae82c1cbe1baf27bd03490620b5faf2e363ed1e6c5016f46729921f715f",
+          "bytes": 3286,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/coach_cleanup/0005-serial-tx.bin",
+          "sha256": "aca17542e025b157d7c45377ce8971d665f024485e00b95efca54a7ca2a262d8",
+          "bytes": 24,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": []
+}

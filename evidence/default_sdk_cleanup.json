@@ -1,0 +1,6 @@
+{
+  "path": "/Users/nealdamireddy/.ufbt",
+  "reason": "Removed default SDK cache created during this task by incidental ufbt --help bootstrap; standalone SDK/toolchain retained in .local/ufbt.",
+  "previously_absent": true,
+  "removed": true
+}

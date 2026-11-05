@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "path": "evidence/live_backend_probe_v2/screen.png",
+  "sha256": "2d936b35781bf4a53f00ef7a9bcd9d5a1443ec1cb8d74b0306081f85d982695c",
+  "bytes": 618,
+  "width": 128,
+  "height": 64,
+  "orientation": 0,
+  "raw": {
+    "path": "evidence/live_backend_probe_v2/0007-framebuffer.bin",
+    "sha256": "eb9cb9a4fdb8ab1ffa5064c932c26af717d22e2b4070ce5caaa9592a589bd9e3",
+    "bytes": 1024
+  },
+  "at": "2026-11-04T20:26:05.940851+00:00",
+  "command_id": 4,
+  "rpc_status": 0
+}

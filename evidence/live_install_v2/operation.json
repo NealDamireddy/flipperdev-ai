@@ -1,0 +1,136 @@
+{
+  "status": "ERROR",
+  "operation": "install",
+  "started": {
+    "wall": "2026-11-04T20:28:08.936953+00:00",
+    "monotonic_ns": 1012403131639541
+  },
+  "error": {
+    "code": "timeout",
+    "message": "Timed out waiting for CLI boundary",
+    "details": {
+      "expected": "\r\n>: ",
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0003-cli-failed.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "command": "info device",
+      "cleanup_errors": [
+        {
+          "code": "timeout",
+          "message": "Timed out waiting for CLI boundary",
+          "details": {
+            "expected": "\r\n>: ",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0002-cli-cancel-failed.bin",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-04T20:28:09.601039+00:00",
+      "monotonic": 1012403.795685208,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-04T20:28:09.763531+00:00",
+      "monotonic": 1012403.95812975,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cleanup_error",
+      "at": "2026-11-04T20:28:19.769688+00:00",
+      "monotonic": 1012413.9642665,
+      "error": {
+        "code": "timeout",
+        "message": "Timed out waiting for CLI boundary",
+        "details": {
+          "expected": "\r\n>: ",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0002-cli-cancel-failed.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-04T20:28:19.772514+00:00",
+      "monotonic": 1012413.967079291,
+      "previous_mode": "cli_unconfirmed",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0004-serial-rx.bin",
+          "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+          "bytes": 950,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0005-serial-tx.bin",
+          "sha256": "1d9f29748803052cfc25ddb46d26c31f1bc28313d30f7a5affa31ca1d8239e48",
+          "bytes": 13,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "cleanup_errors": [
+    {
+      "code": "timeout",
+      "message": "Timed out waiting for CLI boundary",
+      "details": {
+        "expected": "\r\n>: ",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/evidence/live_install_v2/0002-cli-cancel-failed.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "finished": {
+    "wall": "2026-11-04T20:28:19.772597+00:00",
+    "monotonic_ns": 1012413967160000
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli-cancel-failed.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "0003-cli-failed.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "0004-serial-rx.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0005-serial-tx.bin",
+      "sha256": "1d9f29748803052cfc25ddb46d26c31f1bc28313d30f7a5affa31ca1d8239e48",
+      "size": 13
+    }
+  ]
+}

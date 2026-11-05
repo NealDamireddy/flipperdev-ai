@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "api_version": "87.1",
+  "fap_sha256": "34e614c087a6b9399a693a6866de825c3764135a103bf2d7ef8772f7f8031708",
+  "sources": {
+    "counter.c": "64b1afa927f7da270c8dbd2e64d7068b2914bb7f378c58e4f77cb17808dede92",
+    "application.fam": "275feb3ca6b30bc86272ff2080bc3bd77f40c3a27fa3acc11ad3e12dd875adbd"
+  },
+  "device_execution": "not_run"
+}

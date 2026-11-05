@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "name": "Public Pomodoro settings lifecycle",
+  "app": {
+    "artifact": "../experiments/flipp_pomodoro/builds/official_1_5_1_final/hw_verify_pomodoro.fap",
+    "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+    "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap"
+  },
+  "fixture_roots": [
+    "/ext/apps_data/hw_verify_pomodoro"
+  ],
+  "cleanup": {
+    "files": [
+      "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf"
+    ],
+    "directories": [
+      "/ext/apps_data/hw_verify_pomodoro"
+    ],
+    "back_presses": 3
+  },
+  "case": {
+    "version": 2,
+    "name": "Persistence discard and relaunch",
+    "steps": [
+      {
+        "id": "launch",
+        "action": "launch",
+        "args": {
+          "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap"
+        }
+      },
+      {
+        "id": "initial_settle",
+        "action": "wait",
+        "args": {
+          "seconds": 0.25
+        }
+      },
+      {
+        "id": "open_settings",
+        "action": "press",
+        "args": {
+          "key": "left",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "config_settle",
+        "action": "wait",
+        "args": {
+          "seconds": 0.25
+        }
+      },
+      {
+        "id": "defaults",
+        "action": "screenshot",
+        "args": {}
+      },
+      {
+        "id": "increase_focus",
+        "action": "press",
+        "args": {
+          "key": "right",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "edited",
+        "action": "screenshot",
+        "args": {}
+      },
+      {
+        "id": "save",
+        "action": "press",
+        "args": {
+          "key": "ok",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "save_settle",
+        "action": "wait",
+        "args": {
+          "seconds": 0.8
+        }
+      },
+      {
+        "id": "saved",
+        "action": "read_fixture",
+        "args": {
+          "remote_path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf"
+        }
+      },
+      {
+        "id": "reopen_settings",
+        "action": "press",
+        "args": {
+          "key": "left",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "saved_settings",
+        "action": "screenshot",
+        "args": {}
+      },
+      {
+        "id": "unsaved_edit",
+        "action": "press",
+        "args": {
+          "key": "left",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "unsaved",
+        "action": "screenshot",
+        "args": {}
+      },
+      {
+        "id": "discard",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "discard_settle",
+        "action": "wait",
+        "args": {
+          "seconds": 0.25
+        }
+      },
+      {
+        "id": "after_discard",
+        "action": "read_fixture",
+        "args": {
+          "remote_path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf"
+        }
+      },
+      {
+        "id": "reopen_after_discard",
+        "action": "press",
+        "args": {
+          "key": "left",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "restored",
+        "action": "screenshot",
+        "args": {}
+      },
+      {
+        "id": "leave_settings",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "open_stats",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "exit",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "exit_settle",
+        "action": "wait",
+        "args": {
+          "seconds": 0.25
+        }
+      },
+      {
+        "id": "idle",
+        "action": "command",
+        "args": {
+          "name": "loader_info"
+        }
+      },
+      {
+        "id": "relaunch",
+        "action": "launch",
+        "args": {
+          "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap"
+        }
+      },
+      {
+        "id": "settings_after_relaunch",
+        "action": "press",
+        "args": {
+          "key": "left",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "reloaded",
+        "action": "screenshot",
+        "args": {}
+      },
+      {
+        "id": "persisted",
+        "action": "read_fixture",
+        "args": {
+          "remote_path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf"
+        }
+      },
+      {
+        "id": "leave_settings_again",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "stats_again",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "final_exit",
+        "action": "press",
+        "args": {
+          "key": "back",
+          "kind": "short"
+        }
+      },
+      {
+        "id": "final_settle",
+        "action": "wait",
+        "args": {
+          "seconds": 0.25
+        }
+      },
+      {
+        "id": "final_idle",
+        "action": "command",
+        "args": {
+          "name": "loader_info"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "step": "saved",
+        "check": "file_hex",
+        "expected": "1a051e01"
+      },
+      {
+        "step": "after_discard",
+        "check": "file_hex",
+        "expected": "1a051e01"
+      },
+      {
+        "step": "persisted",
+        "check": "file_hex",
+        "expected": "1a051e01"
+      },
+      {
+        "step": "saved",
+        "check": "file_size",
+        "expected": 4
+      },
+      {
+        "step": "restored",
+        "check": "screen_region_equals",
+        "expected": {
+          "step": "saved_settings",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 64
+        }
+      },
+      {
+        "step": "reloaded",
+        "check": "screen_region_equals",
+        "expected": {
+          "step": "saved_settings",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 64
+        }
+      },
+      {
+        "step": "idle",
+        "check": "output_equals",
+        "expected": "No application is running"
+      },
+      {
+        "step": "final_idle",
+        "check": "output_equals",
+        "expected": "No application is running"
+      }
+    ]
+  }
+}

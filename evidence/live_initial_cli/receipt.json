@@ -1,0 +1,35 @@
+{
+  "port": "/dev/cu.usbmodemflip_Risamipl1",
+  "commands": [
+    {
+      "command": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "prompt_seen": false
+    },
+    {
+      "command": "help",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "prompt_seen": false
+    },
+    {
+      "command": "info device",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "prompt_seen": false
+    },
+    {
+      "command": "free",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "prompt_seen": false
+    },
+    {
+      "command": "loader info",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "prompt_seen": false
+    }
+  ]
+}
