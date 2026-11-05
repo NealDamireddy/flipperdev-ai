@@ -88,4 +88,22 @@ configuration. This project can be installed and tested without those records.
 
 ## Mandatory capability profiles (0.7.0)
 
-Interactive apps and explicit-save settings now have fixed required-check templates, guarded screen observations, and a navigation-only controller objective v2. See [contracts and examples](contracts/README.md) and the [framework guide](../docs/CAPABILITY_FRAMEWORK.md). Physical acceptance remains blocked by the firmware mismatch; this release has offline validation only.
+Interactive apps and explicit-save settings now have fixed required-check templates, guarded screen observations, and a navigation-only controller objective v2. See [contracts and examples](contracts/README.md) and the [framework guide](../docs/CAPABILITY_FRAMEWORK.md). The capability framework has offline validation only; its historical firmware gate and evidence are recorded in the framework guide.
+
+## Required app acceptance (v0.7)
+
+Version 2 verification specs opt into a fixed eight-check policy and bind app-specific
+readiness, response, and exit observations. `flipper-hw policies` lists the policy;
+`flipper-hw capabilities` lists optional additional coverage. See
+[required checks and contracts](../docs/REQUIRED_CHECKS.md) and
+[cases/counter.required.verify.json](cases/counter.required.verify.json).
+
+Reports preserve `test_verdict` and separately expose `acceptance.verdict` and
+per-check evidence. Version 1 reports acceptance `NOT_REQUESTED`. Treat an app as
+accepted only when acceptance is `PASS`; successful commands or cleanup alone
+cannot establish acceptance. These checks run deterministically without an LLM.
+
+Capability profile compilation produces version 1 verification specs with version 2
+`capabilities` metadata. These report `capability_summary` separately from the
+version 2 verification spec acceptance policy; a complete capability summary does
+not establish `acceptance.verdict = PASS`.

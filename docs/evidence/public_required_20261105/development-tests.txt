@@ -1,0 +1,14 @@
+".venv/bin/python" -m pytest -q \
+		--ignore=tests/test_bloat_filter.py \
+		--ignore=tests/test_dataset_pipeline.py \
+		--ignore=tests/test_evaluation_milestone4.py \
+		--ignore=tests/test_fam_parser.py \
+		--ignore=tests/test_harness_milestone3.py \
+		--ignore=tests/test_luna_batch_queue.py \
+		--ignore=tests/test_pilot_dry_run_milestone5.py \
+		--ignore=tests/test_rag_milestone2.py
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+........................................................................ [ 96%]
+........                                                                 [100%]
+224 passed in 18.11s

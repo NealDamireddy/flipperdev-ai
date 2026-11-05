@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .build import build_app
 from .capabilities import catalog
+from .policy import policy_catalog
 from .controller import controller_status, create_controller, resume_controller, run_controller
 from .device import Device
 from .jobs import create_job, job_status, recover_job, resume_job, run_job
@@ -26,6 +27,7 @@ class JsonParser(argparse.ArgumentParser):
 def _parser():
     parser = JsonParser(prog="flipper-hw")
     sub = parser.add_subparsers(dest="operation", required=True)
+    sub.add_parser("policies", help="list fixed required acceptance checks and app contract roles")
     sub.add_parser("capabilities", help="list versioned capability policies and required bindings")
     sub.add_parser("discover", help="list eligible USB serial ports without claiming them")
     for name in ("probe", "command", "logs", "screenshot", "press", "install", "launch", "run-case"):
@@ -163,7 +165,9 @@ def _device_operation(args):
 def main(argv=None):
     try:
         args = _parser().parse_args(argv)
-        if args.operation == "capabilities":
+        if args.operation == "policies":
+            result = policy_catalog()
+        elif args.operation == "capabilities":
             result = catalog()
         elif args.operation in ("contract-validate", "contract-compile"):
             from .capability_contract import load_contract, required_ids

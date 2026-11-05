@@ -1,0 +1,5 @@
+*.bin binary
+*.fap binary
+*.png binary
+*.sqlite3 binary
+*-job/summary.md -whitespace

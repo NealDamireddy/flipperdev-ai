@@ -1,0 +1,6 @@
+{
+  "version": "0.7.0",
+  "wheel_sha256": "980a210e2bacfd5c4808de7a81c181e25a12cddc8e47500eb929e69d631132de",
+  "environment": "fresh Python 3.12 environment; installed wheel plus Pillow and pyserial",
+  "execution": "durable job using pinned fixture FAP; rejected before mutation due to firmware mismatch"
+}
