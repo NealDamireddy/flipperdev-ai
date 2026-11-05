@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b091_train_idempotent_reply_cache",
+  "answer_sha256": "491d5edf1cecd65078fdebc4c4459756651da8b69ca8032bcafdced5b8b0529e",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently verified two-slot FIFO cache semantics: same ID+operands replays without execution, changed operands conflict, new IDs evict oldest, post-eviction request executes, and uint32 addition overflow is rejected without caching. Fixture has seven output slots for six request replies plus stop ack and joins/drains before teardown. Exact reducer check passes; no RTOS execution is claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b091_train_idempotent_reply_cache.json",
+  "verification_sha256": "05ec353b3917f91cd80b764ecaef78882fa8db168a2c90affe4d179820eb1e17",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "exact_reducer_report": "host_model_report.json",
+  "exact_reducer_report_sha256": "9197de9ac6a5d1ed956819be20e491301c6bdb63d17a3272fbcd0f01dfaa6f8a",
+  "runtime_limit": "Host report executes exact extracted reducers only; no worker thread, message queue, RTOS, or device runtime executed."
+}

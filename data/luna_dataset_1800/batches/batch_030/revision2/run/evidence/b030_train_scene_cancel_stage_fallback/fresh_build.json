@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":709.93,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b030_train_scene_cancel_stage_fallback.fap","sha256":"3730fafae06a6e26fe69817578bf3040423a3c704b5fa4e68928fd06ae724545","size_bytes":2704}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

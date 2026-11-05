@@ -126,6 +126,33 @@ def _load_and_verify_release(release_arg: Path) -> tuple[Path, dict[str, Any], s
     return release_dir, manifest, _sha256(manifest_path.read_bytes()), verified_files
 
 
+def validate_native_generator(generator: Any, candidate_id: str) -> None:
+    """Accept original Luna authorship or explicitly bound Sol repair authorship."""
+    common = isinstance(generator, dict) and (
+        generator.get("effort") == "medium"
+        and generator.get("method") == "native_agent_authored"
+        and isinstance(generator.get("session_id"), str)
+        and bool(generator["session_id"].strip())
+    )
+    if common and generator.get("model") == "gpt-6-luna":
+        return
+    parent = generator.get("revision_of") if common else None
+    if common and generator.get("model") == "gpt-6.1-sol" and isinstance(parent, dict):
+        original = parent.get("generator")
+        if (parent.get("candidate_id") == candidate_id
+            and isinstance(parent.get("answer_sha256"), str)
+            and re.fullmatch(r"[0-9a-f]{64}", parent["answer_sha256"])
+            and isinstance(original, dict)
+            and original.get("model") == "gpt-6-luna"
+            and original.get("effort") == "medium"
+            and original.get("method") == "native_agent_authored"
+            and isinstance(original.get("session_id"), str)
+            and bool(original["session_id"].strip())
+            and original["session_id"] != generator["session_id"]):
+            return
+    raise AggregateError(f"Candidate {candidate_id} lacks known native Luna provenance or bound Sol repair provenance")
+
+
 def _native_luna_generator(manifest: dict[str, Any], candidate_id: str) -> dict[str, Any]:
     versions = manifest["generator_versions"]
     entry = versions.get(candidate_id)
@@ -134,16 +161,7 @@ def _native_luna_generator(manifest: dict[str, Any], candidate_id: str) -> dict[
     generator = entry.get("original", entry)
     if not isinstance(generator, dict):
         raise AggregateError(f"Malformed generator provenance for {candidate_id}")
-    if (
-        generator.get("model") != "gpt-6-luna"
-        or generator.get("effort") != "medium"
-        or generator.get("method") != "native_agent_authored"
-        or not isinstance(generator.get("session_id"), str)
-        or not generator["session_id"].strip()
-    ):
-        raise AggregateError(
-            f"Candidate {candidate_id} lacks known native Luna provenance"
-        )
+    validate_native_generator(generator, candidate_id)
     return dict(generator)
 
 

@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_092",
+  "families": [
+    {
+      "behavior": "Create a direct Canvas browser over the fixed tree Root->{Projects,Recent,Tools}, Projects->{Drafts,Saved}, Tools->{Calc,Search}. Initially only Root is expanded, so visible order is Root, Projects, Recent, Tools. Up/Down move among visible nodes; Right expands a node with children; Left collapses the selected expanded node, or when it is a collapsed descendant collapses its parent and selects that nearest visible ancestor. Verify Down, Right, Down selects Drafts after expanding Projects; Left must collapse Projects, select Projects, and restore visible order Root, Projects, Recent, Tools. Re-expanding Projects restores its child visibility without changing the tree. Clamp navigation at visible ends. Use bounded recursion over the eight fixed nodes, copied nonblocking input, zero-timeout draw snapshots, and detach before freeing callback state.",
+      "candidate_id": "b092_train_canvas_hierarchical_tree_browser",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an eight-item fixed Canvas list with stable IDs 11–18 alternating groups A/B, beginning A for 11. Left/Right cycles filters All→A→B→All. Up/Down moves the visible cursor. Short OK toggles only the cursor item and records that ID as the anchor. Switching filters preserves every selection bit; if the anchor is hidden, place the cursor on the first visible item without replacing the hidden anchor. Long OK selects all currently visible items unless they are already all selected, in which case it clears only visible items. Short Back also clears only visible items. Verify: short OK selects 11; Right to A retains 11; Right to B leaves its selection hidden and cursor on 12; long OK selects 12,14,16,18 without clearing 11; Right back to All restores cursor to anchor 11 and all five selections. A long OK now selects the missing visible A items; a second long OK clears all. The list and mask are fixed-size; input is copied nonblocking and draw snapshots are zero-timeout.",
+      "candidate_id": "b092_train_canvas_filtered_stable_multiselect",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a six-item synthetic packing planner with (weight,value) pairs [(7,13),(5,10),(4,8),(3,6),(2,3),(1,1)]. Right/Left adjusts a byte budget clamped to [0,12], Up/Down chooses an item, and short OK toggles whether it is eligible. After each change, exhaustively choose an eligible subset whose weight fits; maximize value, then item count, then choose the numerically smallest item mask. Initially all items are eligible and budget is 10: the chosen mask is 26 (items 2,4,5), total weight 10, value 19, count 3. At budget 7 the chosen mask is 12 (items 3,4), weight 7, value 14. Starting from budget 10, toggling item 2 off yields chosen mask 9 (items 1,4), weight 10, value 19, count 2. Verify budget 0 yields the empty mask and value 0; changing eligibility must never leave an ineligible item in the chosen result. Use fixed independent fixtures rather than deriving expected answers by calling the solver. All bounds are tiny and exhaustive enumeration is deterministic.",
+      "candidate_id": "b092_train_canvas_byte_budget_packing_planner",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

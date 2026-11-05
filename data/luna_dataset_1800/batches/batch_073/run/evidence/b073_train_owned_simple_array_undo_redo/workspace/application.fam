@@ -1,8 +1,0 @@
-App(
-    appid="b073_owned_history",
-    name="Owned Record Undo History",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b073_owned_history_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

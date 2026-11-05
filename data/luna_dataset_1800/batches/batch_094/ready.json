@@ -1,0 +1,15 @@
+{
+  "batch": "094",
+  "candidate_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_094/train_candidates.jsonl",
+  "candidate_sha256": "f0d33ea8bc6e62d9b523ab489c7d46e73702cb5aa673ee7a04f7d8b69adb4d34",
+  "candidate_count": 3,
+  "native_author_session_id": "01a1894c-d5ec-71e3-b62a-5a5886052e9c",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "revision": "original",
+  "exact_c_model_report_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/host_oracle_trial/gui_model_support/run14/report.json",
+  "exact_c_model_report_sha256": "595709ec6a6e24233274bf9308bb382d1ce0799a0e669e47d876779d690623be",
+  "runner_sha256": "42f222d53df42a2d9b89d930550a8efa4dd2b3df302414e50e199e036e0c90b6",
+  "raw_candidate_seed_validated": true,
+  "review_status": "ready_for_independent_review"
+}

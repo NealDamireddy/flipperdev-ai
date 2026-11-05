@@ -1,6 +1,0 @@
-App(
-    appid="b007_test_heatshrink_03",
-    name="Raw Icon Decode",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_test_heatshrink_03_main",
-)

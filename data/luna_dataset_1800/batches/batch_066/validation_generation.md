@@ -1,5 +1,0 @@
-# Batch 066 validation generation
-
-Four native Luna validation apps were authored in already registered families: two `scale_datetime_calendar_conversion` workflows and two `scale_bit_buffer` workflows. They cover holiday-aware business-day addition, endpoint-aware UTC time-window intersection, bounded tagged-frame parsing with atomic truncation rejection, and a masked bitfield patch with unchanged-neighbor checks.
-
-All output expectations are fixed literals independently derived from calendar arithmetic, interval rules, and packet bit layout. Every row binds the full source list for its registered family at the pinned Momentum commit, with GPL-3.0 licensing. Repository `.venv` RawCandidateSeed checks and Git SHA/blob checks passed. The exact entrypoints passed `-Wall -Wextra -Werror` host compilation and execution against actual pinned DateTime and BitBuffer implementations. See `data/luna_dataset_1800/host_oracle_trial/batch066_validation/run2/report.json`. SDK acceptance remains independent.

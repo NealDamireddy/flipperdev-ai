@@ -1,8 +1,0 @@
-scons: Entering directory `/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/current/scripts/ufbt'
-	CC	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_mq_04/workspace/b002_train_mq_04.c
-	CDB	/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_mq_04/workspace/.vscode/compile_commands.json
-
-/Users/nealdamireddy/Documents/ChatGPT/flipper zero/data/luna_dataset_1800/batches/batch_002/run/evidence/b002_train_mq_04/workspace/b002_train_mq_04.c:2:10: error: #include expects "FILENAME" or <FILENAME>
-    2 | #include #include <furi/core/message_queue.h>
-      |          ^
-scons: *** [/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.ufbt/build/b002_train_mq_04/b002_train_mq_04.o] Error 1

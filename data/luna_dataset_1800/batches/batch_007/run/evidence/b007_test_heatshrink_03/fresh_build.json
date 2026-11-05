@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":507.48,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b007_test_heatshrink_03.fap","sha256":"899d25c9c9d42fd963c58ccf5d1f4c8efa2b0b6aa775a7a031a7a646a7b04228","size_bytes":1040}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

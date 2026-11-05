@@ -1,8 +1,0 @@
-App(
-    appid="b044_train_timer_rearm_new_generation",
-    name="b044_train_timer_rearm_new_generation",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b044_train_timer_rearm_new_generation_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

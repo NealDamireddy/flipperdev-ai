@@ -1,6 +1,0 @@
-App(
-    appid="b013_test_heatshrink_02",
-    name="Heatshrink Case 2",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b013_test_heatshrink_02_main",
-)

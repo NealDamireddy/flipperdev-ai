@@ -1,8 +1,0 @@
-App(
-    appid="b030_train_scene_dashboard_return",
-    name="b030_train_scene_dashboard_return",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b030_train_scene_dashboard_return_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

@@ -1,8 +1,0 @@
-App(
-    appid="b058_train_speaker_acquire_fallback",
-    name="b058_train_speaker_acquire_fallback",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b058_train_speaker_acquire_fallback_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

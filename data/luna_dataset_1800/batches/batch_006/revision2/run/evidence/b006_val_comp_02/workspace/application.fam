@@ -1,6 +1,0 @@
-App(
-    appid="b006_val_comp_02",
-    name="Failed Frame Lease",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b006_val_comp_02_main",
-)

@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":671.4,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b036_train_canvas_orientation_inspector.fap","sha256":"db85cd12b66af07745ee7dd32f0e2e2b20a80f15021fab04e9c96ed703560ef9","size_bytes":3708}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

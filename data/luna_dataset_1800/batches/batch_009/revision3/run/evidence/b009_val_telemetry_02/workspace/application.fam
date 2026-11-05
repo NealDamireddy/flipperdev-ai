@@ -1,6 +1,0 @@
-App(
-    appid="b009_val_telemetry_02",
-    name="Sparse Device Routing",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b009_val_telemetry_02_main",
-)

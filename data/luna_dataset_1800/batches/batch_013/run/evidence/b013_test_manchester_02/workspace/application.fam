@@ -1,6 +1,0 @@
-App(
-    appid="b013_test_manchester_02",
-    name="Manchester Case 2",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b013_test_manchester_02_main",
-)

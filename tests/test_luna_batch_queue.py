@@ -231,6 +231,28 @@ class LunaBatchQueueTests(unittest.TestCase):
         self.assertEqual(progress["current_release_rejected"], 1)
         self.assertEqual(progress["quality_quarantined"], 1)
 
+    def test_stage_sol_repair_requires_actual_selected_parent(self):
+        release = self.write_release(ids=("candidate_one",))
+        queue.publish(release, progress_path=self.progress, dataset_root=self.dataset, registry_path=self.registry)
+        old = json.loads((release / "train.jsonl").read_text())
+        meta = json.loads((release / "manifest.json").read_text())["generator_versions"]["candidate_one"]
+        row = self.candidate_row()
+        row["generator"] = {"model": "gpt-6.1-sol", "effort": "medium", "method": "native_agent_authored",
+                            "session_id": "01a18b83-d511-7543-bb7b-d9251978c426",
+                            "revision_of": {"candidate_id": "candidate_one", "answer_sha256": old["answer_sha256"], "generator": meta}}
+        incoming = self.dataset / "repair.jsonl"
+        incoming.write_text(json.dumps(row) + "\n")
+        result = queue.stage(self.dataset / "batches/batch_020", [incoming], self.progress,
+                             dataset_root=self.dataset, registry_path=self.registry,
+                             firmware_pin=ROOT / "configs/firmware_pin.yaml", legacy_exports=(), revision="repair")
+        self.assertEqual(result["candidate_count"], 1)
+        row["generator"]["revision_of"]["answer_sha256"] = "0" * 64
+        incoming.write_text(json.dumps(row) + "\n")
+        with self.assertRaisesRegex(queue.QueueError, "parent does not match"):
+            queue.stage(self.dataset / "batches/batch_020", [incoming], self.progress,
+                        dataset_root=self.dataset, registry_path=self.registry,
+                        firmware_pin=ROOT / "configs/firmware_pin.yaml", legacy_exports=(), revision="badrepair")
+
 
 if __name__ == "__main__":
     unittest.main()

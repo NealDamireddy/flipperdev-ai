@@ -1,6 +1,0 @@
-App(
-    appid="b011_val_datetime_03",
-    name="Datetime Case 3",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b011_val_datetime_03_main",
-)

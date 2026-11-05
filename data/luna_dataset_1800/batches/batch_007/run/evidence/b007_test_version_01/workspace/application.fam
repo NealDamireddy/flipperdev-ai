@@ -1,6 +1,0 @@
-App(
-    appid="b007_test_version_01",
-    name="Version Identity",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_test_version_01_main",
-)

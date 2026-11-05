@@ -1,8 +1,0 @@
-App(
-    appid="b023_train_mq_01",
-    name="b023_train_mq_01 State Workflow",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b023_train_mq_01_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

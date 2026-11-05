@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":514.8,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b060_train_gpio_whitelisted_profile.fap","sha256":"e9951b713d38af42c2a1f7bd23ce387e976b4e0b5f31f068507bd48d6e092eb4","size_bytes":1924}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

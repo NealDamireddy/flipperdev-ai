@@ -1,0 +1,239 @@
+{
+  "batch_id": "batch_018",
+  "families": [
+    {
+      "behavior": "Build a two-step export flow using ButtonMenu: choose a destination, then rebuild the menu with destination-specific export formats. Preserve both callback IDs separately, filter callbacks to Short events, and do not submit until the final export action is selected.",
+      "candidate_id": "b018_train_buttonmenu_01",
+      "family": "gui_button_menu_actions",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a button-based transfer review with Retry, Continue, and Abort. Each accepted action wakes the app; retry increments a bounded attempt counter and rebuilds the status menu, Continue advances to a second confirmation menu, and Abort exits without confirmation.",
+      "candidate_id": "b018_train_buttonmenu_02",
+      "family": "gui_button_menu_actions",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/button_menu.c",
+        "applications/services/gui/modules/button_menu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Edit a versioned three-byte route record while preserving the original. On save require the magic byte, supported version, and route ID range; Back restores the original draft. Track dirty notification separately from save intent.",
+      "candidate_id": "b018_train_byteinput_01",
+      "family": "gui_byte_input_buffer_editing",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Provide a four-byte calibration editor with a signed big-endian offset and mode byte. On save decode the offset without aliasing, validate bounds and mode, then ask a second submenu to apply or discard; backing out of that menu keeps committed state unchanged.",
+      "candidate_id": "b018_train_byteinput_02",
+      "family": "gui_byte_input_buffer_editing",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/byte_input.c",
+        "applications/services/gui/modules/byte_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Implement a three-stage preset workflow: choose a profile, show only its compatible input source choices, then confirm the mapped transformation. Back from a dependent stage must return cleanly to the caller without committing.",
+      "candidate_id": "b018_train_submenu_01",
+      "family": "gui_submenu_selection",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a maintenance menu with a lockable calibration action. Choosing diagnostics leads to a second menu; choosing reset opens a confirmation submenu and only its explicit confirm ID commits the requested intent. A locked calibration must never invoke an action callback.",
+      "candidate_id": "b018_train_submenu_02",
+      "family": "gui_submenu_selection",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Use an extended submenu callback to let short press open a selected report, while long press on that same item opens an explanation view. Ignore press/release/repeat events and keep the report choice separate from the input type.",
+      "candidate_id": "b018_train_submenu_03",
+      "family": "gui_submenu_selection",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/submenu.c",
+        "applications/services/gui/modules/submenu.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Collect a bounded host:port endpoint, validate one colon and decimal-only port digits, reject empty/out-of-range components, then stage parsed host and port for a second confirmation menu. Back from confirmation must not commit.",
+      "candidate_id": "b018_train_textinput_01",
+      "family": "gui_text_input_validation",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Ask for a fixed-width hexadecimal node key, reject non-hex characters and wrong length in app logic, normalize accepted digits to uppercase, and show a review submenu with use-again or discard outcomes. Keep input and normalized values separate.",
+      "candidate_id": "b018_train_textinput_02",
+      "family": "gui_text_input_validation",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/text_input.c",
+        "applications/services/gui/modules/text_input.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a settings form where transport selects serial or packet mode, packet mode reveals a frame-size row, and Enter stages apply while Back discards. Update each displayed value string together with its current index; clamp dependent values before reducing their choice count.",
+      "candidate_id": "b018_train_varitem_01",
+      "family": "gui_variable_item_settings",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a regional channel plan editor. Region changes alter the legal channel count; clamp the selected channel before changing the count and refresh its label. Keep draft values separate from committed values until Enter, with Back restoring the original pair.",
+      "candidate_id": "b018_train_varitem_02",
+      "family": "gui_variable_item_settings",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Make a two-stage calibration settings UI: choose sensor first, then edit that sensor’s offset and direction. Rebuild the dependent list only after detaching, and do not write the selected calibration until the final Enter callback.",
+      "candidate_id": "b018_train_varitem_03",
+      "family": "gui_variable_item_settings",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/variable_item_list.c",
+        "applications/services/gui/modules/variable_item_list.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a job summary widget whose Review and Dismiss buttons return distinct events. On Review, detach and free the first widget before constructing a second widget containing a computed summary; on Dismiss exit without advancing. Keep button context alive across each attached view.",
+      "candidate_id": "b018_train_widget_01",
+      "family": "gui_widget_composition",
+      "sources": [
+        "applications/services/gui/gui.c",
+        "applications/services/gui/gui.h",
+        "applications/services/gui/modules/widget.c",
+        "applications/services/gui/modules/widget.h",
+        "applications/services/gui/view_holder.c",
+        "applications/services/gui/view_holder.h",
+        "furi/core/record.c",
+        "furi/core/record.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

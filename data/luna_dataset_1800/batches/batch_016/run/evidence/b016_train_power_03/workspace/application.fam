@@ -1,6 +1,0 @@
-App(
-    appid="b016_train_power_03",
-    name="b016_train_power_03 Power",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b016_train_power_03_main",
-)

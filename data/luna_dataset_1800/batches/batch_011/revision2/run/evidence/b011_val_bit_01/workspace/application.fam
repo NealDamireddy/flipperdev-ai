@@ -1,6 +1,0 @@
-App(
-    appid="b011_val_bit_01",
-    name="Bit Case 1",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b011_val_bit_01_main",
-)

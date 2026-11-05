@@ -2,6 +2,12 @@
 
 Flipper Zero application development on pinned **Momentum firmware**: a source-aware retrieval system, a compiler-backed coding harness, and verified-data/fine-tuning experiments.
 
+The [local agent workbench](docs/AGENT_BUILD_WORKFLOW.md) exposes project scaffolding,
+SDK lookup, guarded edits, compilation and evidence handoffs to any assistant through
+`python -m flipperdev.harness.workbench`. It makes no model/API calls; a local tuned
+model can use it independently, with frontier assistance optional. Compilation and
+static checks are reported separately from untested runtime/device behavior.
+
 ## Which document to open
 
 | When you need… | Open… | Use it for… |

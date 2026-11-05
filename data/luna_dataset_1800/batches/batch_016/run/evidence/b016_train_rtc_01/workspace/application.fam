@@ -1,6 +1,0 @@
-App(
-    appid="b016_train_rtc_01",
-    name="b016_train_rtc_01 Rtc",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b016_train_rtc_01_main",
-)

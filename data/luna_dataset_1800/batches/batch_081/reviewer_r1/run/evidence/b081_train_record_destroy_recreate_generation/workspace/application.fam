@@ -1,8 +1,0 @@
-App(
-    appid="b081_train_record_destroy_recreate_generation",
-    name="b081_train_record_destroy_recreate_generation API Lifecycle",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b081_train_record_destroy_recreate_generation_app",
-    stack_size=1024,
-    fap_category="Examples",
-)

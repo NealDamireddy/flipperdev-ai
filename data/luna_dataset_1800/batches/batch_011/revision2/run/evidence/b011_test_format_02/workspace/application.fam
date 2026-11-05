@@ -1,6 +1,0 @@
-App(
-    appid="b011_test_format_02",
-    name="Format Case 2",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b011_test_format_02_main",
-)

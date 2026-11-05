@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":712.89,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b045_test_ir_replace_01.fap","sha256":"4fdef478b7da7bcdf8df94c18829b9c62ea6d00800bd93e49407eb7a09f62dd1","size_bytes":1508}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

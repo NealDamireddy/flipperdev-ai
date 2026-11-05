@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":614.09,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b082_train_canvas_panning_waypoint_map.fap","sha256":"278d2f85ad90faeed75a2ee5aaac49664930eda28cf4b5d57d6718abab542d35","size_bytes":3760}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

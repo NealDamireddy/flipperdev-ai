@@ -1,8 +1,0 @@
-App(
-    appid="b083_train_worker_batch_end_marker",
-    name="b083_train_worker_batch_end_marker Worker Protocol",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b083_train_worker_batch_end_marker_app",
-    stack_size=3072,
-    fap_category="Examples",
-)

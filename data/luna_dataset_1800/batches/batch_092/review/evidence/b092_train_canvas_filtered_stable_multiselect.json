@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b092_train_canvas_filtered_stable_multiselect",
+  "answer_sha256": "41e5cd77c5068f9fd322ae421c4f1f621cd22af1dca070114797d6a1824aefc0",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently traced filter/selection contract: hidden selection bits persist; anchor is retained across hidden filter and restored when visible; long OK selects only missing visible bits or clears visible bits when all are selected; short Back clears visible subset only. Stable IDs map to fixed mask positions, and cursor movement clamps within visible items. Exact C transition fragment compiled and ran with pinned Input definitions. Draw uses bounded zero-timeout snapshot; no GUI/device runtime claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b092_train_canvas_filtered_stable_multiselect.json",
+  "verification_sha256": "a3af11b8f43ef4d032126ede1f4c9bbc7f8a661ab28f5ceb2dabaa252bf6d5ef",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "exact_c_model_report": "../../host_oracle_trial/gui_model_support/run14/report.json",
+  "exact_c_model_report_sha256": "595709ec6a6e24233274bf9308bb382d1ce0799a0e669e47d876779d690623be",
+  "runtime_limit": "Exact extracted C model/state transitions only; no GUI, mutex implementation, RTOS, or device runtime executed."
+}

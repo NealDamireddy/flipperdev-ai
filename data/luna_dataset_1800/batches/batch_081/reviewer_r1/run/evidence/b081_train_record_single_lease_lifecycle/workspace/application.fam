@@ -1,8 +1,0 @@
-App(
-    appid="b081_train_record_single_lease_lifecycle",
-    name="b081_train_record_single_lease_lifecycle API Lifecycle",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b081_train_record_single_lease_lifecycle_app",
-    stack_size=1024,
-    fap_category="Examples",
-)

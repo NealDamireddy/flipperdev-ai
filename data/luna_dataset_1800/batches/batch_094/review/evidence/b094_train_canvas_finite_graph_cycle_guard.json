@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b094_train_canvas_finite_graph_cycle_guard",
+  "answer_sha256": "8dbc4bcf8f04687ec596bbd094abd6f666c01b6a08e0a1235392652906a29091",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently reviewed bounded DFS: visited tracking ensures each of six nodes is pushed at most once; invalid/self edges are rejected before traversal, duplicates are no-ops, and a new edge is committed only if it cannot close a path back to its source. Scenario edges 2→0 and 4→1 are rejected without mutation. Input uses copied bounded queue and draw snapshots via zero-timeout lock; no GUI/device runtime claim.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b094_train_canvas_finite_graph_cycle_guard.json",
+  "verification_sha256": "393402a9c84265c2f592dcdde6828f190b611bdcab8d62e0419ac003e657fc38",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "exact_c_model_report": "../../host_oracle_trial/gui_model_support/run14/report.json",
+  "exact_c_model_report_sha256": "595709ec6a6e24233274bf9308bb382d1ce0799a0e669e47d876779d690623be",
+  "runtime_limit": "The model report executes extracted C transitions only; no GUI/mutex/RTOS/device runtime."
+}

@@ -1,8 +1,0 @@
-App(
-    appid="b038_train_worker_priority_probe",
-    name="b038_train_worker_priority_probe",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b038_train_worker_priority_probe_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

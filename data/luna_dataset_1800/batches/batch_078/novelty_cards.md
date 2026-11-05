@@ -1,3 +1,0 @@
-# Batch 078 novelty card
-
-- `b078_val_bitlib_unaligned_crc_packet_atomic_01` — nearest selected BitLib examples: `b049_val_bitlib_crc8_*` (fixed CRC-8/16 check vectors) and `b039_val_bitlib_02` (transactional packed-BCD inventory parse). Nearest BitBuffer example: `b070_val_bitbuffer_flag_unstuff_01` (flag/unstuff parsing). This card combines a non-byte-aligned preamble and fixed packet parser with CRC-8 verification, publishing two payload fields only after all framing/length/checksum checks pass. The invalid CRC fixture verifies the prior committed record remains intact. It is a distinct packet-ingest workflow, not another standalone checksum vector.

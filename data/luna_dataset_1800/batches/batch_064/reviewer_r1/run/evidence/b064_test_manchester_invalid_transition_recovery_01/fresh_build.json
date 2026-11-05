@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":691.84,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b064_test_manchester_invalid_transition_recovery_01.fap","sha256":"155959a655aef13111c0a264345bca507548969a4e1cb14d7edc4166c14f4813","size_bytes":1024}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

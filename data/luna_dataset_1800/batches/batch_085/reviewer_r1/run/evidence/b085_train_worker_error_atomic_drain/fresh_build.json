@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":684.59,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b085_train_worker_error_atomic_drain.fap","sha256":"6cd4a342713e3a2c68d695140c8b15f37de5396cbb837f26ed19835968c73df9","size_bytes":2624}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

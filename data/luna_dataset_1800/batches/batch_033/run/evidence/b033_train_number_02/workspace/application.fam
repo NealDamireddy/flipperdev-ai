@@ -1,8 +1,0 @@
-App(
-    appid="b033_train_number_02",
-    name="b033_train_number_02 NumberInput Workflow",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b033_train_number_02_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

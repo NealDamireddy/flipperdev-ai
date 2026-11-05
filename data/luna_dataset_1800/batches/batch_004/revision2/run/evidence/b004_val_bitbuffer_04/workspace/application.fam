@@ -1,6 +1,0 @@
-App(
-    appid="b004_val_bitbuffer_04",
-    name="Bit Buffer 4 Holdout",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b004_val_bitbuffer_04_main",
-)

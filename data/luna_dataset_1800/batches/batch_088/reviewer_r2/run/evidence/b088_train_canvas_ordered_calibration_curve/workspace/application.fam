@@ -1,8 +1,0 @@
-App(
-    appid="b088_train_canvas_ordered_calibration_curve",
-    name="Ordered Calibration Curve",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b088_train_canvas_calibration_curve_editor_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

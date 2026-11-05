@@ -1,0 +1,29 @@
+{
+  "batch_id": "batch_093",
+  "families": [
+    {
+      "behavior": "Implement a finite worker that receives an app-level scheduler script over a bounded FuriMessageQueue. On each DISPATCH round, select the waiting job with highest base priority plus dispatch-age; break equal scores by older arrival order, then increment the age of jobs that remain waiting. The fixture adds a priority-0 job first, then one priority-3 job per round; verify the exact order 101, 102, 103, 1, 104 and the effective score for each. Reject duplicate IDs, invalid priorities, capacity overflow, and dispatch on an empty scheduler. This is deterministic application policy; do not claim RTOS fairness or timing behavior.",
+      "candidate_id": "b093_train_worker_aged_priority_schedule",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a finite request worker with independent quotas for clients 10 and 20 (limits 5 and 3). For each of five fixed requests, publish exactly one terminal result: accept within-quota amounts, deny a request that would exceed the remaining quota without changing usage, and return an unknown-client result for client 99. Preserve remaining quota in every reply. Send an explicit stop record only after all requests, then acknowledge the five terminal outcomes. Verify all request IDs/statuses, final usage 3 and 3, stop count, and empty queues before freeing resources. No timing assumptions or extra synchronization APIs.",
+      "candidate_id": "b093_train_worker_client_quota_terminals",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,8 +1,0 @@
-App(
-    appid="b076_test_ir_sirc20_extended_address_catalog_01",
-    name="b076_test_ir_sirc20_extended_address_catalog_01 Offline SIRC20 Catalog",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b076_test_ir_sirc20_extended_address_catalog_01_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

@@ -1,8 +1,0 @@
-App(
-    appid="b032_train_property_copy_reusable_buffers",
-    name="b032_train_property_copy_reusable_buffers",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b032_train_property_copy_reusable_buffers_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

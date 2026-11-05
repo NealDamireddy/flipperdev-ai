@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":611.34,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b051_train_loop_edge_batch_01.fap","sha256":"a26c543fbeeb104c9a2851ab1bc894459e607251303b2514534eb336e9ce119b","size_bytes":1848}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

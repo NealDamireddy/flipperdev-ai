@@ -1,6 +1,0 @@
-App(
-    appid="b014_test_format_07",
-    name="Format Update Changes First Duplicate Only",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b014_test_format_07_main",
-)

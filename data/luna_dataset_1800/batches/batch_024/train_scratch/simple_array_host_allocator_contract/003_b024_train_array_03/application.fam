@@ -1,8 +1,0 @@
-App(
-    appid="b024_train_array_03",
-    name="b024_train_array_03 Workflow",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b024_train_array_03_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

@@ -1,6 +1,0 @@
-App(
-    appid="b007_val_float_equal_04",
-    name="Float Scaled Tolerance",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_val_float_equal_04_main",
-)

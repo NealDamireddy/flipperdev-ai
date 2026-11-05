@@ -1,8 +1,0 @@
-App(
-    appid="b045_test_ir_replace_01",
-    name="b045_test_ir_replace_01 Offline IR Check",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b045_test_ir_replace_01_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

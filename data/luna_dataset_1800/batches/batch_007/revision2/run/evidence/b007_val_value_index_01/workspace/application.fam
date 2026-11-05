@@ -1,6 +1,0 @@
-App(
-    appid="b007_val_value_index_01",
-    name="Exact Int Lookup",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_val_value_index_01_main",
-)

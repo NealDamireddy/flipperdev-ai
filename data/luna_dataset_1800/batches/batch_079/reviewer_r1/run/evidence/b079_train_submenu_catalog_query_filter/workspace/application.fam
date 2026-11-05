@@ -1,8 +1,0 @@
-App(
-    appid="b079_catalog_search",
-    name="Catalog Search",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b079_catalog_search_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

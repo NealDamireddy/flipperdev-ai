@@ -1,6 +1,0 @@
-App(
-    appid="b019_train_config_transaction_01",
-    name="Atomic batch update of an in-memory settings table",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b019_train_config_transaction_01_main",
-)

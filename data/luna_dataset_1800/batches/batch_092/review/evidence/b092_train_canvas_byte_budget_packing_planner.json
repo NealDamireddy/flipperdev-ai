@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b092_train_canvas_byte_budget_packing_planner",
+  "answer_sha256": "0ed48ca3ef6169176e88324617fbe85549f73c5ac15e5dc57d73a474c0e7d53f",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently reviewed exhaustive subset enumeration: all six weights sum safely in uint8, eligibility mask excludes unavailable items, budget and focus remain clamped, tie-break is value then count then smallest numeric mask. Fixed scenarios recompute to mask 26/value 19/count 3 at budget 10, mask 12/value 14/count 2 at budget 7, and mask 9/value 19/count 2 with item 2 ineligible. Exact C model fragment compiled and ran against pinned Input enums. Draw uses zero-timeout snapshot and releases lock before Canvas operations; no GUI/device runtime claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b092_train_canvas_byte_budget_packing_planner.json",
+  "verification_sha256": "e7cb3206714e4cb673eaa40d04a347550a42aa5d9cc0dd10505a4e57317f852d",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "exact_c_model_report": "../../host_oracle_trial/gui_model_support/run14/report.json",
+  "exact_c_model_report_sha256": "595709ec6a6e24233274bf9308bb382d1ce0799a0e669e47d876779d690623be",
+  "runtime_limit": "Exact extracted C model/state transitions only; no GUI, mutex implementation, RTOS, or device runtime executed."
+}

@@ -1,6 +1,0 @@
-App(
-    appid="b009_val_telemetry_04",
-    name="Gain Profile Selector",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b009_val_telemetry_04_main",
-)

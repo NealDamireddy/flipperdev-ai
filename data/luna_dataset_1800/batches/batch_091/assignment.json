@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_091",
+  "families": [
+    {
+      "behavior": "Implement a finite worker request service with a two-entry FIFO reply cache. Repeated identical request IDs while cached must replay the prior result without re-executing; reuse of a cached ID with different operands must return a conflict without changing the cache; once a third unique request evicts the oldest entry, that ID may execute as a new request. Handle uint32 addition overflow as a conflict. Return one reply per request plus a stop acknowledgment. Verify the fixture values, execution count, FIFO eviction, and empty queues before teardown. Use only FuriThread and bounded MessageQueue.",
+      "candidate_id": "b091_train_idempotent_reply_cache",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a finite chunk producer controlled only by credit messages over a bounded FuriMessageQueue. The app grants an initial window of two credits, receives four ordered chunks, and replenishes one credit only after consuming a chunk. Track available credits, outstanding chunks, and consumed count; reject a grant when the window is full, an emit without credit, and a consume without outstanding data. Assert chunk values 6, 4, 9, 3 and total 22, then join and drain queues. Do not claim a timing guarantee or use semaphore/event APIs.",
+      "candidate_id": "b091_train_credit_window_producer",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a finite chunk-transfer worker that records transfer identity, next expected chunk, and running checksum in app-owned checkpoint state. Process transfer 44 chunks 0 and 1, pause and join the first worker, then resume from the same state in a second finite worker. Reject resume requests with a different transfer ID or stale offset/checksum without mutating the checkpoint; accept the matching checkpoint, process chunks 2 and 3, and finish only at offset 4 with checksum 29. Verify every status and checkpoint field, then cleanly join workers and free queues. No timing assumptions.",
+      "candidate_id": "b091_train_resumable_transfer_checkpoint",
+      "family": "train_thread_worker_lifecycle",
+      "sources": [
+        "furi/core/message_queue.c",
+        "furi/core/message_queue.h",
+        "furi/core/thread.c",
+        "furi/core/thread.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

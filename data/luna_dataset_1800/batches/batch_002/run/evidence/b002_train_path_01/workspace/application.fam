@@ -1,8 +1,0 @@
-App(
-    appid="b002_train_path_01",
-    name="b002_train_path_01 API Check",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b002_train_path_01_app",
-    stack_size=1024,
-    fap_category="Examples",
-)

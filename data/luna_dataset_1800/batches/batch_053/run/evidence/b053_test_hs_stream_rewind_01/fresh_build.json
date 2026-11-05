@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":588.05,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b053_test_hs_stream_rewind_01.fap","sha256":"a3b96f62f07afe44d79e503592304bde615825ad2e12591c5b2a90740256ea36","size_bytes":2100}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

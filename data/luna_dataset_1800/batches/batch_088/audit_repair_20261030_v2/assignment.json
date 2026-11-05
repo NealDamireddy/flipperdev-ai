@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_088",
+  "families": [
+    {
+      "behavior": "Build a small in-memory 8-by-8 bitmap editor. Arrow keys move a clamped pixel cursor; short OK toggles that pixel. Long OK rotates the bitmap 90 degrees clockwise; long Left mirrors it horizontally. Before each pixel or transform mutation, save exactly one undo snapshot. Short Back restores the most recent snapshot once and then clears undo availability; a second Back does nothing. Long Back exits. Draw the grid, set pixels, cursor, and undo-ready state. Starting from the supplied 8-row fixture, rotation must produce rows [08,1C,1E,FF,FF,1E,1C,08] in hexadecimal; Back restores the original rows. Toggling pixel (0,0) changes row 0 from 0x18 to 0x19 and Back restores 0x18. Use a bounded stack snapshot, nonblocking input queue/draw snapshot, and detach before freeing callback state.",
+      "candidate_id": "b088_train_canvas_bitmap_transform_undo",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a direct Canvas path-preview tool on a fixed 10-by-8 synthetic obstacle grid. The start is (0,0); arrow keys move a clamped goal cursor, and short OK runs breadth-first search over four-neighbor open cells, drawing the shortest path and displaying edge count. A blocked or unreachable goal shows no path; changing the goal clears the prior preview. Short Back clears the route; long Back exits. Walls are fixed in memory and no location or device data is used. Verify the initial goal (9,7) has shortest distance 16, that moving to blocked (5,1) rejects the preview, and that a later valid goal recomputes a path rather than retaining stale route cells. Copy inputs nonblocking, keep BFS and model state bounded, use a zero-timeout draw snapshot, and detach before freeing callbacks.",
+      "candidate_id": "b088_train_canvas_obstacle_grid_bfs_preview",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a four-control-point calibration curve editor with integer x/y coordinates in [0,100]. Control-point x values must remain strictly ordered with at least a five-unit gap; Left/Right moves the selected x without crossing its neighbors, Up/Down changes y in five-unit steps with endpoint clamping, and short OK selects the next point. Short Back restores the four defaults; long Back exits. Draw the connected curve and show piecewise-linear interpolated values at x=[0,20,50,80,100]. Values outside the first/last control-point x domain clamp to the corresponding endpoint y; interpolation uses signed integer arithmetic with truncation toward zero. Defaults are (10,20),(35,45),(65,55),(90,80), so the displayed values are [20,30,50,70,80]. Selecting point 1 and pressing Left five times clamps x at 15, preserving the five-unit gap to point 0 at x=10. Keep events nonblocking and draw from a zero-timeout state snapshot.",
+      "candidate_id": "b088_train_canvas_ordered_calibration_curve",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

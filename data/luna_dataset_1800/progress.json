@@ -1,62 +1,62 @@
 {
-  "accepted": 558,
+  "accepted": 570,
   "accepted_splits": {
     "test": 91,
-    "train": 369,
+    "train": 381,
     "validation": 98
   },
-  "candidate_count": 591,
+  "candidate_count": 602,
   "completed_releases": [
-    "batches/batch_001/run/release",
-    "batches/batch_002/revision3/run/release",
+    "batches/batch_001/audit_repair_20261030_v2/run/release",
+    "batches/batch_002/audit_repair_20261030_v2/run/release",
     "batches/batch_003/revision2/run/release",
     "batches/batch_004/revision2/run/release",
-    "batches/batch_005/revision3/run/release",
-    "batches/batch_006/revision2/run/release",
+    "batches/batch_005/audit_repair_20261030_v2/run/release",
+    "batches/batch_006/audit_repair_20261030_v2/run/release",
     "batches/batch_007/revision2/run/release",
     "batches/batch_008/revision5/run/release",
-    "batches/batch_009/revision3/run/release",
+    "batches/batch_009/audit_repair_20261030_v2/run/release",
     "batches/batch_010/revision4/run/release",
-    "batches/batch_011/revision3/run/release",
+    "batches/batch_011/audit_repair_20261030_v2/run/release",
     "batches/batch_012/revision3/run/release",
     "batches/batch_013/run/release",
     "batches/batch_014/revision2/run/release",
-    "batches/batch_015/revision3/run/release",
+    "batches/batch_015/audit_repair_20261030_v2/run/release",
     "batches/batch_017/run/release",
     "batches/batch_016/run/release",
-    "batches/batch_018/revision3/run/release",
+    "batches/batch_018/audit_repair_20261030_v2/run/release",
     "batches/batch_019/revision3/run/release",
-    "batches/batch_020/run/release",
+    "batches/batch_020/audit_repair_20261030_v2/run/release",
     "batches/batch_021/revision3/run/release",
-    "batches/batch_022/revision3/run/release",
-    "batches/batch_023/revision2/run/release",
-    "batches/batch_024/run/release",
+    "batches/batch_022/audit_repair_20261030_v2/run/release",
+    "batches/batch_023/audit_repair_20261030_v2/run/release",
+    "batches/batch_024/audit_repair_20261030_v2/run/release",
     "batches/batch_025/revision2/run/release",
-    "batches/batch_026/run/release",
-    "batches/batch_027/revision2/run/release",
-    "batches/batch_029/run/release",
+    "batches/batch_026/audit_repair_20261030_v2/run/release",
+    "batches/batch_027/audit_repair_20261030_v2/run/release",
+    "batches/batch_029/audit_repair_20261030_v2/run/release",
     "batches/batch_028/revision2/run/release",
     "batches/batch_031/revision3/run/release",
-    "batches/batch_030/revision2/run/release",
-    "batches/batch_032/revision3/run/release",
+    "batches/batch_030/audit_repair_20261030_v2/run/release",
+    "batches/batch_032/audit_repair_20261030_v2/run/release",
     "batches/batch_033/revision3/run/release",
-    "batches/batch_034/reviewer_r3/run/release",
+    "batches/batch_034/audit_repair_20261030_v2/run/release",
     "batches/batch_035/revision3/run/release",
     "batches/batch_037/revision2/run/release",
-    "batches/batch_036/revision2/run/release",
+    "batches/batch_036/audit_repair_20261030_v2/run/release",
     "batches/batch_038/run/release",
-    "batches/batch_039/revision2/run/release",
-    "batches/batch_040/revision5/run/release",
+    "batches/batch_039/audit_repair_20261030_v2/run/release",
+    "batches/batch_040/audit_repair_20261030_v2/run/release",
     "batches/batch_041/revision2/run/release",
     "batches/batch_042/revision2/run/release",
     "batches/batch_043/revision2/run/release",
     "batches/batch_045/run/release",
-    "batches/batch_044/revision3/run/release",
+    "batches/batch_044/audit_repair_20261030_v2/run/release",
     "batches/batch_046/revision2/run/release",
     "batches/batch_048/revision2/run/release",
     "batches/batch_047/revision2/run/release",
     "batches/batch_049/revision2/run/release",
-    "batches/batch_050/run/release",
+    "batches/batch_050/audit_repair_20261030_v2/run/release",
     "batches/batch_051/run/release",
     "batches/batch_053/run/release",
     "batches/batch_052/run/release",
@@ -74,11 +74,11 @@
     "batches/batch_067/run/release",
     "batches/batch_061/reviewer_r4/run/release",
     "batches/batch_068/reviewer_r1/run/release",
-    "batches/batch_069/run/release",
+    "batches/batch_069/audit_repair_20261030_v2/run/release",
     "batches/batch_070/reviewer_r1/run/release",
     "batches/batch_071/run/release",
     "batches/batch_072/revision2/run/release",
-    "batches/batch_073/reviewer_r2/run/release",
+    "batches/batch_073/audit_repair_20261030_v2/run/release",
     "batches/batch_074/reviewer_r1/run/release",
     "batches/batch_075/run/release",
     "batches/batch_076/reviewer_r1/run/release",
@@ -88,67 +88,71 @@
     "batches/batch_082/reviewer_r2/run/release",
     "batches/batch_079/reviewer_r1/run/release",
     "batches/batch_081/reviewer_r1/run/release",
-    "batches/batch_084/reviewer_r2/run/release",
-    "batches/batch_086/reviewer_r2/run/release",
+    "batches/batch_084/audit_repair_20261030_v2/run/release",
+    "batches/batch_086/audit_repair_20261030_v2/run/release",
     "batches/batch_083/reviewer_r1/run/release",
     "batches/batch_085/reviewer_r1/run/release",
-    "batches/batch_088/reviewer_r2/run/release",
-    "batches/batch_090/reviewer_r1/run/release",
-    "batches/batch_087/reviewer_r1/run/release",
-    "batches/batch_089/run/release"
+    "batches/batch_088/audit_repair_20261030_v2/run/release",
+    "batches/batch_090/audit_repair_20261030_v2/run/release",
+    "batches/batch_087/reviewer_r2/run/release",
+    "batches/batch_089/run/release",
+    "batches/batch_092/run/release",
+    "batches/batch_094/run/release",
+    "batches/batch_091/run/release",
+    "batches/batch_093/run/release"
   ],
-  "current_release_rejected": 0,
+  "current_release_rejected": 25,
   "current_selected_releases": [
-    "batches/batch_001/run/release",
-    "batches/batch_002/revision3/run/release",
+    "batches/batch_001/audit_repair_20261030_v2/run/release",
+    "batches/batch_002/audit_repair_20261030_v2/run/release",
     "batches/batch_003/revision2/run/release",
     "batches/batch_004/revision2/run/release",
-    "batches/batch_005/revision3/run/release",
-    "batches/batch_006/revision2/run/release",
+    "batches/batch_005/audit_repair_20261030_v2/run/release",
+    "batches/batch_006/audit_repair_20261030_v2/run/release",
     "batches/batch_007/revision2/run/release",
     "batches/batch_008/revision5/run/release",
-    "batches/batch_009/revision3/run/release",
+    "batches/batch_009/audit_repair_20261030_v2/run/release",
     "batches/batch_010/revision4/run/release",
-    "batches/batch_011/revision3/run/release",
+    "batches/batch_011/audit_repair_20261030_v2/run/release",
     "batches/batch_012/revision3/run/release",
     "batches/batch_013/run/release",
     "batches/batch_014/revision2/run/release",
-    "batches/batch_015/revision3/run/release",
+    "batches/batch_015/audit_repair_20261030_v2/run/release",
     "batches/batch_017/run/release",
     "batches/batch_016/run/release",
-    "batches/batch_018/revision3/run/release",
+    "batches/batch_018/audit_repair_20261030_v2/run/release",
     "batches/batch_019/revision3/run/release",
-    "batches/batch_020/run/release",
+    "batches/batch_020/audit_repair_20261030_v2/run/release",
     "batches/batch_021/revision3/run/release",
-    "batches/batch_022/revision3/run/release",
-    "batches/batch_023/revision2/run/release",
-    "batches/batch_024/run/release",
+    "batches/batch_022/audit_repair_20261030_v2/run/release",
+    "batches/batch_023/audit_repair_20261030_v2/run/release",
+    "batches/batch_024/audit_repair_20261030_v2/run/release",
     "batches/batch_025/revision2/run/release",
-    "batches/batch_026/run/release",
-    "batches/batch_027/revision2/run/release",
-    "batches/batch_029/run/release",
+    "batches/batch_026/audit_repair_20261030_v2/run/release",
+    "batches/batch_027/audit_repair_20261030_v2/run/release",
+    "batches/batch_029/audit_repair_20261030_v2/run/release",
     "batches/batch_028/revision2/run/release",
     "batches/batch_031/revision3/run/release",
-    "batches/batch_030/revision2/run/release",
-    "batches/batch_032/revision3/run/release",
+    "batches/batch_030/audit_repair_20261030_v2/run/release",
+    "batches/batch_032/audit_repair_20261030_v2/run/release",
     "batches/batch_033/revision3/run/release",
-    "batches/batch_034/reviewer_r3/run/release",
+    "batches/batch_034/audit_repair_20261030_v2/run/release",
     "batches/batch_035/revision3/run/release",
     "batches/batch_037/revision2/run/release",
-    "batches/batch_036/revision2/run/release",
+    "batches/batch_036/audit_repair_20261030_v2/run/release",
     "batches/batch_038/run/release",
-    "batches/batch_039/revision2/run/release",
-    "batches/batch_040/revision5/run/release",
+    "batches/batch_039/audit_repair_20261030_v2/run/release",
+    "batches/batch_040/audit_repair_20261030_v2/run/release",
     "batches/batch_041/revision2/run/release",
     "batches/batch_042/revision2/run/release",
     "batches/batch_043/revision2/run/release",
     "batches/batch_045/run/release",
-    "batches/batch_044/revision3/run/release",
+    "batches/batch_044/audit_repair_20261030_v2/run/release",
     "batches/batch_046/revision2/run/release",
     "batches/batch_048/revision2/run/release",
     "batches/batch_047/revision2/run/release",
     "batches/batch_049/revision2/run/release",
-    "batches/batch_050/run/release",
+    "batches/batch_050/audit_repair_20261030_v2/run/release",
     "batches/batch_051/run/release",
     "batches/batch_053/run/release",
     "batches/batch_052/run/release",
@@ -166,11 +170,11 @@
     "batches/batch_067/run/release",
     "batches/batch_061/reviewer_r4/run/release",
     "batches/batch_068/reviewer_r1/run/release",
-    "batches/batch_069/run/release",
+    "batches/batch_069/audit_repair_20261030_v2/run/release",
     "batches/batch_070/reviewer_r1/run/release",
     "batches/batch_071/run/release",
     "batches/batch_072/revision2/run/release",
-    "batches/batch_073/reviewer_r2/run/release",
+    "batches/batch_073/audit_repair_20261030_v2/run/release",
     "batches/batch_074/reviewer_r1/run/release",
     "batches/batch_075/run/release",
     "batches/batch_076/reviewer_r1/run/release",
@@ -180,48 +184,52 @@
     "batches/batch_082/reviewer_r2/run/release",
     "batches/batch_079/reviewer_r1/run/release",
     "batches/batch_081/reviewer_r1/run/release",
-    "batches/batch_084/reviewer_r2/run/release",
-    "batches/batch_086/reviewer_r2/run/release",
+    "batches/batch_084/audit_repair_20261030_v2/run/release",
+    "batches/batch_086/audit_repair_20261030_v2/run/release",
     "batches/batch_083/reviewer_r1/run/release",
     "batches/batch_085/reviewer_r1/run/release",
-    "batches/batch_088/reviewer_r2/run/release",
-    "batches/batch_090/reviewer_r1/run/release",
-    "batches/batch_087/reviewer_r1/run/release",
-    "batches/batch_089/run/release"
+    "batches/batch_088/audit_repair_20261030_v2/run/release",
+    "batches/batch_090/audit_repair_20261030_v2/run/release",
+    "batches/batch_087/reviewer_r2/run/release",
+    "batches/batch_089/run/release",
+    "batches/batch_092/run/release",
+    "batches/batch_094/run/release",
+    "batches/batch_091/run/release",
+    "batches/batch_093/run/release"
   ],
-  "export": "export_auto_71db1e0bd5af53fa",
+  "export": "export_auto_58537c9899f28b16",
   "export_files_sha256": {
     "family_registry.json": "592453c6ac7436165845069d3ec15721d144c5f3d08768efa101945e511aa2eb",
     "licenses/Momentum-Firmware-LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "quarantined.jsonl": "512909caa99e95c088fba5c4afd07eb7eb367e18578ff63aeb77937f83492507",
     "sources_licenses.json": "844d24bca1e74d7e1d16c72e92e7f32df6d0d7c044a6a31bf2c62be45d000615",
-    "test.jsonl": "e5ef071e2bbe9d51b22508f42c14aa50a993f0ac3593e1f6d0c17f71c1c5c67a",
-    "train.jsonl": "6d3403d3174f33b4aad5f8ff5d152778b641595387579e385aaa30d8d55c8923",
-    "validation.jsonl": "1f7ce12db4c1ffa991157dfbd7222144dc1f07d54c6368e7366814be5a5cbc3c"
+    "test.jsonl": "30a5ff5c8d4c3ce4453a21c78144d062e023f14c4a640396cfb81a46acc7c954",
+    "train.jsonl": "0210d672e4e12f51673b559339063d83bc4cf29a077ea46d0dcc7e2edaf22ba4",
+    "validation.jsonl": "1ff6b8a4ed5bfcb668cec04ef929e3b40afd167d9d7325e307f3921fb2f361dd"
   },
-  "export_manifest_sha256": "0219d8b06d56db3af3cebbb506f6ab5913a7d910f47543ee78de98131b4784ce",
+  "export_manifest_sha256": "67053cc2dcb95b4e70c12bee6268e92a60d91b360d82655dae9cd4ceda127e26",
   "family_registry_sha256": "592453c6ac7436165845069d3ec15721d144c5f3d08768efa101945e511aa2eb",
-  "generation": "native gpt-6-luna medium agents",
+  "generation": "native gpt-6-luna medium authors;40 independently verified gpt-6.1-sol medium audit revisions",
   "historical_export_accepted": 311,
   "omitted": 4,
   "quality_quarantined": 4,
   "quarantine": "quarantine_v11.json",
   "quarantine_sha256": "76561cab50f16b3c401c2be9f8dcaf627810065fb948f08e08d222880f5e677d",
   "qwen_calls": 0,
-  "rejected_candidate_count": 29,
+  "rejected_candidate_count": 28,
   "rejected_initial_versions": 56,
-  "remaining": 1242,
+  "remaining": 1230,
   "reproducibility": "byte-identical aggregate reuse using saved registry snapshot and reversed input order",
-  "review": "separate native gpt-6-luna medium agent",
-  "selected_candidate_count": 591,
+  "review": "separate native reviewers;40 audit revisions verified by independent session01a18ba5-6044-75e2-8e60-36fbe442b32e",
+  "selected_candidate_count": 602,
   "selected_release_manifests": [
     {
-      "manifest_sha256": "7825b70dda41a9aca60d10060e056ccf3ac3d6e151ce8b410a04cb990ebb50d8",
-      "path": "batches/batch_001/run/release"
+      "manifest_sha256": "0e96e9989a951734f9274e96dfaf7b56c7697b39ec91229790ca812508d6c8d0",
+      "path": "batches/batch_001/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "3a5d5ea2db1779ad9ff8c86251065997bb8a32ea0c9b95a47ed1d4ba96954c45",
-      "path": "batches/batch_002/revision3/run/release"
+      "manifest_sha256": "2a1a3576e70eeaa51838d2ab27dddff32995435da62ec52af32a793d32efb83b",
+      "path": "batches/batch_002/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "2578ff82d84fd54e457fc1612503e4e85294c6289ba8b5a3be2f1392363f59a9",
@@ -232,12 +240,12 @@
       "path": "batches/batch_004/revision2/run/release"
     },
     {
-      "manifest_sha256": "00c5e24e3502475be12e412aeb1e13f6a3463396511e07db87c93514eed4f2bd",
-      "path": "batches/batch_005/revision3/run/release"
+      "manifest_sha256": "fce1170793847b05f2f64bfdbf63f0ffec8ec90814a6bda85196ba5916824673",
+      "path": "batches/batch_005/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "4ddbc3f91a3eac2e4cf2d3fb6d9c6b7367ad2bf6824ebd0987158337a22b484d",
-      "path": "batches/batch_006/revision2/run/release"
+      "manifest_sha256": "27b44dc2496f0bdd7a5bcd3d8bbe62fcbbc7a6eaf2c20b769ec77aeef31bb2e2",
+      "path": "batches/batch_006/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "73bea810c074940f912c5c7887c1e4c81c04e8feb88e50477029da6ba036d79e",
@@ -248,16 +256,16 @@
       "path": "batches/batch_008/revision5/run/release"
     },
     {
-      "manifest_sha256": "c255987a8d88da04a2c210438f61485dd79fc07d3cf0d2ad812e648fe3ec80c7",
-      "path": "batches/batch_009/revision3/run/release"
+      "manifest_sha256": "4f871dcae2912a5bb77b43661cf11fce000746021499c3e63f973be95fc3d36c",
+      "path": "batches/batch_009/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "ac2375965127e0c9384c91748ae24bd1bd56193b8f5389065a743c58c9bec005",
       "path": "batches/batch_010/revision4/run/release"
     },
     {
-      "manifest_sha256": "20ab22cd6c44585fad7ce44bbc1759c4f96bca33ff5b08d6480c47b11507125b",
-      "path": "batches/batch_011/revision3/run/release"
+      "manifest_sha256": "f599a923e42c828aebadc5ba2885fa368ea6b2ed1eb76e0aef46ee630c63f8e6",
+      "path": "batches/batch_011/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "d629e9279b939d5cd365a5801e334bb2889adb893bf86b411a652881af81f1da",
@@ -272,8 +280,8 @@
       "path": "batches/batch_014/revision2/run/release"
     },
     {
-      "manifest_sha256": "85fc371347fe18d20a9ffb4142b850f4237007ac299102b8464ced6f7a60fb23",
-      "path": "batches/batch_015/revision3/run/release"
+      "manifest_sha256": "52b92c032436672ad9ce6c779c6c302a6e21c496aa8d7f1fed2e4ff7b050a1ce",
+      "path": "batches/batch_015/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "d74c09f61e94f58e3e1d8d793b89efc29801202cd5545678b3a2780f2813665b",
@@ -284,48 +292,48 @@
       "path": "batches/batch_016/run/release"
     },
     {
-      "manifest_sha256": "6385b144787e73fe653dc62340a97b0044320909dffd0be3da71728758869546",
-      "path": "batches/batch_018/revision3/run/release"
+      "manifest_sha256": "fe131f75f9c5f96d2f282c055d3a487ece622d28fdf792e740188f6bdb29c246",
+      "path": "batches/batch_018/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "9add59a2baaaaa1175f8a1c2f6967b44ced11513ad730210e68432d4039ce89a",
       "path": "batches/batch_019/revision3/run/release"
     },
     {
-      "manifest_sha256": "5d1838d610df30647f4c85a0ede6786521a3aaa8af1111916c49270a17bdc654",
-      "path": "batches/batch_020/run/release"
+      "manifest_sha256": "d7908dd44bf5d7e6bf23261ab4cdbc273904e11630cdc1e21d9a87f6439ff60d",
+      "path": "batches/batch_020/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "8f74850d8a257a2272519de1b56871889b1e13590912296fa4f76062d498bd04",
       "path": "batches/batch_021/revision3/run/release"
     },
     {
-      "manifest_sha256": "dbe6d3e9a1463dc56b82f0546f756372fd356064aa981dd9701099b40760b774",
-      "path": "batches/batch_022/revision3/run/release"
+      "manifest_sha256": "caa6799d71f7890c87b31f5a8c5762d5f21fa205b3a0d508110282953e86fb09",
+      "path": "batches/batch_022/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "61971412cb6126e79ed019d84cd9721363f27284f2faf4966cad03315571c6a5",
-      "path": "batches/batch_023/revision2/run/release"
+      "manifest_sha256": "c44cd98c0f7b0a20cd0fd2f206afdef819eb65b0f07389513f0ef6bb3e9bec33",
+      "path": "batches/batch_023/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "673e8da7f6e283f879858bd0e2e585440912a90d392010d4c86c6f9521a0c1c1",
-      "path": "batches/batch_024/run/release"
+      "manifest_sha256": "32755ac89962cdad3b866a3ae14da1d6cad4e08dd2e6644e9742e3b0289a8565",
+      "path": "batches/batch_024/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "699ba2679030869274c9a5086102658cea57948ef8d339747f8abee908f9f22b",
       "path": "batches/batch_025/revision2/run/release"
     },
     {
-      "manifest_sha256": "905094d846c92a1c26d6d4d5fafed154056b0aa7036506d30412ef44a505b372",
-      "path": "batches/batch_026/run/release"
+      "manifest_sha256": "04aaa8a31313243d6e2d330acfcc2b1da4616b1feaf2710bd33c5f65f4edda68",
+      "path": "batches/batch_026/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "ecf64b76b22c6aec9559b5101e9ca6dceaf3239502d4a0345f22a327c9703f47",
-      "path": "batches/batch_027/revision2/run/release"
+      "manifest_sha256": "3ea91db2379d57d2107f982615d0fda64252f6b998ff3c8d6b2e09e1ff071a54",
+      "path": "batches/batch_027/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "e41899075d2142b9ac145359a37421ff0f7f94fb955a645e9d918773da003c8f",
-      "path": "batches/batch_029/run/release"
+      "manifest_sha256": "49775601e2080e766abb891b372d6bf849f4110e340edf99e5f9b25d3c29e178",
+      "path": "batches/batch_029/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "462bb5aaf6f3fd92346030667821b8b33177cd97fb1a66da588f04b2341e85f5",
@@ -336,20 +344,20 @@
       "path": "batches/batch_031/revision3/run/release"
     },
     {
-      "manifest_sha256": "5b55186dff8a6a875c30a2a89355e29bb3d3a4d21dd01c455e62234cb59a8a89",
-      "path": "batches/batch_030/revision2/run/release"
+      "manifest_sha256": "d34960d884c6fe12cf828e8b12c83f0058608241ae3b59fa1fae4aee14aa8f92",
+      "path": "batches/batch_030/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "2ddd61108c64a9a8d917428ee7b2f099baddd8fb5d23a9b2f33793050c138cc0",
-      "path": "batches/batch_032/revision3/run/release"
+      "manifest_sha256": "54380c50cc0358f290471e79406fb4e73ab6c308a623a89277239b47bd67c8ab",
+      "path": "batches/batch_032/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "d8ed8159fdb234ea8ae6976f7007721b02842e7b93507118f129502ec1624734",
       "path": "batches/batch_033/revision3/run/release"
     },
     {
-      "manifest_sha256": "084c13eb906a80a8ac39acf84b46f5709565e652bd79afd9b07888bbfd8a3e6c",
-      "path": "batches/batch_034/reviewer_r3/run/release"
+      "manifest_sha256": "15d52497de70619f43bf485d6016a79552e66853856b4edf9fb4635b229d8b8d",
+      "path": "batches/batch_034/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "ce7129ef48e2c3c10e71692b7d10655c59fc719b1beefc480ea88c9b2590d247",
@@ -360,20 +368,20 @@
       "path": "batches/batch_037/revision2/run/release"
     },
     {
-      "manifest_sha256": "aaf4c305543e8d9f76e9a22349f32731af38945563acfb1058a4a6fb782cad24",
-      "path": "batches/batch_036/revision2/run/release"
+      "manifest_sha256": "5795e204b7d72bb0149c583ee15e3ff3fd7ec0a06ba5816e5a140eb5da2f9c62",
+      "path": "batches/batch_036/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "9c0e2772d0e85009535c58ba2a6eaad983ede36b4fbc7e298f86034f743ef4f9",
       "path": "batches/batch_038/run/release"
     },
     {
-      "manifest_sha256": "e080f0957fb2a1a81fa70df0e3772fa97e547b362401149c4eccc86122345f3e",
-      "path": "batches/batch_039/revision2/run/release"
+      "manifest_sha256": "1c703c0ec2bcb1282a812c9863d7254f10eabc89ecfc425820f704ebc3bab4d0",
+      "path": "batches/batch_039/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "c2e56234befd339108cbd3847312b0a09b1bca7bbf6fdd6b67d5a0e5e9c70033",
-      "path": "batches/batch_040/revision5/run/release"
+      "manifest_sha256": "7a9e91934adb8e5ccb1ce8c05d7cc46c2f38407794c7071e70053cc38039d1c6",
+      "path": "batches/batch_040/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "6756355b6d0f3b1f7a716fea34c59738a83f57603f43f6aae2f5a5a06a926621",
@@ -392,8 +400,8 @@
       "path": "batches/batch_045/run/release"
     },
     {
-      "manifest_sha256": "f4fc5a15091032b3714f93f443e9202599134bcf6ef84a0875922a6652386d3a",
-      "path": "batches/batch_044/revision3/run/release"
+      "manifest_sha256": "0fda6721fd7a20c87bef75abe3e9a3ec2663b4d0755d31acc60a07da001a12a8",
+      "path": "batches/batch_044/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "5fe892fc776c2ff13edc9b4242d020ebe72a50d7e5c0723e31db95f7ae6c04b4",
@@ -412,8 +420,8 @@
       "path": "batches/batch_049/revision2/run/release"
     },
     {
-      "manifest_sha256": "bb2ac0589734e1ab45c4c607c2f11f885c94fbd4a0a51ff13c6fc458b0748494",
-      "path": "batches/batch_050/run/release"
+      "manifest_sha256": "0d3a449573cc55ea4daf11209edd5c712775d8a9990c3fc3bcae3302002f0442",
+      "path": "batches/batch_050/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "c5074e0f5d5025beb3587c61ee7d60cd96744d739b6093fc252ac0103e4fb6ec",
@@ -484,8 +492,8 @@
       "path": "batches/batch_068/reviewer_r1/run/release"
     },
     {
-      "manifest_sha256": "cb9c9252898523d4ea77dbd716a8b10f2dd618cbd5eb071c3107756e04797bbf",
-      "path": "batches/batch_069/run/release"
+      "manifest_sha256": "e09d329142f9826292d7812f3a2d1a5a8770e67e99d5830ee11cf5349ebf3ba7",
+      "path": "batches/batch_069/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "b7e82f9c4aba3665cd78f66e459bcfabcbe8a2ffa607d78f8bc142128e8d1fb9",
@@ -500,8 +508,8 @@
       "path": "batches/batch_072/revision2/run/release"
     },
     {
-      "manifest_sha256": "9aa81c32156ce8e2bf73cf4fffc4e0d9936f4c813377ffa365ae2766bff6e133",
-      "path": "batches/batch_073/reviewer_r2/run/release"
+      "manifest_sha256": "b2e2fdd1ca143751ef6321c7ea687e9045af3b1116e1463da62633da0aded8c4",
+      "path": "batches/batch_073/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "9a1fcb871500340df855fedfb244b8d089631851298c7e6fc2edc974ffd97dfc",
@@ -540,12 +548,12 @@
       "path": "batches/batch_081/reviewer_r1/run/release"
     },
     {
-      "manifest_sha256": "234d8314e36e14b599c84d143f18f6e87d2cd9bb0ec1a8816f4e511d48ca995b",
-      "path": "batches/batch_084/reviewer_r2/run/release"
+      "manifest_sha256": "d03afb4f12f1df2ac05e16dc23175eee7c2c405f56a5aae73c184284c3495029",
+      "path": "batches/batch_084/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "07002835cd15d351105703e4c7669d6c3e7bc6862c80db90fd1f865150934232",
-      "path": "batches/batch_086/reviewer_r2/run/release"
+      "manifest_sha256": "e3b983b2f2be4332a4edf4a2fd44d6db85b48fcfa40ee99cd4206b3eaae1db96",
+      "path": "batches/batch_086/audit_repair_20261030_v2/run/release"
     },
     {
       "manifest_sha256": "d4dc2e421c3b172d4a3a5c0026ddcd1d2ef8224b2d5a6e2d182e9555b0d73386",
@@ -556,23 +564,39 @@
       "path": "batches/batch_085/reviewer_r1/run/release"
     },
     {
-      "manifest_sha256": "2ff9ffcdb982d5f7a59ad7a6401324223426e4831c0b70dbea00379c772ea24a",
-      "path": "batches/batch_088/reviewer_r2/run/release"
+      "manifest_sha256": "bdd6606d6ad0c686e124c4780daf7eb56f087f726be46ff68cd809aae2534bd9",
+      "path": "batches/batch_088/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "6c18370d8af2f52743900524f6182c6d9c50c712480d42f390ec3ff9ac85a797",
-      "path": "batches/batch_090/reviewer_r1/run/release"
+      "manifest_sha256": "b67509efb49bbb2c051530221f607a18726120d711ff5494055854ac5e7da2a9",
+      "path": "batches/batch_090/audit_repair_20261030_v2/run/release"
     },
     {
-      "manifest_sha256": "c4366d8a272d96ddf78a504b55c24a687a185ecf0ff9d27b5e448a59d5b50fec",
-      "path": "batches/batch_087/reviewer_r1/run/release"
+      "manifest_sha256": "615cb77dc44d249dbe6d6024d33e785a353b4acc662ab4035d76f2bbadd45024",
+      "path": "batches/batch_087/reviewer_r2/run/release"
     },
     {
       "manifest_sha256": "f06e95fbbc72817b5501e9ef4bffe794d77e6ad6b85c2789aa80efb813772fa2",
       "path": "batches/batch_089/run/release"
+    },
+    {
+      "manifest_sha256": "8215b990a6fd82626fda9d6b6aebbf60c0cc713915b86ce5f6b2a35a2bb68a49",
+      "path": "batches/batch_092/run/release"
+    },
+    {
+      "manifest_sha256": "6e41bef681818fa359cdfde159c25098f41c2103974edd7a8940de85ec90ba4d",
+      "path": "batches/batch_094/run/release"
+    },
+    {
+      "manifest_sha256": "8b66d6a572c2068a1f083b614a18b1e5ae6561d0c17d00d605936acb2902cf67",
+      "path": "batches/batch_091/run/release"
+    },
+    {
+      "manifest_sha256": "794ee4ced3f1584c3dfec8de6344ffa9f491ae3188a50c2f4d10c40a8f4591a0",
+      "path": "batches/batch_093/run/release"
     }
   ],
-  "status": "B089: both bounded worker protocol apps passed fresh SDK verification and independent semantic review. The drain/close example accounts for every job result and CLOSE_ACK before teardown; the prepare/abort/commit example mutates committed state only after matching COMMIT. Protocol reducer checks are host-only; no RTOS/device execution is claimed. Selected-evidence audit passed. Current accepted total 558 (train 369, validation 98, test 91).",
+  "status": "Audit repair complete:33 held rows corrected and7 advisories addressed;40 independently verified revisions admitted across29 replacement batches. Full selected-evidence audit passed;530 other rows unchanged. Device/RTOS/full-callchain behavior remains unverified.",
   "target": 1800,
-  "unique_answer_count": 506
+  "unique_answer_count": 520
 }

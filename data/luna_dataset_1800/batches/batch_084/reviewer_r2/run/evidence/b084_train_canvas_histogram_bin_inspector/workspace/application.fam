@@ -1,8 +1,0 @@
-App(
-    appid="b084_train_canvas_histogram_bin_inspector",
-    name="Histogram Bin Inspector",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b084_train_canvas_histogram_inspector_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

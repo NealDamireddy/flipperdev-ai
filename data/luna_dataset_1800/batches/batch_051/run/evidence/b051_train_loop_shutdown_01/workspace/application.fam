@@ -1,8 +1,0 @@
-App(
-    appid="b051_train_loop_shutdown_01",
-    name="b051_train_loop_shutdown_01 Queue Dispatch",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b051_train_loop_shutdown_01_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

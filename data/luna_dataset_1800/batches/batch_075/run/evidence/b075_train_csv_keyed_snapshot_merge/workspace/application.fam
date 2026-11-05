@@ -1,8 +1,0 @@
-App(
-    appid="b075_csv_keyed_merge",
-    name="CSV Keyed Snapshot Merger",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b075_csv_keyed_merge_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":500.87,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b001_val_semaphore_02.fap","sha256":"9126330dd92f707fd02e131c39629ffab6979c73d176d072c840f88d661f2421","size_bytes":1268}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

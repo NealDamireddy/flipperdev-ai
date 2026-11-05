@@ -1,3 +1,0 @@
-# Batch 076 novelty card
-
-- `b076_test_ir_sirc20_extended_address_catalog_01` — nearest selected IR decoder rows are `b037_test_ir_sirc_01` (single 12-bit SIRC decode), `b045_test_ir_stream_01` (same-handler sequential full NEC frames), and `b057_test_ir_press_journal_01` (offline repeat aggregation). This card uses the protocol's 20-bit variant to preserve and distinguish a 13th address bit across two fixed records that share the same command and low 12 address bits. The independent fixed timing fixture tests SIRC20 field extraction and same-handler message ownership; it is not a command/address value substitution or an encoder/decoder self-roundtrip.

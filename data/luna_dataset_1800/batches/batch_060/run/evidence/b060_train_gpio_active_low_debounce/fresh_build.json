@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":556.8,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b060_train_gpio_active_low_debounce.fap","sha256":"b03d8e849b640142711cfccee5e834c9c7ce08f59e8295f169f631eff3f916af","size_bytes":948}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

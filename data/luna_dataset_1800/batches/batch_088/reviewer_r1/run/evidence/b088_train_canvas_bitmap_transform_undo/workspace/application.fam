@@ -1,8 +1,0 @@
-App(
-    appid="b088_train_canvas_bitmap_transform_undo",
-    name="Bitmap Transform and Undo",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b088_train_canvas_bitmap_transform_undo_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

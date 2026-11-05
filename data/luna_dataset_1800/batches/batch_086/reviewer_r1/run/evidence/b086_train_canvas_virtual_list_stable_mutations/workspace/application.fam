@@ -1,8 +1,0 @@
-App(
-    appid="b086_train_canvas_virtual_list_stable_mutations",
-    name="Virtual List with Stable Mutations",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b086_train_canvas_virtual_list_mutations_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

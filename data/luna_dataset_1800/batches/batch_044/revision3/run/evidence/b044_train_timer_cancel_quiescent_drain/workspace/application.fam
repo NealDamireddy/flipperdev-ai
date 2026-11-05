@@ -1,8 +1,0 @@
-App(
-    appid="b044_train_timer_cancel_quiescent_drain",
-    name="b044_train_timer_cancel_quiescent_drain",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b044_train_timer_cancel_quiescent_drain_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

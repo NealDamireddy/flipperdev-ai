@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":555.09,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b032_train_property_hierarchical_passthrough.fap","sha256":"b0ba3387c5c472b3f820e76e928f40f8bb9e7c1093f05c92bfa7cb06cdd6c165","size_bytes":1848}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

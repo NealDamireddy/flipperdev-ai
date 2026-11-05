@@ -1,8 +1,0 @@
-App(
-    appid="b064_test_manchester_invalid_transition_recovery_01",
-    name="b064_test_manchester_invalid_transition_recovery_01 Invalid Transition Recovery",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b064_test_manchester_invalid_transition_recovery_01_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

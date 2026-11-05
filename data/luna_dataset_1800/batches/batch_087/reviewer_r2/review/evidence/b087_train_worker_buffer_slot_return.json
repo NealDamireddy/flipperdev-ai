@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b087_train_worker_buffer_slot_return",
+  "answer_sha256": "a5bce410f4a4c41f7b1916f4b9063ec6081ad27ade6602c9a98a8e737c731d3a",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK, provenance/API, and resource diagnostics pass. Independent review confirms slot bytes remain unchanged while leased, claim requires increasing nonzero generation, completion requires matching kind/slot/generation/checksum before releasing, and slot 0 is rewritten only after both initial returns are collected. STOP_ACK is checked, worker joins, queues drain, then resources are freed. Exact state reducer host report passes; no RTOS execution is simulated.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b087_train_worker_buffer_slot_return.json",
+  "verification_sha256": "1278d81d2b8ae1d4b91e3b5b8d7295c38b2d4890a273b6bfccef90141e7c6b1b",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "host_reducer_report": "../../../../host_oracle_trial/b087_revision2_models/report.json",
+  "host_reducer_report_sha256": "0bc471d82011e7629e10b892a4c035380987a9b1a8e2196ce8049384e8c6c764",
+  "runtime_limit": "Only exact extracted reducer/state functions were host-compiled and executed; no Thread, MessageQueue, RTOS, or device behavior was run."
+}

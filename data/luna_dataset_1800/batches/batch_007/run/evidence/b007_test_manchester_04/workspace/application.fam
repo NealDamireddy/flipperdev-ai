@@ -1,6 +1,0 @@
-App(
-    appid="b007_test_manchester_04",
-    name="Manchester Decode Bits",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_test_manchester_04_main",
-)

@@ -1,6 +1,0 @@
-App(
-    appid="b007_test_manchester_03",
-    name="Manchester Transition Finish",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_test_manchester_03_main",
-)

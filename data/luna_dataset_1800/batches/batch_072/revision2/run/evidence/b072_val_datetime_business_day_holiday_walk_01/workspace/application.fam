@@ -1,8 +1,0 @@
-App(
-    appid="b072_val_datetime_business_day_holiday_walk_01",
-    name="b072_val_datetime_business_day_holiday_walk_01 Business Calendar",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b072_val_datetime_business_day_holiday_walk_01_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

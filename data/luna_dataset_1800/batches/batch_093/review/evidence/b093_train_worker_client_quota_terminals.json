@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b093_train_worker_client_quota_terminals",
+  "answer_sha256": "3d81c0e2ac9c0317240eb55a9118a27040858d58e895bdd01c5d0d114b92e86b",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently checked each unique request ID receives one terminal result, over-quota denial preserves usage/remaining, unknown client is reported, and only accepted amounts mutate per-client usage. STOP is ordered after all five requests and acknowledges processed count 5. Queues have capacity for all fixed inputs/outputs and are drained after join. Exact reducer check passes; no RTOS execution is claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b093_train_worker_client_quota_terminals.json",
+  "verification_sha256": "20856fdd623bd40cf3414076599ce70cb5de6119f527d80d6b4478dc7d6a5386",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "exact_reducer_report": "host_model_report.json",
+  "exact_reducer_report_sha256": "08d4430ad6d7d0ae91a12413312933b120e0997e58d3f5da1dbfd810b6e4980c",
+  "runtime_limit": "Exact extracted reducers only; no RTOS/thread/message-queue execution was simulated."
+}

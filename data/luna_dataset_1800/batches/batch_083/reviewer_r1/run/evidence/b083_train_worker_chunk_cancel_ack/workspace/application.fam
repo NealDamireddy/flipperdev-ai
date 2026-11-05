@@ -1,8 +1,0 @@
-App(
-    appid="b083_train_worker_chunk_cancel_ack",
-    name="b083_train_worker_chunk_cancel_ack Worker Protocol",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b083_train_worker_chunk_cancel_ack_app",
-    stack_size=3072,
-    fap_category="Examples",
-)

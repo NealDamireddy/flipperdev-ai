@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":587.66,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b059_val_nfc_3a_cuid_sak_01.fap","sha256":"705abcb866fb8a2858321fd85c88045a12c05ecb6bf9e54e6b08bd0a39b6f00f","size_bytes":1732}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":607.21,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b030_train_scene_capture_draft_restore.fap","sha256":"96b9d031a6aeb02fe8ada7bd611aefaed153564231f14c30d8a6487e24a03855","size_bytes":2664}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

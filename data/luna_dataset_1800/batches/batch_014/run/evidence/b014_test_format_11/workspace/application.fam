@@ -1,6 +1,0 @@
-App(
-    appid="b014_test_format_11",
-    name="Format Missing Key Read Can Recover After Rewind",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b014_test_format_11_main",
-)

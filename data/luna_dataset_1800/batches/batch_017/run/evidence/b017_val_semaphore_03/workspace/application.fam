@@ -1,6 +1,0 @@
-App(
-    appid="b017_val_semaphore_03",
-    name="Semaphore Concurrency 3",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b017_val_semaphore_03_main",
-)

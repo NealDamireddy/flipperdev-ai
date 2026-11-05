@@ -1,0 +1,63 @@
+{
+  "batch_id": "batch_024",
+  "families": [
+    {
+      "behavior": "Create a complete external app that maintains the latest four unsigned sensor readings in a fixed-capacity circular SimpleArray. After inserting two new readings, calculate the retained minimum, maximum, and integer mean.",
+      "candidate_id": "b024_train_array_01",
+      "family": "scale_simple_array",
+      "sources": [
+        "lib/toolbox/simple_array.h",
+        "lib/toolbox/simple_array.c",
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete app that snapshots two named telemetry records in a SimpleArray with custom init, deep-copy, and reset callbacks. Updating one live label and value must leave the copied snapshot unchanged, and all owned strings must be released.",
+      "candidate_id": "b024_train_array_02",
+      "family": "scale_simple_array",
+      "sources": [
+        "lib/toolbox/simple_array.h",
+        "lib/toolbox/simple_array.c",
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an external app using a fixed SimpleArray byte workspace to parse a six-byte telemetry packet and then reuse the storage for a shorter three-byte status packet. Verify the decoded fields and ensure every read stays inside the current initialized count.",
+      "candidate_id": "b024_train_array_03",
+      "family": "scale_simple_array",
+      "sources": [
+        "lib/toolbox/simple_array.h",
+        "lib/toolbox/simple_array.c",
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external app that sorts a fixed calibration threshold table stored in SimpleArray and classifies a measurement by its insertion band. For thresholds 42, 10, 50, 20, and 32, place sample 37 between the correct adjacent values.",
+      "candidate_id": "b024_train_array_04",
+      "family": "scale_simple_array",
+      "sources": [
+        "lib/toolbox/simple_array.h",
+        "lib/toolbox/simple_array.c",
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an external app that truncates a user-visible device label to six complete UTF-8 codepoints and appends an ellipsis only when truncation is needed. Reject an incomplete multibyte sequence without changing the output string. Also reject invalid UTF-8 scalar encodings (overlong, surrogate and above U+10FFFF), validating bytes beyond the selected prefix before publication.",
+      "candidate_id": "b024_train_string_01",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.c",
+        "furi/core/string.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

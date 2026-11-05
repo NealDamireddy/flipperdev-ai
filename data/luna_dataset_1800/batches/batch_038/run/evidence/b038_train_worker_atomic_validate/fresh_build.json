@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":560.58,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b038_train_worker_atomic_validate.fap","sha256":"e883c91149ec9004174d1d79fbb452478d07de4523421be630945f714efa1689","size_bytes":1724}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":583.75,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b083_train_worker_chunk_cancel_ack.fap","sha256":"dac4b2203653ce27f44727461017f4d94609825cd16d779552208188bd28bc85","size_bytes":3160}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

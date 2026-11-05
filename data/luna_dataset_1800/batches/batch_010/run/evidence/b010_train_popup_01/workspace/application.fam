@@ -1,8 +1,0 @@
-App(
-    appid="b010_train_popup_01",
-    name="b010_train_popup_01 GUI Workflow",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b010_train_popup_01_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

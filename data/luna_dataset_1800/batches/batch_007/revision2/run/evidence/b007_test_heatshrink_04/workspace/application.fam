@@ -1,6 +1,0 @@
-App(
-    appid="b007_test_heatshrink_04",
-    name="Heatshrink Stream Decode",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_test_heatshrink_04_main",
-)

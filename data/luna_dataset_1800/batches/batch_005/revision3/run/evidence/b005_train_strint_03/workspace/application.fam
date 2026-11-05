@@ -1,8 +1,0 @@
-App(
-    appid="b005_train_strint_03",
-    name="b005_train_strint_03 Utility Check",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b005_train_strint_03_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

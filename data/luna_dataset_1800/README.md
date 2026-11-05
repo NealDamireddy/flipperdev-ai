@@ -2,7 +2,7 @@
 
 Production continues toward **1,800 accepted examples**: 1,440 train, 180 validation, and 180 test. This is an incomplete, resumable dataset. Read `progress.json` for the current accepted counts, selected release paths, quarantine manifest, and export directory. Historical exports and failed revisions remain preserved; do not use the original `export/` as the current dataset or add counts across revisions.
 
-Native GPT-6-Luna medium agents author candidates. A separate native Luna medium session reviews them and owns SDK builds and publication. No Qwen generation is used. Saved native-agent outputs are replayed through the verification pipeline.
+Native GPT-6-Luna medium agents author candidates. A separate native Luna medium session reviews them and owns SDK builds and publication. No Qwen generation is used. Saved native-agent outputs are replayed through the verification pipeline. Audit corrections may be authored by native GPT-6.1-Sol medium agents, with explicit original Luna parent provenance and a separate independent verification session; see `DATASET_PIPELINE.md` for the repair admission rules.
 
 ## Acceptance and evidence
 

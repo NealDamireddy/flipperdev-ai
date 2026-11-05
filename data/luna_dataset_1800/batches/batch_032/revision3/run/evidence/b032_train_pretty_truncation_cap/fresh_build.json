@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":558.0,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b032_train_pretty_truncation_cap.fap","sha256":"d46bb0e7ab5c66a9786098709a2ee597d7e037611772ea5d5a4cc65466543092","size_bytes":1768}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

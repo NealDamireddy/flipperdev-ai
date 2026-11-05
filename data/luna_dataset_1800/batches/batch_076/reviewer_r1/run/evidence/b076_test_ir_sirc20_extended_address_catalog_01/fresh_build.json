@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":642.51,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b076_test_ir_sirc20_extended_address_catalog_01.fap","sha256":"54d09cfc1bb636395a9834fe2cabd78802eeebce3da6f69771411d9b72048142","size_bytes":1652}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

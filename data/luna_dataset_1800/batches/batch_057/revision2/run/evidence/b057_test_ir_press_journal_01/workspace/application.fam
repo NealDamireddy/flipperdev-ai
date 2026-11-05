@@ -1,8 +1,0 @@
-App(
-    appid="b057_test_ir_press_journal_01",
-    name="b057_test_ir_press_journal_01 Offline Press Journal",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b057_test_ir_press_journal_01_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

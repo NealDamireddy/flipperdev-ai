@@ -1,8 +1,0 @@
-App(
-    appid="b032_train_property_single_key_string",
-    name="b032_train_property_single_key_string",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b032_train_property_single_key_string_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

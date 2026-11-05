@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":653.53,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b073_shell_tokenizer.fap","sha256":"97bd6f8f19207212f4b234ed69c81bfbe34ab8c184f4e276fb33686ee7141a64","size_bytes":2428}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":563.03,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b022_train_strint_01.fap","sha256":"e702d9eefebfd6d3f33e3b839e5832a87ffb2e8cdfbecd1e4f675de8e2b2747b","size_bytes":1224}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

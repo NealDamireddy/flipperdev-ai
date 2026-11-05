@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b092_train_canvas_hierarchical_tree_browser",
+  "answer_sha256": "f58cb97bc63dbb59332cea3738e7874c17bf03f2ba150353cbce10bb7ef550d7",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently checked fixed child/sibling/parent topology and bounded traversal. The prescribed Down/Right/Down selects Drafts; Left collapses Projects and selects its parent; re-expansion preserves the tree. Navigation clamps at visible ends. Callback copies InputEvent into bounded queue; app alone mutates model under mutex; draw snapshots via zero-timeout lock and renders after release; teardown detaches/frees viewport before callback state. Exact C model fragment compiled and ran with pinned Input definitions. No GUI/device runtime claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b092_train_canvas_hierarchical_tree_browser.json",
+  "verification_sha256": "fe407837ebf925794248b0af360e45dab710703d4fc6a3ab21c87aa64a60ce67",
+  "source_binding": {
+    "applications/services/gui/canvas.c": "59c5b1121374a91769f083744af830ba22d18f5805471821afa71aa20217188f",
+    "applications/services/gui/canvas.h": "026a7c6d741cbd3600617ded944b2a9645118bc6f5152191ff87f773a5be1ea6",
+    "applications/services/gui/view_port.c": "b83c7da976e00d97dcb6729ba1313b8292b48548dde64e02d79e6e3cd84ceaa4",
+    "applications/services/gui/view_port.h": "e6845b5b3bbb89c1dd59727a9132f8143bb257636dc0ac492b3bd1b2f51f4ecd"
+  },
+  "exact_c_model_report": "../../host_oracle_trial/gui_model_support/run14/report.json",
+  "exact_c_model_report_sha256": "595709ec6a6e24233274bf9308bb382d1ce0799a0e669e47d876779d690623be",
+  "runtime_limit": "Exact extracted C model/state transitions only; no GUI, mutex implementation, RTOS, or device runtime executed."
+}

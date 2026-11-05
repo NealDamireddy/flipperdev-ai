@@ -1,6 +1,0 @@
-App(
-    appid="b007_val_value_index_03",
-    name="Float Index Tolerance",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_val_value_index_03_main",
-)

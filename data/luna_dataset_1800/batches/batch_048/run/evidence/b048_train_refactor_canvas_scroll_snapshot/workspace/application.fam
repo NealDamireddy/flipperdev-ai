@@ -1,8 +1,0 @@
-App(
-    appid="b036_train_canvas_scroll_sections",
-    name="b036_train_canvas_scroll_sections",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b036_train_canvas_scroll_sections_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

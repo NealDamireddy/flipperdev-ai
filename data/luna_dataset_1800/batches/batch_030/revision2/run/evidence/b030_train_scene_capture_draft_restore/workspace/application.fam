@@ -1,8 +1,0 @@
-App(
-    appid="b030_train_scene_capture_draft_restore",
-    name="b030_train_scene_capture_draft_restore",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b030_train_scene_capture_draft_restore_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

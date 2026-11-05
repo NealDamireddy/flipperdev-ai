@@ -1,6 +1,0 @@
-App(
-    appid="b014_test_format_10",
-    name="Format Append After Read By Seeking To End",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b014_test_format_10_main",
-)

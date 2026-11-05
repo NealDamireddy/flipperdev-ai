@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":561.31,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b044_train_timer_rearm_new_generation.fap","sha256":"c92c32c596164639264e6828e87e840428ee9449576944d6c495cc195332f075","size_bytes":1652}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

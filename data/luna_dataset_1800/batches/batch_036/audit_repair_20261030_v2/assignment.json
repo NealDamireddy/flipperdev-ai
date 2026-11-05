@@ -1,0 +1,77 @@
+{
+  "batch_id": "batch_036",
+  "families": [
+    {
+      "behavior": "Build an interactive 4-by-3 parts checklist using a direct ViewPort and Canvas. Arrow events move the selected cell but clamp at grid edges; OK toggles that cell's checked state; short Back clears the checklist and long Back exits. Draw the selected cell and all checked cells from synchronized app state. Process the keys delivered by ViewPort after its configured horizontal-orientation mapping; do not claim which raw physical key a device reports. Register callbacks and initialize state before GUI attachment, and remove the viewport before freeing callback state.",
+      "candidate_id": "b036_train_canvas_grid_checklist",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a Canvas text-entry tool using ViewPort's ASCII callback. Accept a six-character hexadecimal draft, use ASCII Backspace to edit and Enter to commit, and display the last committed three-byte RGB value. Invalid length or a non-hex character must leave the previous bytes unchanged and show an error. Short Back clears the draft; long Back exits. Queue copied callback events without blocking the GUI thread, update state on the app thread, and preserve callback context until after viewport removal. Track discarded overlength characters so Enter never commits a truncated draft. Backspace first removes discarded characters before editing stored bytes; if the overflow counter saturates, require Short Back to reset the draft.",
+      "candidate_id": "b036_train_canvas_hex_entry",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a direct ViewPort diagnostic that sets `ViewPortOrientationVertical` before GUI attachment and displays the `InputEvent.key`, type, sequence source, and counts received by its input callback. Treat displayed keys as the post-ViewPort mapping. The pinned source maps hardware Up→Right, Down→Left, Right→Down, and Left→Up for vertical orientation; non-hardware sequence sources bypass that mapping. Do not assert physical key behavior or hand-orientation changes. Exit on long Back and detach before freeing the callback context.",
+      "candidate_id": "b036_train_canvas_orientation_inspector",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a direct Canvas range editor for low and high alert thresholds in [0,100], with a required five-point gap. Left and Right select the endpoint, Up and Down adjust in steps of five while respecting bounds, OK commits both values, and short Back rolls back uncommitted edits. Draw the interval and active handle; long Back exits. Preserve all values in synchronized state and use no viewport method from a GUI callback.",
+      "candidate_id": "b036_train_canvas_range_editor",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a direct ViewPort settings list with ten sections and a visible row window sized from Canvas height. Up and Down move a bounded selection; the first visible row follows it at either edge. OK bookmarks a section independently of selection. Draw only visible entries plus a scroll thumb, and use Back long to exit. Initialize the list state and callbacks before attachment; keep callbacks nonblocking and detach the ViewPort before cleanup.",
+      "candidate_id": "b036_train_canvas_scroll_sections",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a direct ViewPort trace inspector for 32 fixed in-memory samples. Left and Right pan by one quarter of the current window and clamp at either end. Up halves the visible sample count down to four; Down doubles it up to 32. Keep the old window center during zoom when bounds allow. Draw connected samples using Canvas dimensions and show the selected sample range. Use short directional events as delivered after horizontal ViewPort mapping and long Back to exit.",
+      "candidate_id": "b036_train_canvas_trace_inspector",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

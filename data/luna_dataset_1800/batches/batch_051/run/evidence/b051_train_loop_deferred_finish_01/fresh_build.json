@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":604.71,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b051_train_loop_deferred_finish_01.fap","sha256":"1c9deda94c64672a21ad6a1c6eb9c15b4cc42ca018eab7f3f1984655857237d5","size_bytes":2068}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

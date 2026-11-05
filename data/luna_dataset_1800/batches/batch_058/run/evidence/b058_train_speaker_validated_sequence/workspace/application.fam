@@ -1,8 +1,0 @@
-App(
-    appid="b058_train_speaker_validated_sequence",
-    name="b058_train_speaker_validated_sequence",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b058_train_speaker_validated_sequence_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

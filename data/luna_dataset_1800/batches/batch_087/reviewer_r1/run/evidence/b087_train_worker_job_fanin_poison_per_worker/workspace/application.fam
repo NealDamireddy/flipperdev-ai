@@ -1,8 +1,0 @@
-App(
-    appid="b087_train_worker_job_fanin_poison_per_worker",
-    name="b087_train_worker_job_fanin_poison_per_worker Worker Protocol",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b087_train_worker_job_fanin_poison_per_worker_app",
-    stack_size=3072,
-    fap_category="Examples",
-)

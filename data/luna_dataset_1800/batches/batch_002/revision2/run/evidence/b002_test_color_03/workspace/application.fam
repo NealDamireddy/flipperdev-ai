@@ -1,6 +1,0 @@
-App(
-    appid="b002_test_color_03",
-    name="Color Conversion 3 Holdout",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b002_test_color_03_main",
-)

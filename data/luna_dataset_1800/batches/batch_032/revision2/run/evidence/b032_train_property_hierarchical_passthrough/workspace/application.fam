@@ -1,8 +1,0 @@
-App(
-    appid="b032_train_property_hierarchical_passthrough",
-    name="b032_train_property_hierarchical_passthrough",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b032_train_property_hierarchical_passthrough_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

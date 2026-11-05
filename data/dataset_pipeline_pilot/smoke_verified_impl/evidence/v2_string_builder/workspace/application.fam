@@ -1,6 +1,0 @@
-App(
-    appid="v2_string_builder",
-    name="String Builder Check",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="status_string_main",
-)

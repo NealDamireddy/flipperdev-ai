@@ -242,14 +242,25 @@ def stage(
             raise QueueError(f"duplicate candidate ID in staged inputs: {cid}")
         ids.add(cid)
         generator = row.get("generator") or seed.get("generator")
-        if not isinstance(generator, dict) or (
-            generator.get("model") != "gpt-6-luna"
-            or generator.get("effort") != "medium"
-            or generator.get("method") != "native_agent_authored"
-            or not isinstance(generator.get("session_id"), str)
-            or not SESSION_RE.fullmatch(generator["session_id"])
-        ):
-            raise QueueError(f"candidate {cid} lacks known native Luna provenance")
+        try:
+            aggregate.validate_native_generator(generator, cid)
+        except aggregate.AggregateError as exc:
+            raise QueueError(str(exc)) from exc
+        if not SESSION_RE.fullmatch(generator["session_id"]):
+            raise QueueError(f"candidate {cid} has invalid author session")
+        if generator.get("model") == "gpt-6.1-sol":
+            parent = generator["revision_of"]
+            matches = []
+            for selected_path in selected_releases:
+                selected = _release_path(dataset_root, selected_path)
+                _, manifest, _, _ = aggregate._load_and_verify_release(selected)
+                for split_name in aggregate.SPLITS:
+                    for old in aggregate._read_jsonl(selected / f"{split_name}.jsonl"):
+                        if old["candidate_id"] == cid:
+                            matches.append((old, aggregate._native_luna_generator(manifest, cid)))
+            if (len(matches) != 1 or matches[0][0]["answer_sha256"] != parent["answer_sha256"]
+                or matches[0][1] != parent["generator"]):
+                raise QueueError(f"candidate {cid} repair parent does not match selected release")
         if seed.get("origin_type") != "pinned_corpus" or seed.get("git_commit") != pinned_commit:
             raise QueueError(f"candidate {cid} is not bound to the pinned corpus commit")
         family = seed.get("task_family")

@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":533.57,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b058_train_speaker_validated_sequence.fap","sha256":"3b7c66a25cd6002de755dfa6d542285db8e016d91db99b4c4dc081e6efee0353","size_bytes":1688}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

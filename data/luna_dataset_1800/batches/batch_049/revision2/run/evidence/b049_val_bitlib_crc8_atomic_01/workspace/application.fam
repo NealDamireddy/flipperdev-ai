@@ -1,8 +1,0 @@
-App(
-    appid="b049_val_bitlib_crc8_atomic_01",
-    name="b049_val_bitlib_crc8_atomic_01 Validation",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b049_val_bitlib_crc8_atomic_01_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

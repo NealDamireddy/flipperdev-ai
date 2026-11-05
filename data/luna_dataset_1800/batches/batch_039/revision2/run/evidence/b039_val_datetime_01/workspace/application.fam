@@ -1,8 +1,0 @@
-App(
-    appid="b039_val_datetime_01",
-    name="b039_val_datetime_01 Validation",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b039_val_datetime_01_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

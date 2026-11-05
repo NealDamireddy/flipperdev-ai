@@ -1,8 +1,0 @@
-App(
-    appid="b038_train_worker_window_stats",
-    name="b038_train_worker_window_stats",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b038_train_worker_window_stats_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

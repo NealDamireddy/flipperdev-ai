@@ -66,8 +66,9 @@ key_src=(FW/key_path).read_text(); input_src=(FW/type_path).read_text()
 key_def,key_start,key_end=find_typedef(key_src,'InputKey')
 type_def,type_start,type_end=find_typedef(input_src,'InputType')
 event_def,event_start,event_end=find_typedef(input_src,'InputEvent')
+ascii_def,ascii_start,ascii_end=find_typedef(input_src,'AsciiEvent')
 header=(FW/key_path).read_bytes(); input_header=(FW/type_path).read_bytes()
-base='''#include <assert.h>\n#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct FuriMessageQueue FuriMessageQueue;\ntypedef struct FuriMutex FuriMutex;\n'''+key_def+'\n'+type_def+'\n'+event_def+'\n'
+base='''#include <assert.h>\n#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct FuriMessageQueue FuriMessageQueue;\ntypedef struct FuriMutex FuriMutex;\n'''+key_def+'\n'+type_def+'\n'+event_def+'\n'+ascii_def+'\n'
 
 specs=[
  ('b084_histogram','data/luna_dataset_1800/batches/batch_084/train_candidates_revision2.jsonl','b084_train_canvas_histogram_bin_inspector',
@@ -249,6 +250,106 @@ int main(void) {
  return 0;
 }
 '''),
+ ('b092_tree','data/luna_dataset_1800/batches/batch_092/train_candidates.jsonl','b092_train_canvas_hierarchical_tree_browser',
+  ['TREE_NODES','NO_NODE'],['TreeApp'],['parent_node','first_child','next_sibling'],['append_visible','visible_nodes','tree_move','tree_collapse','process_input'],r'''
+int main(void) {
+ TreeApp a={.expanded=1U,.selected=0U}; uint8_t v[TREE_NODES];
+ assert(visible_nodes(a.expanded,v)==4U && v[0]==0U && v[1]==1U && v[2]==2U && v[3]==5U);
+ InputEvent down={.key=InputKeyDown,.type=InputTypeShort}; process_input(&a,&down); assert(a.selected==1U);
+ InputEvent right={.key=InputKeyRight,.type=InputTypeShort}; process_input(&a,&right);
+ assert(visible_nodes(a.expanded,v)==6U && v[2]==3U && v[3]==4U);
+ process_input(&a,&down); assert(a.selected==3U);
+ InputEvent left={.key=InputKeyLeft,.type=InputTypeShort}; process_input(&a,&left);
+ assert(a.selected==1U && (a.expanded&(1U<<1U))==0U);
+ assert(visible_nodes(a.expanded,v)==4U && v[0]==0U && v[1]==1U && v[2]==2U && v[3]==5U);
+ process_input(&a,&right); assert(visible_nodes(a.expanded,v)==6U && a.selected==1U);
+ return 0;
+}
+'''),
+ ('b092_filter','data/luna_dataset_1800/batches/batch_092/train_candidates.jsonl','b092_train_canvas_filtered_stable_multiselect',
+  ['ITEM_COUNT'],['FilterApp'],['item_ids','item_group'],['item_visible','item_index','first_visible','visible_next','change_filter','toggle_visible','process_input'],r'''
+static void send(FilterApp* a,InputKey k,InputType t){InputEvent e={.key=k,.type=t};process_input(a,&e);}
+int main(void) {
+ FilterApp a={.anchor_id=11U,.cursor_id=11U};
+ send(&a,InputKeyOk,InputTypeShort); assert(a.selected_mask==1U && a.anchor_id==11U);
+ send(&a,InputKeyRight,InputTypeShort); assert(a.filter==1U && a.cursor_id==11U);
+ send(&a,InputKeyRight,InputTypeShort); assert(a.filter==2U && a.cursor_id==12U && a.anchor_id==11U && a.selected_mask==1U);
+ send(&a,InputKeyOk,InputTypeLong); assert(a.selected_mask==0xABU && a.anchor_id==11U);
+ send(&a,InputKeyRight,InputTypeShort); assert(a.filter==0U && a.cursor_id==11U && a.selected_mask==0xABU);
+ send(&a,InputKeyOk,InputTypeLong); assert(a.selected_mask==0xFFU);
+ send(&a,InputKeyOk,InputTypeLong); assert(a.selected_mask==0U && a.anchor_id==11U);
+ send(&a,InputKeyLeft,InputTypeShort); assert(a.filter==2U && a.cursor_id==12U);
+ send(&a,InputKeyBack,InputTypeShort); assert(a.selected_mask==0U);
+ return 0;
+}
+'''),
+ ('b092_pack','data/luna_dataset_1800/batches/batch_092/train_candidates.jsonl','b092_train_canvas_byte_budget_packing_planner',
+  ['PACK_ITEMS','PACK_BUDGET_MAX'],['PackApp'],['weights','values'],['solve_pack','process_input'],r'''
+int main(void) {
+ PackApp a={.budget=10U,.eligible=0x3FU}; solve_pack(&a);
+ assert(a.best_mask==26U && a.best_value==19U && a.best_count==3U);
+ a.budget=7U; solve_pack(&a); assert(a.best_mask==12U && a.best_value==14U && a.best_count==2U);
+ a.budget=10U; a.eligible&=(uint8_t)~(1U<<1U); solve_pack(&a);
+ assert(a.best_mask==9U && a.best_value==19U && a.best_count==2U && (a.best_mask&a.eligible)==a.best_mask);
+ a.budget=0U; solve_pack(&a); assert(a.best_mask==0U && a.best_value==0U && a.best_count==0U);
+ a.budget=10U; InputEvent right={.key=InputKeyOk,.type=InputTypeShort}; a.focus=1U; process_input(&a,&right);
+ assert((a.eligible&(1U<<1U))!=0U && a.best_mask==26U);
+ return 0;
+}
+'''),
+ ('b094_graph','data/luna_dataset_1800/batches/batch_094/train_candidates.jsonl','b094_train_canvas_finite_graph_cycle_guard',
+  ['GRAPH_NODES'],['GraphApp'],[],['reachable','add_edge','process_input'],r'''
+int main(void) {
+ GraphApp a={.edges={0x02U,0x04U,0U,0U,0U,0U}}; uint8_t before[GRAPH_NODES];
+ memcpy(before,a.edges,sizeof(before)); assert(reachable(&a,0U,2U));
+ assert(!add_edge(&a,2U,0U) && memcmp(before,a.edges,sizeof(before))==0);
+ assert(add_edge(&a,2U,3U) && add_edge(&a,3U,4U));
+ memcpy(before,a.edges,sizeof(before)); assert(!add_edge(&a,4U,1U));
+ assert(memcmp(before,a.edges,sizeof(before))==0);
+ assert(!add_edge(&a,3U,3U)); assert(add_edge(&a,0U,1U));
+ InputEvent ok={.key=InputKeyOk,.type=InputTypeShort}; a.from=4U;a.to=1U;process_input(&a,&ok);
+ assert(a.rejected==1U && (a.edges[4]&0x02U)==0U);
+ return 0;
+}
+'''),
+ ('b094_text','data/luna_dataset_1800/batches/batch_094/train_candidates.jsonl','b094_train_canvas_text_range_clipboard',
+  ['DOC_CAP','CLIP_CAP'],['TextApp'],[],['paste_clip','process_ascii','process_input'],r'''
+static void input(TextApp* a,InputKey k){InputEvent e={.key=k,.type=InputTypeShort};process_input(a,&e);}
+static void ascii(TextApp* a,uint8_t value){AsciiEvent e={.value=value};process_ascii(a,&e);}
+int main(void) {
+ TextApp a={.text="ABCDEFGHIJKLMNO",.length=15U,.anchor=2U,.cursor=6U};
+ ascii(&a,0x0DU); assert(a.clip_length==4U && memcmp(a.clip,"CDEF",4U)==0);
+ for(unsigned i=0U;i<6U;i++)input(&a,InputKeyLeft); input(&a,InputKeyOk);
+ for(unsigned i=0U;i<4U;i++)input(&a,InputKeyRight); ascii(&a,0x09U);
+ assert(strcmp(a.text,"CDEFEFGHIJKLMNO")==0 && a.length==15U && a.cursor==4U);
+ for(unsigned i=0U;i<4U;i++)input(&a,InputKeyLeft); input(&a,InputKeyOk);
+ for(unsigned i=0U;i<12U;i++)input(&a,InputKeyRight); ascii(&a,0x0DU); assert(a.clip_length==12U);
+ for(unsigned i=0U;i<3U;i++)input(&a,InputKeyRight);
+ for(unsigned i=0U;i<9U;i++)ascii(&a,(uint8_t)'X'); assert(a.length==24U && a.cursor==24U);
+ for(unsigned i=0U;i<24U;i++)input(&a,InputKeyLeft); input(&a,InputKeyOk);
+ for(unsigned i=0U;i<2U;i++)input(&a,InputKeyRight);
+ char before[DOC_CAP+1U]; memcpy(before,a.text,sizeof(before)); uint8_t len=a.length,cursor=a.cursor,anchor=a.anchor;
+ ascii(&a,0x09U); assert(a.rejected==1U && a.length==len && a.cursor==cursor && a.anchor==anchor && memcmp(a.text,before,sizeof(before))==0);
+ return 0;
+}
+'''),
+ ('b094_raster','data/luna_dataset_1800/batches/batch_094/train_candidates.jsonl','b094_train_canvas_reversible_raster_primitives',
+  ['RASTER_SIDE'],['RasterApp'],[],['raster_save','raster_line','raster_rect','process_input'],r'''
+int main(void) {
+ RasterApp a={.x0=1U,.y0=1U,.x1=6U,.y1=5U};
+ InputEvent ok={.key=InputKeyOk,.type=InputTypeShort}; process_input(&a,&ok);
+ const uint8_t line[RASTER_SIDE]={0U,0x02U,0x04U,0x18U,0x20U,0x40U,0U,0U};
+ assert(memcmp(a.rows,line,sizeof(line))==0);
+ InputEvent back={.key=InputKeyBack,.type=InputTypeShort}; process_input(&a,&back);
+ const uint8_t empty[RASTER_SIDE]={0}; assert(memcmp(a.rows,empty,sizeof(empty))==0 && !a.undo_valid);
+ a.x0=6U;a.y0=5U;a.x1=1U;a.y1=1U;
+ process_input(&a,&ok); assert(a.rows[1]==0x7EU && a.rows[5]==0x7EU); for(uint8_t y=2U;y<=4U;y++)assert(a.rows[y]==0x42U);
+ assert(a.undo_valid && a.mode==0U); process_input(&a,&back); assert(memcmp(a.rows,empty,sizeof(empty))==0);
+ a.x0=3U;a.y0=3U;a.x1=3U;a.y1=3U; process_input(&a,&ok); assert(a.rows[3]==0x08U);
+ return 0;
+}
+'''),
+
 ]
 
 def extract_candidate(path,cid):
@@ -284,7 +385,7 @@ for name,path,cid,defs,types,arrays,funcs,test in specs:
     runs.append({'candidate_id':cid,'candidate_path':path,'candidate_main_sha256':sha(src),'model_harness_path':str(cpath.relative_to(ROOT)),'model_source_sha256':sha(program),'binary_sha256':sha(binary.read_bytes()) if binary.exists() else None,'compile_command':cmd,'compile_exit_code':comp.returncode,'compile_stdout':comp.stdout,'compile_stderr':comp.stderr,'run_exit_code':run.returncode if run else None,'run_stdout':run.stdout if run else None,'run_stderr':run.stderr if run else None,'extracted_candidate_fragment_line_ranges':lines,'fragment_ranges_refer_to':'exact_answer_files.main.c embedded in candidate seed'})
 
 runner_sha=sha(Path(__file__).read_bytes())
-report={'runner_path':str(Path(__file__).resolve()),'runner_sha256':runner_sha,'invocation':f'python3 {Path(__file__).resolve()} --output {OUT}','title':'Exact extracted Canvas/ViewPort pure-model checks','firmware_commit':COMMIT,'compiler':subprocess.run(['clang','--version'],text=True,capture_output=True).stdout.splitlines()[0],'limitations':'Compiles and executes exact extracted pure state/model declarations and helpers from candidate main.c. Uses exact InputKey enum from pinned F7 furi_hal_resources.h and exact InputType/InputEvent typedefs from pinned applications/services/input/input.h. FuriMessageQueue/FuriMutex are opaque forward declarations only. No GUI, mutex, queue, RTOS or device behavior is simulated; fresh SDK and independent lifecycle review remain required.','input_definitions':{'input_key':{'path':key_path,'sha256':sha(header),'line_range':line_range(key_src,key_start,key_end),'exact_source_fragment_sha256':sha(key_def)},'input_type':{'path':type_path,'sha256':sha(input_header),'line_range':line_range(input_src,type_start,type_end),'exact_source_fragment_sha256':sha(type_def)},'input_event':{'path':type_path,'sha256':sha(input_header),'line_range':line_range(input_src,event_start,event_end),'exact_source_fragment_sha256':sha(event_def)}},'runs':runs}
+report={'runner_path':str(Path(__file__).resolve()),'runner_sha256':runner_sha,'invocation':f'python3 {Path(__file__).resolve()} --output {OUT}','title':'Exact extracted Canvas/ViewPort pure-model checks','firmware_commit':COMMIT,'compiler':subprocess.run(['clang','--version'],text=True,capture_output=True).stdout.splitlines()[0],'limitations':'Compiles and executes exact extracted pure state/model declarations and helpers from candidate main.c. Uses exact InputKey enum from pinned F7 furi_hal_resources.h and exact InputType/InputEvent/AsciiEvent typedefs from pinned applications/services/input/input.h. FuriMessageQueue/FuriMutex are opaque forward declarations only. No GUI, mutex, queue, RTOS or device behavior is simulated; fresh SDK and independent lifecycle review remain required.','input_definitions':{'input_key':{'path':key_path,'sha256':sha(header),'line_range':line_range(key_src,key_start,key_end),'exact_source_fragment_sha256':sha(key_def)},'input_type':{'path':type_path,'sha256':sha(input_header),'line_range':line_range(input_src,type_start,type_end),'exact_source_fragment_sha256':sha(type_def)},'input_event':{'path':type_path,'sha256':sha(input_header),'line_range':line_range(input_src,event_start,event_end),'exact_source_fragment_sha256':sha(event_def)},'ascii_event':{'path':type_path,'sha256':sha(input_header),'line_range':line_range(input_src,ascii_start,ascii_end),'exact_source_fragment_sha256':sha(ascii_def)}},'runs':runs}
 (OUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({'runner_sha256':runner_sha,'runs':[{k:r[k] for k in ('candidate_id','compile_exit_code','run_exit_code','model_source_sha256')} for r in runs],'report':str(OUT/'report.json')},indent=2))
 if any(r['compile_exit_code']!=0 or r['run_exit_code']!=0 for r in runs): sys.exit(1)

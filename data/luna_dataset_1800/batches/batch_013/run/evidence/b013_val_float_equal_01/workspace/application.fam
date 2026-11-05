@@ -1,6 +1,0 @@
-App(
-    appid="b013_val_float_equal_01",
-    name="Float Equal Case 1",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b013_val_float_equal_01_main",
-)

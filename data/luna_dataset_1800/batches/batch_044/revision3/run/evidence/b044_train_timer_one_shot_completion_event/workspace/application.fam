@@ -1,8 +1,0 @@
-App(
-    appid="b044_train_timer_one_shot_completion_event",
-    name="b044_train_timer_one_shot_completion_event",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b044_train_timer_one_shot_completion_event_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

@@ -1,8 +1,0 @@
-App(
-    appid="b075_fragment_reassembly",
-    name="Bounded Fragment Reassembler",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b075_fragment_reassembly_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

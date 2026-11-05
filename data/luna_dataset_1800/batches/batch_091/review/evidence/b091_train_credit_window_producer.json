@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b091_train_credit_window_producer",
+  "answer_sha256": "879f3a8a80bf6c30aa90a62d44e94b17021f21c26d82390dd73a6be25202d5bc",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK/provenance/API/resource checks pass. Independently traced credit invariant: producer consumes one token before each emit; the app tracks available/outstanding/consumed, grants initial two and replenishes only after consuming, yielding ordered chunks 6,4,9,3 and sum 22. Bounded queue capacities equal the window and final queues are drained after join. Exact reducer checks include full-window and underflow. No RTOS execution is claimed.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b091_train_credit_window_producer.json",
+  "verification_sha256": "88aae557f2650d21fbcba43f4c2cbd8e059676c972641b2847a56504bfb133f8",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "exact_reducer_report": "host_model_report.json",
+  "exact_reducer_report_sha256": "9197de9ac6a5d1ed956819be20e491301c6bdb63d17a3272fbcd0f01dfaa6f8a",
+  "runtime_limit": "Host report executes exact extracted reducers only; no worker thread, message queue, RTOS, or device runtime executed."
+}

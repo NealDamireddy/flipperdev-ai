@@ -371,3 +371,17 @@ def test_quarantine_unknown_id_and_tampered_evidence_fail_closed(tmp_path: Path)
     (tmp_path / "evidence.txt").write_text("tampered\n")
     with pytest.raises(AggregateError, match="evidence hash mismatch"):
         aggregate_releases([release], tmp_path / "tampered", registry, qfile)
+
+
+def test_sol_repair_requires_bound_luna_parent():
+    from tools.aggregate_luna_dataset import validate_native_generator
+    parent = {"model": "gpt-6-luna", "effort": "medium", "method": "native_agent_authored", "session_id": "original-author"}
+    repair = {"model": "gpt-6.1-sol", "effort": "medium", "method": "native_agent_authored", "session_id": "repair-author",
+              "revision_of": {"candidate_id": "row1", "answer_sha256": "a" * 64, "generator": parent}}
+    validate_native_generator(repair, "row1")
+    for broken in [{**repair, "revision_of": {}}, {**repair, "revision_of": {**repair["revision_of"], "answer_sha256": "bad"}},
+                   {**repair, "session_id": "original-author"}, {**repair, "model": "arbitrary-model"}]:
+        with pytest.raises(AggregateError):
+            validate_native_generator(broken, "row1")
+    with pytest.raises(AggregateError):
+        validate_native_generator(repair, "different-row")

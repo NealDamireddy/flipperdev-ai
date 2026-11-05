@@ -1,8 +1,0 @@
-App(
-    appid="b008_train_submenu_02",
-    name="b008_train_submenu_02 GUI Utility",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b008_train_submenu_02_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

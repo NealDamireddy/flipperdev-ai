@@ -1,6 +1,0 @@
-App(
-    appid="b007_val_pubsub_03",
-    name="PubSub Empty List",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b007_val_pubsub_03_main",
-)

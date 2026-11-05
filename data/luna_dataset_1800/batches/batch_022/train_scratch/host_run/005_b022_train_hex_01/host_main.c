@@ -1,4 +1,0 @@
-#include <stddef.h>
-#include <stdint.h>
-extern int32_t b022_train_hex_01_app(void*);
-int main(void) { return b022_train_hex_01_app(NULL); }

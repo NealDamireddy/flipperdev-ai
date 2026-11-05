@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":538.84,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b049_val_bitlib_crc8_atomic_01.fap","sha256":"ee03c7af7263a1b797517c9fe7046c63001d479ab059119bad7eec669713a33d","size_bytes":1204}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

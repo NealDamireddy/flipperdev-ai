@@ -1,8 +1,0 @@
-App(
-    appid="b055_test_format_profile_edit_01",
-    name="b055_test_format_profile_edit_01 Format Workflow",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b055_test_format_profile_edit_01_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

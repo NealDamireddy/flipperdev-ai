@@ -1,8 +1,0 @@
-App(
-    appid="b032_train_pretty_partial_row_padding",
-    name="b032_train_pretty_partial_row_padding",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b032_train_pretty_partial_row_padding_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

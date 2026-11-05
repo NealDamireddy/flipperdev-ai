@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":593.11,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b086_train_canvas_virtual_list_stable_mutations.fap","sha256":"8ed7213389cd0ebcfe097c8c9b86a9e27d6ae0d473ac26b60809948ac5a3a180","size_bytes":3624}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

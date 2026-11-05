@@ -1,6 +1,0 @@
-App(
-    appid="b001_test_eventflag_02",
-    name="Event Flag 2 Holdout",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b001_test_eventflag_02_main",
-)

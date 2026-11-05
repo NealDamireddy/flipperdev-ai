@@ -1,1 +1,0 @@
-{"diagnostics":[],"elapsed_ms":550.47,"error_count":0,"fap_artifacts":[{"rel_path":"dist/b044_train_timer_two_independent_expirations.fap","sha256":"c418cd13de6d1ccbb16c3f5b04007cd729b056181343d21100d6e838c5decc7c","size_bytes":1572}],"isolation_mode":"macos_seatbelt_no_network+sanitized_env+rlimit","returncode":0,"success":true,"timed_out":false,"warning_count":0}

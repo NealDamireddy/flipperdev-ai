@@ -1,8 +1,0 @@
-App(
-    appid="b060_train_gpio_transition_summary",
-    name="b060_train_gpio_transition_summary",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b060_train_gpio_transition_summary_app",
-    stack_size=3072,
-    fap_category="Examples",
-)

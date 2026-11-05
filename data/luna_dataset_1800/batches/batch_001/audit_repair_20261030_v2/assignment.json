@@ -1,0 +1,425 @@
+{
+  "batch_id": "batch_001",
+  "families": [
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Allocate event flags and set bits 1 and 4. Perform zero-time wait-any on bits 1 and 2 with default clearing. Require the returned pre-clear flags to include bit 1, then verify bit 1 was consumed while unrelated bit 4 remains. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_test_eventflag_01",
+      "family": "v2_furi_event_flag_lifecycle",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set only bit 3, then zero-time wait-all for bits 3 and 5 with FuriFlagNoClear. Require FuriFlagErrorResource and confirm bit 3 remains set. Set bit 5, repeat the same wait-all and require both bits; free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_test_eventflag_02",
+      "family": "v2_furi_event_flag_lifecycle",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Allocate empty flags and perform zero-time wait-any for bits 0 and 6 with FuriFlagNoClear. Require FuriFlagErrorResource and verify the object remains empty; then set bit 6, repeat wait-any, verify bit 6 is returned and retained, and free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_test_eventflag_03",
+      "family": "v2_furi_event_flag_lifecycle",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set bits 2, 5, and 7. Clear bits 2 and 5; require clear() returns the entire pre-clear bitset, then verify get() returns only bit 7. Clear bit 7 and verify the object is empty; free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_test_eventflag_04",
+      "family": "v2_furi_event_flag_lifecycle",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: First set bits 0 and 6, then wait for bits 0 and 2 with explicit FuriFlagWaitAll and zero timeout; require the resource error and verify neither set bit was cleared. Set bit 2, then wait for bits 0 and 2 with FuriFlagWaitAll and zero timeout, retaining default clear-on-success behavior (do not add FuriFlagNoClear). Require returned flags include the requested pair, then verify those bits were cleared but unrelated bit 6 remains. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_test_eventflag_05",
+      "family": "v2_furi_event_flag_lifecycle",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic event-flag scenario: Set bit 1 and then set bit 6. Check each set result is the accumulated resulting flags, confirm get() returns both, clear bit 1 while checking the pre-clear snapshot, then confirm bit 6 remains and free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_test_eventflag_06",
+      "family": "v2_furi_event_flag_lifecycle",
+      "sources": [
+        "furi/core/event_flag.h",
+        "furi/core/event_flag.c"
+      ],
+      "split": "test"
+    },
+    {
+      "behavior": "Create a standalone app checking the CRC32 result for the standard ASCII check vector.",
+      "candidate_id": "b001_train_crc_01",
+      "family": "scale_crc32_calculation",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an app that applies an empty CRC update to a nonzero running CRC and checks that the value is preserved.",
+      "candidate_id": "b001_train_crc_02",
+      "family": "scale_crc32_calculation",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Demonstrate that CRC buffer calls can be chained across two data chunks to match one-shot calculation.",
+      "candidate_id": "b001_train_crc_03",
+      "family": "scale_crc32_calculation",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Check CRC calculation over a binary payload containing zero and high-bit bytes.",
+      "candidate_id": "b001_train_crc_04",
+      "family": "scale_crc32_calculation",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a check app showing the buffer calculator incorporates the caller-provided initial CRC.",
+      "candidate_id": "b001_train_crc_05",
+      "family": "scale_crc32_calculation",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Check a streamed CRC where the second update contains exactly the final byte.",
+      "candidate_id": "b001_train_crc_06",
+      "family": "scale_crc32_calculation",
+      "sources": [
+        "lib/toolbox/crc32_calc.h",
+        "lib/toolbox/crc32_calc.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write a complete app parsing mixed-case hexadecimal character pairs into a byte and checking the decoded value.",
+      "candidate_id": "b001_train_hex_01",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an app that checks invalid hex characters are rejected and leaves a previously initialized output unchanged for a failed pair.",
+      "candidate_id": "b001_train_hex_02",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an external app converting a four-character hexadecimal string into two bytes.",
+      "candidate_id": "b001_train_hex_03",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external test app that parses an eight-byte hexadecimal string and checks its integer value.",
+      "candidate_id": "b001_train_hex_04",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Make an app encode two bytes to four uppercase hexadecimal characters using uint8_to_hex_chars.",
+      "candidate_id": "b001_train_hex_05",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Show that the hex encoder can be called with a zero length and leaves a sentinel output byte untouched.",
+      "candidate_id": "b001_train_hex_06",
+      "family": "scale_hex_conversion",
+      "sources": [
+        "lib/toolbox/hex.h",
+        "lib/toolbox/hex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external app that acquires a recursive FuriMutex twice from one thread and releases both levels.",
+      "candidate_id": "b001_train_mtx_01",
+      "family": "train_family_furi_mutex_synchronization",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Show that a normal mutex held by the current thread returns resource error for a zero-timeout second acquire.",
+      "candidate_id": "b001_train_mtx_02",
+      "family": "train_family_furi_mutex_synchronization",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an app checking that recursive owner identity remains set through the inner release and clears after the outer release.",
+      "candidate_id": "b001_train_mtx_03",
+      "family": "train_family_furi_mutex_synchronization",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Verify a fresh normal mutex cannot be acquired with zero timeout only when locked; ensure release returns it to unowned state.",
+      "candidate_id": "b001_train_mtx_04",
+      "family": "train_family_furi_mutex_synchronization",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external mutex example that uses a finite wait on an available mutex and verifies ownership and teardown.",
+      "candidate_id": "b001_train_mtx_05",
+      "family": "train_family_furi_mutex_synchronization",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an external app contrasting a normal mutex with a recursive mutex when each is acquired twice by its owner.",
+      "candidate_id": "b001_train_mtx_06",
+      "family": "train_family_furi_mutex_synchronization",
+      "sources": [
+        "furi/core/mutex.h",
+        "furi/core/mutex.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a complete external C app that formats a signed reading and a sequence number in a FuriString, then checks content and size.",
+      "candidate_id": "b001_train_str_01",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external app showing furi_string_set_strn copies only the requested prefix from a longer buffer.",
+      "candidate_id": "b001_train_str_02",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a complete external app that accepts a mixed-case filename suffix with the case-insensitive FuriString API.",
+      "candidate_id": "b001_train_str_03",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Write an external app that locates the second occurrence of a delimiter by starting the search after the first.",
+      "candidate_id": "b001_train_str_04",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external C app that replaces all occurrences of a short token and checks the resulting string.",
+      "candidate_id": "b001_train_str_05",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an external app that swaps two FuriString values and verifies both destinations.",
+      "candidate_id": "b001_train_str_06",
+      "family": "v2_furi_string_builder",
+      "sources": [
+        "furi/core/string.h",
+        "furi/core/string.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create an app checking unsigned varint packing and length at the 127/128 boundary.",
+      "candidate_id": "b001_train_var_01",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Pack and unpack UINT32_MAX with the varint API and verify its five-byte length.",
+      "candidate_id": "b001_train_var_02",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a small app round-tripping negative and positive int32 values through signed varint operations.",
+      "candidate_id": "b001_train_var_03",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Verify zero encodes as a single zero byte and decodes with a consumed length of one.",
+      "candidate_id": "b001_train_var_04",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Round-trip the lowest value stated in the signed pack API range and confirm its multi-byte representation.",
+      "candidate_id": "b001_train_var_05",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Pass a terminated varint followed by unrelated bytes and check the decoder reports only consumed bytes.",
+      "candidate_id": "b001_train_var_06",
+      "family": "scale_varint_encoding",
+      "sources": [
+        "lib/toolbox/varint.h",
+        "lib/toolbox/varint.c"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 4, initial 1. Check count=1 and space=3; acquire once, then verify count=0 and space=4; release twice and verify count=2 and space=2. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_val_semaphore_01",
+      "family": "v2_furi_semaphore_capacity",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 3, initial 0. Verify count and space; release one token and verify; acquire it with timeout zero and verify both return to the initial state. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_val_semaphore_02",
+      "family": "v2_furi_semaphore_capacity",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate binary semaphore (max 1, initial 1). Acquire the sole token, release it once, verify count=1, then verify a second release returns FuriStatusErrorResource and state remains full. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_val_semaphore_03",
+      "family": "v2_furi_semaphore_capacity",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 3, initial 3. Verify full count/zero space, acquire twice with zero timeout, then verify count=1 and space=2. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_val_semaphore_04",
+      "family": "v2_furi_semaphore_capacity",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 2, initial 0. Attempt zero-time acquire and require FuriStatusErrorResource; check count remains 0 and space remains 2. Release then acquire successfully and verify count 0. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_val_semaphore_05",
+      "family": "v2_furi_semaphore_capacity",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "split": "validation"
+    },
+    {
+      "behavior": "Create one standalone external Flipper app with a proper int32_t entry point that performs this deterministic semaphore scenario: Allocate max 2, initial 2. Verify a release at capacity reports FuriStatusErrorResource and leaves count=2; acquire one and release one, verifying the semaphore returns to count=2. Free. Return complete main.c and application.fam.",
+      "candidate_id": "b001_val_semaphore_06",
+      "family": "v2_furi_semaphore_capacity",
+      "sources": [
+        "furi/core/semaphore.h",
+        "furi/core/semaphore.c"
+      ],
+      "split": "validation"
+    }
+  ]
+}

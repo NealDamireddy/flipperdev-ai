@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_094",
+  "families": [
+    {
+      "behavior": "Build a directed graph editor over six fixed nodes. Up/Down chooses the source and Left/Right the destination; short OK proposes that edge. Ignore self-edges and preserve duplicates as successful no-ops. Before adding a new edge, determine whether the destination already reaches the source; if so reject the proposal and leave every adjacency bit unchanged. Start with 0→1 and 1→2. Propose 2→0: it must be rejected with adjacency unchanged. Then add 2→3 and 3→4 successfully; reject 4→1 because it closes 1→2→3→4→1. Also verify a self-edge and out-of-range helper inputs cannot mutate the graph, and a duplicate 0→1 does not alter state. Use bounded graph traversal and a visible rejection status; draw from a zero-timeout snapshot.",
+      "candidate_id": "b094_train_canvas_finite_graph_cycle_guard",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Create a fixed 24-byte ASCII document editor with range anchor/cursor and a 12-byte internal clipboard. Delivered Left/Right input events move the cursor within the text; short OK sets the anchor at the cursor. ASCII Backspace deletes the preceding byte; ASCII Enter copies the selected half-open range [min(anchor,cursor),max(...)]; ASCII Tab pastes at the cursor, replacing the selected range. Printable ASCII inserts at cursor only when capacity permits. A paste whose resulting length exceeds 24 must leave text, length, cursor, and anchor unchanged except for a rejection status. Start with `ABCDEFGHIJKLMNO`, anchor 2 and cursor 6: Enter copies `CDEF`; then move Left to position 0, press short OK to set anchor 0, move Right four times, and send Tab to replace [0,4), yielding `CDEFEFGHIJKLMNO` with length 15. Move Left four times to cursor 0, short OK to set anchor 0, Right twelve times, then ASCII Enter to copy the 12-byte range [0,12). Move Right three times to the end and append nine printable bytes to reach length 24; then move Left to 0, press short OK, move Right twice to select [0,2), and send Tab. The 12-byte paste would produce length 34 and must be rejected atomically. Use the pinned ViewPort ASCII callback, copy events into a bounded nonblocking queue, synchronize app-thread state, draw a zero-timeout snapshot, and detach before freeing context. Do not claim GUI runtime behavior.",
+      "candidate_id": "b094_train_canvas_text_range_clipboard",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build an 8×8 in-memory bitmap raster editor with two bounded endpoints. Short directional events move endpoint A, long directional events move endpoint B, clamped to coordinates 0–7. Short OK draws a Bresenham line for the current endpoints, then alternates to an inclusive one-pixel rectangle outline and endpoints may arrive in either order. Before each primitive, save one full bitmap undo snapshot. Short Back restores the latest snapshot once; a second Back is a no-op. Long Back exits. Starting empty with A=(1,1), B=(6,5), first OK must set exactly the Bresenham cells, then Back restores all-zero rows. Next OK fills the inclusive rectangle and Back restores the prior rows. Test reversed rectangle corners and degenerate point/line bounds. The app owns only a fixed 8-byte bitmap and bounded coordinates; draw snapshots are nonblocking.",
+      "candidate_id": "b094_train_canvas_reversible_raster_primitives",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

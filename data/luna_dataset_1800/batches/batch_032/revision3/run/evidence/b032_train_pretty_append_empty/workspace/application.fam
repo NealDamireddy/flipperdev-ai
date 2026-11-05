@@ -1,8 +1,0 @@
-App(
-    appid="b032_train_pretty_append_empty",
-    name="b032_train_pretty_append_empty",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b032_train_pretty_append_empty_app",
-    stack_size=2048,
-    fap_category="Examples",
-)

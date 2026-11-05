@@ -1,8 +1,0 @@
-App(
-    appid="b047_test_ir_rc5_toggle_01",
-    name="b047_test_ir_rc5_toggle_01 Offline Test",
-    apptype=FlipperAppType.EXTERNAL,
-    entry_point="b047_test_ir_rc5_toggle_01_app",
-    stack_size=4096,
-    fap_category="Examples",
-)

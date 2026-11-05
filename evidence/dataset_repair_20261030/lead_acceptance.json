@@ -1,0 +1,20 @@
+{
+  "decision": "accept_verified_repairs",
+  "rows": 40,
+  "scope": "33 previously held rows and7 advisories; corrected diagnostic dataset; no physical-device certification",
+  "review_receipts_sha256": "fd23b58b68d30678975b5286bbebe36a8ab7138bf8c1d0da5a015b0501f07bb7",
+  "basis": [
+    "Independent40-row semantic and exact-diff verification",
+    "Fresh full SDK verification40;29 batches276 rows",
+    "25 actual-source host apps;13 bounded probes;2 source-only annotation corrections",
+    "Original-fails/repaired-passes and discriminating mutant checks",
+    "Host verified40 receipt/seed/answer/source/evidence bindings",
+    "236 untouched siblings preserved"
+  ],
+  "remaining_limits": [
+    "Physical hardware",
+    "RTOS scheduling",
+    "full GUI renderer",
+    "complete call-chain stack high-water marks"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "batch_id": "batch_086",
+  "families": [
+    {
+      "behavior": "Build a bounded polygon editor with 3..8 vertices, each represented by integer x/y coordinates in [0,100]. Arrow keys move the selected vertex in five-unit steps and clamp at the coordinate bounds. Short OK selects the next vertex. Long OK inserts a midpoint between the selected vertex and its next polygon neighbor, unless the eight-vertex capacity is full; the inserted point becomes selected. Short Back deletes the selected vertex only while more than three remain; long Back exits. Draw all clipped polygon edges and highlight the selected vertex. From initial points (10,20),(50,20),(30,70), long OK at vertex 0 inserts (30,20) at index 1 and selects it. Moving the selected point cannot cross [0,100]. Verify repeated insert stops at 8 and repeated delete stops at 3. Use copied nonblocking input and nonblocking draw snapshots; keep state alive until the ViewPort is detached.",
+      "candidate_id": "b086_train_canvas_bounded_polygon_editor",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a three-page threshold dashboard for fixed synthetic Temp, Pressure, and Voltage readings. Each page has its own low/high alert band and its own focused endpoint; Left/Right changes pages without losing either page’s values or focus. OK switches the focused endpoint only on the current page. Up/Down changes that endpoint by five while clamping to [0,100] and preserving at least a five-point low/high gap. Short Back resets only the current page to its defaults; long Back exits. Show the current reading and band as a bounded Canvas scale. From the initial Temp page, Up changes low 20 to 25; OK then Down changes high 70 to 65. Right shows Pressure at its untouched [30,80] band and low-endpoint focus. Returning Left restores Temp [25,65] with high-endpoint focus. Repeated high-endpoint Up clamps at 100 without violating the gap. Use nonblocking copied input and a zero-timeout draw snapshot; detach the viewport before freeing state.",
+      "candidate_id": "b086_train_canvas_multichannel_threshold_dashboard",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    },
+    {
+      "behavior": "Build a virtualized Canvas list of at most ten stable-ID items, initially IDs [10,20,30,40], with five visible rows. Up/Down moves a clamped selection and scrolls the window only when needed. Short OK inserts a new monotonically numbered item immediately after the selected item while keeping the originally selected ID selected. Short Back deletes the selected item; selection then moves to its successor at the same index, or the previous final item if the deleted item was last. Keep at least one item and ignore insert at capacity. Long Back exits. Verify: Down selects 20; OK yields [10,20,41,30,40] with 20 still selected; Back selects successor 41. From the initial item, six OK events fill IDs [10,46,45,44,43,42,41,20,30,40] while ID 10 remains selected; six Downs then select 41 with first visible index 2. OK at capacity changes nothing. Use copied nonblocking input, bounded app-thread transitions, nonblocking draw snapshots, and detach before freeing state. IDs are allocated monotonically through 65535; once next_id is 65536, insertion is a no-op even below capacity, so IDs never wrap or get reused during the session.",
+      "candidate_id": "b086_train_canvas_virtual_list_stable_mutations",
+      "family": "gui_canvas_viewport_interaction",
+      "sources": [
+        "applications/services/gui/canvas.c",
+        "applications/services/gui/canvas.h",
+        "applications/services/gui/view_port.c",
+        "applications/services/gui/view_port.h"
+      ],
+      "split": "train"
+    }
+  ]
+}

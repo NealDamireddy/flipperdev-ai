@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b087_train_worker_retry_budget",
+  "answer_sha256": "ae5fd2616971b61363cb498e9044f6530ba22f057ce2936f9f2a5818ea9584dd",
+  "verdict": "accepted",
+  "reviewer_session_id": "01a1894d-1342-7303-9743-777849a981e8",
+  "review_notes": "Fresh SDK, provenance/API, resource, and independent source review pass. Renaming SUCCESS avoids collision with CMSIS. Reducer applies exactly one retry for the transient result, commits only matching success, rejects stale attempt without changing value, and stops immediately on permanent error. Exact reducer host report passes; no worker/RTOS execution is simulated.",
+  "automated_acceptance": true,
+  "verification_evidence": "run/verified/b087_train_worker_retry_budget.json",
+  "verification_sha256": "8b7bf30a9efaf43bd2dc483d900a56ac0d1a3ab490003eb84fe4d2c4b8a2c858",
+  "source_binding": {
+    "furi/core/message_queue.c": "e5734af0d87df685e20ef6c229aeb61fd6105e887259c2d8fa9faa640f936f39",
+    "furi/core/message_queue.h": "97db9414ca4a2a42a9e1d263d35983b064f5aa7bae9795b4aa9dddb9843a8c68",
+    "furi/core/thread.c": "193baef028fbdffa48c3dc4db8fe3e4557d7400f4dcb4258b27257ad2611d714",
+    "furi/core/thread.h": "67e930ed7ead5ba2699271de72a5c65d2069044efee4ec0367426e5e2ee2c911"
+  },
+  "host_reducer_report": "../../../../host_oracle_trial/b087_revision2_models/report.json",
+  "host_reducer_report_sha256": "0bc471d82011e7629e10b892a4c035380987a9b1a8e2196ce8049384e8c6c764",
+  "runtime_limit": "Only exact extracted reducer/state functions were host-compiled and executed; no Thread, MessageQueue, RTOS, or device behavior was run."
+}
