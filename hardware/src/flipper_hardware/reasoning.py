@@ -109,8 +109,57 @@ ANALYSIS_SCHEMA = _object(
     findings=_array(_object(observation=STRING, evidence=_array(STRING))),
     next_action=_enum("stop", "operator"),
 )
-SCHEMAS = {"proposal": PROPOSAL_SCHEMA, "analysis": ANALYSIS_SCHEMA}
+# Supervisor roles author bindings and review frozen evidence, never device receipts.
+CONTRACT_SCHEMA = _object(
+    policy=_enum("interactive_app_v1"),
+    contract=_object(
+        readiness=_object(launch=STRING, observation=STRING, assertions=_array(INTEGER), deadline_ms=INTEGER),
+        responsiveness=_object(before=STRING, action=STRING, after=STRING, assertions=_array(INTEGER), deadline_ms=INTEGER),
+        exit=_object(action=STRING, observation=STRING, assertions=_array(INTEGER), deadline_ms=INTEGER),
+    ),
+)
+AUTHOR_SCHEMA = _object(rationale=STRING, acceptance=CONTRACT_SCHEMA)
+REVIEW_SCHEMA = _object(
+    decision=_enum("APPROVE", "REJECT"), summary=STRING,
+    findings=_array(_object(observation=STRING, evidence=_array(STRING))),
+)
+SCHEMAS = {"proposal": PROPOSAL_SCHEMA, "analysis": ANALYSIS_SCHEMA,
+           "contract_author": AUTHOR_SCHEMA, "contract_review": REVIEW_SCHEMA,
+           "evidence_review": REVIEW_SCHEMA}
 INSTRUCTIONS = {
+    "contract_author": (
+        "Select the fixed interactive_app_v1 acceptance bindings from the immutable baseline. "
+        "Return only rationale and acceptance; do not change steps, assertions, expected values, "
+        "application identity, fixture roots or cleanup. Bind readiness to a launch and asserted "
+        "app observation; responsiveness to before/after expectations that prove a change from "
+        "exactly one non-Back input; exit to an explicit owned Back or close_app and an exact "
+        "idle-loader assertion. All three must refer to the same app instance without intervening "
+        "Back, close_app or launch. Earlier or later app instances may be extra coverage. "
+        "Use zero-based assertion indices and deadlines including all declared waits plus "
+        "reasonable I/O time. Use supplied source context to justify the choice."
+    ),
+    "contract_review": (
+        "Independently review the proposed binding against the supplied frozen plan, objective "
+        "and source context. Do not assume author correctness. APPROVE only if readiness, "
+        "observable input response and controlled exit are meaningful, ordered, one-instance "
+        "behaviors with realistic deadlines, and expectations are supported. Otherwise REJECT. "
+        "Return a summary and evidence-cited findings, using only exact keys from evidence. "
+        "Every finding needs citations. An APPROVE must cite policy and each of "
+        "contract-readiness, contract-responsiveness and contract-exit. Never author receipts "
+        "or change the contract. The author rationale is intentionally excluded."
+    ),
+    "evidence_review": (
+        "Independently review the recorded hardware evidence, not merely PASS labels. Compare "
+        "expected and observed assertions, input-dependent behavior, timing, identity, cleanup "
+        "and transport release. APPROVE means the available evidence adequately supports the "
+        "recorded result, including a correctly recorded failure; it never changes the "
+        "deterministic test or acceptance verdict. REJECT if unsupported or incomplete. "
+        "You receive structured pixel/file observations and artifact metadata, not direct "
+        "image inspection or independent file access; state this limitation accurately. "
+        "Every finding requires exact evidence-map keys. An APPROVE must cite report-summary, "
+        "cleanup, connection, and all eight required-check-* keys listed in approval_requires. "
+        "Also cite relevant assertion/step/receipt evidence for the observations you assess."
+    ),
     "proposal": (
         "Propose only extra case steps and assertions for the objective. The controller appends "
         "them after the baseline and preserves every baseline expectation. Follow the budget in "

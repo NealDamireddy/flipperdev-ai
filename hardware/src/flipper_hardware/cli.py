@@ -15,6 +15,7 @@ from .runner import (
     COMMANDS, KEYS, KINDS, LOG_LEVELS, _app_path, _fap_path, _number,
     error_record, file_record, finish_evidence, prepare_evidence, require_ok, run_case, stamp,
 )
+from .supervisor import create_supervisor, resume_supervisor, run_supervisor, supervisor_status
 from .transport import discover_devices
 from .verification import validate_spec, verify
 
@@ -103,6 +104,24 @@ def _parser():
         command.add_argument("--model", default=DEFAULT_MODEL)
         command.add_argument("--port")
         command.add_argument("--timeout", type=float, default=5, help="timeout for individual device operations")
+    supervisor_create = sub.add_parser("supervisor-create", help="freeze an objective for autonomous contract authoring and review")
+    supervisor_create.add_argument("objective", type=Path)
+    supervisor_create.add_argument("--supervisor-dir", type=Path, required=True)
+    supervisor_create.add_argument("--ufbt", type=Path)
+    supervisor_create.add_argument("--sdk-dir", type=Path)
+    supervisor_create.add_argument("--build-timeout", type=float, default=120)
+    supervisor_status_command = sub.add_parser("supervisor-status", help="inspect durable autonomous supervisor state")
+    supervisor_status_command.add_argument("supervisor_dir", type=Path)
+    for name, help_text in (
+        ("supervisor-run", "author, review, execute and independently review evidence"),
+        ("supervisor-resume", "resume roles and automatically recover an interrupted hardware job"),
+    ):
+        command = sub.add_parser(name, help=help_text)
+        command.add_argument("supervisor_dir", type=Path)
+        command.add_argument("--codex", default="codex", help="Codex CLI executable")
+        command.add_argument("--model", default=DEFAULT_MODEL)
+        command.add_argument("--port")
+        command.add_argument("--timeout", type=float, default=5)
     return parser
 
 
@@ -194,6 +213,17 @@ def main(argv=None):
 
             operation = resume_controller if args.operation == "controller-resume" else run_controller
             result = operation(args.controller_dir, provider=CodexProvider(executable=args.codex, model=args.model),
+                               port=args.port, timeout=args.timeout)
+        elif args.operation == "supervisor-create":
+            result = create_supervisor(args.objective, args.supervisor_dir, ufbt=args.ufbt, sdk_dir=args.sdk_dir,
+                                       build_timeout=args.build_timeout)
+        elif args.operation == "supervisor-status":
+            result = supervisor_status(args.supervisor_dir)
+        elif args.operation in ("supervisor-run", "supervisor-resume"):
+            from .reasoning import CodexProvider
+
+            operation = resume_supervisor if args.operation == "supervisor-resume" else run_supervisor
+            result = operation(args.supervisor_dir, provider=CodexProvider(executable=args.codex, model=args.model),
                                port=args.port, timeout=args.timeout)
         elif args.operation == "build":
             result = build_app(args.project, args.ufbt, args.sdk_dir, args.evidence_dir, timeout=args.timeout)
