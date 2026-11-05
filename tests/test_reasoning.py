@@ -22,8 +22,11 @@ ANALYSIS = {
 
 
 def fake_cli(tmp_path, body):
+    py = tmp_path / "python"
+    if not py.exists():
+        py.symlink_to(sys.executable)
     path = tmp_path / "fake-codex"
-    path.write_text(f"#!{sys.executable}\n" + textwrap.dedent('''\
+    path.write_text(f"#!{py}\n" + textwrap.dedent('''\
         import json, os, pathlib, sys, time
         args = sys.argv[1:]
         def flag(name):
