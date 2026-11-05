@@ -45,3 +45,28 @@ def test_draw_oracle_accepts_other_width_and_rejects_race(tmp_path):
         result=driver.run(source,tmp_path/name)
         assert result['compile_returncode']==0,result['compile_stderr']
         assert result['runs'][2]['returncode']==expected
+
+
+@pytest.mark.parametrize('driver_name', [
+    'check_gauge.py', 'check_draw_snapshot.py', 'check_draw_snapshot_v2.py',
+    'check_draw_snapshot_v3.py', 'check_draw_snapshot_v4.py',
+])
+@pytest.mark.parametrize('platform,linker_flag', [
+    ('darwin', '-Wl,-dead_strip'), ('linux', '-Wl,--gc-sections'),
+])
+def test_gauge_oracles_select_host_linker_flag(tmp_path, monkeypatch, driver_name, platform, linker_flag):
+    from types import SimpleNamespace
+
+    spec=importlib.util.spec_from_file_location('gauge_driver',ROOT/'examples/build_workflow/gauge'/driver_name)
+    driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+    monkeypatch.setattr(driver.sys, 'platform', platform)
+    commands=[]
+    def compile_command(command, **kwargs):
+        commands.append(command)
+        return SimpleNamespace(returncode=1, stderr='fixture compile failure')
+    monkeypatch.setattr(driver.subprocess, 'run', compile_command)
+    source=tmp_path/'main.c';source.write_text('/* compile command fixture */')
+    result=driver.run(source,tmp_path/'output')
+    assert result['compile_returncode']==1
+    assert len(commands)==1
+    assert [flag for flag in commands[0] if flag.startswith('-Wl,')]==[linker_flag]

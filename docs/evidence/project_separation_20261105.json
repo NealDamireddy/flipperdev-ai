@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-05",
+  "layout": {
+    "flipperdev": ".",
+    "hardware": "hardware/"
+  },
+  "verification": {
+    "flipperdev": {
+      "installed_wheel_tests_passed": 212,
+      "sdk_tests_skipped": 12,
+      "cli_entrypoints_checked": 10,
+      "other_package_absent": true,
+      "wheel_configs_and_static_assets_verified": true
+    },
+    "hardware": {
+      "installed_wheel_tests_passed": 326,
+      "standalone_sdist_tests_passed": 326,
+      "verification_cases_validated": 3,
+      "other_package_absent": true,
+      "experiment_staging_checks_passed": 2
+    },
+    "combined_distinct_passed_tests": 538,
+    "independent_lockfiles": true,
+    "independent_ci_jobs": true,
+    "host_acceptance": [
+      "Installed FlipperDev smoke check rerun outside checkout",
+      "Hardware site-packages import and FlipperDev absence independently verified",
+      "git diff --check passed"
+    ]
+  },
+  "limits": [
+    "Physical-device behavior and fresh ARM compilation were not exercised.",
+    "FlipperDev corpus/SDK integration modules require separately prepared inputs and are excluded from the offline target.",
+    "Linux CI configuration updated; local execution used macOS.",
+    "Historical shared evidence remains at repository root but is not required to install or test hardware."
+  ],
+  "reproduce": {
+    "flipperdev": "From repository root: install .[test] in a fresh environment; make test-offline PYTHON=python",
+    "hardware": "From hardware/: install .[test] in a different fresh environment; make test-offline PYTHON=python; make validate CLI=flipper-hw"
+  }
+}

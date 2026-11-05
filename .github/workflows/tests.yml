@@ -1,26 +1,36 @@
-name: Python harness checks
+name: Independent Python project checks
 on:
   push:
   pull_request:
   workflow_dispatch:
 jobs:
-  offline:
+  flipperdev:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[test]'
+      - run: python -m pip wheel --no-deps --wheel-dir /tmp/flipperdev-wheel .
+      - run: python -m pip install /tmp/flipperdev-wheel/*.whl pytest
+      - run: python tools/check_dev_install.py
+      - run: make test-offline PYTHON=python
+  hardware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip wheel --no-deps --wheel-dir /tmp/flipper-hardware-wheel ./hardware
+      - run: python -m pip install /tmp/flipper-hardware-wheel/*.whl pytest
       - run: >-
-          python -m pytest -q
-          --ignore=tests/test_bloat_filter.py
-          --ignore=tests/test_dataset_pipeline.py
-          --ignore=tests/test_evaluation_milestone4.py
-          --ignore=tests/test_fam_parser.py
-          --ignore=tests/test_harness_milestone3.py
-          --ignore=tests/test_luna_batch_queue.py
-          --ignore=tests/test_pilot_dry_run_milestone5.py
-          --ignore=tests/test_rag_milestone2.py
+          python -I -c "import importlib.util, sysconfig; from pathlib import Path;
+          import flipper_hardware;
+          assert importlib.util.find_spec('flipperdev') is None;
+          assert Path(flipper_hardware.__file__).resolve().is_relative_to(Path(sysconfig.get_path('purelib')).resolve())"
+      - run: flipper-hw --help
+      - run: make -C hardware validate CLI=flipper-hw
+      - run: make -C hardware test-offline PYTHON=python
 # Physical-device acceptance is deliberately separate: it needs an attached
 # Flipper, an exclusive lease, and a selected device/test app.

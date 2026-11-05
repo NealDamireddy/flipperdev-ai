@@ -1,5 +1,7 @@
 # Standalone Flipper hardware verification harness
 
+Historical hardware assignment brief. The independent implementation now lives in `hardware/`, with its own packaging, dependencies, environment and tests; see [hardware setup](docs/HARDWARE.md#setup). Paths and ownership notes below describe the original assignment.
+
 Build a model-independent Python package that owns a single device connection, exposes structured tools, records raw and parsed evidence, and executes declarative hardware test cases with explicit assertions. This is separate from FlipperDev AI: no imports, runtime dependencies, or writes to the original project. Public firmware sources may be read as reference. No training-data work.
 
 Initial acceptance:

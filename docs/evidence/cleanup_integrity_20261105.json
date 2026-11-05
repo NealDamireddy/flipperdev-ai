@@ -1,0 +1,518 @@
+{
+  "baseline": "75c8b00a",
+  "checks": {
+    "selected_evidence_audit": {
+      "command": "python3 tools/audit_luna_selected_evidence.py",
+      "status": "passed",
+      "release_count": 93,
+      "release_files_verified": 558,
+      "review_receipts_verified": 574,
+      "review_evidence_files_verified": 574,
+      "before_quarantine": 574,
+      "quarantined": 4,
+      "export_rows": 570,
+      "splits": {
+        "train": 381,
+        "validation": 98,
+        "test": 91
+      }
+    },
+    "current_export": {
+      "path": "data/luna_dataset_1800/export_auto_58537c9899f28b16",
+      "progress_export_file_hashes_checked": 7,
+      "hash_mismatches": [],
+      "manifest_hash_matches": true
+    },
+    "active_exact_deleted_path_scan": {
+      "command": "Compare git diff --no-renames --name-only --diff-filter=D 9ec52b68^ HEAD with tracked text in src/tests/configs/tools/scripts/.github/Makefile",
+      "matches": 0,
+      "limitation": "Exact complete path strings only; dynamically assembled paths are covered by package tests separately."
+    },
+    "offline_clean_snapshot": {
+      "command": "make test-offline",
+      "passed": 538,
+      "skipped": 12,
+      "scope": "Tracked-file snapshot using existing Python environment; SDK-dependent checks skipped; eight corpus/SDK integration modules excluded as in CI."
+    },
+    "hardware": {
+      "offline_tests_passed": 315,
+      "verification_cases_validated": 3,
+      "upstream_hashes_verified": 53,
+      "selected_fap_hashes_verified": 5,
+      "flipperdev_import_blocking": "15 hardware modules and three case validations passed"
+    },
+    "portability": {
+      "targeted_tests_passed": 36,
+      "macos_native_compilation": "passed",
+      "linux_linker_flag": "command construction tested; Linux execution not performed"
+    },
+    "package_boundary": {
+      "direct_cross_package_imports": 0,
+      "packaging": "Two modules and CLI families in one shared Python distribution"
+    }
+  },
+  "historical_evidence_missing_links": [
+    {
+      "path": "evidence/independent_review.md",
+      "missing_links": [
+        {
+          "line_before_note": 69,
+          "target": "live_counter_final/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/STANDALONE_ACCEPTANCE.md",
+      "missing_links": [
+        {
+          "line_before_note": 41,
+          "target": "standalone_package/installation.json"
+        },
+        {
+          "line_before_note": 42,
+          "target": "standalone_package/flipper_hardware_harness-0.4.0-py3-none-any.whl"
+        },
+        {
+          "line_before_note": 55,
+          "target": "standalone_counter/report.json"
+        },
+        {
+          "line_before_note": 55,
+          "target": "standalone_counter/summary.md"
+        },
+        {
+          "line_before_note": 55,
+          "target": "standalone_package/counter_invocation.json"
+        },
+        {
+          "line_before_note": 56,
+          "target": "standalone_pomodoro_v2/report.json"
+        },
+        {
+          "line_before_note": 56,
+          "target": "standalone_pomodoro_v2/summary.md"
+        },
+        {
+          "line_before_note": 56,
+          "target": "standalone_package/pomodoro_v2_invocation.json"
+        },
+        {
+          "line_before_note": 57,
+          "target": "standalone_negative/report.json"
+        },
+        {
+          "line_before_note": 57,
+          "target": "standalone_negative/summary.md"
+        },
+        {
+          "line_before_note": 57,
+          "target": "standalone_package/negative_invocation.json"
+        },
+        {
+          "line_before_note": 65,
+          "target": "standalone_pomodoro/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/controller_independent_review.md",
+      "missing_links": [
+        {
+          "line_before_note": 59,
+          "target": "controller_package/flipper_hardware_harness-0.6.0-py3-none-any.whl"
+        },
+        {
+          "line_before_note": 78,
+          "target": "controller_live/positive/model-001/response.json"
+        },
+        {
+          "line_before_note": 79,
+          "target": "controller_live/positive/job/attempts/0001/report.json"
+        },
+        {
+          "line_before_note": 80,
+          "target": "controller_live/positive/model-002/response.json"
+        },
+        {
+          "line_before_note": 87,
+          "target": "controller_live/negative/model-001/response.json"
+        },
+        {
+          "line_before_note": 88,
+          "target": "controller_live/negative/job/attempts/0001/report.json"
+        },
+        {
+          "line_before_note": 89,
+          "target": "controller_live/negative/model-002/response.json"
+        },
+        {
+          "line_before_note": 99,
+          "target": "controller_live/final_check/final.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/coach_independent_review.md",
+      "missing_links": [
+        {
+          "line_before_note": 35,
+          "target": "coach_initial_probe/operation.json"
+        },
+        {
+          "line_before_note": 36,
+          "target": "coach_baseline_normal/report.json"
+        },
+        {
+          "line_before_note": 37,
+          "target": "coach_baseline_normal_v2/report.json"
+        },
+        {
+          "line_before_note": 38,
+          "target": "coach_baseline_failure/report.json"
+        },
+        {
+          "line_before_note": 39,
+          "target": "coach_repaired_failure/report.json"
+        },
+        {
+          "line_before_note": 41,
+          "target": "coach_repaired_normal/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/DURABLE_ACCEPTANCE.md",
+      "missing_links": [
+        {
+          "line_before_note": 30,
+          "target": "durable_live/partial_upload_fault/kill.json"
+        },
+        {
+          "line_before_note": 31,
+          "target": "durable_live/partial_upload/recoveries/0001/report.json"
+        },
+        {
+          "line_before_note": 32,
+          "target": "durable_live/partial_upload/jobsummary.json"
+        },
+        {
+          "line_before_note": 33,
+          "target": "durable_live/case_wait_fault/kill.json"
+        },
+        {
+          "line_before_note": 34,
+          "target": "durable_live/case_wait/recoveries/0001/report.json"
+        },
+        {
+          "line_before_note": 35,
+          "target": "durable_live/case_wait/jobsummary.json"
+        },
+        {
+          "line_before_note": 36,
+          "target": "durable_live/cleanup_uninstall_fault/kill.json"
+        },
+        {
+          "line_before_note": 37,
+          "target": "durable_live/cleanup_uninstall_fault2/kill.json"
+        },
+        {
+          "line_before_note": 38,
+          "target": "durable_live/cleanup_uninstall/recoveries/0002/report.json"
+        },
+        {
+          "line_before_note": 39,
+          "target": "durable_live/cleanup_uninstall/jobsummary.json"
+        },
+        {
+          "line_before_note": 40,
+          "target": "durable_live/final_check/final.json"
+        },
+        {
+          "line_before_note": 51,
+          "target": "durable_package/flipper_hardware_harness-0.5.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "path": "evidence/standalone_independent_review.md",
+      "missing_links": [
+        {
+          "line_before_note": 32,
+          "target": "standalone_package/installation.json"
+        },
+        {
+          "line_before_note": 38,
+          "target": "standalone_counter/report.json"
+        },
+        {
+          "line_before_note": 42,
+          "target": "standalone_negative/report.json"
+        },
+        {
+          "line_before_note": 46,
+          "target": "standalone_pomodoro/report.json"
+        },
+        {
+          "line_before_note": 52,
+          "target": "standalone_pomodoro_v2/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/CONTROLLER_ACCEPTANCE.md",
+      "missing_links": [
+        {
+          "line_before_note": 16,
+          "target": "controller_package/flipper_hardware_harness-0.6.0-py3-none-any.whl"
+        },
+        {
+          "line_before_note": 33,
+          "target": "controller_live/positive-run.json"
+        },
+        {
+          "line_before_note": 34,
+          "target": "controller_live/positive/model-001/response.json"
+        },
+        {
+          "line_before_note": 35,
+          "target": "controller_live/positive/job/attempts/0001/report.json"
+        },
+        {
+          "line_before_note": 36,
+          "target": "controller_live/negative-run.json"
+        },
+        {
+          "line_before_note": 37,
+          "target": "controller_live/negative/model-001/response.json"
+        },
+        {
+          "line_before_note": 38,
+          "target": "controller_live/negative/job/attempts/0001/report.json"
+        },
+        {
+          "line_before_note": 39,
+          "target": "controller_live/final_check/final.json"
+        },
+        {
+          "line_before_note": 43,
+          "target": "controller_live/positive-idempotent.json"
+        },
+        {
+          "line_before_note": 44,
+          "target": "controller_live/negative-idempotent.json"
+        },
+        {
+          "line_before_note": 55,
+          "target": "controller_offline_tests.txt"
+        },
+        {
+          "line_before_note": 80,
+          "target": "controller_adapter_smoke5/audit.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/advanced_independent_review.md",
+      "missing_links": [
+        {
+          "line_before_note": 31,
+          "target": "pomodoro_live_v1/report.json"
+        },
+        {
+          "line_before_note": 33,
+          "target": "pomodoro_recovery_probe/operation.json"
+        },
+        {
+          "line_before_note": 33,
+          "target": "pomodoro_recovery_cleanup/report.json"
+        },
+        {
+          "line_before_note": 43,
+          "target": "pomodoro_live_v2/0030-logs-failed.bin"
+        },
+        {
+          "line_before_note": 43,
+          "target": "pomodoro_live_v2/0031-serial-rx.bin"
+        },
+        {
+          "line_before_note": 43,
+          "target": "pomodoro_live_v2/0032-serial-tx.bin"
+        },
+        {
+          "line_before_note": 45,
+          "target": "pomodoro_recovery_cleanup_v2/report.json"
+        },
+        {
+          "line_before_note": 47,
+          "target": "pomodoro_live_v2/failure_summary.json"
+        },
+        {
+          "line_before_note": 59,
+          "target": "pomodoro_live_v3/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/COACH_WATCH_ACCEPTANCE.md",
+      "missing_links": [
+        {
+          "line_before_note": 20,
+          "target": "coach_baseline_normal_v2/report.json"
+        },
+        {
+          "line_before_note": 21,
+          "target": "coach_baseline_failure/report.json"
+        },
+        {
+          "line_before_note": 22,
+          "target": "coach_repaired_failure/report.json"
+        },
+        {
+          "line_before_note": 23,
+          "target": "coach_repaired_normal/report.json"
+        },
+        {
+          "line_before_note": 62,
+          "target": "coach_baseline_normal/report.json"
+        },
+        {
+          "line_before_note": 97,
+          "target": "coach_cleanup_completed/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/POMODORO_ACCEPTANCE.md",
+      "missing_links": [
+        {
+          "line_before_note": 43,
+          "target": "pomodoro_live_v3/report.json"
+        },
+        {
+          "line_before_note": 66,
+          "target": "pomodoro_live_v1/report.json"
+        },
+        {
+          "line_before_note": 76,
+          "target": "pomodoro_recovery_cleanup/report.json"
+        },
+        {
+          "line_before_note": 84,
+          "target": "pomodoro_live_v2/failure_summary.json"
+        },
+        {
+          "line_before_note": 86,
+          "target": "pomodoro_recovery_cleanup_v2/report.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/durable_independent_review.md",
+      "missing_links": [
+        {
+          "line_before_note": 92,
+          "target": "durable_live/partial_upload_fault/kill.json"
+        },
+        {
+          "line_before_note": 93,
+          "target": "durable_live/partial_upload/recoveries/0001/report.json"
+        },
+        {
+          "line_before_note": 94,
+          "target": "durable_live/partial_upload/attempts/0002/report.json"
+        },
+        {
+          "line_before_note": 101,
+          "target": "durable_live/case_wait_fault/kill.json"
+        },
+        {
+          "line_before_note": 102,
+          "target": "durable_live/case_wait/recoveries/0001/report.json"
+        },
+        {
+          "line_before_note": 103,
+          "target": "durable_live/case_wait/attempts/0002/report.json"
+        },
+        {
+          "line_before_note": 113,
+          "target": "durable_live/cleanup_uninstall_fault/kill.json"
+        },
+        {
+          "line_before_note": 114,
+          "target": "durable_live/cleanup_uninstall_fault2/kill.json"
+        },
+        {
+          "line_before_note": 115,
+          "target": "durable_live/cleanup_uninstall/recoveries/0002/report.json"
+        },
+        {
+          "line_before_note": 116,
+          "target": "durable_live/cleanup_uninstall/attempts/0003/report.json"
+        },
+        {
+          "line_before_note": 128,
+          "target": "durable_live/final_check/final.json"
+        }
+      ]
+    }
+  ],
+  "limitation": "No device operations, cloud/API calls, downloads or fresh SDK builds performed.",
+  "independent_project_documentation": {
+    "root": "FlipperDev only",
+    "hardware": "hardware/ with separate venv, pyproject, tests, dependencies and Makefile",
+    "hardware_metadata_checked": "flipper-hardware-harness 0.6.1; Pillow/pyserial runtime, pytest test, ufbt optional build",
+    "historical_relocated_asset_links_repaired": [
+      {
+        "file": "evidence/STANDALONE_ACCEPTANCE.md",
+        "old": "../cases/counter.verify.json",
+        "new": "../hardware/cases/counter.verify.json"
+      },
+      {
+        "file": "evidence/STANDALONE_ACCEPTANCE.md",
+        "old": "../cases/pomodoro.verify.json",
+        "new": "../hardware/cases/pomodoro.verify.json"
+      },
+      {
+        "file": "evidence/advanced_independent_review.md",
+        "old": "../experiments/flipp_pomodoro/builds/official_1_5_1_final/build.json",
+        "new": "../hardware/experiments/flipp_pomodoro/builds/official_1_5_1_final/build.json"
+      },
+      {
+        "file": "evidence/advanced_independent_review.md",
+        "old": "../experiments/flipp_pomodoro/isolation.diff",
+        "new": "../hardware/experiments/flipp_pomodoro/isolation.diff"
+      },
+      {
+        "file": "evidence/COACH_WATCH_ACCEPTANCE.md",
+        "old": "../experiments/coach_watch/README.md",
+        "new": "../hardware/experiments/coach_watch/README.md"
+      },
+      {
+        "file": "evidence/COACH_WATCH_ACCEPTANCE.md",
+        "old": "../scripts/coach_watch_hardware.py",
+        "new": "../hardware/scripts/coach_watch_hardware.py"
+      },
+      {
+        "file": "evidence/POMODORO_ACCEPTANCE.md",
+        "old": "../experiments/flipp_pomodoro/README.md",
+        "new": "../hardware/experiments/flipp_pomodoro/README.md"
+      },
+      {
+        "file": "evidence/POMODORO_ACCEPTANCE.md",
+        "old": "../experiments/flipp_pomodoro/builds/official_1_5_1_final/build.json",
+        "new": "../hardware/experiments/flipp_pomodoro/builds/official_1_5_1_final/build.json"
+      },
+      {
+        "file": "evidence/POMODORO_ACCEPTANCE.md",
+        "old": "../scripts/pomodoro_hardware.py",
+        "new": "../hardware/scripts/pomodoro_hardware.py"
+      },
+      {
+        "file": "evidence/POMODORO_ACCEPTANCE.md",
+        "old": "../scripts/cleanup_pomodoro.py",
+        "new": "../hardware/scripts/cleanup_pomodoro.py"
+      }
+    ],
+    "source_path_scan": "No flipperdev references in hardware/src, hardware/tests or hardware/scripts; moved parents[1] assumptions point to hardware/."
+  }
+}

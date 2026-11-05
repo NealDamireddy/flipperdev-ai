@@ -1,5 +1,7 @@
 # Milestone 3 independent review
 
+> Historical evidence notice (November 5, 2026): repository cleanup removed some raw captures, run reports, receipts and build/distribution artifacts linked below. These links and findings describe the original review, not files currently available in this checkout. Retained summaries alone cannot reproduce or independently re-audit the original physical-device acceptance. Inspect the hardware branch before cleanup at `a820a7e2^2` (for example, `git show a820a7e2^2:evidence/path/to/report.json`) for omitted artifacts; a new live run is required to establish current device behavior.
+
 The reviewer exercised the Python controller with a filesystem-backed offline
 Flipper and a scripted reasoning provider. The lead owns the signed-in CLI
 calls and physical USB operations. This separation lets the reviewer compare

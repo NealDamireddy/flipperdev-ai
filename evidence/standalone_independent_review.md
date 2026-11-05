@@ -1,5 +1,7 @@
 # Standalone verification independent review
 
+> Historical evidence notice (November 5, 2026): repository cleanup removed some raw captures, run reports, receipts and build/distribution artifacts linked below. These links and findings describe the original review, not files currently available in this checkout. Retained summaries alone cannot reproduce or independently re-audit the original physical-device acceptance. Inspect the hardware branch before cleanup at `a820a7e2^2` (for example, `git show a820a7e2^2:evidence/path/to/report.json`) for omitted artifacts; a new live run is required to establish current device behavior.
+
 ## Scope
 
 This review covers the manifest entry point, the device lease and ownership guards, the case verdict and cleanup receipts, and the offline evidence path. The reviewer issued no physical device commands.

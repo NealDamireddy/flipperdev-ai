@@ -1,5 +1,7 @@
 # Standalone verification core — milestone 1
 
+> Historical evidence notice (November 5, 2026): repository cleanup removed some raw captures, run reports, receipts and build/distribution artifacts linked below. These links and findings describe the original review, not files currently available in this checkout. Retained summaries alone cannot reproduce or independently re-audit the original physical-device acceptance. Inspect the hardware branch before cleanup at `a820a7e2^2` (for example, `git show a820a7e2^2:evidence/path/to/report.json`) for omitted artifacts; a new live run is required to establish current device behavior.
+
 Accepted on 2026-11-04. Version 0.4.0 provides a deterministic CLI-driven
 verification lifecycle. It is the first stage of the
 [independent testing-system roadmap](../docs/ROADMAP.md); autonomous test planning
@@ -24,8 +26,8 @@ and unattended job recovery remain later stages.
   available for compatibility.
 
 See the [usage/specification guide](../docs/VERIFICATION.md),
-[counter case](../cases/counter.verify.json), and
-[Pomodoro case](../cases/pomodoro.verify.json).
+[counter case](../hardware/cases/counter.verify.json), and
+[Pomodoro case](../hardware/cases/pomodoro.verify.json).
 
 ## Independence from the development agent
 

@@ -452,11 +452,10 @@ def test_module_cli_returns_json_and_nonzero_for_invalid_case(tmp_path):
     case["assertions"][0]["expected"] = ""
     case_path = write_case(tmp_path, case)
     evidence = tmp_path / "evidence"
-    project = Path(__file__).resolve().parents[1]
     process = subprocess.run(
         [sys.executable, "-m", "flipper_hardware", "run-case", str(case_path),
          "--evidence-dir", str(evidence)],
-        env={**os.environ, "PYTHONPATH": str(project / "src")},
+        env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"},
         capture_output=True, text=True, timeout=5,
     )
     assert process.returncode == 2

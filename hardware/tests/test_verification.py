@@ -11,7 +11,7 @@ from flipper_hardware.verification import verify
 REMOTE = "/ext/apps/Tools/hw_verify_lifecycle.fap"
 ROOT = "/ext/apps_data/hw_verify_lifecycle"
 FILE = f"{ROOT}/cache/file.bin"
-FAP = Path(__file__).resolve().parents[1] / "evidence/live_wrapper_build_v1/hw_verify_counter.fap"
+FAP = Path(__file__).resolve().parent / "fixtures/hw_verify_counter.fap"
 
 
 def sha(data):

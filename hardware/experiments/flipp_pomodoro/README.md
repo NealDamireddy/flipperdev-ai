@@ -17,7 +17,7 @@ completed focus phases in its own statistics.
 
 ## Build
 
-From the harness repository root, with the official 1.5.1 uFBT SDK and
+From the hardware project root, with the official 1.5.1 uFBT SDK and
 toolchain already provisioned:
 
 ```sh
@@ -36,7 +36,7 @@ build produced the same source manifest. Its FAP differed only in the four-byte
 
 ## Device inputs and files
 
-Run the complete host campaign from the repository root with a fresh evidence
+Run the complete host campaign from the hardware project root with a fresh evidence
 directory and the device on its home screen:
 
 ```sh

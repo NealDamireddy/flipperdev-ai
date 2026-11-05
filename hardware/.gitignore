@@ -1,0 +1,18 @@
+.venv/
+.local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.ufbt/
+*.elf
+*.o
+*.d
+*.fap
+
+# Selected regression binaries and the offline fixture are intentional source assets.
+!tests/fixtures/hw_verify_counter.fap
+!experiments/coach_watch/builds/*/*.fap
+!experiments/flipp_pomodoro/builds/*/*.fap

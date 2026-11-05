@@ -1,5 +1,4 @@
 import hashlib
-import sys
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -147,7 +146,6 @@ def test_cloud_http_error_preserves_diagnostic_status(monkeypatch):
     assert 'HTTP 503' in response.error_detail and 'worker stopped' in response.error_detail
 
 
-@pytest.mark.skipif(sys.platform != 'darwin', reason='GUI host oracle currently uses macOS linker dead-stripping')
 def test_draw_oracle_rejects_unprotected_read_after_unlock(tmp_path):
     raw=json.loads((ROOT/'examples/build_workflow/gauge/draw_suite.json').read_text())
     raw['driver']=ROOT/'examples/build_workflow/gauge'/raw['driver']

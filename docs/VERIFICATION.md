@@ -1,5 +1,7 @@
 # Standalone verification CLI
 
+Run shell commands from `hardware/` with its independently installed environment; see [hardware setup](HARDWARE.md#setup).
+
 `flipper-hw verify` is the deterministic executor for the first stage of the
 [standalone-system roadmap](ROADMAP.md). A test specification supplies both the
 actions and expectations. It needs Python and USB access, not Codex, ChatGPT,
@@ -14,15 +16,15 @@ and install the Python wheel in a virtual environment:
 ```sh
 uv build --wheel
 python3 -m venv /path/to/test-system
-/path/to/test-system/bin/python -m pip install dist/flipper_hardware_harness-0.4.0-py3-none-any.whl
+/path/to/test-system/bin/python -m pip install dist/flipper_hardware_harness-0.6.1-py3-none-any.whl
 /path/to/test-system/bin/flipper-hw --help
 ```
 
 The wheel contains the executor/backend; test specifications, application inputs,
 and SDKs are separate inputs. Current device leasing requires a POSIX host with
-`lsof`, `flock`, and serial exclusivity support. Python 3.11 or later is required.
+`lsof`, `flock`, and serial exclusivity support. Python 3.11–3.13 is required.
 
-From the repository root:
+From the `hardware/` project directory:
 
 ```sh
 # Validate without claiming USB or invoking a build.
@@ -73,8 +75,8 @@ SHA-256 match and valid bounded FAP. Either route retains the exact install inpu
 in the evidence directory. Source builds execute trusted local build code; this
 release does not sandbox arbitrary downloaded applications.
 
-See the complete [counter](../cases/counter.verify.json) and
-[Pomodoro](../cases/pomodoro.verify.json) specifications for executable examples.
+See the complete [counter](../hardware/cases/counter.verify.json) and
+[Pomodoro](../hardware/cases/pomodoro.verify.json) specifications for executable examples.
 
 ## Steps and assertions
 
@@ -132,7 +134,7 @@ readbacks, and raw serial evidence. Checkpoints record setup/install intent.
 This is not an automatic crash-resume protocol. Raw traffic can contain device
 identifiers and application data; evidence remains local unless you share it.
 
-The [negative counter spec](../cases/counter-negative.verify.json) deliberately
+The [negative counter spec](../hardware/cases/counter-negative.verify.json) deliberately
 expects the wrong initial pixel. Run it with the same build arguments to check
 that the system returns FAIL (exit 1), skips subsequent steps, and still removes
 the temporary app. A FAIL for that particular fixture is the intended result.

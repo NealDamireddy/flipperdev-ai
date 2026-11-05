@@ -4,8 +4,9 @@ from pathlib import Path
 import re
 import tempfile
 import time
+from flipperdev.config import PROJECT_ROOT
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = PROJECT_ROOT
 DEFAULT_STATE = ROOT / '.local/studio'
 
 def save(path, data):

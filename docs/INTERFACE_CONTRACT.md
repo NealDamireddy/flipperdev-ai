@@ -1,6 +1,6 @@
 # Implementation contract
 
-Package: `flipper_hardware`, Python >=3.11. CLI: `flipper-hw`, plus `python -m flipper_hardware`. Runtime pyserial/Pillow; no model endpoint or original-project import. Host prepares device fixtures and performs live tests. All other agents use mock transports.
+Independent project: `hardware/`; package: `flipper_hardware`, Python 3.11–3.13. CLI: `flipper-hw`, plus `python -m flipper_hardware`. Runtime pyserial/Pillow; no model endpoint or original-project import. Host prepares device fixtures and performs live tests. All other agents use mock transports.
 
 Recommended modules (implementer may simplify without changing capability scope):
 - transport.py: serial port discovery, same-device cross-process lease and owner probe, bounded raw I/O, deterministic DTR/session close.

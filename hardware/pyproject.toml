@@ -1,0 +1,47 @@
+[project]
+name = "flipper-hardware-harness"
+version = "0.6.1"
+description = "Standalone Flipper Zero hardware verification, durable jobs, and bounded controller."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "Pillow>=10",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+# Installs the uFBT launcher only. Provision and pin its SDK/toolchain separately.
+build = ["ufbt>=0.2.6"]
+
+[project.scripts]
+flipper-hw = "flipper_hardware.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+artifacts = [
+    "tests/fixtures/hw_verify_counter.fap",
+    "experiments/coach_watch/builds/*/*.fap",
+    "experiments/flipp_pomodoro/builds/*/*.fap",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flipper_hardware"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src", "/tests", "/cases", "/examples", "/experiments", "/scripts",
+    "/controller-counter*.objective.json", "/README.md", "/Makefile",
+    "/pyproject.toml", "/uv.lock", "/.gitignore", "/.gitattributes",
+]
+exclude = ["**/.local/**", "**/__pycache__/**", "**/.pytest_cache/**", "**/.venv/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# This project has its own environment and lockfile; it is not a uv workspace member.
+[tool.uv]
+package = true

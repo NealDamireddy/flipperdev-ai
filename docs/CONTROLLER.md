@@ -1,5 +1,7 @@
 # Standalone agent controller
 
+Run shell commands from `hardware/` with its independently installed environment; see [hardware setup](HARDWARE.md#setup).
+
 The controller accepts an objective and a required verification baseline, asks a
 reasoning provider for additional checks, executes the resulting test through a
 durable hardware job, and requests an evidence-based analysis. The first
@@ -22,7 +24,7 @@ assertions, cleanup, or job recovery. Those providers are not included yet.
 
 ## Run from Terminal
 
-From this repository with the package installed and local SDK provisioned:
+From `hardware/` with its package installed and local SDK provisioned:
 
 ```sh
 flipper-hw controller-create controller-counter.objective.json \

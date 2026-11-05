@@ -22,7 +22,7 @@ ROOT = "/ext/apps_data/hw_verify_durable_review"
 DECLARED = ROOT + "/settings.bin"
 UNKNOWN = ROOT + "/unknown.bin"
 NAME = "HW Verify Counter"
-FAP = Path(__file__).resolve().parents[1] / "evidence/live_wrapper_build_v1/hw_verify_counter.fap"
+FAP = Path(__file__).resolve().parent / "fixtures/hw_verify_counter.fap"
 IDENTITY = {
     "hardware.uid": "0011223344556677",
     "firmware.origin.fork": "Official",
@@ -207,7 +207,6 @@ def job_input(tmp_path):
 
 
 def _child(job, storage, cut, *, operation="run"):
-    source = Path(__file__).resolve().parents[1] / "src"
     return subprocess.Popen(
         [sys.executable, "-c", """
 from pathlib import Path
@@ -219,7 +218,7 @@ job, storage, cut, operation = sys.argv[1:]
 execute = {"run": run_job, "recover": recover_job}[operation]
 execute(Path(job), device_factory=OfflineDevice(Path(storage), cut).factory)
 """, str(job), str(storage), cut, operation],
-        env={**os.environ, "PYTHONPATH": os.pathsep.join([str(source), str(Path(__file__).resolve().parent)])},
+        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parent)},
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
     )
 

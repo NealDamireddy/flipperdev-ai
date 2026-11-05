@@ -46,8 +46,8 @@ given namespace.
 
 ## Build and check
 
-From the harness repository root with the local [official 1.5.1 SDK](../../evidence/official_sdk_pin.json)
-and toolchain provisioned as described in the [harness README](../../README.md):
+From the hardware project root with the official 1.5.1 SDK
+and toolchain provisioned as described in the [hardware README](../../README.md):
 
 ```sh
 for revision in baseline repaired; do
@@ -87,4 +87,5 @@ normal app and saved sessions. Cleanup refuses a busy loader or changed binary,
 does not recursively delete data, and records verified absence. It is an explicit
 post-experiment step, not automatic cleanup on every exception: a failed run may
 contain unsaved state that is needed for diagnosis. The baseline source remains
-as an intentional regression fixture; failed-run evidence remains for audit.
+as an intentional regression fixture; historical failed-run evidence is archived
+in the parent repository.

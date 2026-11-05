@@ -1,5 +1,7 @@
 # Flipp Pomodoro hardware evaluation — 2026-11-04
 
+> Historical evidence notice (November 5, 2026): repository cleanup removed some raw captures, run reports, receipts and build/distribution artifacts linked below. These links and findings describe the original review, not files currently available in this checkout. Retained summaries alone cannot reproduce or independently re-audit the original physical-device acceptance. Inspect the hardware branch before cleanup at `a820a7e2^2` (for example, `git show a820a7e2^2:evidence/path/to/report.json`) for omitted artifacts; a new live run is required to establish current device behavior.
+
 **Accepted scope:** a pinned public app built with uFBT and exercised on the
 physical Flipper through the standalone Python harness. The final campaign passed
 33 automated checks. Independent review covers the source, build, raw artifacts,
@@ -16,7 +18,7 @@ animated views, asynchronous timer completion, notifications, and statistics.
 The tested source is the author's [Th3Un1q3/flipp_pomodoro revision
 f274d47cde1d376207d36039ff9111afc1c65330](https://github.com/Th3Un1q3/flipp_pomodoro/tree/f274d47cde1d376207d36039ff9111afc1c65330),
 with its MIT license. This differs from the catalog's fork revision; the source
-actually tested is pinned explicitly. The [experiment](../experiments/flipp_pomodoro/README.md)
+actually tested is pinned explicitly. The [experiment](../hardware/experiments/flipp_pomodoro/README.md)
 preserves 42 source/license/image files, hashes, isolation diff, staging script,
 and selected build receipts. Only the selected build is retained as an active
 artifact. The app title is `Pomodoro Verify`.
@@ -34,7 +36,7 @@ device. The matching pinned uFBT SDK produced the 32,860-byte FAP:
 
 The harness verified remote MD5 after upload and before each launch. Cleanup
 downloaded the entire installed binary and matched its SHA-256 before deletion.
-The exact FAP is committed with the selected [build receipt](../experiments/flipp_pomodoro/builds/official_1_5_1_final/build.json).
+The exact FAP is committed with the selected [build receipt](../hardware/experiments/flipp_pomodoro/builds/official_1_5_1_final/build.json).
 Independent rebuilds may differ in debug-link CRC bytes; bit-identical builds
 are not promised.
 
@@ -106,9 +108,9 @@ teardown or connection-cleanup errors. This experiment's app, settings file,
 and data directory are all absent. Existing Coach and Counter installations from
 earlier work were outside this cleanup. Firmware was not changed.
 
-The [campaign script](../scripts/pomodoro_hardware.py) refuses existing app/data
+The [campaign script](../hardware/scripts/pomodoro_hardware.py) refuses existing app/data
 paths before installation and attempts scoped cleanup even after failures.
-The [recovery script](../scripts/cleanup_pomodoro.py) handles a recovered connection
+The [recovery script](../hardware/scripts/cleanup_pomodoro.py) handles a recovered connection
 using a prior verified install receipt. Run either with a fresh evidence directory.
 Evidence stays on the host and is committed locally; no upstream PR or remote
 push was performed.

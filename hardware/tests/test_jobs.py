@@ -119,7 +119,7 @@ with store.lease(exclusive=True):
     print("reserved", flush=True)
     input()
 """
-    env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
     with subprocess.Popen([sys.executable, "-c", script, str(job)], env=env, text=True,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
         try:
@@ -206,7 +206,7 @@ def interrupt(*args, **kwargs):
 
 create_job(*sys.argv[1:], ufbt="fake", sdk_dir="fake", build_factory=interrupt)
 """
-    env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
     result = subprocess.run([sys.executable, "-c", script, str(source), str(job)], env=env, timeout=5)
     assert result.returncode == -signal.SIGKILL
     assert job.exists()

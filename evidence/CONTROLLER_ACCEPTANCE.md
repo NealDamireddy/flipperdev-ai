@@ -1,5 +1,7 @@
 # Milestone 3: standalone agent controller
 
+> Historical evidence notice (November 5, 2026): repository cleanup removed some raw captures, run reports, receipts and build/distribution artifacts linked below. These links and findings describe the original review, not files currently available in this checkout. Retained summaries alone cannot reproduce or independently re-audit the original physical-device acceptance. Inspect the hardware branch before cleanup at `a820a7e2^2` (for example, `git show a820a7e2^2:evidence/path/to/report.json`) for omitted artifacts; a new live run is required to establish current device behavior.
+
 Version 0.6.0 introduces a persistent objective controller, a replaceable
 reasoning-provider interface, and a Codex CLI adapter using the existing
 ChatGPT login. It runs independently of the desktop conversation, while

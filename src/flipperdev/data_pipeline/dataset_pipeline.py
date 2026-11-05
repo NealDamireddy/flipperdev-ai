@@ -251,7 +251,7 @@ def _snapshot_inputs(config: dict[str, Any], cp: Path, config_path: Path, base: 
     if candidates_path: paths["replay_candidates"] = candidates_path
     paths["pipeline_code"] = Path(__file__).resolve()
     paths["verifier_code"] = Path(__file__).with_name("pilot_dry_run.py").resolve()
-    paths["build_code"] = (PROJECT_ROOT / "src/flipperdev/harness/sandbox_tools.py").resolve()
+    paths["build_code"] = Path(__file__).resolve().parents[1] / "harness/sandbox_tools.py"
     pinned_license = PROJECT_ROOT / "Momentum-Firmware/LICENSE"
     if pinned_license.is_file(): paths["upstream_license"] = pinned_license
     assignment = _read(assignment_path)

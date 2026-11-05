@@ -1,6 +1,6 @@
 # Device CLI reference for the hardware harness
 
-This reference covers the Flipper Zero **device CLI** used over USB serial. The current deployment target is the reconnected device observed running Official firmware 1.5.1, commit `9e810dc399e027e48ce07751df72168abbb19065`, API 88.2, protobuf 0.25. The raw observation is [`evidence/live_reconnected_cli/info.txt`](../evidence/live_reconnected_cli/info.txt), with command receipts alongside it. Firmware behavior is checked against the exact official commit and protobuf submodule pin recorded in [`evidence/cli_sources.json`](../evidence/cli_sources.json). Momentum commit [`d3f89dfe2ef6b01839201598e9be1590cba80322`](https://github.com/Next-Flip/Momentum-Firmware/tree/d3f89dfe2ef6b01839201598e9be1590cba80322) remains a comparison only. The official command reference is [Flipper Zero CLI documentation](https://docs.flipper.net/zero/development/cli).
+This reference covers the Flipper Zero **device CLI** used over USB serial. The current deployment target is the reconnected device observed running Official firmware 1.5.1, commit `9e810dc399e027e48ce07751df72168abbb19065`, API 88.2, protobuf 0.25. The raw observation is [`evidence/live_reconnected_cli/info.txt`](../evidence/live_reconnected_cli/info.txt), with command receipts alongside it. Firmware behavior is checked against the exact official commit and protobuf submodule pin listed in the [backend source pins](DEVICE_BACKEND.md#source-pins). Momentum commit [`d3f89dfe2ef6b01839201598e9be1590cba80322`](https://github.com/Next-Flip/Momentum-Firmware/tree/d3f89dfe2ef6b01839201598e9be1590cba80322) remains a comparison only. The official command reference is [Flipper Zero CLI documentation](https://docs.flipper.net/zero/development/cli).
 
 ## Connection and ownership
 
@@ -56,4 +56,4 @@ For a binary upload in the harness, use the Storage service in protobuf RPC mode
 
 ## Source notes
 
-The source inventory, exact firmware and protobuf pins, retrieval date, and concise evidence notes are recorded in [`evidence/cli_sources.json`](../evidence/cli_sources.json). Official firmware links use an immutable commit, not a moving branch. The Momentum source is retained only to document the implementation difference.
+The source inventory, exact firmware and protobuf pins, retrieval date, and concise evidence notes are listed in the [backend source pins](DEVICE_BACKEND.md#source-pins). Official firmware links use an immutable commit, not a moving branch. The Momentum source is retained only to document the implementation difference.

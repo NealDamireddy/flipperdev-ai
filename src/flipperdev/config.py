@@ -6,13 +6,26 @@ loudly at load time instead of silently changing what ends up in the corpus.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+def _project_root() -> Path:
+    """Use an explicit workspace, the source checkout, or the caller's directory."""
+    if root := os.environ.get("FLIPPERDEV_ROOT"):
+        return Path(root).expanduser().resolve()
+    source_root = Path(__file__).resolve().parents[2]
+    if (source_root / "src/flipperdev/config.py").is_file():
+        return source_root
+    return Path.cwd().resolve()
+
+
+PROJECT_ROOT = _project_root()
 CONFIG_DIR = PROJECT_ROOT / "configs"
+if not CONFIG_DIR.is_dir():
+    CONFIG_DIR = Path(__file__).resolve().parent / "_configs"
 
 
 class _Strict(BaseModel):

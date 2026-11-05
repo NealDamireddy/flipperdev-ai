@@ -1,6 +1,6 @@
 """Focused event/lock contract checks on exact gauge source. Not a GUI/RTOS simulation."""
 from pathlib import Path
-import subprocess,json,hashlib,argparse
+import subprocess,json,hashlib,argparse,sys
 SHIM='''#pragma once
 #include <stdint.h>
 #include <stdbool.h>
@@ -85,7 +85,7 @@ def run(source,out):
  for name in ['furi/core/message_queue.h','furi/core/mutex.h','gui/gui.h','gui/view_port.h','gui/canvas.h','input/input.h']:
   p=out/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('#include <furi.h>\n')
  (out/'test.c').write_text(TEST)
- cmd=['cc','-std=c11','-O1','-ffunction-sections','-fsanitize=address,undefined','-Wl,-dead_strip','-I',str(out),str(out/'test.c'),'-o',str(out/'behavior')]
+ cmd=['cc','-std=c11','-O1','-ffunction-sections','-fsanitize=address,undefined','-Wl,-dead_strip' if sys.platform == 'darwin' else '-Wl,--gc-sections','-I',str(out),str(out/'test.c'),'-o',str(out/'behavior')]
  b=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
  result={'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'source_edits':False,'scope':'Direct calls to generated gauge_process_event with SDK contract stubs. No GUI event dispatch, teardown, concurrency, ARM ABI or device execution.','compile_returncode':b.returncode,'compile_stderr':b.stderr,'runs':[]}
  if not b.returncode:

@@ -1,11 +1,13 @@
 # Coach Watch hardware experiment — 2026-11-04
 
+> Historical evidence notice (November 5, 2026): repository cleanup removed some raw captures, run reports, receipts and build/distribution artifacts linked below. These links and findings describe the original review, not files currently available in this checkout. Retained summaries alone cannot reproduce or independently re-audit the original physical-device acceptance. Inspect the hardware branch before cleanup at `a820a7e2^2` (for example, `git show a820a7e2^2:evidence/path/to/report.json`) for omitted artifacts; a new live run is required to establish current device behavior.
+
 **Outcome:** the harness built and deployed a pinned public application, reproduced
 its failed-save data loss on physical hardware, and verified a local repair. This
 is a bounded persistence regression, not certification of the whole application.
 
 Source: [alaviation/flipper-coach-watch at e6900dd](https://github.com/alaviation/flipper-coach-watch/tree/e6900dd01750b88dd7544d636e22f47b9081f89e),
-MIT, Copyright 2026 iz1poz. The [preserved source and adaptations](../experiments/coach_watch/README.md)
+MIT, Copyright 2026 iz1poz. The [preserved source and adaptations](../hardware/experiments/coach_watch/README.md)
 include original files, license, SHA-256 manifest, baseline instrumentation diff,
 repair diff, staged-source manifests, compiler logs, and FAPs. Tested baseline
 means the public source with documented logging and isolated app/storage names.
@@ -68,7 +70,7 @@ actual file bytes for persistence. The failed run remains intact.
 
 ## Reuse and limits
 
-The [host experiment script](../scripts/coach_watch_hardware.py) accepts a revision,
+The [host experiment script](../hardware/scripts/coach_watch_hardware.py) accepts a revision,
 namespace, matching FAP, and fresh evidence directory. It uses the Python Device
 API for all I/O and records raw traffic, receipts, logs, screenshots, session
 readbacks, assertions, and cleanup. The final failure and repaired runs also

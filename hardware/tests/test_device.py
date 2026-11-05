@@ -128,7 +128,7 @@ def wire(monkeypatch):
 
 
 def test_cli_accepts_actual_single_crlf_help_prompt(wire, tmp_path):
-    raw = (Path(__file__).resolve().parents[1] / "evidence/live_reconnected_cli/help.txt").read_bytes()
+    raw = (Path(__file__).resolve().parent / "fixtures/help.txt").read_bytes()
     wire.responses[b"help\r"] = [raw[:-3], raw[-3:]]
     with backend.Device(None, tmp_path, 0.1) as device:
         result = device.command("help")

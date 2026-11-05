@@ -66,4 +66,4 @@ device-side filesystem writers; the protocol has no conditional delete.
 
 - Firmware source at [Official 1.5.1 commit `9e810dc399e027e48ce07751df72168abbb19065`](https://github.com/flipperdevices/flipperzero-firmware/tree/9e810dc399e027e48ce07751df72168abbb19065). The implementation uses the CLI, RPC, loader, and FAP manifest behavior at this revision.
 - Protocol schema at [protobuf gitlink `1c84fa48919cbb71d1cc65236fc0ee36740e24c6`](https://github.com/flipperdevices/flipperzero-protobuf/tree/1c84fa48919cbb71d1cc65236fc0ee36740e24c6). The minimal codec implements the required envelopes and storage, application, system, and GUI fields.
-- See [CLI reference](CLI_REFERENCE.md) and [source inventory](../evidence/cli_sources.json) for device observations and the separate Momentum comparison.
+- See [CLI reference](CLI_REFERENCE.md) for retained device observations and the separate Momentum comparison. The original `evidence/cli_sources.json` inventory was removed during cleanup; the source pins above remain available.

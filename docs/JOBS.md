@@ -1,5 +1,7 @@
 # Durable verification jobs
 
+Run shell commands from `hardware/` with its independently installed environment; see [hardware setup](HARDWARE.md#setup).
+
 A job freezes one [verification specification](VERIFICATION.md) and its FAP, then
 keeps a local journal of every attempt and recovery. Use the same job directory
 from a new terminal after an interruption. The CLI needs Python 3.11 or later on
@@ -8,7 +10,7 @@ firmware profile. The job runs without Codex, a model service, or credentials.
 
 ## Create and run a job
 
-Run these commands from the checkout with `flipper-hw` on your PATH, or use
+Run these commands from `hardware/` with `flipper-hw` on your PATH, or use
 `.venv/bin/flipper-hw`. Choose a new job directory under an existing parent.
 
 ```sh
@@ -127,6 +129,7 @@ incomplete upload. A new process reported the interruption, recovered the
 device, and a fresh attempt passed. This evidence covers process termination
 with the host and device powered. SQLite and file syncs support local recovery.
 Power loss, filesystem damage, and changes to the device during downtime have
-separate failure modes. [Kill record](../evidence/durable_live/partial_upload_fault/kill.json)
-· [Recovery result](../evidence/durable_live/partial_upload-recovered.json)
-· [Fresh attempt result](../evidence/durable_live/partial_upload-rerun.json)
+separate failure modes. The raw kill, recovery and rerun receipts under
+`evidence/durable_live/` were removed during cleanup. The retained
+[durable acceptance report](../evidence/DURABLE_ACCEPTANCE.md) summarizes the
+historical drill; the omitted raw receipts cannot be independently replayed from Git.

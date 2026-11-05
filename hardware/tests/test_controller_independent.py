@@ -181,7 +181,6 @@ def test_context_ingestion_rejects_unsafe_inputs(objective_input, context_file):
 
 
 def _cut(controller, storage, boundary):
-    source = Path(__file__).resolve().parents[1] / "src"
     tests = Path(__file__).resolve().parent
     script = """
 from pathlib import Path
@@ -215,7 +214,7 @@ controller.run_controller(Path(path), provider=Provider(),
 """
     process = subprocess.run(
         [sys.executable, "-c", script, str(controller), str(storage), boundary],
-        env={**os.environ, "PYTHONPATH": os.pathsep.join((str(source), str(tests)))},
+        env={**os.environ, "PYTHONPATH": str(tests)},
         capture_output=True, text=True, timeout=20,
     )
     assert process.returncode == -signal.SIGKILL, (process.stdout, process.stderr)
@@ -390,7 +389,6 @@ def test_concurrent_controller_rejects_second_mutator(objective_input):
 
     baseline, manifest, directory = objective_input
     controller = _create(baseline, manifest, directory)
-    source = Path(__file__).resolve().parents[1] / "src"
     script = """
 import sys
 from flipper_hardware.controller import run_controller
@@ -404,7 +402,7 @@ class HoldingProvider:
 run_controller(sys.argv[1], provider=HoldingProvider())
 """
     with subprocess.Popen([sys.executable, "-c", script, str(controller)],
-                          env={**os.environ, "PYTHONPATH": str(source)},
+                          env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"},
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                           text=True) as child:
         try:
