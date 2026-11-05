@@ -1,0 +1,84 @@
+1 [CLI] Performing full firmware update...
+1 [CLI] Waiting for devices...
+13 [RPC] Starting RPC session...
+245 [RPC] RPC session started successfully.
+246 [RPC] (1) System Protobuf Version START
+256 [RPC] (1) System Protobuf Version SUCCESS
+267 [RPC] (2) Property Get START
+383 [RPC] (2) Property Get SUCCESS
+384 [RPC] (3) Storage Info @/ext START
+386 [RPC] (3) Storage Info @/ext SUCCESS
+386 [RPC] (4) Storage Stat @/ext/Manifest START
+390 [RPC] (4) Storage Stat @/ext/Manifest SUCCESS
+390 [RPC] (5) System Get DateTime START
+393 [RPC] (5) System Get DateTime SUCCESS
+393 [RPC] (6) System Set DateTime START
+396 [RPC] (6) System Set DateTime SUCCESS
+397 [RPC] Stopping RPC session...
+399 [RPC] RPC session stopped successfully.
+500 [RPC] Starting RPC session...
+759 [RPC] RPC session started successfully.
+759 [RPC] (1) Gui Start ScreenStream START
+771 [RPC] (1) Gui Start ScreenStream SUCCESS
+772 [RPC] (2) Gui Start VirtualDisplay START
+861 [RPC] (2) Gui Start VirtualDisplay SUCCESS
+1008 [DEV] Full Update @Risamipl START
+1011 [UTL] Region Provisioning @Risamipl START
+1102 [RPC] (3) Storage Write @/int/.region_data START
+1119 [RPC] (3) Storage Write @/int/.region_data SUCCESS
+1119 [UTL] Region Provisioning @Risamipl SUCCESS
+1120 [UTL] Refresh Storage Info @Risamipl START
+1120 [RPC] (4) Storage Info @/ext START
+1135 [RPC] (4) Storage Info @/ext SUCCESS
+1136 [RPC] (5) Storage Stat @/ext/Manifest START
+1143 [RPC] (5) Storage Stat @/ext/Manifest SUCCESS
+1143 [UTL] Refresh Storage Info @Risamipl SUCCESS
+2363 [UTL] Create Path @/ext/update/f7-update-1.5.1 START
+2363 [RPC] (6) Storage Stat @/ext/update START
+2366 [RPC] (6) Storage Stat @/ext/update SUCCESS
+2366 [RPC] (7) Storage Stat @/ext/update/f7-update-1.5.1 START
+2370 [UTL] Create Path @/ext/update/f7-update-1.5.1 SUCCESS
+2370 [RPC] (7) Storage Stat @/ext/update/f7-update-1.5.1 SUCCESS
+2370 [UTL] Verify checksum of 6 items @Risamipl START
+2371 [RPC] (8) Storage Md5Sum @/ext/update/f7-update-1.5.1/firmware.dfu START
+3918 [RPC] (8) Storage Md5Sum @/ext/update/f7-update-1.5.1/firmware.dfu SUCCESS
+3918 [RPC] (9) Storage Md5Sum @/ext/update/f7-update-1.5.1/radio.bin START
+4171 [RPC] (9) Storage Md5Sum @/ext/update/f7-update-1.5.1/radio.bin SUCCESS
+4171 [RPC] (10) Storage Md5Sum @/ext/update/f7-update-1.5.1/resources.ths START
+7322 [RPC] (10) Storage Md5Sum @/ext/update/f7-update-1.5.1/resources.ths SUCCESS
+7322 [RPC] (11) Storage Md5Sum @/ext/update/f7-update-1.5.1/splash.bin START
+7330 [RPC] (11) Storage Md5Sum @/ext/update/f7-update-1.5.1/splash.bin SUCCESS
+7331 [RPC] (12) Storage Md5Sum @/ext/update/f7-update-1.5.1/update.fuf START
+7339 [RPC] (12) Storage Md5Sum @/ext/update/f7-update-1.5.1/update.fuf SUCCESS
+7339 [RPC] (13) Storage Md5Sum @/ext/update/f7-update-1.5.1/updater.bin START
+7565 [RPC] (13) Storage Md5Sum @/ext/update/f7-update-1.5.1/updater.bin SUCCESS
+7565 [UTL] Verify checksum of 6 items @Risamipl SUCCESS
+7566 [UTL] Start Update @Risamipl START
+7566 [RPC] (14) System Update @/ext/update/f7-update-1.5.1/update.fuf START
+8109 [RPC] (14) System Update @/ext/update/f7-update-1.5.1/update.fuf SUCCESS
+8109 [RPC] (15) System Reboot START
+8109 [RPC] (15) System Reboot SUCCESS
+8226 [RPC] Serial connection was lost.
+8226 [RPC] Stopping RPC session...
+8226 [RPC] RPC session stopped successfully.
+130353 [RPC] Starting RPC session...
+130576 [RPC] RPC session started successfully.
+130576 [RPC] (1) System Protobuf Version START
+130585 [RPC] (1) System Protobuf Version SUCCESS
+130585 [RPC] (2) Property Get START
+130711 [RPC] (2) Property Get SUCCESS
+130711 [RPC] (3) Storage Info @/ext START
+130713 [RPC] (3) Storage Info @/ext SUCCESS
+130714 [RPC] (4) Storage Stat @/ext/Manifest START
+130717 [RPC] (4) Storage Stat @/ext/Manifest SUCCESS
+130717 [RPC] (5) System Get DateTime START
+130720 [RPC] (5) System Get DateTime SUCCESS
+130721 [RPC] (6) System Set DateTime START
+130723 [RPC] (6) System Set DateTime SUCCESS
+130723 [RPC] Stopping RPC session...
+130726 [RPC] RPC session stopped successfully.
+130828 [RPC] Starting RPC session...
+131088 [RPC] RPC session started successfully.
+131088 [UTL] Start Update @Risamipl SUCCESS
+131088 [DEV] Full Update @Risamipl SUCCESS
+131088 [CLI] All done! Thank you.

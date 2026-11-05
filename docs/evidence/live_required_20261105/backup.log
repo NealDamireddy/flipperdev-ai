@@ -1,0 +1,45 @@
+1 [CLI] Performing internal storage backup to /tmp/flipper-before-required-acceptance-backup.tar...
+1 [CLI] Waiting for devices...
+14 [RPC] Starting RPC session...
+231 [RPC] RPC session started successfully.
+231 [RPC] (1) System Protobuf Version START
+240 [RPC] (1) System Protobuf Version SUCCESS
+240 [RPC] (2) Property Get START
+372 [RPC] (2) Property Get SUCCESS
+373 [RPC] (3) Storage Info @/ext START
+375 [RPC] (3) Storage Info @/ext SUCCESS
+375 [RPC] (4) Storage Stat @/ext/Manifest START
+379 [RPC] (4) Storage Stat @/ext/Manifest SUCCESS
+379 [RPC] (5) System Get DateTime START
+382 [RPC] (5) System Get DateTime SUCCESS
+382 [RPC] (6) System Set DateTime START
+385 [RPC] (6) System Set DateTime SUCCESS
+385 [RPC] Stopping RPC session...
+386 [RPC] RPC session stopped successfully.
+488 [RPC] Starting RPC session...
+736 [RPC] RPC session started successfully.
+736 [RPC] (1) Gui Start ScreenStream START
+747 [DEV] Backup Internal storage @Risamipl START
+747 [RPC] (1) Gui Start ScreenStream SUCCESS
+748 [RPC] (2) Gui Start VirtualDisplay START
+748 [UTL] Backup /int @Risamipl START
+828 [RPC] (2) Gui Start VirtualDisplay SUCCESS
+828 [RPC] (3) Storage List @/int START
+860 [RPC] (3) Storage List @/int SUCCESS
+860 [RPC] (4) Storage Read @/int/.notification.settings START
+878 [RPC] (4) Storage Read @/int/.notification.settings SUCCESS
+878 [RPC] (5) Storage Read @/int/.expansion.settings START
+887 [RPC] (5) Storage Read @/int/.expansion.settings SUCCESS
+887 [RPC] (6) Storage Read @/int/.bt.settings START
+896 [RPC] (6) Storage Read @/int/.bt.settings SUCCESS
+896 [RPC] (7) Storage Read @/int/.desktop.settings START
+911 [RPC] (7) Storage Read @/int/.desktop.settings SUCCESS
+911 [RPC] (8) Storage Read @/int/.dolphin.state START
+930 [RPC] (8) Storage Read @/int/.dolphin.state SUCCESS
+930 [RPC] (9) Storage Read @/int/.region_data START
+955 [RPC] (9) Storage Read @/int/.region_data SUCCESS
+955 [RPC] (10) Storage Read @/int/.infrared.settings START
+977 [RPC] (10) Storage Read @/int/.infrared.settings SUCCESS
+980 [UTL] Backup /int @Risamipl SUCCESS
+2748 [DEV] Backup Internal storage @Risamipl SUCCESS
+2749 [CLI] All done! Thank you.

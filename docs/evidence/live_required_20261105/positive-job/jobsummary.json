@@ -1,0 +1,218 @@
+{
+  "status": "PASS",
+  "job_state": "PASS",
+  "persisted_state": "PASS",
+  "job_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/live_required_20261105/positive-job",
+  "active": false,
+  "manifest": {
+    "version": 1,
+    "name": "Required interactive acceptance: Counter",
+    "created": {
+      "wall": "2026-11-05T23:02:58.460154+00:00",
+      "monotonic_ns": 1042661155152708
+    },
+    "max_attempts": 3,
+    "max_recoveries": 5,
+    "source_spec": {
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/live_required_20261105/positive.json",
+      "sha256": "7bf8bfcbcd5a9635746a623e217dd4fb60968f22a49146a68a7b7ab36fa8387c"
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "25bf22ce220b24c4323671f136cee1397667e1125016822c8caae3a2519e654a"
+    },
+    "artifact": {
+      "path": "app.fap",
+      "sha256": "0002ef9689bb029cf1df716a442cdd6a127e3aba2f1faecde43692933696d888",
+      "size": 3096,
+      "application": "HW Verify Counter"
+    }
+  },
+  "device_uid": "7B99520127E18000",
+  "test_verdict": "PASS",
+  "acceptance": {
+    "policy": "interactive_app_v1",
+    "verdict": "PASS",
+    "checks": [
+      {
+        "id": "device_readiness",
+        "status": "PASS",
+        "reason": "Device profile, idle loader and target absence verified",
+        "evidence": [
+          "probe",
+          "setup"
+        ]
+      },
+      {
+        "id": "artifact_compatibility",
+        "status": "PASS",
+        "reason": "FAP matches the pinned target/API profile",
+        "evidence": [
+          "acceptance_evidence.artifact"
+        ]
+      },
+      {
+        "id": "installation_integrity",
+        "status": "PASS",
+        "reason": "Installed bytes match the frozen artifact",
+        "evidence": [
+          "setup.install"
+        ]
+      },
+      {
+        "id": "launch_readiness",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.launch",
+          "steps.zero",
+          "assertions.0"
+        ]
+      },
+      {
+        "id": "responsiveness",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.increment",
+          "steps.one",
+          "steps.zero",
+          "assertions.1"
+        ]
+      },
+      {
+        "id": "controlled_exit",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.exit",
+          "steps.idle",
+          "assertions.3"
+        ]
+      },
+      {
+        "id": "cleanup",
+        "status": "PASS",
+        "reason": "Declared cleanup and app absence verified",
+        "evidence": [
+          "cleanup",
+          "cleanup_errors"
+        ]
+      },
+      {
+        "id": "final_device_health",
+        "status": "PASS",
+        "reason": "Same device responds idle after cleanup and lease is released",
+        "evidence": [
+          "acceptance_evidence.final_health",
+          "connection"
+        ]
+      }
+    ]
+  },
+  "acceptance_verdict": "PASS",
+  "attempts": [
+    {
+      "number": 1,
+      "attempt": 1,
+      "state": "PASS",
+      "started": {
+        "wall": "2026-11-05T23:05:00.555809+00:00",
+        "monotonic_ns": 1042783250488458
+      },
+      "finished": {
+        "wall": "2026-11-05T23:05:06.002913+00:00",
+        "monotonic_ns": 1042788697418333
+      },
+      "checkpoint": "attempt_finished",
+      "evidence_dir": "attempts/0001",
+      "status": "PASS",
+      "test_verdict": "PASS",
+      "acceptance": {
+        "policy": "interactive_app_v1",
+        "verdict": "PASS",
+        "checks": [
+          {
+            "id": "device_readiness",
+            "status": "PASS",
+            "reason": "Device profile, idle loader and target absence verified",
+            "evidence": [
+              "probe",
+              "setup"
+            ]
+          },
+          {
+            "id": "artifact_compatibility",
+            "status": "PASS",
+            "reason": "FAP matches the pinned target/API profile",
+            "evidence": [
+              "acceptance_evidence.artifact"
+            ]
+          },
+          {
+            "id": "installation_integrity",
+            "status": "PASS",
+            "reason": "Installed bytes match the frozen artifact",
+            "evidence": [
+              "setup.install"
+            ]
+          },
+          {
+            "id": "launch_readiness",
+            "status": "PASS",
+            "reason": "Required behavior and deadline verified",
+            "evidence": [
+              "steps.launch",
+              "steps.zero",
+              "assertions.0"
+            ]
+          },
+          {
+            "id": "responsiveness",
+            "status": "PASS",
+            "reason": "Required behavior and deadline verified",
+            "evidence": [
+              "steps.increment",
+              "steps.one",
+              "steps.zero",
+              "assertions.1"
+            ]
+          },
+          {
+            "id": "controlled_exit",
+            "status": "PASS",
+            "reason": "Required behavior and deadline verified",
+            "evidence": [
+              "steps.exit",
+              "steps.idle",
+              "assertions.3"
+            ]
+          },
+          {
+            "id": "cleanup",
+            "status": "PASS",
+            "reason": "Declared cleanup and app absence verified",
+            "evidence": [
+              "cleanup",
+              "cleanup_errors"
+            ]
+          },
+          {
+            "id": "final_device_health",
+            "status": "PASS",
+            "reason": "Same device responds idle after cleanup and lease is released",
+            "evidence": [
+              "acceptance_evidence.final_health",
+              "connection"
+            ]
+          }
+        ]
+      },
+      "acceptance_verdict": "PASS",
+      "cleanup_errors": []
+    }
+  ],
+  "recoveries": [],
+  "remaining_attempts": 2,
+  "remaining_recoveries": 5
+}

@@ -1,0 +1,114 @@
+[38;2;255;130;0m
+              _.-------.._                    -,
+          .-"```"--..,,_/ /`-,               -,  \ 
+       .:"          /:/  /'\  \     ,_...,  `. |  |
+      /       ,----/:/  /`\ _\~`_-"`     _;
+     '      / /`"""'\ \ \.~`_-'      ,-"'/ 
+    |      | |  0    | | .-'      ,/`  /
+   |    ,..\ \     ,.-"`       ,/`    /
+  ;    :    `/`""\`           ,/--==,/-----,
+  |    `-...|        -.___-Z:_______J...---;
+  :         `                           _-'
+ _L_  _     ___  ___  ___  ___  ____--"`___  _     ___
+| __|| |   |_ _|| _ \| _ \| __|| _ \   / __|| |   |_ _|
+| _| | |__  | | |  _/|  _/| _| |   /  | (__ | |__  | |
+|_|  |____||___||_|  |_|  |___||_|_\   \___||____||___|
+
+[97mWelcome to Flipper Zero Command Line Interface!
+Read the manual: https://docs.flipper.net/zero/development/cli
+Run `help` or `?` to list available commands
+
+[0mFirmware version: 1.5.1 1.5.1 (9e810dc3 built on 15-10-2026)
+
+>: help
+Available commands:
+[32mbt                            crypto                        loader                        
+js                            nfc                           exit                          
+buzzer                        input                         neofetch                      
+log                           echo                          onewire                       
+device_info                   free_blocks                   top                           
+factory_reset                 uptime                        ?                             
+vibro                         storage                       ikey                          
+!                             start_rpc_session             power                         
+subshell_demo                 i2c                           subghz                        
+ir                            update                        reload_ext_cmds               
+hello_world                   rfid                          sleep                         
+help                          info                          sysctl                        
+gpio                          date                          led                           
+free                          [0m
+If you added a new external command and can't see it above, run `reload_ext_cmds`[0m
+Find out more: https://docs.flipper.net/zero/development/cli
+>: info device
+format.major                  : 3
+format.minor                  : 3
+hardware.model                : Flipper Zero
+hardware.uid                  : 7B99520127E18000
+hardware.otp.ver              : 2
+hardware.timestamp            : 1698116983
+hardware.ver                  : 12
+hardware.target               : 7
+hardware.body                 : 9
+hardware.connect              : 6
+hardware.display              : 1
+hardware.color                : 2
+hardware.region.builtin       : 4
+hardware.region.provisioned   : US
+hardware.name                 : Risamipl
+firmware.commit.hash          : 9e810dc3
+firmware.commit.dirty         : false
+firmware.branch.name          : 1.5.1
+firmware.branch.num           : 0
+firmware.version              : 1.5.1
+firmware.build.date           : 15-10-2026
+firmware.target               : 7
+firmware.api.major            : 88
+firmware.api.minor            : 2
+firmware.origin.fork          : Official
+firmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware
+radio.alive                   : true
+radio.mode                    : Stack
+radio.fus.major               : 1
+radio.fus.minor               : 2
+radio.fus.sub                 : 0
+radio.fus.sram2b              : 16K
+radio.fus.sram2a              : 0K
+radio.fus.flash               : 24K
+radio.stack.type              : 3
+radio.stack.major             : 1
+radio.stack.minor             : 20
+radio.stack.sub               : 0
+radio.stack.branch            : 0
+radio.stack.release           : 2
+radio.stack.sram2b            : 19K
+radio.stack.sram2a            : 14K
+radio.stack.sram1             : 0K
+radio.stack.flash             : 116K
+radio.ble.mac                 : 7B995227E180
+enclave.keys.valid            : 10
+enclave.valid                 : true
+system.debug                  : 0
+system.lock                   : 0
+system.orient                 : 0
+system.sleep.legacy           : 0
+system.stealth                : 0
+system.heap.track             : 0
+system.boot                   : 0
+system.locale.time            : 0
+system.locale.date            : 0
+system.locale.unit            : 0
+system.log.level              : 0
+protobuf.version.major        : 0
+protobuf.version.minor        : 25
+
+>: free
+Free heap size: 114440
+Total heap size: 190208
+Minimum heap size: 105032
+Maximum heap block: 113288
+Pool free: 4200
+Maximum pool block: 3584
+
+>: loader info
+No application is running
+
+>: 
