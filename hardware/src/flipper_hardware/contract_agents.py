@@ -79,6 +79,13 @@ def author_context(baseline, objective, inputs):
         "baseline": deepcopy(baseline), "inputs": selected, "policy": _policy(),
         "evidence": {"policy": _policy(), **{item["id"]: item for item in selected}},
         "constraints": "Select bindings and deadlines only; every baseline action, expected value, app identity and cleanup declaration is immutable.",
+        "contract_rules": {
+            "assertion_indices": "Zero-based indices into baseline.case.assertions.",
+            "readiness_assertions": "Only indices whose assertion.step equals readiness.observation.",
+            "responsiveness_assertions": "Only indices whose assertion.step equals responsiveness.after; never include a before-observation index. Matching before expectations are resolved automatically from the baseline.",
+            "exit_assertions": "Only indices whose assertion.step equals exit.observation, asserting the exact idle loader output.",
+            "validation_feedback": "Correct bindings or deadlines only. The frozen baseline, expected values, actions, app identity, cleanup and deterministic verdict rules remain immutable.",
+        },
     })
 
 

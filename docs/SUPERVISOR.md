@@ -65,7 +65,10 @@ bound durable job. An interrupted hardware attempt must be reconciled and cleane
 before a fresh attempt starts. Its original incomplete evidence remains retained;
 recovery does not relabel it as a successful test. Completed authoring and review
 are reused. Interrupted model requests remain spent calls; any retry consumes the
-persisted budget. Actual assertion failures do not trigger automatic changes to
+persisted budget. Invalid author bindings may receive one automatic correction
+request with validation feedback and unchanged expectations, only when the call
+budget can still cover both mandatory reviews. Provider errors and reviewer
+rejection do not trigger this correction loop. Actual assertion failures do not trigger automatic changes to
 expectations or retry-until-pass behavior.
 
 This command is the restart entrypoint. The supervisor is not an operating-system

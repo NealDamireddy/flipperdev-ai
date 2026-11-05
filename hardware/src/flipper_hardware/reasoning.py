@@ -135,8 +135,16 @@ INSTRUCTIONS = {
         "exactly one non-Back input; exit to an explicit owned Back or close_app and an exact "
         "idle-loader assertion. All three must refer to the same app instance without intervening "
         "Back, close_app or launch. Earlier or later app instances may be extra coverage. "
-        "Use zero-based assertion indices and deadlines including all declared waits plus "
-        "reasonable I/O time. Use supplied source context to justify the choice."
+        "Use zero-based assertion indices. Every index in readiness.assertions must refer "
+        "only to readiness.observation. Every index in responsiveness.assertions must refer "
+        "only to responsiveness.after, never to responsiveness.before. Before-observation "
+        "expectations are matched automatically from the immutable baseline assertions; do "
+        "not put their indices in the response binding. Every exit.assertions index must "
+        "refer only to exit.observation, which must assert an idle loader. Use deadlines "
+        "including all declared waits plus reasonable I/O time. Use supplied source context "
+        "to justify the choice. If validation_feedback is supplied, correct only the invalid "
+        "bindings or deadlines using the same frozen baseline. Never change expected values, "
+        "test actions, app identity, cleanup, or verdicts to resolve validation feedback."
     ),
     "contract_review": (
         "Independently review the proposed binding against the supplied frozen plan, objective "

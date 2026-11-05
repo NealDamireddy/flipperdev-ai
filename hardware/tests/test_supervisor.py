@@ -48,7 +48,7 @@ def test_insufficient_role_budget_rejected_before_calls(tmp_path, acceptance_spe
 
 
 def test_model_failures_spend_budget_and_retain_invalid_responses(tmp_path, acceptance_spec):
-    directory, acceptance = create(tmp_path, acceptance_spec, budget=3)
+    directory, acceptance = create(tmp_path, acceptance_spec, budget=6)
 
     class Invalid(Roles):
         def complete(self, phase, context, evidence_dir, timeout):
@@ -60,11 +60,11 @@ def test_model_failures_spend_budget_and_retain_invalid_responses(tmp_path, acce
                                    supervisor.resume_supervisor, supervisor.resume_supervisor], 1):
         result = operation(directory, provider=provider, device_factory=no_device)
         assert result['status'] == 'ERROR'
-        assert len(result['model_calls']) == min(i, 3)
+        assert len(result['model_calls']) == 2
         assert all(call['state'] == 'ERROR' for call in result['model_calls'])
-    assert len(provider.phases) == 3
-    assert len(list(directory.glob('model-*.response.json'))) == 3
-    assert result['error']['code'] == 'model_budget_exhausted'
+    assert len(provider.phases) == 2
+    assert len(list(directory.glob('model-*.response.json'))) == 2
+    assert result['error']['code'] == 'author_attempt_budget_exhausted'
     assert not (directory / 'job').exists()
 
 
@@ -129,3 +129,69 @@ def test_cli_exposes_supervisor_without_changing_other_commands():
     args = parser.parse_args(['supervisor-resume', 'out', '--model', 'chosen-model'])
     assert args.model == 'chosen-model'
     assert parser.parse_args(['policies']).operation == 'policies'
+
+
+def test_author_validation_correction_reserves_mandatory_review_budget(tmp_path, acceptance_spec):
+    directory, acceptance = create(tmp_path, acceptance_spec, budget=3)
+
+    class Invalid(Roles):
+        def complete(self, phase, context, evidence_dir, timeout):
+            answer = deepcopy(super().complete(phase, context, evidence_dir, timeout))
+            answer['acceptance']['contract']['responsiveness']['assertions'] = [0, 1]
+            return answer
+
+    provider = Invalid(acceptance)
+    result = supervisor.run_supervisor(directory, provider=provider, device_factory=no_device)
+    assert result['status'] == 'ERROR'
+    assert result['error']['code'] == 'model_budget_reserved'
+    assert len(result['model_calls']) == 1
+    assert result['remaining_model_calls'] == 2
+    assert not (directory / 'job').exists()
+
+
+def test_provider_error_is_not_automatically_retried(tmp_path, acceptance_spec):
+    directory, acceptance = create(tmp_path, acceptance_spec)
+
+    class Broken(Roles):
+        def complete(self, phase, context, evidence_dir, timeout):
+            self.phases.append(phase)
+            raise HarnessError('reasoning_auth', 'Injected provider authentication failure')
+
+    provider = Broken(acceptance)
+    result = supervisor.run_supervisor(directory, provider=provider, device_factory=no_device)
+    assert result['status'] == 'ERROR'
+    assert provider.phases == ['contract_author']
+    assert result['error']['code'] == 'reasoning_auth'
+    assert result['model_calls'][0].get('failure_kind') is None
+
+
+def test_failed_validation_feedback_survives_process_boundary(tmp_path, acceptance_spec, monkeypatch):
+    directory, acceptance = create(tmp_path, acceptance_spec)
+    checkpoint = supervisor._checkpoint
+
+    class Correcting(Roles):
+        def complete(self, phase, context, evidence_dir, timeout):
+            answer = deepcopy(super().complete(phase, context, evidence_dir, timeout))
+            if phase == 'contract_author' and self.phases.count(phase) == 1:
+                answer['acceptance']['contract']['responsiveness']['assertions'] = [0, 1]
+            elif phase == 'contract_author':
+                assert context['validation_feedback']['candidate']['acceptance']['contract']['responsiveness']['assertions'] == [0, 1]
+                assert context['validation_feedback']['validation_error']['code'] == 'ValueError'
+                assert context['baseline']['case']['assertions'][0]['expected'][0]['value'] == 255
+            return answer
+
+    def die_after_invalid_saved(store, state, phase, error=None):
+        checkpoint(store, state, phase, error)
+        if phase == 'MODEL_ERROR':
+            raise SystemExit('simulated abrupt death after invalid response and validation error persisted')
+
+    provider = Correcting(acceptance)
+    monkeypatch.setattr(supervisor, '_checkpoint', die_after_invalid_saved)
+    with pytest.raises(SystemExit):
+        supervisor.run_supervisor(directory, provider=provider, device_factory=no_device)
+    monkeypatch.setattr(supervisor, '_checkpoint', checkpoint)
+    resumed = supervisor.resume_supervisor(directory, provider=provider, device_factory=IndependentDevice().factory)
+    assert resumed['status'] == 'PASS'
+    assert len(resumed['model_calls']) == 4
+    assert resumed['model_calls'][0]['state'] == 'ERROR'
+    assert resumed['model_calls'][0]['failure_kind'] == 'validation'

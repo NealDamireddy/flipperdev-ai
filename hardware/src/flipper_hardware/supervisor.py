@@ -21,6 +21,8 @@ from .supervisor_store import SupervisorStore
 from .verification import _parse_spec
 
 ROLES = ('contract_author', 'contract_review', 'evidence_review')
+AUTHOR_ATTEMPT_LIMIT = 2
+ROLE_CAPACITY = {'contract_author': 3, 'contract_review': 2, 'evidence_review': 1}
 ROLE_PHASE = dict(zip(ROLES, ('AUTHORING', 'REVIEWING', 'REVIEWING_EVIDENCE')))
 ROLE_READY = dict(zip(ROLES, ('READY', 'AUTHORED', 'EVIDENCE_READY')))
 BUSY = set(ROLE_PHASE.values()) | {'CREATING_JOB', 'EXECUTING'}
@@ -123,6 +125,12 @@ def _role(store, state, provider, role, context, validator):
         if digest(json_bytes(context)) != call['context']['sha256']:
             raise HarnessError('supervisor_input_changed', 'Role context changed before replay')
         return call['number'], validator(response)
+    if role == 'contract_author' and len(prior) >= AUTHOR_ATTEMPT_LIMIT:
+        _checkpoint(store, state, 'MODEL_ERROR', {'code': 'author_attempt_budget_exhausted', 'message': 'Contract author has used its two-call attempt budget'})
+        return None
+    if state['budgets']['model_calls'] - len(state['calls']) < ROLE_CAPACITY[role]:
+        _checkpoint(store, state, 'MODEL_ERROR', {'code': 'model_budget_reserved', 'message': 'Remaining model budget cannot cover this role and mandatory independent review'})
+        return None
     if len(state['calls']) >= state['budgets']['model_calls']:
         _checkpoint(store, state, 'MODEL_ERROR', {'code': 'model_budget_exhausted', 'message': 'Supervisor model budget exhausted'})
         return None
@@ -131,6 +139,7 @@ def _role(store, state, provider, role, context, validator):
             'evidence_dir': f'model-{number:03d}'}
     state['calls'].append(call)
     _checkpoint(store, state, ROLE_PHASE[role])
+    validation_started = False
     try:
         raw_context = json_bytes(context)
         if len(raw_context) > 256 * 1024:
@@ -148,6 +157,7 @@ def _role(store, state, provider, role, context, validator):
         _once(store.directory / name, raw_response)
         call['response'] = {'path': name, 'sha256': digest(raw_response)}
         store.write(state)
+        validation_started = True
         value = validator(response)
         call.update(state='DONE', finished=stamp())
         store.write(state)
@@ -155,9 +165,30 @@ def _role(store, state, provider, role, context, validator):
     except (Exception, KeyboardInterrupt) as exc:
         error = ({'code': 'cancelled', 'message': 'Supervisor model call interrupted'}
                  if isinstance(exc, KeyboardInterrupt) else error_record(exc))
+        if validation_started and isinstance(exc, (ValueError, HarnessError)):
+            call['failure_kind'] = 'validation'
+            call['validation_error'] = error
         call.update(state='INTERRUPTED' if isinstance(exc, KeyboardInterrupt) else 'ERROR', finished=stamp(), error=error)
         _checkpoint(store, state, 'MODEL_ERROR', error)
         return None
+
+
+def _author_request(store, state, context):
+    from .contract_agents import author_context
+
+    request = author_context(context['baseline'], context['objective'], context['inputs'])
+    failed = [call for call in state['calls'] if call['phase'] == 'contract_author'
+              and call.get('failure_kind') == 'validation']
+    if failed:
+        call = failed[-1]
+        response = call['response']
+        candidate = decode(_checked(store.directory / response['path'], response['sha256'], MAX_CASE_BYTES))
+        request['validation_feedback'] = {
+            'attempt': call['number'], 'candidate': candidate,
+            'validation_error': deepcopy(call['validation_error']),
+            'instruction': 'Correct only acceptance bindings and deadlines; preserve the frozen baseline.',
+        }
+    return request
 
 
 def _authored(store, state, context):
@@ -320,9 +351,18 @@ def _continue(store, state, provider, *, resume, port, timeout, device_factory):
         phase = state['phase']
         if phase == 'READY':
             result = _role(store, state, provider, 'contract_author',
-                           author_context(context['baseline'], context['objective'], context['inputs']),
+                           _author_request(store, state, context),
                            lambda value: validate_authored_contract(value, context['baseline'], store.directory / 'inputs'))
             if result is None:
+                author_calls = [call for call in state['calls'] if call['phase'] == 'contract_author']
+                if author_calls and author_calls[-1].get('failure_kind') == 'validation':
+                    if len(author_calls) >= AUTHOR_ATTEMPT_LIMIT:
+                        _checkpoint(store, state, 'MODEL_ERROR', {'code': 'author_attempt_budget_exhausted', 'message': 'Contract author has used its two-call attempt budget'})
+                    elif state['budgets']['model_calls'] - len(state['calls']) < ROLE_CAPACITY['contract_author']:
+                        _checkpoint(store, state, 'MODEL_ERROR', {'code': 'model_budget_reserved', 'message': 'Remaining model budget cannot cover author correction and mandatory independent review'})
+                    else:
+                        _checkpoint(store, state, 'READY')
+                        continue
                 break
             state['author'] = result[0]
             _case_budget(result[1], state['budgets'])
@@ -343,6 +383,9 @@ def _continue(store, state, provider, *, resume, port, timeout, device_factory):
             state['approved_spec'] = {'path': 'inputs/approved-spec.json', 'sha256': digest(raw)}
             _checkpoint(store, state, 'APPROVED')
         elif phase in {'APPROVED', 'CREATING_JOB'}:
+            if state['budgets']['model_calls'] - len(state['calls']) < 1:
+                _checkpoint(store, state, 'MODEL_ERROR', {'code': 'model_budget_reserved', 'message': 'Hardware execution requires reserved evidence review capacity'})
+                break
             _approved(store, state, context)
             _checkpoint(store, state, 'CREATING_JOB')
             job = _job(store, state, context)

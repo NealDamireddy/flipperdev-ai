@@ -204,3 +204,16 @@ flipper-hw controller-status .local/counter-controller
 See [controller usage and provider replacement](CONTROLLER.md),
 [implementation plan](CONTROLLER_PLAN.md), and
 [milestone acceptance](../evidence/CONTROLLER_ACCEPTANCE.md).
+
+## Autonomous acceptance supervisor
+
+Version 0.8 adds contract authoring and independent review around the durable
+hardware engine. From one `supervisor-run` command it authors required-check
+bindings, obtains an independent contract review, executes the approved plan,
+and reviews the evidence. `supervisor-resume` reconciles interrupted execution
+without changing expectations or reauthoring an approved contract.
+
+See [the supervisor guide](SUPERVISOR.md) for the Pomodoro objective, persisted
+budgets, model access, and the automatic interruption acceptance driver. A trusted
+plan with expected values remains an input; arbitrary goal-to-test generation
+and unattended process restart are separate capabilities.

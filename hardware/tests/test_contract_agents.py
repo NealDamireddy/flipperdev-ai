@@ -65,6 +65,29 @@ def test_author_binding_independently_validated(plan, mutation):
         validate_authored_contract({"rationale": "invalid binding", "acceptance": part}, baseline, base)
 
 
+def test_author_guidance_disambiguates_after_only_assertion_references(plan):
+    from flipper_hardware.reasoning import _prompt
+    baseline, spec, base = plan
+    context = author_context(baseline, "test response", [])
+    rules = context["contract_rules"]
+    assert "responsiveness.after" in rules["responsiveness_assertions"]
+    assert "never include a before-observation index" in rules["responsiveness_assertions"]
+    assert "readiness.observation" in rules["readiness_assertions"]
+    assert "exit.observation" in rules["exit_assertions"]
+    context["validation_feedback"] = {"code": "invalid_contract", "message": "assertion must refer to its declared observation"}
+    prompt = _prompt("contract_author", context).decode()
+    assert "never to responsiveness.before" in prompt
+    assert "correct only the invalid bindings or deadlines" in prompt
+    wrong = deepcopy(spec["acceptance"])
+    wrong["contract"]["responsiveness"]["assertions"].insert(0, 0)
+    original = deepcopy(baseline)
+    with pytest.raises(ValueError, match="declared observation"):
+        validate_authored_contract({"rationale": "incorrect before reference", "acceptance": wrong}, baseline, base)
+    assert baseline == original
+    assert validate_authored_contract({"rationale": "only after references", "acceptance": spec["acceptance"]}, baseline, base) == spec
+    assert baseline == original
+
+
 def test_author_requires_uncontracted_v1_input(plan):
     baseline, spec, base = plan
     for invalid in (spec, {**baseline, "version": True}, {**baseline, "acceptance": spec["acceptance"]}):

@@ -290,12 +290,64 @@ def test_interrupted_call_budget_is_not_refunded_on_resume(tmp_path, acceptance_
     device = IndependentDevice()
     result = resume_supervisor(directory, provider=provider, device_factory=device.factory)
     assert result['status'] != 'PASS'
-    assert result['remaining_model_calls'] == 0
-    assert [call['state'] for call in result['model_calls']] == ['INTERRUPTED', 'DONE', 'DONE']
-    assert [phase for phase, _ in provider.calls] == ['contract_author', 'contract_review']
-    assert result['acceptance_verdict'] == 'PASS'
+    assert result['remaining_model_calls'] == 2
+    assert [call['state'] for call in result['model_calls']] == ['INTERRUPTED']
+    assert not provider.calls
+    assert result['acceptance_verdict'] == 'NOT_RUN'
     assert not device.storage
     another = AuditProvider(acceptance)
     result = resume_supervisor(directory, provider=another, device_factory=_never_device)
     assert result['status'] != 'PASS'
-    assert result['remaining_model_calls'] == 0 and not another.calls
+    assert result['remaining_model_calls'] == 2 and not another.calls
+
+
+def test_invalid_author_binding_is_corrected_without_rewriting_expectations(tmp_path, acceptance_spec):
+    from flipper_hardware.supervisor import run_supervisor
+    directory, acceptance = _create(tmp_path, acceptance_spec)
+
+    class Correcting(AuditProvider):
+        def complete(self, phase, context, evidence_dir, timeout):
+            value = deepcopy(super().complete(phase, context, evidence_dir, timeout))
+            if phase == 'contract_author' and sum(p == phase for p, _ in self.calls) == 1:
+                value['acceptance']['contract']['responsiveness']['assertions'] = [0, 1]
+            return value
+
+    provider = Correcting(acceptance)
+    result = run_supervisor(directory, provider=provider, device_factory=IndependentDevice().factory)
+    assert result['status'] == 'PASS'
+    assert [phase for phase, _ in provider.calls] == ['contract_author', 'contract_author', 'contract_review', 'evidence_review']
+    first, second = [context for phase, context in provider.calls if phase == 'contract_author']
+    assert second['baseline'] == first['baseline']
+    assert second['validation_feedback']
+    review = next(context for phase, context in provider.calls if phase == 'contract_review')
+    assert 'validation_feedback' not in review
+    assert [call['state'] for call in result['model_calls']] == ['ERROR', 'DONE', 'DONE', 'DONE']
+
+
+def test_persistently_invalid_author_stops_after_two_spent_calls(tmp_path, acceptance_spec):
+    from flipper_hardware.supervisor import run_supervisor
+    directory, acceptance = _create(tmp_path, acceptance_spec)
+    acceptance['contract']['responsiveness']['assertions'] = [0, 1]
+    provider = AuditProvider(acceptance)
+    result = run_supervisor(directory, provider=provider, device_factory=_never_device)
+    assert result['status'] != 'PASS'
+    assert [phase for phase, _ in provider.calls] == ['contract_author', 'contract_author']
+    assert result['remaining_model_calls'] == 4
+    assert not list(directory.rglob('job.sqlite3'))
+
+
+def test_provider_failure_is_not_retried_automatically(tmp_path, acceptance_spec):
+    from flipper_hardware.supervisor import run_supervisor
+    directory, acceptance = _create(tmp_path, acceptance_spec)
+
+    class Unavailable(AuditProvider):
+        def complete(self, phase, context, evidence_dir, timeout):
+            self.calls.append((phase, deepcopy(context)))
+            raise HarnessError('reasoning_quota', 'Simulated provider usage limit')
+
+    provider = Unavailable(acceptance)
+    result = run_supervisor(directory, provider=provider, device_factory=_never_device)
+    assert result['status'] != 'PASS'
+    assert [phase for phase, _ in provider.calls] == ['contract_author']
+    assert result['remaining_model_calls'] == 5
+    assert not list(directory.rglob('job.sqlite3'))
