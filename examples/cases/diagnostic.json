@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Diagnostic observations",
+  "steps": [
+    {"id": "commands", "action": "command", "args": {"name": "help"}},
+    {"id": "memory", "action": "command", "args": {"name": "free"}},
+    {"id": "blocks", "action": "command", "args": {"name": "free_blocks"}},
+    {"id": "app", "action": "command", "args": {"name": "loader_info"}},
+    {"id": "log", "action": "logs", "args": {"seconds": 2, "level": "default"}},
+    {"id": "screen", "action": "screenshot", "args": {}}
+  ],
+  "assertions": [
+  ]
+}

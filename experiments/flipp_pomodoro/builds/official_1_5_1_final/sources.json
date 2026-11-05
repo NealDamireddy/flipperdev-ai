@@ -1,0 +1,197 @@
+[
+  {
+    "path": "LICENSE.md",
+    "sha256": "3bfde721e7251b81726fe8f845a62d15aef9f0060edcfc0833d3502e035b6341",
+    "size": 1068
+  },
+  {
+    "path": "application.fam",
+    "sha256": "decb8066a011c2215ae10afd40952fe35cf1272e9bb2da4b74726e9c8fab19db",
+    "size": 299
+  },
+  {
+    "path": "flipp_pomodoro_10.png",
+    "sha256": "bd77d35ab1f128032bf6e5de4533287c4721656cf1b1908a99baaf7ca3df2d9f",
+    "size": 157
+  },
+  {
+    "path": "flipp_pomodoro_app.c",
+    "sha256": "530b806e1a9de702588a094fda6a09848b5780d8255bb3095ccbdf7d5c4876ea",
+    "size": 4909
+  },
+  {
+    "path": "flipp_pomodoro_app.h",
+    "sha256": "d1a1c859a29e1d436e8c405f81de4a57835f22ce5386d47ae495cb45a583aad6",
+    "size": 1514
+  },
+  {
+    "path": "flipp_pomodoro_app_i.h",
+    "sha256": "9a3cf88e2d62951402b604fe56e1e5a98327696776dda8533f987526d0df72ae",
+    "size": 618
+  },
+  {
+    "path": "helpers/debug.h",
+    "sha256": "cba794f82f2b49cef114edad3cb6b070af3c0926b6177d17487328aa6bc14359",
+    "size": 60
+  },
+  {
+    "path": "helpers/hints.h",
+    "sha256": "9b8f37944d6f781054aed33c63636eea8d7f284b5bc36e50dcb98e595050ed2e",
+    "size": 2807
+  },
+  {
+    "path": "helpers/notification_manager.c",
+    "sha256": "0f7aee7453bb69cb45ac9a900a5e667db3810df4d199021b2f85fbb7d3efdbf5",
+    "size": 6392
+  },
+  {
+    "path": "helpers/notification_manager.h",
+    "sha256": "5036cfe69256db31a88fdc8f16fa211b8a1dde37666e8e0fe0f1590ecd46c3a4",
+    "size": 1562
+  },
+  {
+    "path": "helpers/notifications.c",
+    "sha256": "a8ae278dbd04ae60ab4842e60636f59cab542e8c5697e013e827d7972256a0e2",
+    "size": 3416
+  },
+  {
+    "path": "helpers/notifications.h",
+    "sha256": "709ebb2758015c2323f21af13e5795ac50fd15d17f3e8e9a3aaf452de6c38148",
+    "size": 1225
+  },
+  {
+    "path": "helpers/time.c",
+    "sha256": "6ebfdfd7f5df60307b4c4d4bfeda27471877a9a050980e48082204aec73d4a9e",
+    "size": 801
+  },
+  {
+    "path": "helpers/time.h",
+    "sha256": "cc99b0a4e707504fca9811476d082575b0d2b6f3d5aafa7869d0ec7cde4695f9",
+    "size": 661
+  },
+  {
+    "path": "images/flipp_pomodoro_focus_64/frame_00.png",
+    "sha256": "ad9ff9bfcc4513ce64c1724913a6623e94049a7b7da67637cd9216a8cef43fb0",
+    "size": 1242
+  },
+  {
+    "path": "images/flipp_pomodoro_focus_64/frame_01.png",
+    "sha256": "ac794890267d10e123ef6e2521dca12bc10c12c823fe46b171d84d41682898d1",
+    "size": 1215
+  },
+  {
+    "path": "images/flipp_pomodoro_focus_64/frame_rate",
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "size": 1
+  },
+  {
+    "path": "images/flipp_pomodoro_learn_50x128.png",
+    "sha256": "f2b54576cf4b0e6e36f4f5df7a1abd883faecef8c680daa3f757417ff97c91b0",
+    "size": 1234
+  },
+  {
+    "path": "images/flipp_pomodoro_rest_64/frame_00.png",
+    "sha256": "8ad7e45daaaa3575375b7d75d0b3ef1e90484e28601532be6ee9591c46a66fbe",
+    "size": 1083
+  },
+  {
+    "path": "images/flipp_pomodoro_rest_64/frame_01.png",
+    "sha256": "2bc211fc780131938dbbdc2ff93c73af2cf62854ab3fce7abb144114a7711672",
+    "size": 1080
+  },
+  {
+    "path": "images/flipp_pomodoro_rest_64/frame_rate",
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "size": 1
+  },
+  {
+    "path": "modules/flipp_pomodoro.c",
+    "sha256": "8567c7687cfaa29aca2722c097b11c55c16b5aec264ab90fbb9e4b9c79e63208",
+    "size": 3948
+  },
+  {
+    "path": "modules/flipp_pomodoro.h",
+    "sha256": "4c92b4fac10201d8fb7f90ce8819f50d56ee652a22861413169f7be261b4efb0",
+    "size": 2298
+  },
+  {
+    "path": "modules/flipp_pomodoro_settings.c",
+    "sha256": "fff23e6eae3634fec88f6a89747e68dcd418b2b528c9babfb2955d07bfab8385",
+    "size": 2587
+  },
+  {
+    "path": "modules/flipp_pomodoro_settings.h",
+    "sha256": "98833d019ca8ef7e476b42cecded89cf80f5765ba170c3920553a4449b955730",
+    "size": 738
+  },
+  {
+    "path": "modules/flipp_pomodoro_statistics.c",
+    "sha256": "a3d31f47d5836fad2d8c9542ca4949bb44b5eae5556708e34395103ebfd08893",
+    "size": 790
+  },
+  {
+    "path": "modules/flipp_pomodoro_statistics.h",
+    "sha256": "3a96f93ff5d78b53cbf955c414bc8d93f2f64489824508404718abb94d0e0bf8",
+    "size": 1592
+  },
+  {
+    "path": "scenes/config/flipp_pomodoro_scene_config.h",
+    "sha256": "f00fedf187fbbe997e18bd11d003ed675bcc1c5dbeb328c750f0ab60e3e95a17",
+    "size": 120
+  },
+  {
+    "path": "scenes/flipp_pomodoro_scene.c",
+    "sha256": "9fe533ac365f802fdab42b57f40a8eaf6fb9099b33add40e2960905f5752730d",
+    "size": 1155
+  },
+  {
+    "path": "scenes/flipp_pomodoro_scene.h",
+    "sha256": "5b989326c34f26d5577e2ec6fd20ec368e43bab27717b9c540d5ec4691778b5a",
+    "size": 964
+  },
+  {
+    "path": "scenes/flipp_pomodoro_scene_config.c",
+    "sha256": "cb69a6e7dfd13af399864b8323f305c9861a3a34d088c41c5a20371f2b638a8b",
+    "size": 2123
+  },
+  {
+    "path": "scenes/flipp_pomodoro_scene_info.c",
+    "sha256": "2e98b24ea5f3fe0b122a5a14f679bac0185afce45454442c1d01f03be381f55c",
+    "size": 1996
+  },
+  {
+    "path": "scenes/flipp_pomodoro_scene_timer.c",
+    "sha256": "64d3771ea52ec0f1802dbd6c0e85028dd0cbd8a8bc9c1637ac1153b86f9d92d7",
+    "size": 6060
+  },
+  {
+    "path": "views/flipp_pomodoro_config_view.c",
+    "sha256": "cf850e2a30da0abd4595e1405c06d8163fd1f29142483426f71c89a62aaf717d",
+    "size": 9530
+  },
+  {
+    "path": "views/flipp_pomodoro_config_view.h",
+    "sha256": "809ad8045522d35bfdaea1c1054264496522cd73b36b47128d266aecf6c1813e",
+    "size": 859
+  },
+  {
+    "path": "views/flipp_pomodoro_info_view.c",
+    "sha256": "955920e8e6cabfc15e3ae688d08d3c5c085255a8b0c1823ac0fe3700fea4caab",
+    "size": 4666
+  },
+  {
+    "path": "views/flipp_pomodoro_info_view.h",
+    "sha256": "757fd2cedd95dce66772998b696e0790179e591b1b3f4f810b4a82c25f874eb2",
+    "size": 2554
+  },
+  {
+    "path": "views/flipp_pomodoro_timer_view.c",
+    "sha256": "ba47e2d79e21ff65275248fd926cf8011963dad2c41e795fa603f839a5bbb5d2",
+    "size": 9507
+  },
+  {
+    "path": "views/flipp_pomodoro_timer_view.h",
+    "sha256": "9b1964563f99b261404292a281b9499e0d114f5c48c9ee2f352e4544840a5819",
+    "size": 1009
+  }
+]

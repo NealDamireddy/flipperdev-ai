@@ -1,0 +1,29 @@
+{
+  "task_id": "gui_gauge_workflow",
+  "title": "GUI event and mutex behavior",
+  "task_kind": "synthesis",
+  "user_prompt": "Build a Flipper external GUI app gui_gauge. Show an integer starting at 50. Short Up increases by 5, short Down decreases by 5, saturating at 0 and 100. Long OK restores 50; short OK does nothing. Short Back exits. Ignore press/release/repeat events. Use a ViewPort and input queue; only the main loop mutates value; synchronize draw access with a FuriMutex. A failed mutex acquire must leave value unchanged and must not release an unheld mutex. The input callback must use zero timeout on a full queue. Refresh on changes. Release queue, viewport, mutex and GUI record on exit. No timers or storage.\nAcceptance interface: keep application code in main.c. Define GaugeApp containing fields value (int), mutex (FuriMutex*), viewport (ViewPort*) plus any other fields you need. Implement static int gauge_process_event(GaugeApp* app, const InputEvent* event), returning 1 only for short Back, otherwise 0. The main loop must call it for queued events. Use canvas_clear, canvas_set_font, canvas_draw_str_aligned, canvas_draw_frame and canvas_draw_box for rendering. Host tests call gauge_process_event directly, including injected mutex timeout. Use write_source for source edits, preserving the controller-generated entry point. Draw text and bar using one mutex-protected value snapshot. The controller owns the manifest, compilation and behavior tests; it provides failures and can consult a frontier specialist when repairs stall.",
+  "required_files": [
+    "application.fam",
+    "main.c"
+  ],
+  "required_c_symbols": [
+    "gauge_process_event",
+    "furi_message_queue_put",
+    "furi_message_queue_get",
+    "furi_mutex_acquire",
+    "furi_mutex_release",
+    "gauge_draw"
+  ],
+  "sdk_headers": [
+    "furi/furi.h",
+    "furi/core/message_queue.h",
+    "furi/core/mutex.h",
+    "applications/services/gui/view_port.h",
+    "applications/services/gui/gui.h",
+    "applications/services/input/input.h",
+    "applications/services/gui/canvas.h",
+    "targets/f7/furi_hal/furi_hal_resources.h",
+    "furi/core/base.h"
+  ]
+}

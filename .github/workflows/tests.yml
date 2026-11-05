@@ -1,0 +1,26 @@
+name: Python harness checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - run: >-
+          python -m pytest -q
+          --ignore=tests/test_bloat_filter.py
+          --ignore=tests/test_dataset_pipeline.py
+          --ignore=tests/test_evaluation_milestone4.py
+          --ignore=tests/test_fam_parser.py
+          --ignore=tests/test_harness_milestone3.py
+          --ignore=tests/test_luna_batch_queue.py
+          --ignore=tests/test_pilot_dry_run_milestone5.py
+          --ignore=tests/test_rag_milestone2.py
+# Physical-device acceptance is deliberately separate: it needs an attached
+# Flipper, an exclusive lease, and a selected device/test app.

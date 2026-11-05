@@ -1,0 +1,17 @@
+{
+  "task_id": "length_demo",
+  "title": "SDK build and behavioral acceptance",
+  "task_kind": "synthesis",
+  "user_prompt": "Build a headless external Flipper application called length_demo. Add logic.c with size_t label_length(const char* text) returning the length of a valid null-terminated string. Compile the FAP and run behavior tests. You may scaffold the application first. main.c should call label_length on a sample string. Do not add a main() host entry point.",
+  "required_files": [
+    "application.fam",
+    "main.c",
+    "logic.c"
+  ],
+  "required_c_symbols": [
+    "label_length"
+  ],
+  "sdk_headers": [
+    "furi/furi.h"
+  ]
+}

@@ -166,6 +166,60 @@ def parse_api_symbols_csv(csv_text: str) -> ApiCompatibilityTable:
 # ---------------------------------------------------------------------------
 
 
+# The C grammar can misparse GNU attributes immediately after ``union`` as a
+# tag/declarator. Mask only that position for parsing; offsets and newlines stay
+# identical, and all emitted text and parse-error reporting use the original.
+_C_LEX_TOKEN = re.compile(
+    rb"/\*[\s\S]*?(?:\*/|$)|//(?:\\\r?\n|[^\r\n])*|"
+    rb"\"(?:\\[\s\S]|[^\"\\\r\n])*(?:\"|(?=\r?\n|$))|"
+    rb"'(?:\\[\s\S]|[^'\\\r\n])*(?:'|(?=\r?\n|$))|"
+    rb"[A-Za-z_][A-Za-z0-9_]*|[^\s]"
+)
+
+
+def _mask_aggregate_attributes(code: bytes) -> bytes:
+    tokens = list(_C_LEX_TOKEN.finditer(code))
+    masked = bytearray(code)
+    previous = b""
+    i = 0
+    while i < len(tokens):
+        token = tokens[i].group()
+        if token.startswith((b"/*", b"//")):
+            i += 1
+            continue
+        if previous in (b"struct", b"union", b"enum") and token in (b"__attribute__", b"__attribute"):
+            j = i + 1
+            # Match the GNU double-parenthesized form, including nested arguments.
+            while j < len(tokens) and tokens[j].group().startswith((b"/*", b"//")):
+                j += 1
+            k = j + 1
+            while k < len(tokens) and tokens[k].group().startswith((b"/*", b"//")):
+                k += 1
+            if k < len(tokens) and tokens[j].group() == tokens[k].group() == b"(":
+                depth = 0
+                end = None
+                for n in range(j, len(tokens)):
+                    part = tokens[n].group()
+                    if part == b"(":
+                        depth += 1
+                    elif part == b")":
+                        depth -= 1
+                        if depth == 0:
+                            end = n
+                            break
+                if end is not None:
+                    start_byte, end_byte = tokens[i].start(), tokens[end].end()
+                    for pos in range(start_byte, end_byte):
+                        if masked[pos] not in (10, 13):
+                            masked[pos] = 32
+                    i = end + 1
+                    # Allow consecutive attributes on the same aggregate.
+                    continue
+        previous = token
+        i += 1
+    return bytes(masked)
+
+
 def _node_text(code: bytes, node: tree_sitter.Node) -> str:
     return code[node.start_byte : node.end_byte].decode("utf-8", errors="replace")
 
@@ -542,7 +596,9 @@ def extract_chunks_for_record(rec: CorpusRecord, raw_bytes: bytes) -> tuple[list
 
         includes = _INCLUDE_RE.findall(text)
         raw_items: list[_RawCItem] = []
-        _collect_c_items(raw_bytes, tree.root_node, [], raw_items)
+        parse_bytes = _mask_aggregate_attributes(raw_bytes)
+        extraction_tree = _C_PARSER.parse(parse_bytes) if parse_bytes != raw_bytes else tree
+        _collect_c_items(raw_bytes, extraction_tree.root_node, [], raw_items)
         coalesced = _coalesce_small_c_items(raw_items, raw_bytes)
 
         chunks: list[KnowledgeChunk] = []

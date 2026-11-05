@@ -1,0 +1,7 @@
+App(
+    appid="gui_gauge",
+    name="GUI event and mutex behavior",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="gui_gauge_app",
+    stack_size=4096,
+)

@@ -36,7 +36,13 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from flipperdev.config import PROJECT_ROOT
 from flipperdev.harness.model_contract import NormalizedToolCall, NormalizedToolResult, ToolSpec
 from flipperdev.harness.resource_diagnostics import analyze_workspace_resources
-from flipperdev.rag.hybrid_index import DenseVectorIndex, HybridRetriever, assemble_context
+from flipperdev.rag.hybrid_index import (
+    DEPENDENCY_RETRIEVAL_POLICY,
+    LEGACY_RETRIEVAL_POLICY,
+    DenseVectorIndex,
+    HybridRetriever,
+    assemble_context,
+)
 from flipperdev.rag.lexical_index import DEFAULT_SQLITE_PATH, LexicalRetriever
 from flipperdev.verification.ufbt_env import (
     DEFAULT_UFBT_STATE_DIR,
@@ -384,6 +390,7 @@ def run_isolated_ufbt_build(
     state_dir: Path = DEFAULT_UFBT_STATE_DIR,
     clean: bool = False,
     timeout_sec: int = 90,
+    log_path: Path | None = None,
 ) -> dict[str, Any]:
     """Execute ``ufbt`` inside an isolated environment with network access denied."""
     workspace_root = Path(os.path.realpath(workspace_root))
@@ -462,6 +469,9 @@ def run_isolated_ufbt_build(
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     combined = f"{stdout}\n{stderr}"
+    if log_path is not None:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(combined, encoding="utf-8")
     diagnostics = parse_gcc_diagnostics(combined)
     faps = sorted(workspace_root.rglob("*.fap"))
     fap_artifacts: list[dict[str, Any]] = []
@@ -530,12 +540,16 @@ class HarnessToolExecutor:
         ufbt_state_dir: Path = DEFAULT_UFBT_STATE_DIR,
         use_dense_rag: bool = True,
         enable_rag: bool = True,
+        rag_policy: str = DEPENDENCY_RETRIEVAL_POLICY,
     ):
+        if rag_policy not in (LEGACY_RETRIEVAL_POLICY, DEPENDENCY_RETRIEVAL_POLICY):
+            raise ValueError(f"Unknown retrieval policy: {rag_policy!r}")
         self.sandbox = WorkspaceSandbox(workspace_root)
         self.db_path = db_path
         self.ufbt_state_dir = ufbt_state_dir
         self.use_dense_rag = use_dense_rag
         self.enable_rag = enable_rag
+        self.rag_policy = rag_policy
         self._lexical: LexicalRetriever | None = None
         self._hybrid: HybridRetriever | None = None
         self.last_build_result: dict[str, Any] | None = None
@@ -767,18 +781,25 @@ class HarnessToolExecutor:
                     hits = self._get_hybrid().search_hybrid(
                         validated_model.query,
                         top_k=validated_model.top_k,
+                        policy=self.rag_policy,
                     )
                 else:
                     hits = self._get_lexical().search(
                         validated_model.query,
-                        top_k=validated_model.top_k,
+                        top_k=max(40, validated_model.top_k) if self.rag_policy == DEPENDENCY_RETRIEVAL_POLICY else validated_model.top_k,
                         mode="lexical_plus_exact",
                     )
-                pkg = assemble_context(hits, query=validated_model.query, max_tokens=validated_model.max_tokens)
+                    if self.rag_policy == DEPENDENCY_RETRIEVAL_POLICY:
+                        # Dependency expansion only reads the index; it does not load
+                        # or call an embedding model in lexical-only mode.
+                        resolver = HybridRetriever(self._get_lexical(), DenseVectorIndex(db_path=self.db_path))
+                        hits = resolver.expand_dependencies(hits, top_k=validated_model.top_k, query=validated_model.query)
+                pkg = assemble_context(hits, query=validated_model.query, max_tokens=validated_model.max_tokens, policy=self.rag_policy)
                 chunk_ids = [item.chunk_id for item in pkg.items]
                 revisions = sorted({f"{item.repo_key}@{item.git_commit[:12]}" for item in pkg.items})
                 out = {
                     "query": validated_model.query,
+                    "retrieval_policy": self.rag_policy,
                     "token_budget": pkg.token_budget,
                     "total_tokens_used": pkg.total_tokens_used,
                     "chunk_count": len(pkg.items),

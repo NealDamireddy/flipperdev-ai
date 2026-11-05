@@ -1,0 +1,8 @@
+{
+  "firmware_commit": "d3f89dfe2ef6b01839201598e9be1590cba80322",
+  "sdk_sha256": "238db260ee7e8f6e9a79dd1c760e07a832351a7d92d896b4cb19082f8548b2c1",
+  "api_version": "87.1",
+  "ufbt_version": "0.2.6",
+  "archive_url": "https://up.momentum-fw.dev/builds/firmware/dev/flipper-z-f7-sdk-mntm-dev-d3f89dfe.zip",
+  "note": "Independent local SDK/toolchain copy; no runtime dependency on prior project; device firmware compatibility not yet established."
+}

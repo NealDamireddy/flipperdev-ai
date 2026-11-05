@@ -1,0 +1,8 @@
+{
+  "url": "https://update.flipperzero.one/builds/firmware/1.5.1/flipper-z-f7-sdk-1.5.1.zip",
+  "target": "f7",
+  "type": "sdk_zip",
+  "sha256": "dfde39df32ba8a9789b26afc1d702579ad8399a1c285770637cfe3287b2e2ffe",
+  "version": "1.5.1",
+  "api": "88.2"
+}

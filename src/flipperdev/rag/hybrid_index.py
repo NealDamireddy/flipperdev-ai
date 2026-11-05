@@ -24,10 +24,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import posixpath
+import re
 import sqlite3
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +54,19 @@ from flipperdev.rag.structural_chunker import DEFAULT_RAG_DIR
 
 DEFAULT_FASTEMBED_CACHE = PROJECT_ROOT / ".fastembed_cache"
 EMBEDDING_FORMAT_VERSION = "v1"
+LEGACY_RETRIEVAL_POLICY = "legacy_v1"
+DEPENDENCY_RETRIEVAL_POLICY = "sdk_dependencies_v1"
+_PUBLIC_KINDS = frozenset({"c_function_decl", "c_type_def", "c_macro_group", "c_global_var"})
+_IDENTIFIER = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
+
+
+def _public_header(hit: RetrievedHit) -> bool:
+    return (
+        hit.source_path.endswith((".h", ".hpp"))
+        and hit.chunk_kind in _PUBLIC_KINDS
+        and hit.export_status != ExportStatus.EXPLICITLY_PRIVATE.value
+        and is_sdk_compatible(hit.export_status, hit.chunk_kind, hit.header_exported_in_sdk)
+    )
 
 # SQL filter selecting the authoritative developer-facing chunks:
 # - All non-private Bucket B OS/HAL header declarations, types, macros, and overviews
@@ -254,10 +269,234 @@ class HybridRetriever:
         lexical: LexicalRetriever,
         dense: DenseVectorIndex,
         rrf_k: int = 60,
+        sdk_include_roots: tuple[str, ...] | None = None,
     ):
         self.lexical = lexical
         self.dense = dense
         self.rrf_k = rrf_k
+        self.sdk_include_roots = sdk_include_roots
+        self._include_names: dict[str, str] | None = None
+
+    def _sdk_include(self, hit: RetrievedHit) -> str | None:
+        """Resolve spellings through SDK compiler roots, never by stripping arbitrary paths.
+
+        Explicit roots support isolated/pinned SDKs. The default installed SDK is used
+        only when its recorded revision matches the lexical index; otherwise omit the hint.
+        Corpus include frequency chooses between equally valid spellings.
+        """
+        if self.sdk_include_roots is None and (
+            hit.repo_key != "momentum" or hit.git_commit != self.lexical.meta.get("momentum_commit")
+        ):
+            return None
+        if self._include_names is None:
+            roots = self.sdk_include_roots
+            sdk_paths: set[str] | None = None
+            if roots is None:
+                sdk = PROJECT_ROOT / ".ufbt/current"
+                state = sdk / "ufbt_state.json"
+                opts = sdk / "sdk_headers/sdk.opts"
+                if state.is_file() and opts.is_file():
+                    revision = json.loads(state.read_text()).get("git_commit")
+                    if revision == self.lexical.meta.get("momentum_commit"):
+                        flags = json.loads(opts.read_text()).get("cc_args", "")
+                        roots = tuple(
+                            m.group(1).strip("/")
+                            for m in re.finditer(r"-ISDK_ROOT_DIR/f7_sdk([^\s]*)", flags)
+                        )
+                        sdk_root = sdk / "sdk_headers/f7_sdk"
+                        sdk_paths = {p.relative_to(sdk_root).as_posix() for p in sdk_root.rglob("*") if p.is_file()}
+            roots = tuple(r.strip("/") for r in (roots or ()))
+            rows = self.lexical._conn.execute("SELECT source_path, includes_json FROM chunks").fetchall()
+            paths = sdk_paths if sdk_paths is not None else {r["source_path"] for r in rows}
+            observed: dict[str, int] = {}
+            # Each source file gets one vote; repeated chunk metadata is not evidence.
+            seen_paths: set[str] = set()
+            for row in rows:
+                if row["source_path"] in seen_paths:
+                    continue
+                seen_paths.add(row["source_path"])
+                for name in json.loads(row["includes_json"]):
+                    observed[name] = observed.get(name, 0) + 1
+            self._include_names = {}
+            for path in paths:
+                candidates = []
+                for root in roots:
+                    prefix = root + "/" if root else ""
+                    if not path.startswith(prefix):
+                        continue
+                    name = path[len(prefix):]
+                    resolved = next((posixpath.join(r, name) for r in roots if posixpath.join(r, name) in paths), None)
+                    if resolved == path:
+                        candidates.append(name)
+                if candidates:
+                    self._include_names[path] = min(candidates, key=lambda n: (-observed.get(n, 0), len(n), n))
+        return self._include_names.get(hit.source_path)
+
+    def _public_hit(self, hit: RetrievedHit) -> bool:
+        # Umbrella-exported types may be missing the individual CSV header flag.
+        # Only actual files shipped in the revision-matching SDK can fill that gap.
+        return _public_header(hit) or (
+            self.sdk_include_roots is None
+            and hit.export_status != ExportStatus.EXPLICITLY_PRIVATE.value
+            and hit.chunk_kind in {"c_type_def", "c_macro_group"}
+            and hit.source_path.endswith((".h", ".hpp"))
+            and self._sdk_include(hit) is not None
+        )
+
+    def _definition_hits(self, names: set[str], origin: RetrievedHit) -> list[RetrievedHit]:
+        """Exact indexed definitions in the same pinned repository, with public headers first."""
+        if not names:
+            return []
+        # Bound SQL parameter counts even for very large comments/macros.
+        found: dict[str, RetrievedHit] = {}
+        ordered = sorted(names)
+        for offset in range(0, len(ordered), 400):
+            batch = ordered[offset:offset + 400]
+            ph = ",".join("?" for _ in batch)
+            rows = self.lexical._conn.execute(
+                f"SELECT DISTINCT c.* FROM chunks c JOIN chunk_defined_symbols s ON s.chunk_id=c.chunk_id "
+                f"WHERE s.symbol IN ({ph}) AND c.repo_key=? AND c.git_commit=?",
+                [*batch, origin.repo_key, origin.git_commit],
+            )
+            for row in rows:
+                hit = self.lexical._row_to_hit(row, origin.score, origin.rank, "sdk_dependency", {})
+                if self._public_hit(hit):
+                    found[hit.chunk_id] = hit
+        return sorted(found.values(), key=lambda h: (h.source_path != origin.source_path, h.source_path, h.start_line, h.chunk_id))
+
+    def _dependency_bundles(self, ranked: list[RetrievedHit], top_k: int, query: str = "", per_file_cap: int = 2) -> list[RetrievedHit]:
+        """Build source-derived closures; no evaluator symbol lists enter this path.
+
+        Public declarations replace implementations. Types/constants mentioned by their
+        signatures or documentation are fetched recursively. Same-header dependencies
+        and explicitly query-named seeds are exempt from file diversity limits.
+        Function-to-function prose links remain ranking evidence rather than mandatory
+        transitive closure. Ambiguous definitions prefer the origin header, then a
+        deterministic path; this is source evidence, not C preprocessor/type resolution.
+        """
+        if top_k <= 0:
+            return []
+        seeds: dict[str, RetrievedHit] = {}
+        for hit in ranked:
+            if hit.export_status == ExportStatus.EXPLICITLY_PRIVATE.value:
+                continue
+            if hit.source_path.endswith((".h", ".hpp")) and hit.chunk_kind in _PUBLIC_KINDS and not self._public_hit(hit):
+                continue
+            candidates = (
+                self._definition_hits(set(hit.defined_symbols), hit)
+                if hit.source_path.endswith((".c", ".cpp")) and hit.chunk_kind in {"c_function_def", "c_type_def", "c_global_var"}
+                else [hit]
+            )
+            seed = candidates[0] if candidates else hit
+            if not candidates and hit.source_type == "api_implementation":
+                continue
+            seeds.setdefault(seed.chunk_id, replace(seed, score=hit.score, score_breakdown=hit.score_breakdown))
+        # Preserve fused relevance for prose/example queries. Header-first means
+        # replacing an implementation with its own declaration, not elevating every
+        # public header above more relevant documentation.
+        ranked_seeds = sorted(seeds.values(), key=lambda h: (-h.score, h.source_path, h.start_line))
+        query_names = set(_IDENTIFIER.findall(query))
+        ordered: list[RetrievedHit] = []
+        deferred: list[RetrievedHit] = []
+        file_counts: dict[str, int] = {}
+        for seed in ranked_seeds:
+            explicit = bool(query_names.intersection(seed.defined_symbols)) or posixpath.basename(seed.source_path) in query
+            count = file_counts.get(seed.source_path, 0)
+            if explicit or count < max(1, per_file_cap):
+                ordered.append(seed)
+                file_counts[seed.source_path] = count + 1
+            else:
+                deferred.append(seed)
+            if len(ordered) >= top_k:
+                break
+        ordered.extend(deferred[:max(0, top_k - len(ordered))])
+        collected: dict[str, RetrievedHit] = {}
+        for seed in ordered:
+            bundle = {seed.chunk_id: seed}
+            frontier = [seed]
+            while frontier:
+                current = frontier.pop(0)
+                if not self._public_hit(current):
+                    continue
+                names = set(_IDENTIFIER.findall(current.content + "\n" + (current.doxygen_comment or "")))
+                impl_names: set[str] = set()
+                includes: list[str] = []
+                if current.chunk_kind == "c_function_decl" and current.primary_symbol:
+                    # Public option constants are often named only in the implementation.
+                    # Fetch names, then resolve only public type/constant definitions; the
+                    # implementation body itself never consumes prompt space.
+                    rows = self.lexical._conn.execute(
+                        "SELECT content FROM chunks WHERE primary_symbol=? AND chunk_kind='c_function_def' "
+                        "AND repo_key=? AND git_commit=?",
+                        (current.primary_symbol, current.repo_key, current.git_commit),
+                    )
+                    for row in rows:
+                        impl_names.update(n for n in _IDENTIFIER.findall(row["content"]) if n[0].isupper())
+                    row = self.lexical._conn.execute("SELECT includes_json FROM chunks WHERE chunk_id=?", (current.chunk_id,)).fetchone()
+                    includes = json.loads(row["includes_json"]) if row else []
+                names.difference_update(current.defined_symbols)
+                impl_names.difference_update(current.defined_symbols)
+                definitions = self._definition_hits(names | impl_names, current)
+                # Same-name declarations in multiple headers are alternatives, not dependencies.
+                resolved: set[str] = set()
+                for dep in definitions:
+                    if dep.chunk_kind == "c_function_decl":
+                        continue
+                    matches = names.intersection(dep.defined_symbols)
+                    if not matches:
+                        # Implementation internals are not part of a public signature.
+                        # Only enum values or object-like constants are API options.
+                        options = impl_names.intersection(dep.defined_symbols)
+                        # A helper subsystem's enums are implementation details. Options
+                        # must be exposed by this declaration's own header or its direct
+                        # includes before their implementation use can create an edge.
+                        exposed = dep.source_path == current.source_path or any(
+                            dep.source_path == posixpath.normpath(posixpath.join(posixpath.dirname(current.source_path), inc))
+                            or self._sdk_include(dep) == inc for inc in includes
+                        )
+                        if not exposed:
+                            continue
+                        if dep.chunk_kind == "c_type_def" and re.search(r"\benum\b", dep.content):
+                            matches = options - {dep.primary_symbol}
+                        elif dep.chunk_kind == "c_macro_group":
+                            matches = {n for n in options if re.search(r"#\s*define\s+" + re.escape(n) + r"(?:[ \t]+|$)", dep.content)}
+                    if not matches - resolved:
+                        continue
+                    resolved.update(matches)
+                    if dep.chunk_id not in bundle:
+                        bundle[dep.chunk_id] = dep
+                        frontier.append(dep)
+                # Keep pathological generated macro graphs bounded. Mark an incomplete
+                # closure so the assembler will not silently claim it is a complete bundle.
+                if len(bundle) > 128:
+                    break
+            dependencies = [cid for cid in bundle if cid != seed.chunk_id]
+            if frontier:
+                dependencies.append("__dependency_expansion_limit__")
+            for cid, hit in bundle.items():
+                previous = collected.get(cid)
+                parents = list(previous.dependency_of) if previous else []
+                if cid != seed.chunk_id and seed.chunk_id not in parents:
+                    parents.append(seed.chunk_id)
+                collected[cid] = replace(
+                    previous or hit,
+                    sdk_include=self._sdk_include(hit),
+                    dependency_of=parents,
+                    required_dependency_ids=dependencies if cid == seed.chunk_id else (previous.required_dependency_ids if previous else []),
+                    retrieval_channel="sdk_dependencies_v1",
+                )
+        seed_ids = {h.chunk_id for h in ordered}
+        # Roots first preserve rank; dependency_of is provenance and does not demote a
+        # declaration that is also an independently ranked seed.
+        final = [replace(collected[h.chunk_id], score_breakdown={**collected[h.chunk_id].score_breakdown, "dependency_seed": 1.0}) for h in ordered]
+        final += [h for cid, h in collected.items() if cid not in seed_ids]
+        return [replace(h, rank=i + 1) for i, h in enumerate(final)]
+
+    def expand_dependencies(self, hits: list[RetrievedHit], top_k: int = 10, query: str = "") -> list[RetrievedHit]:
+        """Apply SDK bundles to ranked hits; top_k counts seeds, not dependencies."""
+        if top_k <= 0:
+            return []
+        return self._dependency_bundles(hits, top_k, query)
 
     def fetch_rows_by_ids(self, chunk_ids: list[str]) -> dict[str, sqlite3.Row]:
         if not chunk_ids:
@@ -309,6 +548,7 @@ class HybridRetriever:
         bm25_weight: float = 1.0,
         dense_weight: float = 1.35,
         per_file_cap: int = 2,
+        policy: str = LEGACY_RETRIEVAL_POLICY,
     ) -> list[RetrievedHit]:
         """Deterministic Reciprocal Rank Fusion (RRF) across Exact Symbol, BM25, and Dense channels.
 
@@ -316,7 +556,18 @@ class HybridRetriever:
         `exact` channel scores when a genuine symbol or header filename match (`score >= 20.0`)
         was found, preventing common query words (`app`, `example`, `gpio`) from flooding
         natural-language queries with dozens of chunks from a single header file.
+
+        ``sdk_dependencies_v1`` canonicalizes implementations to public declarations
+        and expands indexed type/constant dependencies beyond top_k. Its file cap
+        applies only to seeds not explicitly named by the query. ``require_exported``
+        filters seeds; dependencies additionally allow types/constants in actual
+        headers shipped by the matching SDK, even when the CSV omits umbrella headers.
+        Keep ``legacy_v1`` for strict historical result/filter reproduction.
         """
+        if policy not in (LEGACY_RETRIEVAL_POLICY, DEPENDENCY_RETRIEVAL_POLICY):
+            raise ValueError(f"Unknown retrieval policy: {policy!r}")
+        if top_k <= 0:
+            return []
         exact_hits = [
             h
             for h in self.lexical.search(
@@ -364,6 +615,10 @@ class HybridRetriever:
                 hit_lookup[cid].start_line,
             ),
         )
+
+        if policy == DEPENDENCY_RETRIEVAL_POLICY:
+            candidates = [replace(hit_lookup[cid], score=round(rrf_scores[cid], 6), score_breakdown=breakdown[cid]) for cid in sorted_ids]
+            return self._dependency_bundles(candidates, top_k, query, per_file_cap)
 
         # Enforce per-file diversity cap in the primary pass so a single header with 15 functions
         # cannot consume all Top-K slots; backfill if needed to reach top_k.
@@ -487,13 +742,80 @@ def _truncate_block_to_token_budget(block: str, max_tokens: int) -> str:
     return sliced
 
 
+def _assemble_dependency_context(hits: list[RetrievedHit], query: str, max_tokens: int) -> ContextPackage:
+    """Pack complete ranked bundles, charging only newly delivered definitions.
+
+    Oversized blocks are skipped intact. Shared dependencies are charged once and
+    partial line overlap does not discard a distinct declaration.
+    """
+    if max_tokens <= 0:
+        return ContextPackage(query, max_tokens, 0)
+    by_id = {h.chunk_id: h for h in hits}
+    public_symbols = {
+        (h.repo_key, h.git_commit, symbol)
+        for h in hits if _public_header(h) for symbol in h.defined_symbols
+    }
+    items: list[AssembledContextItem] = []
+    delivered: set[str] = set()
+    delivered_content: set[tuple[str, str, str, str]] = set()
+    for root in hits:
+        if root.dependency_of and not root.score_breakdown.get("dependency_seed", 0):
+            continue
+        if root.chunk_kind == "c_function_def" and root.defined_symbols and all(
+            (root.repo_key, root.git_commit, s) in public_symbols for s in root.defined_symbols
+        ):
+            continue
+        ids = [root.chunk_id, *root.required_dependency_ids]
+        if any(cid not in by_id for cid in ids):
+            continue
+        additions: list[AssembledContextItem] = []
+        content_keys = set(delivered_content)
+        for cid in dict.fromkeys(ids):
+            if cid in delivered:
+                continue
+            hit = by_id[cid]
+            key = (hit.repo_key, hit.git_commit, hit.source_path, hit.content.strip())
+            if key in content_keys:
+                continue
+            content_keys.add(key)
+            banner = (
+                f"// [PROVENANCE] {hit.repo_key}@{hit.git_commit[:8]} {hit.location_ref} "
+                f"sdk_export={hit.export_status}"
+            )
+            if hit.is_ofw_backfill:
+                banner += " NOTE=OFW_BACKFILL_DOC_ONLY"
+            if hit.sdk_include:
+                banner += f"\n// SDK include: <{hit.sdk_include}>"
+            block = banner + "\n" + hit.content
+            additions.append(AssembledContextItem(
+                chunk_id=cid, location_ref=hit.location_ref, repo_key=hit.repo_key,
+                git_commit=hit.git_commit, is_ofw_backfill=hit.is_ofw_backfill,
+                export_status=hit.export_status, header_exported_in_sdk=hit.header_exported_in_sdk,
+                resolution_status=hit.resolution_status, declaration_refs=hit.declaration_refs,
+                implementation_refs=hit.implementation_refs, estimated_tokens=estimate_tokens(block),
+                formatted_block=block,
+            ))
+        rendered = "\n\n".join(i.formatted_block for i in [*items, *additions])
+        if estimate_tokens(rendered) <= max_tokens:
+            items.extend(additions)
+            delivered.update(ids)
+            delivered_content = content_keys
+    rendered = "\n\n".join(i.formatted_block for i in items)
+    return ContextPackage(query, max_tokens, estimate_tokens(rendered), items)
+
+
 def assemble_context(
     hits: list[RetrievedHit],
     query: str,
     max_tokens: int = 3000,
     deduplicate_overlapping_lines: bool = True,
+    policy: str = LEGACY_RETRIEVAL_POLICY,
 ) -> ContextPackage:
     """Assemble retrieved chunks into a provenance-tagged, token-budgeted context package."""
+    if policy == DEPENDENCY_RETRIEVAL_POLICY:
+        return _assemble_dependency_context(hits, query, max_tokens)
+    if policy != LEGACY_RETRIEVAL_POLICY:
+        raise ValueError(f"Unknown context policy: {policy!r}")
     if max_tokens <= 0 or not hits:
         return ContextPackage(
             query=query,

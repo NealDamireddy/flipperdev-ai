@@ -1,0 +1,88 @@
+--- a/application.fam
++++ b/application.fam
+@@ -1,9 +1,9 @@
+ App(
+-    appid="flipp_pomodoro",
+-    name="Flipp Pomodoro",
++    appid="hw_verify_pomodoro",
++    name="Pomodoro Verify",
+     apptype=FlipperAppType.EXTERNAL,
+     entry_point="flipp_pomodoro_app",
+-    requires=["gui", "notification", "dolphin"],
++    requires=["gui", "notification"],
+     stack_size=1 * 1024,
+     fap_category="Tools",
+     fap_icon_assets="images",
+--- a/flipp_pomodoro_app.c
++++ b/flipp_pomodoro_app.c
+@@ -39,10 +39,7 @@
+     case FlippPomodoroAppCustomEventStageComplete:
+         if (flipp_pomodoro__get_stage(app->state) == FlippPomodoroStageFocus)
+         {
+-            // REGISTER a deed on work stage complete to get an acheivement
+-            dolphin_deed(DolphinDeedPluginGameWin);
+-            FURI_LOG_I(TAG, "Focus stage reward added");
+-
++            FURI_LOG_I(TAG, "Focus stage completed");
+             flipp_pomodoro_statistics__increase_focus_stages_completed(app->statistics);
+         };
+ 
+@@ -135,9 +132,6 @@
+     FURI_LOG_I(TAG, "Initial");
+     FlippPomodoroApp *app = flipp_pomodoro_app_alloc();
+ 
+-    FURI_LOG_I(TAG, "Run deed added");
+-    dolphin_deed(DolphinDeedPluginGameStart);
+-
+     view_dispatcher_run(app->view_dispatcher);
+ 
+     flipp_pomodoro_app_free(app);
+--- a/flipp_pomodoro_app_i.h
++++ b/flipp_pomodoro_app_i.h
+@@ -15,7 +15,6 @@
+ #include <gui/view_dispatcher.h>
+ #include <gui/scene_manager.h>
+ #include <gui/elements.h>
+-#include <dolphin/dolphin.h>
+ #include <input/input.h>
+ 
+ // App resource imports
+@@ -28,4 +27,4 @@
+ #include "views/flipp_pomodoro_timer_view.h"
+ 
+ // Auto-compiled icons
+-#include "flipp_pomodoro_icons.h"
++#include "hw_verify_pomodoro_icons.h"
+--- a/modules/flipp_pomodoro_settings.c
++++ b/modules/flipp_pomodoro_settings.c
+@@ -3,7 +3,7 @@
+ #include <storage/storage.h>
+ #include <string.h>
+ 
+-#define SETTINGS_DIR  "/ext/apps_data/pomodoro_timer"
++#define SETTINGS_DIR  "/ext/apps_data/hw_verify_pomodoro"
+ #define SETTINGS_PATH SETTINGS_DIR "/pomodoro_timer.conf"
+ 
+ typedef struct {
+--- a/views/flipp_pomodoro_info_view.c
++++ b/views/flipp_pomodoro_info_view.c
+@@ -5,7 +5,7 @@
+ #include <gui/view.h>
+ #include "flipp_pomodoro_info_view.h"
+ // Auto-compiled icons
+-#include "flipp_pomodoro_icons.h"
++#include "hw_verify_pomodoro_icons.h"
+ 
+ enum
+ {
+--- a/views/flipp_pomodoro_timer_view.c
++++ b/views/flipp_pomodoro_timer_view.c
+@@ -8,7 +8,7 @@
+ #include "../modules/flipp_pomodoro.h"
+ 
+ // Auto-compiled icons
+-#include "flipp_pomodoro_icons.h"
++#include "hw_verify_pomodoro_icons.h"
+ 
+ enum
+ {
