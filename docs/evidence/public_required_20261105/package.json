@@ -1,0 +1,25 @@
+{
+  "wheel": "flipper_hardware_harness-0.7.0-py3-none-any.whl",
+  "sha256": "980a210e2bacfd5c4808de7a81c181e25a12cddc8e47500eb929e69d631132de",
+  "source_commit": "4405e692",
+  "source_matches": {
+    "build.py": true,
+    "runner.py": true,
+    "verification.py": true,
+    "controller.py": true,
+    "recovery.py": true,
+    "transport.py": true,
+    "device.py": true,
+    "policy.py": true,
+    "controller_store.py": true,
+    "__init__.py": true,
+    "jobs.py": true,
+    "rpc.py": true,
+    "cli.py": true,
+    "capabilities.py": true,
+    "reasoning.py": true,
+    "errors.py": true,
+    "job_store.py": true,
+    "__main__.py": true
+  }
+}
