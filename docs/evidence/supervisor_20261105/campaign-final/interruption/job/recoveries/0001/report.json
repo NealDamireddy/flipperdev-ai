@@ -1,0 +1,1683 @@
+{
+  "status": "OK",
+  "recovery_verdict": "CLEAN",
+  "test_verdict": "NOT_RUN",
+  "started": {
+    "wall": "2026-11-05T23:34:18.444510+00:00",
+    "monotonic_ns": 1044541132624458
+  },
+  "phase": "finished",
+  "original_checkpoint": {
+    "status": "ERROR",
+    "test_verdict": "NOT_RUN",
+    "phase": "case",
+    "started": {
+      "wall": "2026-11-05T23:34:16.393517+00:00",
+      "monotonic_ns": 1044539081636916
+    },
+    "device": {
+      "format.major": "3",
+      "format.minor": "3",
+      "hardware.model": "Flipper Zero",
+      "hardware.uid": "7B99520127E18000",
+      "hardware.otp.ver": "2",
+      "hardware.timestamp": "1698116983",
+      "hardware.ver": "12",
+      "hardware.target": "7",
+      "hardware.body": "9",
+      "hardware.connect": "6",
+      "hardware.display": "1",
+      "hardware.color": "2",
+      "hardware.region.builtin": "4",
+      "hardware.region.provisioned": "US",
+      "hardware.name": "Risamipl",
+      "firmware.commit.hash": "9e810dc3",
+      "firmware.commit.dirty": "false",
+      "firmware.branch.name": "1.5.1",
+      "firmware.branch.num": "0",
+      "firmware.version": "1.5.1",
+      "firmware.build.date": "15-10-2026",
+      "firmware.target": "7",
+      "firmware.api.major": "88",
+      "firmware.api.minor": "2",
+      "firmware.origin.fork": "Official",
+      "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+      "radio.alive": "true",
+      "radio.mode": "Stack",
+      "radio.fus.major": "1",
+      "radio.fus.minor": "2",
+      "radio.fus.sub": "0",
+      "radio.fus.sram2b": "16K",
+      "radio.fus.sram2a": "0K",
+      "radio.fus.flash": "24K",
+      "radio.stack.type": "3",
+      "radio.stack.major": "1",
+      "radio.stack.minor": "20",
+      "radio.stack.sub": "0",
+      "radio.stack.branch": "0",
+      "radio.stack.release": "2",
+      "radio.stack.sram2b": "19K",
+      "radio.stack.sram2a": "14K",
+      "radio.stack.sram1": "0K",
+      "radio.stack.flash": "116K",
+      "radio.ble.mac": "7B995227E180",
+      "enclave.keys.valid": "10",
+      "enclave.valid": "true",
+      "system.debug": "0",
+      "system.lock": "0",
+      "system.orient": "0",
+      "system.sleep.legacy": "0",
+      "system.stealth": "0",
+      "system.heap.track": "0",
+      "system.boot": "0",
+      "system.locale.time": "0",
+      "system.locale.date": "0",
+      "system.locale.unit": "0",
+      "system.log.level": "0",
+      "protobuf.version.major": "0",
+      "protobuf.version.minor": "25"
+    },
+    "setup": {
+      "fixture_roots": [
+        {
+          "path": "/ext/apps_data/hw_verify_pomodoro",
+          "entry": null,
+          "absent": true,
+          "command_id": 4,
+          "rpc_status": 7
+        }
+      ],
+      "loader": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0006-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-05T23:34:17.255574+00:00",
+        "elapsed_seconds": 0.005710124969482422,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      },
+      "remote": {
+        "path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+        "entry": null,
+        "absent": true,
+        "command_id": 3,
+        "rpc_status": 7
+      },
+      "install_intent": {
+        "path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+        "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12"
+      },
+      "install": {
+        "status": "ok",
+        "local_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/install.fap",
+        "remote_path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+        "bytes": 32860,
+        "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+        "remote_md5": "bbfbc9c1a0685e64e47138cbe223d2eb",
+        "verified": true,
+        "application": "Pomodoro Verify",
+        "command_id": 7,
+        "rpc_status": 0,
+        "at": "2026-11-05T23:34:17.716315+00:00"
+      },
+      "owned_fixture_roots": [
+        "/ext/apps_data/hw_verify_pomodoro"
+      ],
+      "launch_intents": [
+        {
+          "status": "OK",
+          "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+          "application": "Pomodoro Verify",
+          "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+          "receipt": {
+            "status": "ok",
+            "remote_path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+            "application": "Pomodoro Verify",
+            "remote_md5": "bbfbc9c1a0685e64e47138cbe223d2eb",
+            "installed_this_session": true,
+            "command_id": 4,
+            "rpc_status": 0,
+            "loader_before": {
+              "status": "ok",
+              "command": "loader info",
+              "output": "No application is running",
+              "raw": {
+                "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0010-cli.bin",
+                "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+                "bytes": 45
+              },
+              "started_at": "2026-11-05T23:34:18.002869+00:00",
+              "elapsed_seconds": 0.00507299997843802,
+              "prompt_seen": true,
+              "parsed": {
+                "application": null
+              }
+            },
+            "loader_after": {
+              "status": "ok",
+              "command": "loader info",
+              "output": "Application \"Pomodoro Verify\" is running",
+              "raw": {
+                "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0013-cli.bin",
+                "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+                "bytes": 60
+              },
+              "started_at": "2026-11-05T23:34:18.333404+00:00",
+              "elapsed_seconds": 0.005792833981104195,
+              "prompt_seen": true,
+              "parsed": {
+                "application": "Pomodoro Verify"
+              }
+            },
+            "at": "2026-11-05T23:34:18.339360+00:00"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "launch",
+        "action": "launch",
+        "args": {
+          "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap"
+        },
+        "started": {
+          "wall": "2026-11-05T23:34:17.717815+00:00",
+          "monotonic_ns": 1044540405932666
+        },
+        "status": "OK",
+        "result": {
+          "status": "ok",
+          "remote_path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+          "application": "Pomodoro Verify",
+          "remote_md5": "bbfbc9c1a0685e64e47138cbe223d2eb",
+          "installed_this_session": true,
+          "command_id": 4,
+          "rpc_status": 0,
+          "loader_before": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "No application is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0010-cli.bin",
+              "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+              "bytes": 45
+            },
+            "started_at": "2026-11-05T23:34:18.002869+00:00",
+            "elapsed_seconds": 0.00507299997843802,
+            "prompt_seen": true,
+            "parsed": {
+              "application": null
+            }
+          },
+          "loader_after": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "Application \"Pomodoro Verify\" is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0013-cli.bin",
+              "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+              "bytes": 60
+            },
+            "started_at": "2026-11-05T23:34:18.333404+00:00",
+            "elapsed_seconds": 0.005792833981104195,
+            "prompt_seen": true,
+            "parsed": {
+              "application": "Pomodoro Verify"
+            }
+          },
+          "at": "2026-11-05T23:34:18.339360+00:00"
+        },
+        "finished": {
+          "wall": "2026-11-05T23:34:18.341189+00:00",
+          "monotonic_ns": 1044541029304250
+        },
+        "artifacts": [
+          {
+            "path": "0008-rpc-return.bin",
+            "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+            "size": 5
+          },
+          {
+            "path": "0009-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "size": 45
+          },
+          {
+            "path": "0010-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "size": 45
+          },
+          {
+            "path": "0011-rpc-echo.bin",
+            "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+            "size": 19
+          },
+          {
+            "path": "0012-rpc-return.bin",
+            "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+            "size": 5
+          },
+          {
+            "path": "0013-cli.bin",
+            "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+            "size": 60
+          }
+        ]
+      },
+      {
+        "id": "supervisor_recovery_window",
+        "action": "wait",
+        "args": {
+          "seconds": 5
+        },
+        "started": {
+          "wall": "2026-11-05T23:34:18.344447+00:00",
+          "monotonic_ns": 1044541032564750
+        },
+        "status": "STARTED"
+      }
+    ],
+    "assertions": [],
+    "cleanup": {
+      "actions": []
+    },
+    "cleanup_errors": [],
+    "connection": {
+      "before": "unclaimed",
+      "after": "claimed"
+    },
+    "session_events": [],
+    "acceptance": {
+      "policy": "interactive_app_v1",
+      "verdict": "INCOMPLETE",
+      "checks": [
+        {
+          "id": "device_readiness",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "artifact_compatibility",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "installation_integrity",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "launch_readiness",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "responsiveness",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "controlled_exit",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "cleanup",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        },
+        {
+          "id": "final_device_health",
+          "status": "NOT_RUN",
+          "reason": "Required evidence has not been collected",
+          "evidence": []
+        }
+      ]
+    },
+    "acceptance_evidence": {
+      "artifact": {
+        "status": "PASS",
+        "metadata": {
+          "application": "Pomodoro Verify",
+          "api_major": 88,
+          "api_minor": 2,
+          "hardware_target": 7,
+          "stack_size": 1024,
+          "app_version": 1
+        },
+        "expected": {
+          "api_major": 88,
+          "api_minor": 2,
+          "hardware_target": 7
+        },
+        "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+        "md5": "bbfbc9c1a0685e64e47138cbe223d2eb"
+      }
+    },
+    "spec": {
+      "source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/spec.json",
+      "path": "spec.json",
+      "sha256": "acba0cb4f2fbbd30058069561ecb06e33fcab66bb0e0412394fe07cb61b8ecdc",
+      "size": 7089,
+      "name": "Pomodoro immutable plan for supervisor contract authoring"
+    },
+    "install_input": {
+      "application": "Pomodoro Verify",
+      "path": "install.fap",
+      "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+      "size": 32860
+    },
+    "probe": {
+      "status": "ok",
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "identity": {
+        "format.major": "3",
+        "format.minor": "3",
+        "hardware.model": "Flipper Zero",
+        "hardware.uid": "7B99520127E18000",
+        "hardware.otp.ver": "2",
+        "hardware.timestamp": "1698116983",
+        "hardware.ver": "12",
+        "hardware.target": "7",
+        "hardware.body": "9",
+        "hardware.connect": "6",
+        "hardware.display": "1",
+        "hardware.color": "2",
+        "hardware.region.builtin": "4",
+        "hardware.region.provisioned": "US",
+        "hardware.name": "Risamipl",
+        "firmware.commit.hash": "9e810dc3",
+        "firmware.commit.dirty": "false",
+        "firmware.branch.name": "1.5.1",
+        "firmware.branch.num": "0",
+        "firmware.version": "1.5.1",
+        "firmware.build.date": "15-10-2026",
+        "firmware.target": "7",
+        "firmware.api.major": "88",
+        "firmware.api.minor": "2",
+        "firmware.origin.fork": "Official",
+        "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+        "radio.alive": "true",
+        "radio.mode": "Stack",
+        "radio.fus.major": "1",
+        "radio.fus.minor": "2",
+        "radio.fus.sub": "0",
+        "radio.fus.sram2b": "16K",
+        "radio.fus.sram2a": "0K",
+        "radio.fus.flash": "24K",
+        "radio.stack.type": "3",
+        "radio.stack.major": "1",
+        "radio.stack.minor": "20",
+        "radio.stack.sub": "0",
+        "radio.stack.branch": "0",
+        "radio.stack.release": "2",
+        "radio.stack.sram2b": "19K",
+        "radio.stack.sram2a": "14K",
+        "radio.stack.sram1": "0K",
+        "radio.stack.flash": "116K",
+        "radio.ble.mac": "7B995227E180",
+        "enclave.keys.valid": "10",
+        "enclave.valid": "true",
+        "system.debug": "0",
+        "system.lock": "0",
+        "system.orient": "0",
+        "system.sleep.legacy": "0",
+        "system.stealth": "0",
+        "system.heap.track": "0",
+        "system.boot": "0",
+        "system.locale.time": "0",
+        "system.locale.date": "0",
+        "system.locale.unit": "0",
+        "system.log.level": "0",
+        "protobuf.version.major": "0",
+        "protobuf.version.minor": "25"
+      },
+      "diagnostics": {
+        "help": {
+          "status": "ok",
+          "command": "help",
+          "output": "Available commands:\nbt                            crypto                        loader                        \njs                            nfc                           exit                          \nbuzzer                        input                         neofetch                      \nlog                           echo                          onewire                       \ndevice_info                   free_blocks                   top                           \nfactory_reset                 uptime                        ?                             \nvibro                         storage                       ikey                          \n!                             start_rpc_session             power                         \nsubshell_demo                 i2c                           subghz                        \nir                            update                        reload_ext_cmds               \nhello_world                   rfid                          sleep                         \nhelp                          info                          sysctl                        \ngpio                          date                          led                           \nfree                          \nIf you added a new external command and can't see it above, run `reload_ext_cmds`\nFind out more: https://docs.flipper.net/zero/development/cli",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0002-cli.bin",
+            "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+            "bytes": 1416
+          },
+          "started_at": "2026-11-05T23:34:17.195192+00:00",
+          "elapsed_seconds": 0.011697750072926283,
+          "prompt_seen": true
+        },
+        "info device": {
+          "status": "ok",
+          "command": "info device",
+          "output": "format.major                  : 3\nformat.minor                  : 3\nhardware.model                : Flipper Zero\nhardware.uid                  : 7B99520127E18000\nhardware.otp.ver              : 2\nhardware.timestamp            : 1698116983\nhardware.ver                  : 12\nhardware.target               : 7\nhardware.body                 : 9\nhardware.connect              : 6\nhardware.display              : 1\nhardware.color                : 2\nhardware.region.builtin       : 4\nhardware.region.provisioned   : US\nhardware.name                 : Risamipl\nfirmware.commit.hash          : 9e810dc3\nfirmware.commit.dirty         : false\nfirmware.branch.name          : 1.5.1\nfirmware.branch.num           : 0\nfirmware.version              : 1.5.1\nfirmware.build.date           : 15-10-2026\nfirmware.target               : 7\nfirmware.api.major            : 88\nfirmware.api.minor            : 2\nfirmware.origin.fork          : Official\nfirmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware\nradio.alive                   : true\nradio.mode                    : Stack\nradio.fus.major               : 1\nradio.fus.minor               : 2\nradio.fus.sub                 : 0\nradio.fus.sram2b              : 16K\nradio.fus.sram2a              : 0K\nradio.fus.flash               : 24K\nradio.stack.type              : 3\nradio.stack.major             : 1\nradio.stack.minor             : 20\nradio.stack.sub               : 0\nradio.stack.branch            : 0\nradio.stack.release           : 2\nradio.stack.sram2b            : 19K\nradio.stack.sram2a            : 14K\nradio.stack.sram1             : 0K\nradio.stack.flash             : 116K\nradio.ble.mac                 : 7B995227E180\nenclave.keys.valid            : 10\nenclave.valid                 : true\nsystem.debug                  : 0\nsystem.lock                   : 0\nsystem.orient                 : 0\nsystem.sleep.legacy           : 0\nsystem.stealth                : 0\nsystem.heap.track             : 0\nsystem.boot                   : 0\nsystem.locale.time            : 0\nsystem.locale.date            : 0\nsystem.locale.unit            : 0\nsystem.log.level              : 0\nprotobuf.version.major        : 0\nprotobuf.version.minor        : 25",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0003-cli.bin",
+            "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+            "bytes": 2288
+          },
+          "started_at": "2026-11-05T23:34:17.206955+00:00",
+          "elapsed_seconds": 0.031725707929581404,
+          "prompt_seen": true,
+          "parsed": {
+            "format.major": "3",
+            "format.minor": "3",
+            "hardware.model": "Flipper Zero",
+            "hardware.uid": "7B99520127E18000",
+            "hardware.otp.ver": "2",
+            "hardware.timestamp": "1698116983",
+            "hardware.ver": "12",
+            "hardware.target": "7",
+            "hardware.body": "9",
+            "hardware.connect": "6",
+            "hardware.display": "1",
+            "hardware.color": "2",
+            "hardware.region.builtin": "4",
+            "hardware.region.provisioned": "US",
+            "hardware.name": "Risamipl",
+            "firmware.commit.hash": "9e810dc3",
+            "firmware.commit.dirty": "false",
+            "firmware.branch.name": "1.5.1",
+            "firmware.branch.num": "0",
+            "firmware.version": "1.5.1",
+            "firmware.build.date": "15-10-2026",
+            "firmware.target": "7",
+            "firmware.api.major": "88",
+            "firmware.api.minor": "2",
+            "firmware.origin.fork": "Official",
+            "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+            "radio.alive": "true",
+            "radio.mode": "Stack",
+            "radio.fus.major": "1",
+            "radio.fus.minor": "2",
+            "radio.fus.sub": "0",
+            "radio.fus.sram2b": "16K",
+            "radio.fus.sram2a": "0K",
+            "radio.fus.flash": "24K",
+            "radio.stack.type": "3",
+            "radio.stack.major": "1",
+            "radio.stack.minor": "20",
+            "radio.stack.sub": "0",
+            "radio.stack.branch": "0",
+            "radio.stack.release": "2",
+            "radio.stack.sram2b": "19K",
+            "radio.stack.sram2a": "14K",
+            "radio.stack.sram1": "0K",
+            "radio.stack.flash": "116K",
+            "radio.ble.mac": "7B995227E180",
+            "enclave.keys.valid": "10",
+            "enclave.valid": "true",
+            "system.debug": "0",
+            "system.lock": "0",
+            "system.orient": "0",
+            "system.sleep.legacy": "0",
+            "system.stealth": "0",
+            "system.heap.track": "0",
+            "system.boot": "0",
+            "system.locale.time": "0",
+            "system.locale.date": "0",
+            "system.locale.unit": "0",
+            "system.log.level": "0",
+            "protobuf.version.major": "0",
+            "protobuf.version.minor": "25"
+          }
+        },
+        "free": {
+          "status": "ok",
+          "command": "free",
+          "output": "Free heap size: 114920\nTotal heap size: 190208\nMinimum heap size: 101232\nMaximum heap block: 101816\nPool free: 4200\nMaximum pool block: 3584",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0004-cli.bin",
+            "sha256": "349b40b634f752a03bf1b230a7018a580ec974053e8279828df8dce8d08a8db0",
+            "bytes": 158
+          },
+          "started_at": "2026-11-05T23:34:17.238763+00:00",
+          "elapsed_seconds": 0.0067037909757345915,
+          "prompt_seen": true
+        },
+        "loader info": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/attempts/0001/0005-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-05T23:34:17.245477+00:00",
+          "elapsed_seconds": 0.006288792006671429,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        }
+      },
+      "mode": "cli"
+    }
+  },
+  "recovery_back_actions": [
+    {
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-05T23:34:19.894140+00:00"
+      },
+      "loader_after": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "Application \"Pomodoro Verify\" is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0019-cli.bin",
+          "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+          "bytes": 60
+        },
+        "started_at": "2026-11-05T23:34:20.148426+00:00",
+        "elapsed_seconds": 0.005527499946765602,
+        "prompt_seen": true,
+        "parsed": {
+          "application": "Pomodoro Verify"
+        }
+      }
+    },
+    {
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-05T23:34:20.465278+00:00"
+      },
+      "loader_after": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0025-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-05T23:34:20.652553+00:00",
+        "elapsed_seconds": 0.06194533302914351,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    }
+  ],
+  "owned_app_closed": true,
+  "cleanup": {
+    "actions": [
+      {
+        "action": "close_app",
+        "back_events": [
+          {
+            "status": "OK",
+            "result": {
+              "status": "ok",
+              "key": "back",
+              "kind": "short",
+              "events": [
+                {
+                  "event": "press",
+                  "command_id": 3,
+                  "rpc_status": 0
+                },
+                {
+                  "event": "short",
+                  "command_id": 4,
+                  "rpc_status": 0
+                },
+                {
+                  "event": "release",
+                  "command_id": 5,
+                  "rpc_status": 0
+                }
+              ],
+              "at": "2026-11-05T23:34:19.894140+00:00"
+            },
+            "loader_after": {
+              "status": "ok",
+              "command": "loader info",
+              "output": "Application \"Pomodoro Verify\" is running",
+              "raw": {
+                "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0019-cli.bin",
+                "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+                "bytes": 60
+              },
+              "started_at": "2026-11-05T23:34:20.148426+00:00",
+              "elapsed_seconds": 0.005527499946765602,
+              "prompt_seen": true,
+              "parsed": {
+                "application": "Pomodoro Verify"
+              }
+            }
+          },
+          {
+            "status": "OK",
+            "result": {
+              "status": "ok",
+              "key": "back",
+              "kind": "short",
+              "events": [
+                {
+                  "event": "press",
+                  "command_id": 3,
+                  "rpc_status": 0
+                },
+                {
+                  "event": "short",
+                  "command_id": 4,
+                  "rpc_status": 0
+                },
+                {
+                  "event": "release",
+                  "command_id": 5,
+                  "rpc_status": 0
+                }
+              ],
+              "at": "2026-11-05T23:34:20.465278+00:00"
+            },
+            "loader_after": {
+              "status": "ok",
+              "command": "loader info",
+              "output": "No application is running",
+              "raw": {
+                "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0025-cli.bin",
+                "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+                "bytes": 45
+              },
+              "started_at": "2026-11-05T23:34:20.652553+00:00",
+              "elapsed_seconds": 0.06194533302914351,
+              "prompt_seen": true,
+              "parsed": {
+                "application": null
+              }
+            }
+          }
+        ],
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Pomodoro Verify\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0009-cli.bin",
+            "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+            "bytes": 60
+          },
+          "started_at": "2026-11-05T23:34:19.499252+00:00",
+          "elapsed_seconds": 0.004812125000171363,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Pomodoro Verify"
+          }
+        },
+        "verified_sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+        "loader_before_back": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Pomodoro Verify\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0022-cli.bin",
+            "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+            "bytes": 60
+          },
+          "started_at": "2026-11-05T23:34:20.427982+00:00",
+          "elapsed_seconds": 0.005014457972720265,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Pomodoro Verify"
+          }
+        },
+        "status": "OK"
+      },
+      {
+        "action": "remove_file",
+        "path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf",
+        "status": "OK",
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0026-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-05T23:34:20.719661+00:00",
+          "elapsed_seconds": 0.009574041003361344,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "stat": {
+          "path": "/ext/apps_data/hw_verify_pomodoro/pomodoro_timer.conf",
+          "entry": null,
+          "absent": true,
+          "command_id": 3,
+          "rpc_status": 7
+        }
+      },
+      {
+        "action": "remove_directory",
+        "path": "/ext/apps_data/hw_verify_pomodoro",
+        "status": "OK",
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0029-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-05T23:34:20.915605+00:00",
+          "elapsed_seconds": 0.010608167038299143,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "result": {
+          "status": "ok",
+          "remote_path": "/ext/apps_data/hw_verify_pomodoro",
+          "removed": false,
+          "verified_absent": true,
+          "command_id": 3,
+          "rpc_status": 7,
+          "at": "2026-11-05T23:34:20.969121+00:00"
+        }
+      },
+      {
+        "action": "check_fixture_root",
+        "path": "/ext/apps_data/hw_verify_pomodoro",
+        "stat": {
+          "path": "/ext/apps_data/hw_verify_pomodoro",
+          "entry": null,
+          "absent": true,
+          "command_id": 4,
+          "rpc_status": 7
+        },
+        "status": "OK"
+      },
+      {
+        "action": "uninstall",
+        "path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+        "status": "OK",
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0032-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-05T23:34:21.130370+00:00",
+          "elapsed_seconds": 0.013899375102482736,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "result": {
+          "status": "ok",
+          "remote_path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+          "removed": true,
+          "verified_absent": true,
+          "observed_before": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0035-uninstall-fap.bin",
+            "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+            "bytes": 32860
+          },
+          "command_id": 5,
+          "rpc_status": 0,
+          "at": "2026-11-05T23:34:21.903385+00:00"
+        }
+      },
+      {
+        "action": "check_app_absent",
+        "path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+        "stat": {
+          "path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+          "entry": null,
+          "absent": true,
+          "command_id": 7,
+          "rpc_status": 7
+        },
+        "status": "OK"
+      }
+    ]
+  },
+  "cleanup_errors": [],
+  "device": {
+    "format.major": "3",
+    "format.minor": "3",
+    "hardware.model": "Flipper Zero",
+    "hardware.uid": "7B99520127E18000",
+    "hardware.otp.ver": "2",
+    "hardware.timestamp": "1698116983",
+    "hardware.ver": "12",
+    "hardware.target": "7",
+    "hardware.body": "9",
+    "hardware.connect": "6",
+    "hardware.display": "1",
+    "hardware.color": "2",
+    "hardware.region.builtin": "4",
+    "hardware.region.provisioned": "US",
+    "hardware.name": "Risamipl",
+    "firmware.commit.hash": "9e810dc3",
+    "firmware.commit.dirty": "false",
+    "firmware.branch.name": "1.5.1",
+    "firmware.branch.num": "0",
+    "firmware.version": "1.5.1",
+    "firmware.build.date": "15-10-2026",
+    "firmware.target": "7",
+    "firmware.api.major": "88",
+    "firmware.api.minor": "2",
+    "firmware.origin.fork": "Official",
+    "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+    "radio.alive": "true",
+    "radio.mode": "Stack",
+    "radio.fus.major": "1",
+    "radio.fus.minor": "2",
+    "radio.fus.sub": "0",
+    "radio.fus.sram2b": "16K",
+    "radio.fus.sram2a": "0K",
+    "radio.fus.flash": "24K",
+    "radio.stack.type": "3",
+    "radio.stack.major": "1",
+    "radio.stack.minor": "20",
+    "radio.stack.sub": "0",
+    "radio.stack.branch": "0",
+    "radio.stack.release": "2",
+    "radio.stack.sram2b": "19K",
+    "radio.stack.sram2a": "14K",
+    "radio.stack.sram1": "0K",
+    "radio.stack.flash": "116K",
+    "radio.ble.mac": "7B995227E180",
+    "enclave.keys.valid": "10",
+    "enclave.valid": "true",
+    "system.debug": "0",
+    "system.lock": "0",
+    "system.orient": "0",
+    "system.sleep.legacy": "0",
+    "system.stealth": "0",
+    "system.heap.track": "0",
+    "system.boot": "0",
+    "system.locale.time": "0",
+    "system.locale.date": "0",
+    "system.locale.unit": "0",
+    "system.log.level": "0",
+    "protobuf.version.major": "0",
+    "protobuf.version.minor": "25"
+  },
+  "connection": {
+    "before": "unclaimed",
+    "after": "released"
+  },
+  "expected": {
+    "hardware_uid": "7B99520127E18000",
+    "remote": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+    "fixture_roots": [
+      "/ext/apps_data/hw_verify_pomodoro"
+    ],
+    "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+    "size": 32860,
+    "application": "Pomodoro Verify"
+  },
+  "back_budget": {
+    "limit": 3,
+    "original_intents": 0,
+    "prior_recovery_intents": 0
+  },
+  "probe": {
+    "status": "ok",
+    "port": "/dev/cu.usbmodemflip_Risamipl1",
+    "identity": {
+      "format.major": "3",
+      "format.minor": "3",
+      "hardware.model": "Flipper Zero",
+      "hardware.uid": "7B99520127E18000",
+      "hardware.otp.ver": "2",
+      "hardware.timestamp": "1698116983",
+      "hardware.ver": "12",
+      "hardware.target": "7",
+      "hardware.body": "9",
+      "hardware.connect": "6",
+      "hardware.display": "1",
+      "hardware.color": "2",
+      "hardware.region.builtin": "4",
+      "hardware.region.provisioned": "US",
+      "hardware.name": "Risamipl",
+      "firmware.commit.hash": "9e810dc3",
+      "firmware.commit.dirty": "false",
+      "firmware.branch.name": "1.5.1",
+      "firmware.branch.num": "0",
+      "firmware.version": "1.5.1",
+      "firmware.build.date": "15-10-2026",
+      "firmware.target": "7",
+      "firmware.api.major": "88",
+      "firmware.api.minor": "2",
+      "firmware.origin.fork": "Official",
+      "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+      "radio.alive": "true",
+      "radio.mode": "Stack",
+      "radio.fus.major": "1",
+      "radio.fus.minor": "2",
+      "radio.fus.sub": "0",
+      "radio.fus.sram2b": "16K",
+      "radio.fus.sram2a": "0K",
+      "radio.fus.flash": "24K",
+      "radio.stack.type": "3",
+      "radio.stack.major": "1",
+      "radio.stack.minor": "20",
+      "radio.stack.sub": "0",
+      "radio.stack.branch": "0",
+      "radio.stack.release": "2",
+      "radio.stack.sram2b": "19K",
+      "radio.stack.sram2a": "14K",
+      "radio.stack.sram1": "0K",
+      "radio.stack.flash": "116K",
+      "radio.ble.mac": "7B995227E180",
+      "enclave.keys.valid": "10",
+      "enclave.valid": "true",
+      "system.debug": "0",
+      "system.lock": "0",
+      "system.orient": "0",
+      "system.sleep.legacy": "0",
+      "system.stealth": "0",
+      "system.heap.track": "0",
+      "system.boot": "0",
+      "system.locale.time": "0",
+      "system.locale.date": "0",
+      "system.locale.unit": "0",
+      "system.log.level": "0",
+      "protobuf.version.major": "0",
+      "protobuf.version.minor": "25"
+    },
+    "diagnostics": {
+      "help": {
+        "status": "ok",
+        "command": "help",
+        "output": "Available commands:\nbt                            loader                        crypto                        \njs                            nfc                           exit                          \nbuzzer                        input                         neofetch                      \necho                          log                           onewire                       \ndevice_info                   free_blocks                   top                           \nfactory_reset                 uptime                        ?                             \nstorage                       vibro                         ikey                          \n!                             start_rpc_session             power                         \nsubshell_demo                 i2c                           subghz                        \nir                            update                        reload_ext_cmds               \nhello_world                   rfid                          sleep                         \nhelp                          sysctl                        info                          \ngpio                          date                          led                           \nfree                          \nIf you added a new external command and can't see it above, run `reload_ext_cmds`\nFind out more: https://docs.flipper.net/zero/development/cli",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0002-cli.bin",
+          "sha256": "513c98ac643b8383b008f57ed6ee1c43de0906c91e1c88a996e64ef5f0036658",
+          "bytes": 1416
+        },
+        "started_at": "2026-11-05T23:34:19.061575+00:00",
+        "elapsed_seconds": 0.011197917046956718,
+        "prompt_seen": true
+      },
+      "info device": {
+        "status": "ok",
+        "command": "info device",
+        "output": "format.major                  : 3\nformat.minor                  : 3\nhardware.model                : Flipper Zero\nhardware.uid                  : 7B99520127E18000\nhardware.otp.ver              : 2\nhardware.timestamp            : 1698116983\nhardware.ver                  : 12\nhardware.target               : 7\nhardware.body                 : 9\nhardware.connect              : 6\nhardware.display              : 1\nhardware.color                : 2\nhardware.region.builtin       : 4\nhardware.region.provisioned   : US\nhardware.name                 : Risamipl\nfirmware.commit.hash          : 9e810dc3\nfirmware.commit.dirty         : false\nfirmware.branch.name          : 1.5.1\nfirmware.branch.num           : 0\nfirmware.version              : 1.5.1\nfirmware.build.date           : 15-10-2026\nfirmware.target               : 7\nfirmware.api.major            : 88\nfirmware.api.minor            : 2\nfirmware.origin.fork          : Official\nfirmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware\nradio.alive                   : true\nradio.mode                    : Stack\nradio.fus.major               : 1\nradio.fus.minor               : 2\nradio.fus.sub                 : 0\nradio.fus.sram2b              : 16K\nradio.fus.sram2a              : 0K\nradio.fus.flash               : 24K\nradio.stack.type              : 3\nradio.stack.major             : 1\nradio.stack.minor             : 20\nradio.stack.sub               : 0\nradio.stack.branch            : 0\nradio.stack.release           : 2\nradio.stack.sram2b            : 19K\nradio.stack.sram2a            : 14K\nradio.stack.sram1             : 0K\nradio.stack.flash             : 116K\nradio.ble.mac                 : 7B995227E180\nenclave.keys.valid            : 10\nenclave.valid                 : true\nsystem.debug                  : 0\nsystem.lock                   : 0\nsystem.orient                 : 0\nsystem.sleep.legacy           : 0\nsystem.stealth                : 0\nsystem.heap.track             : 0\nsystem.boot                   : 0\nsystem.locale.time            : 0\nsystem.locale.date            : 0\nsystem.locale.unit            : 0\nsystem.log.level              : 0\nprotobuf.version.major        : 0\nprotobuf.version.minor        : 25",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0003-cli.bin",
+          "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+          "bytes": 2288
+        },
+        "started_at": "2026-11-05T23:34:19.072782+00:00",
+        "elapsed_seconds": 0.02928545791655779,
+        "prompt_seen": true,
+        "parsed": {
+          "format.major": "3",
+          "format.minor": "3",
+          "hardware.model": "Flipper Zero",
+          "hardware.uid": "7B99520127E18000",
+          "hardware.otp.ver": "2",
+          "hardware.timestamp": "1698116983",
+          "hardware.ver": "12",
+          "hardware.target": "7",
+          "hardware.body": "9",
+          "hardware.connect": "6",
+          "hardware.display": "1",
+          "hardware.color": "2",
+          "hardware.region.builtin": "4",
+          "hardware.region.provisioned": "US",
+          "hardware.name": "Risamipl",
+          "firmware.commit.hash": "9e810dc3",
+          "firmware.commit.dirty": "false",
+          "firmware.branch.name": "1.5.1",
+          "firmware.branch.num": "0",
+          "firmware.version": "1.5.1",
+          "firmware.build.date": "15-10-2026",
+          "firmware.target": "7",
+          "firmware.api.major": "88",
+          "firmware.api.minor": "2",
+          "firmware.origin.fork": "Official",
+          "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+          "radio.alive": "true",
+          "radio.mode": "Stack",
+          "radio.fus.major": "1",
+          "radio.fus.minor": "2",
+          "radio.fus.sub": "0",
+          "radio.fus.sram2b": "16K",
+          "radio.fus.sram2a": "0K",
+          "radio.fus.flash": "24K",
+          "radio.stack.type": "3",
+          "radio.stack.major": "1",
+          "radio.stack.minor": "20",
+          "radio.stack.sub": "0",
+          "radio.stack.branch": "0",
+          "radio.stack.release": "2",
+          "radio.stack.sram2b": "19K",
+          "radio.stack.sram2a": "14K",
+          "radio.stack.sram1": "0K",
+          "radio.stack.flash": "116K",
+          "radio.ble.mac": "7B995227E180",
+          "enclave.keys.valid": "10",
+          "enclave.valid": "true",
+          "system.debug": "0",
+          "system.lock": "0",
+          "system.orient": "0",
+          "system.sleep.legacy": "0",
+          "system.stealth": "0",
+          "system.heap.track": "0",
+          "system.boot": "0",
+          "system.locale.time": "0",
+          "system.locale.date": "0",
+          "system.locale.unit": "0",
+          "system.log.level": "0",
+          "protobuf.version.major": "0",
+          "protobuf.version.minor": "25"
+        }
+      },
+      "free": {
+        "status": "ok",
+        "command": "free",
+        "output": "Free heap size: 126040\nTotal heap size: 190208\nMinimum heap size: 101232\nMaximum heap block: 116384\nPool free: 4200\nMaximum pool block: 3584",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0004-cli.bin",
+          "sha256": "f70dd4929e312b415b5b82e0166f7606c871d8dd50dd9ed6b31a53ff3ebb9317",
+          "bytes": 158
+        },
+        "started_at": "2026-11-05T23:34:19.102096+00:00",
+        "elapsed_seconds": 0.004791458952240646,
+        "prompt_seen": true
+      },
+      "loader info": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "Application \"Pomodoro Verify\" is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0005-cli.bin",
+          "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+          "bytes": 60
+        },
+        "started_at": "2026-11-05T23:34:19.106889+00:00",
+        "elapsed_seconds": 0.004924042033962905,
+        "prompt_seen": true,
+        "parsed": {
+          "application": "Pomodoro Verify"
+        }
+      }
+    },
+    "mode": "cli"
+  },
+  "loader": {
+    "status": "ok",
+    "command": "loader info",
+    "output": "Application \"Pomodoro Verify\" is running",
+    "raw": {
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0006-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "bytes": 60
+    },
+    "started_at": "2026-11-05T23:34:19.113306+00:00",
+    "elapsed_seconds": 0.004567375057376921,
+    "prompt_seen": true,
+    "parsed": {
+      "application": "Pomodoro Verify"
+    }
+  },
+  "remote": {
+    "path": "/ext/apps/Tools/hw_verify_pomodoro.fap",
+    "entry": [
+      "file",
+      32860
+    ],
+    "absent": false,
+    "command_id": 3,
+    "rpc_status": 0,
+    "observed_sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+    "observed_bytes": 32860,
+    "match": "full"
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-05T23:34:18.888202+00:00",
+      "monotonic": 1044541.576328375,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-05T23:34:19.061548+00:00",
+      "monotonic": 1044541.749664708,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:19.138305+00:00",
+      "monotonic": 1044541.826421583,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0007-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:19.499240+00:00",
+      "monotonic": 1044542.187357916,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0008-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:19.524174+00:00",
+      "monotonic": 1044542.212296666,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0010-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:19.842452+00:00",
+      "monotonic": 1044542.530572458,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0011-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:19.871491+00:00",
+      "monotonic": 1044542.55960625,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0013-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:19.948145+00:00",
+      "monotonic": 1044542.636260583,
+      "command_id": 6,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0014-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:20.175382+00:00",
+      "monotonic": 1044542.863502083,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0020-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:20.427973+00:00",
+      "monotonic": 1044543.116085208,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0021-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:20.455200+00:00",
+      "monotonic": 1044543.143312875,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0023-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:20.652538+00:00",
+      "monotonic": 1044543.340653708,
+      "command_id": 6,
+      "nul_wake_retries": 1,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0024-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:20.756509+00:00",
+      "monotonic": 1044543.44462525,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0027-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:20.915588+00:00",
+      "monotonic": 1044543.603703416,
+      "command_id": 4,
+      "nul_wake_retries": 1,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0028-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:20.957315+00:00",
+      "monotonic": 1044543.645429916,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0030-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:21.130355+00:00",
+      "monotonic": 1044543.81846925,
+      "command_id": 5,
+      "nul_wake_retries": 1,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0031-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-05T23:34:21.184226+00:00",
+      "monotonic": 1044543.87233675,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0034-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-05T23:34:22.038970+00:00",
+      "monotonic": 1044544.727097166,
+      "command_id": 8,
+      "nul_wake_retries": 1,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0036-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-05T23:34:22.042112+00:00",
+      "monotonic": 1044544.730229458,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0037-serial-rx.bin",
+          "sha256": "8350f81e52fac683335357971c883541097af5ed97c339b7232b8431ac486b35",
+          "bytes": 141551,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job/recoveries/0001/0038-serial-tx.bin",
+          "sha256": "40b635ddbdaada5dd8d0ec155481376cc1212e5f56291cd1c79cf28f7d2a046b",
+          "bytes": 1520,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "finished": {
+    "wall": "2026-11-05T23:34:22.042142+00:00",
+    "monotonic_ns": 1044544730247458
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "513c98ac643b8383b008f57ed6ee1c43de0906c91e1c88a996e64ef5f0036658",
+      "size": 1416
+    },
+    {
+      "path": "0003-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0004-cli.bin",
+      "sha256": "f70dd4929e312b415b5b82e0166f7606c871d8dd50dd9ed6b31a53ff3ebb9317",
+      "size": 158
+    },
+    {
+      "path": "0005-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0006-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0007-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0008-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0009-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0010-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0011-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0012-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0013-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0014-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0015-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0016-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0017-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0018-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0019-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0020-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0021-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0022-cli.bin",
+      "sha256": "f91bcf7aec004491e61d9475cc25831faf9d52ea29d29830b71f4634d1d1e151",
+      "size": 60
+    },
+    {
+      "path": "0023-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0024-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0025-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0026-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0027-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0028-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0029-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0030-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0031-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0032-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0033-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0034-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0035-uninstall-fap.bin",
+      "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+      "size": 32860
+    },
+    {
+      "path": "0036-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0037-serial-rx.bin",
+      "sha256": "8350f81e52fac683335357971c883541097af5ed97c339b7232b8431ac486b35",
+      "size": 141551
+    },
+    {
+      "path": "0038-serial-tx.bin",
+      "sha256": "40b635ddbdaada5dd8d0ec155481376cc1212e5f56291cd1c79cf28f7d2a046b",
+      "size": 1520
+    }
+  ]
+}

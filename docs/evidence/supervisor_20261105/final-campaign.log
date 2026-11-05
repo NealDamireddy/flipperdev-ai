@@ -1,0 +1,7 @@
+{"label": "normal-create", "returncode": 0}
+{"label": "normal-run", "returncode": 0}
+{"label": "normal-status", "returncode": 0}
+{"label": "interruption-create", "returncode": 0}
+{"label": "interruption-run", "returncode": -9}
+{"label": "interruption-resume", "returncode": 0}
+{"label": "interruption-status", "returncode": 0}

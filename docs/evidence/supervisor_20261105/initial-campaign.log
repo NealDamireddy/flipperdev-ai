@@ -1,0 +1,9 @@
+{"label": "normal-create", "returncode": 0}
+Traceback (most recent call last):
+  File "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/hardware/scripts/supervisor_acceptance.py", line 126, in <module>
+    main()
+  File "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/hardware/scripts/supervisor_acceptance.py", line 112, in main
+    invoke(mode + "-run", ["supervisor-run", *common],
+  File "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/hardware/scripts/supervisor_acceptance.py", line 103, in invoke
+    raise RuntimeError(f"{label}: unexpected exit {code}; see retained evidence")
+RuntimeError: normal-run: unexpected exit 2; see retained evidence
