@@ -310,6 +310,8 @@ def _analysis_context(store, job, context):
                 "test_verdict": report.get("test_verdict"),
                 "cleanup_error_codes": [item.get("code", "unknown") for item in report.get("cleanup_errors", [])],
             }
+            for i, item in enumerate(report.get("capabilities", [])[:32], 1):
+                evidence[f"capability-{i:03d}"] = _clip(item)
             for i, item in enumerate(report.get("assertions", [])[:120], 1):
                 evidence[f"assertion-{i:03d}"] = _clip(
                     {key: item[key] for key in ("step", "check", "expected", "observed", "status") if key in item})

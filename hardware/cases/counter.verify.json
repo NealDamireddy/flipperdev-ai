@@ -204,5 +204,31 @@
         "expected": "No application is running"
       }
     ]
+  },
+  "capabilities": {
+    "version": 1,
+    "checks": [
+      {
+        "id": "lifecycle",
+        "capability": "interactive.lifecycle",
+        "version": 1,
+        "bindings": {
+          "launch": "launch",
+          "screen": "zero",
+          "exit": "exit",
+          "idle": "idle"
+        }
+      },
+      {
+        "id": "increment_response",
+        "capability": "interactive.response",
+        "version": 1,
+        "bindings": {
+          "before": "zero",
+          "input": "increment",
+          "after": "one"
+        }
+      }
+    ]
   }
 }

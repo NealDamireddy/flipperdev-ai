@@ -9,6 +9,7 @@ from pathlib import Path
 from time import monotonic, sleep
 
 from .build import build_app
+from .capabilities import validate_contract, summarize as summarize_capabilities
 from .device import FIXTURE_ROOT, MAX_FAP_BYTES, Device, _fap_name, _fixture_path, require_pinned_profile
 from .errors import HarnessError
 from .runner import (
@@ -45,7 +46,8 @@ def _path_list(values, label):
 
 def _parse_spec(raw, base):
     spec = json.loads(raw.decode("utf-8"), object_pairs_hook=_strict_object, parse_constant=_invalid_constant)
-    _members(spec, ("version", "name", "app", "fixture_roots", "cleanup", "case"), "specification")
+    _members(spec, ("version", "name", "app", "fixture_roots", "cleanup", "case") +
+             (("capabilities",) if isinstance(spec, dict) and "capabilities" in spec else ()), "specification")
     _integer(spec["version"], 1, 1, "specification version")
     _text(spec["name"], "specification name", max_length=128)
     app = spec["app"]
@@ -91,6 +93,10 @@ def _parse_spec(raw, base):
         if step["action"] in ("write_new_fixture", "remove_fixture_file") and step["args"]["remote_path"] not in files:
             raise ValueError("fixture mutation targets must be declared in cleanup.files")
     spec["case"] = case
+    if "capabilities" in spec:
+        if spec["capabilities"] is None:
+            raise ValueError("capabilities must be an object")
+        validate_contract(spec["capabilities"], case, cleanup)
 
     fap = None
     if artifact:
@@ -120,7 +126,8 @@ def validate_spec(spec_path):
     spec, _, _ = _parse_spec(_read_spec(path), path.parent)
     return {"status": "OK", "name": spec["name"], "app": spec["app"],
             "fixture_roots": spec["fixture_roots"], "steps": len(spec["case"]["steps"]),
-            "assertions": len(spec["case"]["assertions"])}
+            "assertions": len(spec["case"]["assertions"]),
+            "capabilities": validate_contract(spec.get("capabilities"), spec["case"], spec["cleanup"])}
 
 
 def _checkpoint(directory, report):
@@ -481,6 +488,10 @@ def _write_summary(directory, report):
         "- Assertions " + ", ".join(f"{count} {status.lower()}" for status, count in counts.items()),
         f"- Connection {report['connection']['after']}",
     ]
+    if report.get("capabilities"):
+        lines.extend(("", "## Capability checks", ""))
+        lines.extend(f"- {check['id']}: **{check['status']}** ({check['capability']} v{check['version']})"
+                     for check in report["capabilities"])
     if report["cleanup_errors"]:
         lines.extend(("", "## Cleanup errors", ""))
         lines.extend(f"- {json.dumps(error, ensure_ascii=True)}" for error in report["cleanup_errors"])
@@ -558,6 +569,7 @@ def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=
     finally:
         if spec is not None:
             _skipped(spec["case"], report)
+            report["capabilities"] = summarize_capabilities(spec.get("capabilities"), spec["case"], spec["cleanup"], report)
         if session is not None:
             report["session_events"] = events = list(getattr(session, "session_events", ()))
             connection_errors = list(getattr(session, "cleanup_errors", ()))
