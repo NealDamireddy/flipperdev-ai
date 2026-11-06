@@ -1,0 +1,203 @@
+{
+  "status": "PASS",
+  "scope": "installed wheel outside checkout, offline CLI only",
+  "new_device_connections": 0,
+  "model_calls": 0,
+  "package_version": "0.7.0",
+  "artifacts": {
+    "flipper_hardware_harness-0.7.0.tar.gz": "40448a2b6680582e4d172679a9a2ee27ea80dc9099fe28d413358d22aedd1fc2",
+    ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "flipper_hardware_harness-0.7.0-py3-none-any.whl": "ad5c21f6486078bbc64d182ecddd0a7ef64c793b16d3099df5a221d0979f2e9f"
+  },
+  "commands": [
+    {
+      "command": [
+        "/tmp/flipper-capability-installed/bin/flipper-hw",
+        "contract-validate",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/flipper_hardware_harness-0.7.0/contracts/counter.contract.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "profile": "interactive/v1",
+        "contract_hash": "f37740bf5a80b5b7218fe89143379d83d1c77b3c1a41907abd0c2e617af3de44",
+        "required_checks": [
+          "interactive.ready",
+          "interactive.transition",
+          "interactive.exit",
+          "interactive.relaunch"
+        ]
+      }
+    },
+    {
+      "command": [
+        "/tmp/flipper-capability-installed/bin/flipper-hw",
+        "contract-compile",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/flipper_hardware_harness-0.7.0/contracts/counter.contract.json",
+        "--output",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/compiled.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "profile": "interactive/v1",
+        "contract_hash": "f24983f3943c3f1df5a71263e22274e7b1123bc7c3984062e60c689fed1af42c",
+        "required_checks": [
+          "interactive.ready",
+          "interactive.transition",
+          "interactive.exit",
+          "interactive.relaunch"
+        ],
+        "output": "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/compiled.json"
+      }
+    },
+    {
+      "command": [
+        "/tmp/flipper-capability-installed/bin/flipper-hw",
+        "validate",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/compiled.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "name": "Counter capability contract",
+        "app": {
+          "artifact": "flipper_hardware_harness-0.7.0/tests/fixtures/hw_verify_counter.fap",
+          "sha256": "0002ef9689bb029cf1df716a442cdd6a127e3aba2f1faecde43692933696d888",
+          "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+        },
+        "fixture_roots": [],
+        "steps": 10,
+        "assertions": 6,
+        "capabilities": [
+          {
+            "id": "interactive.ready",
+            "capability": "interactive.ready",
+            "version": 2,
+            "bindings": {
+              "0": "s000",
+              "1": "s001"
+            },
+            "assertion_indices": [
+              0
+            ],
+            "coverage": "REQUIRED"
+          },
+          {
+            "id": "interactive.transition",
+            "capability": "interactive.transition",
+            "version": 2,
+            "bindings": {
+              "0": "s002",
+              "1": "s003",
+              "2": "s004"
+            },
+            "assertion_indices": [
+              1,
+              2
+            ],
+            "coverage": "REQUIRED"
+          },
+          {
+            "id": "interactive.exit",
+            "capability": "interactive.exit",
+            "version": 2,
+            "bindings": {
+              "0": "s005",
+              "1": "s006",
+              "2": "s007"
+            },
+            "assertion_indices": [
+              3,
+              4
+            ],
+            "coverage": "REQUIRED"
+          },
+          {
+            "id": "interactive.relaunch",
+            "capability": "interactive.relaunch",
+            "version": 2,
+            "bindings": {
+              "0": "s008",
+              "1": "s009"
+            },
+            "assertion_indices": [
+              5
+            ],
+            "coverage": "REQUIRED"
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "/tmp/flipper-capability-installed/bin/flipper-hw",
+        "controller-create",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/flipper_hardware_harness-0.7.0/contracts/objective.json",
+        "--controller-dir",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/controller"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "controller_state": "READY",
+        "persisted_state": "READY",
+        "active": false,
+        "controller_dir": "/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/controller",
+        "objective": "Offline installed package acceptance",
+        "budgets": {
+          "model_calls": 3,
+          "model_timeout": 120,
+          "max_steps": 120,
+          "max_assertions": 120,
+          "max_wait_seconds": 120,
+          "max_attempts": 2,
+          "max_recoveries": 2
+        },
+        "remaining_model_calls": 3,
+        "model_calls": [],
+        "proposal": null,
+        "job": null,
+        "job_error": null,
+        "test_verdict": "NOT_RUN",
+        "analysis": null,
+        "error": null,
+        "ambiguities": []
+      }
+    },
+    {
+      "command": [
+        "/tmp/flipper-capability-installed/bin/flipper-hw",
+        "controller-status",
+        "/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/controller"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "OK",
+        "controller_state": "READY",
+        "persisted_state": "READY",
+        "active": false,
+        "controller_dir": "/private/var/folders/w6/74f78vh541d2xr8wyv_jptq00000gn/T/capability-package-9e1mejp7/controller",
+        "objective": "Offline installed package acceptance",
+        "budgets": {
+          "model_calls": 3,
+          "model_timeout": 120,
+          "max_steps": 120,
+          "max_assertions": 120,
+          "max_wait_seconds": 120,
+          "max_attempts": 2,
+          "max_recoveries": 2
+        },
+        "remaining_model_calls": 3,
+        "model_calls": [],
+        "proposal": null,
+        "job": null,
+        "job_error": null,
+        "test_verdict": "NOT_RUN",
+        "analysis": null,
+        "error": null,
+        "ambiguities": []
+      }
+    }
+  ]
+}

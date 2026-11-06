@@ -16,6 +16,17 @@ Keep the SDK profiles separate and follow the selected guide's setup commands.
 Compilation, offline tests and physical-device observations establish different
 things; the guides identify the evidence and limits for each.
 
+## Main branch and feature guides
+
+`main` contains the integrated FlipperDev and hardware codebases. Start new work
+from an updated `main`; merge completed changes back and remove inactive feature
+branches after verification. The [branch audit](docs/evidence/branch_consolidation_2026-11-05.json)
+records the November 5 consolidation.
+
+- [Capability framework](docs/CAPABILITY_FRAMEWORK.md): fixed profiles, contracts and constrained navigation.
+- [Autonomous supervisor](docs/SUPERVISOR.md): contract authoring, review and durable execution.
+- [Build workflow](BUILD_WORKFLOW.md): application development and controller runs.
+
 ## Repository map
 
 - `src/flipperdev/`: retrieval, coding workbench, dataset pipeline and evaluation.

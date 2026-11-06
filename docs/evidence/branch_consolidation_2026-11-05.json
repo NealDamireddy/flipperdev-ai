@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-05",
+  "original_main": "4faff0da8e93b65d83940bca5515d75d34012810",
+  "branches": [
+    {
+      "branch": "codex/autonomous-supervisor",
+      "tip": "82cde6970ba94130ee100441883477d2f7616012",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "codex/capability-checks",
+      "tip": "4405e692f40b2de2eca0a7bbcc7fcbafbbde26a1",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "codex/capability-framework",
+      "tip": "91606e886375ebfa0e7982b17f2e3ac40b586f29",
+      "commits_missing_from_original_main": 3,
+      "resolution": "merge capability framework"
+    },
+    {
+      "branch": "codex/model-build-workflow",
+      "tip": "d5180ff78967c72d75126171193e4f44b143e0ea",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "codex/public-app-required-acceptance",
+      "tip": "72072a94e64b783a09f0c09432bcc938f9ca0c61",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "codex/rag-baseline-v1-v2",
+      "tip": "75c8b00a47d20a4d55f1905407b8c53eb55b24f9",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "codex/resolve-capability-conflicts",
+      "tip": "91606e886375ebfa0e7982b17f2e3ac40b586f29",
+      "commits_missing_from_original_main": 3,
+      "resolution": "merge capability framework"
+    },
+    {
+      "branch": "codex/two-project-reorganization",
+      "tip": "a5d7073dd029bf7d840fcf6f84d66b22b9949577",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "origin/codex/autonomous-supervisor",
+      "tip": "82cde6970ba94130ee100441883477d2f7616012",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "origin/codex/capability-checks",
+      "tip": "4405e692f40b2de2eca0a7bbcc7fcbafbbde26a1",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "origin/codex/capability-framework",
+      "tip": "91606e886375ebfa0e7982b17f2e3ac40b586f29",
+      "commits_missing_from_original_main": 3,
+      "resolution": "merge capability framework"
+    },
+    {
+      "branch": "origin/codex/hardware-verification-harness",
+      "tip": "731b03d3b00a2ad3c89460086816590e77c197b6",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "origin/codex/rag-baseline-v1-v2",
+      "tip": "75c8b00a47d20a4d55f1905407b8c53eb55b24f9",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    },
+    {
+      "branch": "origin/codex/two-project-reorganization",
+      "tip": "a5d7073dd029bf7d840fcf6f84d66b22b9949577",
+      "commits_missing_from_original_main": 0,
+      "resolution": "already included in main"
+    }
+  ],
+  "conflicts_resolved": [
+    "hardware/README.md: retain supervisor and capability policy documentation",
+    "hardware/pyproject.toml: package contracts and supervisor objectives",
+    "hardware/src/flipper_hardware/reasoning.py: retain all six reasoning roles and exited-process cleanup fix"
+  ],
+  "validation": {
+    "flipperdev_offline_tests": 224,
+    "hardware_offline_tests": 511,
+    "hardware_example_specs": 7,
+    "physical_device_testing": "not performed"
+  },
+  "older_dirty_worktree": {
+    "path": "/Users/nealdamireddy/.codex/worktrees/3e2c/flipper zero",
+    "finding": "All four changed/untracked Python files exactly match preserved draft commit b350d051",
+    "action": "left untouched"
+  },
+  "cleanup_policy": "Remove fully merged remote branches and inactive local branches. Preserve branches checked out in existing worktrees."
+}

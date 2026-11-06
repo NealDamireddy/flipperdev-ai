@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "name": "Counter capability contract",
+  "profile": "interactive/v1",
+  "app": {
+    "project": "../examples/counter_app",
+    "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+  },
+  "fixture_roots": [],
+  "cleanup": {
+    "files": [],
+    "directories": [],
+    "back_presses": 1
+  },
+  "states": {
+    "zero": {
+      "description": "Counter displays zero; first cell unfilled",
+      "pixels": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 255
+        }
+      ]
+    },
+    "one": {
+      "description": "Counter displays one; first cell filled",
+      "pixels": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 0
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "increment",
+      "from": "zero",
+      "to": "one",
+      "actions": [
+        {
+          "key": "ok",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "from": "one",
+      "to": "idle",
+      "actions": [
+        {
+          "key": "back",
+          "kind": "short"
+        }
+      ]
+    }
+  ],
+  "interactive": {
+    "ready": "zero",
+    "transition": "increment",
+    "exit": "exit",
+    "relaunch": "zero",
+    "transition_oracle": "static_pixels"
+  },
+  "settings": null,
+  "requirements": [
+    {
+      "id": "interactive.ready",
+      "statement": "Counter opens with zero",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "interactive.transition",
+      "statement": "One short OK press increments zero to one",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "interactive.exit",
+      "statement": "Back exits counter to idle loader",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "interactive.relaunch",
+      "statement": "Counter resets to zero after relaunch",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    }
+  ]
+}

@@ -33,7 +33,7 @@ packages = ["src/flipper_hardware"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/src", "/tests", "/cases", "/examples", "/experiments", "/scripts",
+    "/src", "/tests", "/cases", "/contracts", "/examples", "/experiments", "/scripts",
     "/controller-counter*.objective.json", "/supervisor-*.objective.json", "/README.md", "/Makefile",
     "/pyproject.toml", "/uv.lock", "/.gitignore", "/.gitattributes",
 ]

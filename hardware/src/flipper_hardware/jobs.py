@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from .build import build_app
+from .capabilities import bind_artifact
 from .errors import HarnessError
 from .job_store import JobStore, durable_file, encode, sync_directory
 from .runner import _integer, _number, error_record, stamp
@@ -60,7 +61,7 @@ def create_job(spec_path, job_dir, *, ufbt=None, sdk_dir=None, build_timeout=120
             if fap[2] != build["fap"]["sha256"]:
                 raise HarnessError("artifact_hash_mismatch", "Built FAP differs from the build receipt")
             manifest["build"] = "build/build.json"
-        spec["app"] = {"artifact": ARTIFACT, "remote": spec["app"]["remote"], "sha256": fap[2]}
+        bind_artifact(spec, {"artifact": ARTIFACT, "remote": spec["app"]["remote"], "sha256": fap[2]})
         frozen = (encode(spec) + "\n").encode()
         durable_file(directory / ARTIFACT, fap[0], readonly=True)
         _parse_spec(frozen, directory)

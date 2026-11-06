@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "offline software acceptance only",
+  "command": "hardware/.venv/bin/python -m pytest hardware/tests -q",
+  "result": "389 passed in 14.61s",
+  "package_version": "0.7.0",
+  "checks": [
+    "389 offline tests including scripted controller lifecycle and independent adversarial review",
+    "wheel and sdist build",
+    "isolated wheel installation and five CLI checks outside checkout",
+    "git diff --check"
+  ],
+  "hardware_status": "BLOCKED_FIRMWARE",
+  "device_connections": 0,
+  "live_reasoning_calls": 0,
+  "allowlist_changed": false,
+  "limits": [
+    "no hardware acceptance",
+    "no dynamic agent-requested diagnostic experiments",
+    "static predicate quality remains an approved-contract responsibility"
+  ],
+  "resolved_acceptance_issue": "Full-suite run exposed macOS process-exit/killpg EPERM race. Suppressed only after poll confirms child exit; live-child permission errors remain errors. Both branches tested."
+}

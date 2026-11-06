@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "name": "Synthetic explicit-save settings contract (offline example)",
+  "profile": "interactive.saved_settings.explicit_save/v1",
+  "app": {
+    "project": "../examples/counter_app",
+    "remote": "/ext/apps/Tools/hw_verify_campaign_counter.fap"
+  },
+  "fixture_roots": [],
+  "cleanup": {
+    "files": [],
+    "directories": [],
+    "back_presses": 1
+  },
+  "states": {
+    "zero": {
+      "description": "Counter displays zero; first cell unfilled",
+      "pixels": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 255
+        }
+      ]
+    },
+    "one": {
+      "description": "Counter displays one; first cell filled",
+      "pixels": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 0
+        }
+      ]
+    },
+    "a": {
+      "description": "Setting A=1 displayed",
+      "pixels": [
+        {
+          "x": 20,
+          "y": 10,
+          "value": 0
+        },
+        {
+          "x": 21,
+          "y": 10,
+          "value": 0
+        }
+      ]
+    },
+    "b": {
+      "description": "Setting B=2 displayed",
+      "pixels": [
+        {
+          "x": 20,
+          "y": 10,
+          "value": 255
+        },
+        {
+          "x": 21,
+          "y": 10,
+          "value": 0
+        }
+      ]
+    },
+    "outside": {
+      "description": "Outside settings",
+      "pixels": [
+        {
+          "x": 20,
+          "y": 10,
+          "value": 0
+        },
+        {
+          "x": 21,
+          "y": 10,
+          "value": 255
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "increment",
+      "from": "zero",
+      "to": "one",
+      "actions": [
+        {
+          "key": "ok",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "from": "one",
+      "to": "idle",
+      "actions": [
+        {
+          "key": "back",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "enter",
+      "from": "zero",
+      "to": "a",
+      "actions": [
+        {
+          "key": "left",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "from": "a",
+      "to": "b",
+      "actions": [
+        {
+          "key": "up",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "commit",
+      "from": "b",
+      "to": "b",
+      "actions": [
+        {
+          "key": "ok",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "from": "b",
+      "to": "outside",
+      "actions": [
+        {
+          "key": "back",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "from": "outside",
+      "to": "b",
+      "actions": [
+        {
+          "key": "left",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "settings_exit",
+      "from": "b",
+      "to": "idle",
+      "actions": [
+        {
+          "key": "back",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "from": "zero",
+      "to": "b",
+      "actions": [
+        {
+          "key": "left",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "edit_c",
+      "from": "b",
+      "to": "a",
+      "actions": [
+        {
+          "key": "down",
+          "kind": "short"
+        }
+      ]
+    },
+    {
+      "id": "discard",
+      "from": "a",
+      "to": "outside",
+      "actions": [
+        {
+          "key": "back",
+          "kind": "short"
+        }
+      ]
+    }
+  ],
+  "interactive": {
+    "ready": "zero",
+    "transition": "increment",
+    "exit": "exit",
+    "relaunch": "zero",
+    "transition_oracle": "static_pixels"
+  },
+  "settings": {
+    "id": "duration",
+    "type": "integer",
+    "units": "minutes",
+    "domain": [
+      1,
+      2,
+      3
+    ],
+    "a": 1,
+    "b": 2,
+    "c": 1,
+    "states": {
+      "a": "a",
+      "b": "b",
+      "c": "a"
+    },
+    "enter": "enter",
+    "edit": "edit",
+    "commit": "commit",
+    "leave": "leave",
+    "reopen": "reopen",
+    "exit": "settings_exit",
+    "restore": "restore",
+    "discard_supported": true,
+    "discard": {
+      "edit": "edit_c",
+      "leave": "discard",
+      "reopen": "reopen"
+    },
+    "applied_required": false,
+    "applied": null
+  },
+  "requirements": [
+    {
+      "id": "interactive.ready",
+      "statement": "Counter opens with zero",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "interactive.transition",
+      "statement": "One short OK press increments zero to one",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "interactive.exit",
+      "statement": "Back exits counter to idle loader",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "interactive.relaunch",
+      "statement": "Counter resets to zero after relaunch",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "hardware/examples/counter_app/counter.c: counter fixture expected behavior"
+    },
+    {
+      "id": "settings.commit_reopen",
+      "statement": "settings.commit_reopen synthetic fixture expectation",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "Synthetic offline example; no corresponding hardware app or hardware validation claim"
+    },
+    {
+      "id": "settings.restart",
+      "statement": "settings.restart synthetic fixture expectation",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "Synthetic offline example; no corresponding hardware app or hardware validation claim"
+    },
+    {
+      "id": "settings.discard",
+      "statement": "settings.discard synthetic fixture expectation",
+      "status": "resolved",
+      "source": "documented",
+      "evidence": "Synthetic offline example; no corresponding hardware app or hardware validation claim"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from pathlib import Path
 from time import monotonic, sleep
 
 from .build import build_app
-from .capabilities import validate_contract, summarize as summarize_capabilities
+from .capabilities import validate_contract, summarize as summarize_capabilities, summary as capability_summary
 from .device import FIXTURE_ROOT, MAX_FAP_BYTES, Device, _fap_name, _fixture_path, require_pinned_profile
 from .errors import HarnessError
 from .policy import validate_acceptance, artifact_compatibility, evaluate_acceptance, pending_acceptance
@@ -101,6 +101,11 @@ def _parse_spec(raw, base):
         if spec["capabilities"] is None:
             raise ValueError("capabilities must be an object")
         validate_contract(spec["capabilities"], case, cleanup)
+        if spec["capabilities"]["version"] == 2:
+            from .capability_compile import compile_contract
+            compiled = compile_contract(spec["capabilities"]["contract"])
+            if compiled["app"] != app or compiled["fixture_roots"] != spec["fixture_roots"]:
+                raise ValueError("compiled app or fixture scope was modified")
 
     validate_acceptance(spec)
     fap = None
@@ -228,6 +233,15 @@ class _CaseDevice:
 
     def __getattr__(self, name):
         return getattr(self.device, name)
+
+    def guard_observation(self):
+        _, current = _loader(self.device)
+        if not self.launched or current != self.name:
+            raise HarnessError("app_ownership", "Observation requires the current app to match an owned launch")
+        _assert_current_app_file(self.device, self.remote, self.sha)
+        _, current = _loader(self.device)
+        if current != self.name:
+            raise HarnessError("app_ownership", "Loader changed during observation")
 
     def _record_liveness(self, step_id):
         record = {"status": "STARTED", "at": stamp()}
@@ -455,6 +469,8 @@ def _run_on_device(device, spec, fap, staged, directory, case_dir, report, journ
             if spec["version"] == 2 and report["device"].get("hardware.target") != "7":
                 raise HarnessError("device_identity", "Required acceptance needs hardware target 7")
             journal("identity_proven", report)
+        if spec.get("capabilities", {}).get("version") == 2:
+            require_pinned_profile(report["device"])
         setup = report["setup"]
         _require_idle(device, setup)
         setup["remote"] = _stat(device, remote)
@@ -654,6 +670,11 @@ def verify(spec_path, evidence_dir, *, port=None, timeout=5, ufbt=None, sdk_dir=
                 report["connection"]["after"] = "cleanup_error"
         if report["cleanup_errors"]:
             report["status"] = "ERROR"
+        if spec is not None:
+            report["capability_summary"] = capability_summary(spec.get("capabilities"), report["capabilities"], report)
+            if spec.get("capabilities", {}).get("version") == 2 and report["status"] == "PASS" and not report["capability_summary"]["complete"]:
+                report["status"] = "INCONCLUSIVE"
+
         report["acceptance"] = evaluate_acceptance(spec or acceptance_spec, report)
         verdict = report["acceptance"]["verdict"]
         if verdict in ("ERROR", "INCOMPLETE"):

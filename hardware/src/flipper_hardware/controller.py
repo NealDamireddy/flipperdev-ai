@@ -29,7 +29,7 @@ MAX_ALL_INPUT_BYTES = 48 * 1024
 MAX_REPORT_BYTES = 4 * 1024 * 1024
 BUSY = {"PROPOSING", "CREATING_JOB", "EXECUTING", "ANALYZING"}
 FINISHED = {"PASS", "FAIL", "OBSERVATION"}
-PHASES = BUSY | FINISHED | {"READY", "PROPOSED", "MODEL_ERROR", "NEEDS_OPERATOR"}
+PHASES = BUSY | FINISHED | {"READY", "PROPOSED", "MODEL_ERROR", "NEEDS_OPERATOR", "BLOCKED_EXPECTATION"}
 
 
 def _budgets(overrides):
@@ -68,7 +68,7 @@ def _case_budget(spec, budgets):
     for key, budget in (("steps", "max_steps"), ("assertions", "max_assertions")):
         if len(case[key]) > budgets[budget]:
             raise ValueError(f"case exceeds {budget}")
-    if sum(s["args"]["seconds"] for s in case["steps"] if s["action"] in ("wait", "logs")) > budgets["max_wait_seconds"]:
+    if sum(s["args"].get("seconds", s["args"].get("timeout_seconds", 0)) for s in case["steps"] if s["action"] in ("wait", "logs", "observe_state")) > budgets["max_wait_seconds"]:
         raise ValueError("case exceeds max_wait_seconds")
 
 
@@ -79,17 +79,25 @@ def create_controller(objective_path, directory, *, ufbt=None, sdk_dir=None,
     raw = read_bytes(objective_path, 32 * 1024)
     base = objective_path.parent.resolve()
     objective = decode(raw)
-    required = {"version", "objective", "spec"}
+    profile = isinstance(objective, dict) and objective.get("version") == 2
+    required = {"version", "objective", "contract" if profile else "spec"}
     if (not isinstance(objective, dict) or not required <= objective.keys()
             or objective.keys() - required - {"context_files", "budgets"}):
         raise ValueError("objective requires version, objective and spec; context_files and budgets are optional")
-    _integer(objective["version"], 1, 1, "objective version")
+    _integer(objective["version"], 1, 2, "objective version")
     _text(objective["objective"], "objective", max_length=4096)
     budgets = _budgets(objective.get("budgets", {}))
-    spec_path = _selected(objective["spec"], base)
+    spec_path = _selected(objective["contract" if profile else "spec"], base)
     raw_spec = _read_spec(spec_path)
-    baseline, local, fap = _parse_spec(raw_spec, spec_path.parent)
-    _case_budget(baseline, budgets)
+    contract = None
+    if profile:
+        from .capability_contract import validate_contract
+        from .capability_compile import scaffold_spec
+        contract = validate_contract(decode(raw_spec))
+        baseline, local, fap = _parse_spec(json_bytes(scaffold_spec(contract)), spec_path.parent)
+    else:
+        baseline, local, fap = _parse_spec(raw_spec, spec_path.parent)
+        _case_budget(baseline, budgets)
     _number(build_timeout, .1, 600, "build timeout")
     if fap is None and (ufbt is None or sdk_dir is None):
         raise ValueError("source controller requires explicit --ufbt and --sdk-dir")
@@ -136,7 +144,11 @@ def create_controller(objective_path, directory, *, ufbt=None, sdk_dir=None,
                 raise HarnessError("artifact_hash_mismatch", "Built FAP differs from build receipt")
         if baseline["version"] == 2:
             artifact_compatibility(fap[0])
-        baseline["app"] = {"artifact": "app.fap", "sha256": fap[2], "remote": baseline["app"]["remote"]}
+        from .capabilities import bind_artifact
+        bind_artifact(baseline, {"artifact": "app.fap", "sha256": fap[2], "remote": baseline["app"]["remote"]})
+        if contract is not None:
+            contract["app"] = deepcopy(baseline["app"])
+            durable_file(directory / "contract.json", json_bytes(contract), readonly=True)
         frozen = json_bytes(baseline)
         durable_file(directory / "app.fap", fap[0], readonly=True)
         durable_file(directory / "baseline.json", frozen, readonly=True)
@@ -154,6 +166,8 @@ def create_controller(objective_path, directory, *, ufbt=None, sdk_dir=None,
             "baseline_sha256": digest(frozen), "artifact_sha256": fap[2], "calls": [],
             "proposal": None, "job_binding": None, "analysis": None, "error": None,
         }
+        if contract is not None:
+            state["contract_sha256"] = digest(json_bytes(contract))
         store.write(state)
         return _view(store, state, False)
 
@@ -182,8 +196,15 @@ def _context(store, state):
             raise ValueError("invalid controller context index")
         data = _require_hash(directory, key + ".txt", record["sha256"], MAX_INPUT_BYTES)
         inputs[key] = {"name": record["name"], "sha256": record["sha256"], "text": data.decode("utf-8")}
-    return {"objective": state["objective"], "baseline": parsed, "inputs": inputs,
-            "budgets": state["budgets"]}
+    context = {"objective": state["objective"], "baseline": parsed, "inputs": inputs,
+               "budgets": state["budgets"]}
+    if objective["version"] == 2:
+        from .capability_contract import validate_contract
+        contract = validate_contract(decode(_require_hash(directory, "contract.json", state["contract_sha256"], MAX_CASE_BYTES)))
+        if contract["app"] != parsed["app"]:
+            raise ValueError("contract artifact differs from frozen baseline")
+        context["contract"] = contract
+    return context
 
 
 def _state(store):
@@ -193,7 +214,7 @@ def _state(store):
     if not isinstance(state["calls"], list) or len(state["calls"]) > state["budgets"]["model_calls"]:
         raise ValueError("invalid controller model call journal")
     for i, call in enumerate(state["calls"], 1):
-        if (call["number"] != i or call["phase"] not in ("proposal", "analysis")
+        if (call["number"] != i or call["phase"] not in ("proposal", "navigation", "analysis")
                 or call["state"] not in ("STARTED", "DONE", "ERROR", "INTERRUPTED")):
             raise ValueError("invalid controller model call")
     return state
@@ -202,7 +223,7 @@ def _state(store):
 def _proposal_path(state, directory):
     call = state["proposal"]["call"]
     _integer(call, 1, len(state["calls"]), "proposal call")
-    if state["calls"][call - 1]["phase"] != "proposal" or state["calls"][call - 1]["state"] != "DONE":
+    if state["calls"][call - 1]["phase"] not in ("proposal", "navigation") or state["calls"][call - 1]["state"] != "DONE":
         raise ValueError("invalid accepted proposal call")
     return directory / f"proposal-{call:03d}.verify.json"
 
@@ -250,7 +271,7 @@ def _view(store, state, active):
     if job_error is not None or (phase in FINISHED and job["job_state"] != phase):
         visible = "NEEDS_OPERATOR"
     authoritative = job["job_state"] if job is not None and job["job_state"] in FINISHED else None
-    status = authoritative or ("ERROR" if visible in {"INTERRUPTED", "MODEL_ERROR", "NEEDS_OPERATOR"} or job_error else "OK")
+    status = authoritative or ("ERROR" if visible in {"INTERRUPTED", "MODEL_ERROR", "NEEDS_OPERATOR", "BLOCKED_EXPECTATION"} or job_error else "OK")
     return {
         "status": status, "controller_state": visible, "persisted_state": phase,
         "active": active, "controller_dir": str(store.directory), "objective": state["objective"],
@@ -260,6 +281,7 @@ def _view(store, state, active):
         "acceptance": job.get("acceptance") if job else None,
         "acceptance_verdict": job.get("acceptance_verdict", "NOT_RUN") if job else "NOT_RUN",
         "analysis": state["analysis"], "error": state["error"],
+        "ambiguities": state.get("ambiguities", []),
     }
 
 
@@ -373,7 +395,7 @@ def _model_call(store, state, provider, phase, context, finalize):
     call = {"number": number, "phase": phase, "state": "STARTED", "started": stamp(),
             "evidence_dir": f"model-{number:03d}"}
     state["calls"].append(call)
-    _checkpoint(store, state, "PROPOSING" if phase == "proposal" else "ANALYZING")
+    _checkpoint(store, state, "PROPOSING" if phase in ("proposal", "navigation") else "ANALYZING")
     try:
         request = json_bytes(context)
         request_path = store.directory / f"model-{number:03d}.context.json"
@@ -403,7 +425,7 @@ def _operate(directory, *, provider, resume, port, timeout, device_factory):
     with store.lease(exclusive=True):
         state = _state(store)
         phase = state["phase"]
-        if phase in FINISHED:
+        if phase in FINISHED | {"BLOCKED_EXPECTATION"}:
             return _view(store, state, False)
         if phase in BUSY | {"MODEL_ERROR", "NEEDS_OPERATOR"} and not resume:
             result = _view(store, state, False)
@@ -427,7 +449,23 @@ def _operate(directory, *, provider, resume, port, timeout, device_factory):
                 return _view(store, state, False)
 
             def accept_proposal(number, response):
-                candidate = _validate_proposal(response, context["baseline"], state["budgets"], store.directory)
+                if "contract" in context:
+                    from .capability_compile import compile_contract
+                    from .reasoning import SCHEMAS, _schema_matches
+                    if not _schema_matches(response, SCHEMAS["navigation"]):
+                        raise ValueError("invalid navigation response")
+                    if response["ambiguities"]:
+                        ids = {r["id"] for r in context["contract"]["requirements"]}
+                        if any(a["requirement_id"] not in ids for a in response["ambiguities"]):
+                            raise ValueError("ambiguity references unknown requirement")
+                        state["ambiguities"] = response["ambiguities"]
+                        durable_file(store.directory / f"ambiguities-{number:03d}.json", json_bytes(response), readonly=True)
+                        return "BLOCKED_EXPECTATION"
+                    candidate = json_bytes(compile_contract(context["contract"], routes=response["routes"]))
+                    validated, _, _ = _parse_spec(candidate, store.directory)
+                    _case_budget(validated, state["budgets"])
+                else:
+                    candidate = _validate_proposal(response, context["baseline"], state["budgets"], store.directory)
                 path = store.directory / f"proposal-{number:03d}.verify.json"
                 durable_file(path, candidate, readonly=True)
                 sync_directory(store.directory)
@@ -435,8 +473,11 @@ def _operate(directory, *, provider, resume, port, timeout, device_factory):
                                      "rationale": response["rationale"]}
                 return "PROPOSED"
 
-            if not _model_call(store, state, provider, "proposal", context, accept_proposal):
+            if not _model_call(store, state, provider, "navigation" if "contract" in context else "proposal", context, accept_proposal):
                 return _view(store, state, False)
+
+        if state["phase"] == "BLOCKED_EXPECTATION":
+            return _view(store, state, False)
 
         # Bind every operation to the controller's accepted proposal. A crash
         # after job creation is reconciled by adopting the committed job.
