@@ -32,7 +32,7 @@ available. `make test-offline PYTHON=python` supports an already active environm
 ```sh
 uv build
 python3.12 -m venv /tmp/flipper-hardware
-/tmp/flipper-hardware/bin/python -m pip install dist/flipper_hardware_harness-0.7.0-py3-none-any.whl
+/tmp/flipper-hardware/bin/python -m pip install dist/flipper_hardware_harness-0.8.0-py3-none-any.whl
 /tmp/flipper-hardware/bin/flipper-hw --help
 ```
 
@@ -98,3 +98,10 @@ Reports preserve `test_verdict` and separately expose `acceptance.verdict` and
 per-check evidence. Version 1 reports acceptance `NOT_REQUESTED`. Treat an app as
 accepted only when acceptance is `PASS`; successful commands or cleanup alone
 cannot establish acceptance. These checks run deterministically without an LLM.
+
+## Autonomous acceptance supervisor (v0.8)
+
+`flipper-hw supervisor-create`, `supervisor-run`, `supervisor-resume`, and
+`supervisor-status` orchestrate contract authoring, independent review, durable
+hardware execution, and evidence review. See [the supervisor guide](../docs/SUPERVISOR.md)
+and `supervisor-pomodoro.objective.json`. Expected test values remain frozen.

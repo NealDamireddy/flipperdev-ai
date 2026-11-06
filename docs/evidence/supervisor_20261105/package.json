@@ -1,0 +1,31 @@
+{
+  "version": "0.8.0",
+  "wheel": "flipper_hardware_harness-0.8.0-py3-none-any.whl",
+  "sha256": "32c479e2b30bb141b10d1b877c203e3b9cf250cab262a1ae14721a03b4610c44",
+  "source_commit": "f78f7ca9",
+  "source_matches": {
+    "build.py": true,
+    "runner.py": true,
+    "verification.py": true,
+    "controller.py": true,
+    "recovery.py": true,
+    "transport.py": true,
+    "device.py": true,
+    "supervisor.py": true,
+    "policy.py": true,
+    "controller_store.py": true,
+    "supervisor_store.py": true,
+    "__init__.py": true,
+    "jobs.py": true,
+    "rpc.py": true,
+    "cli.py": true,
+    "capabilities.py": true,
+    "reasoning.py": true,
+    "errors.py": true,
+    "job_store.py": true,
+    "__main__.py": true,
+    "contract_agents.py": true
+  },
+  "runtime": "Python3.12 installedwheel with Pillow and pyserial; CodexCLI0.147.0 existingChatGPTlogin, requestedmodelgpt-5.6-sol",
+  "campaign": "campaign-final"
+}

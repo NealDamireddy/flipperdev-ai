@@ -1,0 +1,312 @@
+{
+  "status": "PASS",
+  "job_state": "PASS",
+  "persisted_state": "PASS",
+  "job_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/job",
+  "active": false,
+  "manifest": {
+    "version": 1,
+    "name": "Pomodoro immutable plan for supervisor contract authoring",
+    "created": {
+      "wall": "2026-11-05T23:34:16.377290+00:00",
+      "monotonic_ns": 1044539065418416
+    },
+    "max_attempts": 2,
+    "max_recoveries": 2,
+    "source_spec": {
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption/inputs/approved-spec.json",
+      "sha256": "48d0ef195621d07360ce4ea640be21ac459dddd79c4f6db777409724680ebfac"
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "acba0cb4f2fbbd30058069561ecb06e33fcab66bb0e0412394fe07cb61b8ecdc"
+    },
+    "artifact": {
+      "path": "app.fap",
+      "sha256": "10f4bd38583def94efdd2e93458a8a219cf2d5dece90fa4ea9c3f5f109731e12",
+      "size": 32860,
+      "application": "Pomodoro Verify"
+    }
+  },
+  "device_uid": "7B99520127E18000",
+  "test_verdict": "PASS",
+  "acceptance": {
+    "policy": "interactive_app_v1",
+    "verdict": "PASS",
+    "checks": [
+      {
+        "id": "device_readiness",
+        "status": "PASS",
+        "reason": "Device profile, idle loader and target absence verified",
+        "evidence": [
+          "probe",
+          "setup"
+        ]
+      },
+      {
+        "id": "artifact_compatibility",
+        "status": "PASS",
+        "reason": "FAP matches the pinned target/API profile",
+        "evidence": [
+          "acceptance_evidence.artifact"
+        ]
+      },
+      {
+        "id": "installation_integrity",
+        "status": "PASS",
+        "reason": "Installed bytes match the frozen artifact",
+        "evidence": [
+          "setup.install"
+        ]
+      },
+      {
+        "id": "launch_readiness",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.relaunch",
+          "steps.reloaded",
+          "assertions.5",
+          "assertions.13"
+        ]
+      },
+      {
+        "id": "responsiveness",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.required_decrease_focus",
+          "steps.required_changed",
+          "steps.reloaded",
+          "assertions.14"
+        ]
+      },
+      {
+        "id": "controlled_exit",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.required_exit",
+          "steps.final_idle",
+          "assertions.7"
+        ]
+      },
+      {
+        "id": "cleanup",
+        "status": "PASS",
+        "reason": "Declared cleanup and app absence verified",
+        "evidence": [
+          "cleanup",
+          "cleanup_errors"
+        ]
+      },
+      {
+        "id": "final_device_health",
+        "status": "PASS",
+        "reason": "Same device responds idle after cleanup and lease is released",
+        "evidence": [
+          "acceptance_evidence.final_health",
+          "connection"
+        ]
+      }
+    ]
+  },
+  "acceptance_verdict": "PASS",
+  "attempts": [
+    {
+      "number": 1,
+      "attempt": 1,
+      "state": "INTERRUPTED",
+      "started": {
+        "wall": "2026-11-05T23:34:16.393007+00:00",
+        "monotonic_ns": 1044539081132208
+      },
+      "finished": {
+        "wall": "2026-11-05T23:34:18.441130+00:00",
+        "monotonic_ns": 1044541129243458
+      },
+      "checkpoint": "attempt_interrupted",
+      "evidence_dir": "attempts/0001",
+      "status": "ERROR",
+      "test_verdict": "NOT_RUN",
+      "acceptance": {
+        "policy": "interactive_app_v1",
+        "verdict": "INCOMPLETE",
+        "checks": [
+          {
+            "id": "device_readiness",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "artifact_compatibility",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "installation_integrity",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "launch_readiness",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "responsiveness",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "controlled_exit",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "cleanup",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          },
+          {
+            "id": "final_device_health",
+            "status": "NOT_RUN",
+            "reason": "Required evidence has not been collected",
+            "evidence": []
+          }
+        ]
+      },
+      "cleanup_errors": []
+    },
+    {
+      "number": 2,
+      "attempt": 2,
+      "state": "PASS",
+      "started": {
+        "wall": "2026-11-05T23:34:22.063545+00:00",
+        "monotonic_ns": 1044544751652291
+      },
+      "finished": {
+        "wall": "2026-11-05T23:34:46.751997+00:00",
+        "monotonic_ns": 1044569440027833
+      },
+      "checkpoint": "attempt_finished",
+      "evidence_dir": "attempts/0002",
+      "status": "PASS",
+      "test_verdict": "PASS",
+      "acceptance": {
+        "policy": "interactive_app_v1",
+        "verdict": "PASS",
+        "checks": [
+          {
+            "id": "device_readiness",
+            "status": "PASS",
+            "reason": "Device profile, idle loader and target absence verified",
+            "evidence": [
+              "probe",
+              "setup"
+            ]
+          },
+          {
+            "id": "artifact_compatibility",
+            "status": "PASS",
+            "reason": "FAP matches the pinned target/API profile",
+            "evidence": [
+              "acceptance_evidence.artifact"
+            ]
+          },
+          {
+            "id": "installation_integrity",
+            "status": "PASS",
+            "reason": "Installed bytes match the frozen artifact",
+            "evidence": [
+              "setup.install"
+            ]
+          },
+          {
+            "id": "launch_readiness",
+            "status": "PASS",
+            "reason": "Required behavior and deadline verified",
+            "evidence": [
+              "steps.relaunch",
+              "steps.reloaded",
+              "assertions.5",
+              "assertions.13"
+            ]
+          },
+          {
+            "id": "responsiveness",
+            "status": "PASS",
+            "reason": "Required behavior and deadline verified",
+            "evidence": [
+              "steps.required_decrease_focus",
+              "steps.required_changed",
+              "steps.reloaded",
+              "assertions.14"
+            ]
+          },
+          {
+            "id": "controlled_exit",
+            "status": "PASS",
+            "reason": "Required behavior and deadline verified",
+            "evidence": [
+              "steps.required_exit",
+              "steps.final_idle",
+              "assertions.7"
+            ]
+          },
+          {
+            "id": "cleanup",
+            "status": "PASS",
+            "reason": "Declared cleanup and app absence verified",
+            "evidence": [
+              "cleanup",
+              "cleanup_errors"
+            ]
+          },
+          {
+            "id": "final_device_health",
+            "status": "PASS",
+            "reason": "Same device responds idle after cleanup and lease is released",
+            "evidence": [
+              "acceptance_evidence.final_health",
+              "connection"
+            ]
+          }
+        ]
+      },
+      "acceptance_verdict": "PASS",
+      "cleanup_errors": []
+    }
+  ],
+  "recoveries": [
+    {
+      "number": 1,
+      "attempt": 1,
+      "state": "CLEAN",
+      "started": {
+        "wall": "2026-11-05T23:34:18.442234+00:00",
+        "monotonic_ns": 1044541130347958
+      },
+      "finished": {
+        "wall": "2026-11-05T23:34:22.057908+00:00",
+        "monotonic_ns": 1044544746015541
+      },
+      "checkpoint": "recovery_finished",
+      "evidence_dir": "recoveries/0001",
+      "status": "OK",
+      "test_verdict": "NOT_RUN",
+      "recovery_verdict": "CLEAN",
+      "cleanup_errors": []
+    }
+  ],
+  "remaining_attempts": 0,
+  "remaining_recoveries": 1
+}

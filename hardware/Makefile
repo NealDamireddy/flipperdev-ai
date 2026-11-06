@@ -20,6 +20,7 @@ validate:
 	"$(CLI)" validate cases/counter-negative.verify.json
 	"$(CLI)" validate cases/pomodoro.verify.json
 	"$(CLI)" validate cases/pomodoro.required.verify.json
+	"$(CLI)" validate cases/pomodoro.supervisor.verify.json
 	"$(CLI)" validate cases/counter.required.verify.json
 	"$(CLI)" validate cases/counter-negative.required.verify.json
 

@@ -1,0 +1,126 @@
+[
+  {
+    "label": "normal-create",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-create",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/hardware/supervisor-pomodoro.objective.json",
+      "--supervisor-dir",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/normal"
+    ],
+    "started_ns": 1793921555696649000,
+    "pid": 46476,
+    "returncode": 0,
+    "finished_ns": 1793921556010563000
+  },
+  {
+    "label": "normal-run",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-run",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/normal",
+      "--codex",
+      "/Users/nealdamireddy/.local/bin/codex",
+      "--model",
+      "gpt-5.6-sol",
+      "--port",
+      "/dev/cu.usbmodemflip_Risamipl1"
+    ],
+    "started_ns": 1793921556011397000,
+    "pid": 46477,
+    "returncode": 0,
+    "finished_ns": 1793921631309117000
+  },
+  {
+    "label": "normal-status",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-status",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/normal"
+    ],
+    "started_ns": 1793921631310122000,
+    "pid": 47233,
+    "returncode": 0,
+    "finished_ns": 1793921631414127000
+  },
+  {
+    "label": "interruption-create",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-create",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/hardware/supervisor-pomodoro.objective.json",
+      "--supervisor-dir",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption"
+    ],
+    "started_ns": 1793921631414629000,
+    "pid": 47234,
+    "returncode": 0,
+    "finished_ns": 1793921631520891000
+  },
+  {
+    "label": "interruption-run",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-run",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption",
+      "--codex",
+      "/Users/nealdamireddy/.local/bin/codex",
+      "--model",
+      "gpt-5.6-sol",
+      "--port",
+      "/dev/cu.usbmodemflip_Risamipl1"
+    ],
+    "started_ns": 1793921631521390000,
+    "pid": 47235,
+    "injected_signal": "SIGKILL",
+    "barrier": {
+      "event_id": 11,
+      "event": "step_started",
+      "step": {
+        "id": "supervisor_recovery_window",
+        "action": "wait",
+        "args": {
+          "seconds": 5
+        },
+        "started": {
+          "wall": "2026-11-05T23:34:18.344447+00:00",
+          "monotonic_ns": 1044541032564750
+        },
+        "status": "STARTED"
+      },
+      "report_sha256": "17a3ebc18e0d43b26245580487bc9f91cb6097559421c9cb28079ffa0b9f6022"
+    },
+    "returncode": -9,
+    "finished_ns": 1793921658376049000
+  },
+  {
+    "label": "interruption-resume",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-resume",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption",
+      "--codex",
+      "/Users/nealdamireddy/.local/bin/codex",
+      "--model",
+      "gpt-5.6-sol",
+      "--port",
+      "/dev/cu.usbmodemflip_Risamipl1"
+    ],
+    "started_ns": 1793921658376638000,
+    "pid": 47616,
+    "returncode": 0,
+    "finished_ns": 1793921704142648000
+  },
+  {
+    "label": "interruption-status",
+    "command": [
+      "/private/tmp/flipper-supervisor-env-20261105/bin/flipper-hw",
+      "supervisor-status",
+      "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/docs/evidence/supervisor_20261105/campaign-final/interruption"
+    ],
+    "started_ns": 1793921704143727000,
+    "pid": 48261,
+    "returncode": 0,
+    "finished_ns": 1793921704250889000
+  }
+]

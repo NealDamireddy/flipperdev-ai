@@ -1,0 +1,7 @@
+{
+  "status": "REJECTED_BEFORE_USB",
+  "reason": "Author selected before and after assertion indices for responsiveness; contract requires after-observation indices only.",
+  "campaign": "campaign",
+  "source_commit": "57463261",
+  "action": "Retain failed evidence; clarify role instruction and add bounded author validation feedback retries. No expected values or model responses edited."
+}

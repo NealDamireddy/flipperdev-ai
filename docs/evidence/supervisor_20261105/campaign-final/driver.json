@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETED",
+  "modes": [
+    "normal",
+    "interruption"
+  ],
+  "driver_sha256": "03071cee8bfd42779d45c7ae50e5f7cdb12b2ec5ba63a01617af1ccdbf28eabe",
+  "objective_sha256": "bfc1d0483fb3bb3f4f9963772174d4fdd00a4fc19a93c6f1ba6c7babc65cac02",
+  "note": "CLI exit checks only; inspect supervisor, job and independent review evidence for acceptance."
+}
