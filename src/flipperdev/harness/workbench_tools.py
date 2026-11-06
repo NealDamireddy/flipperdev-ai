@@ -244,7 +244,58 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
             "arm_compiler": str(compiler.resolve()), "arm_compiler_sha256": _sha(compiler.read_bytes()),
         }
 
-    def _copy_build_inputs(self, destination: Path) -> dict[str, str]:
+    def snapshot_source_hashes(self) -> dict[str, str]:
+        """Hash the exact input set copied for compilation, including assets."""
+        return self._copy_build_inputs(None)
+
+    def published_artifact_status(self, artifacts: Any) -> list[dict[str, Any]]:
+        """Revalidate deliverables using the layout written by _compile.
+
+        Older publication records may omit size_bytes/absolute_path; path,
+        rel_path and SHA-256 are required to identify the deliverable.
+        """
+        if not isinstance(artifacts, list):
+            return [{'current_hash_matches': False}]
+        root = self.sandbox.workspace_root
+        records = root.parent / ('.' + root.name + '.flipperdev')
+        publication_root = records / 'artifacts'
+        statuses = []
+        for artifact in artifacts:
+            valid = False
+            row = artifact if isinstance(artifact, dict) else {}
+            try:
+                path = Path(row['path'])
+                relative = Path(row['rel_path'])
+                expected_hash = row['sha256']
+                published = path.relative_to(publication_root)
+                safe = (
+                    path.is_absolute() and '..' not in path.parts
+                    and len(published.parts) >= 3
+                    and re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,127}', published.parts[0])
+                    and relative.parts == published.parts[1:]
+                    and relative.parts[0] == 'dist' and relative.suffix == '.fap'
+                    and isinstance(expected_hash, str) and re.fullmatch(r'[0-9a-f]{64}', expected_hash)
+                    and ('absolute_path' not in row or row['absolute_path'] == str(path))
+                )
+                if safe:
+                    cursor = records
+                    for part in ('artifacts', *published.parts):
+                        if cursor.is_symlink():
+                            safe = False
+                            break
+                        cursor = cursor / part
+                    safe = safe and not path.is_symlink() and stat.S_ISREG(path.stat().st_mode)
+                if safe:
+                    raw = path.read_bytes()
+                    size = row.get('size_bytes')
+                    valid = (_sha(raw) == expected_hash and
+                             ('size_bytes' not in row or (type(size) is int and size == len(raw))))
+            except (KeyError, TypeError, ValueError, OSError):
+                valid = False
+            statuses.append({**row, 'current_hash_matches': bool(valid)})
+        return statuses
+
+    def _copy_build_inputs(self, destination: Path | None) -> dict[str, str]:
         hashes: dict[str, str] = {}
         total = 0
         root = self.sandbox.workspace_root
@@ -257,7 +308,8 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
                 dirs[:] = [name for name in dirs if name not in {"dist", ".git"}]
                 files = [name for name in files if name not in {"dist", ".git"}]
             dirs.sort()
-            (destination / base.relative_to(root)).mkdir(parents=True, exist_ok=True)
+            if destination is not None:
+                (destination / base.relative_to(root)).mkdir(parents=True, exist_ok=True)
             for name in sorted(files):
                 path = base / name
                 rel = path.relative_to(root)
@@ -272,7 +324,8 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
                 total += len(raw)
                 if total > MAX_BUILD_INPUT_BYTES:
                     raise WorkbenchOperationError("BUILD_INPUT_TOO_LARGE", "Build inputs exceed 64 MiB")
-                (destination / rel).write_bytes(raw)
+                if destination is not None:
+                    (destination / rel).write_bytes(raw)
                 hashes[rel.as_posix()] = _sha(raw)
         return hashes
 

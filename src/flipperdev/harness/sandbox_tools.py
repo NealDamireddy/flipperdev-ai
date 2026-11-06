@@ -24,6 +24,8 @@ import hashlib
 import os
 import resource
 import shutil
+import signal
+import stat
 import subprocess
 import tempfile
 import time
@@ -442,28 +444,65 @@ def run_isolated_ufbt_build(
             # can never masquerade as a current successful build.
             shutil.rmtree(state_dir / "build", ignore_errors=True)
             (state_dir / ".sconsign.dblite").unlink(missing_ok=True)
-            shutil.rmtree(workspace_root / "dist", ignore_errors=True)
+            output_root = workspace_root / "dist"
+            if output_root.is_symlink() or (output_root.exists() and not output_root.is_dir()):
+                raise SandboxViolationError("Build output dist must be a real directory, not a symlink or file")
+            if output_root.exists():
+                # Failure to clear prior outputs must not permit stale acceptance.
+                shutil.rmtree(output_root)
 
-            try:
-                proc = subprocess.run(
+            # File-backed capture avoids waiting on pipe descriptors inherited
+            # by background children after the launcher exits. Own the entire
+            # build process group until cleanup is finished under the SDK lock.
+            with tempfile.TemporaryFile() as stdout_file, tempfile.TemporaryFile() as stderr_file:
+                proc = subprocess.Popen(
                     cmd,
                     cwd=str(workspace_root),
                     env=clean_env,
-                    capture_output=True,
-                    text=True,
-                    timeout=timeout_sec,
+                    stdout=stdout_file,
+                    stderr=stderr_file,
+                    start_new_session=True,
                     preexec_fn=_apply_subprocess_rlimits,
-                    check=False,
                 )
                 timed_out = False
-                returncode = proc.returncode
-                stdout = proc.stdout or ""
-                stderr = proc.stderr or ""
-            except subprocess.TimeoutExpired as exc:
-                timed_out = True
-                returncode = -9
-                stdout = (exc.stdout or b"").decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-                stderr = (exc.stderr or b"").decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+                try:
+                    proc.wait(timeout=timeout_sec)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                finally:
+                    # Runs on success, timeout and cancellation/other exceptions.
+                    # Kill surviving children even if their launcher has exited.
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    finally:
+                        proc.wait()  # Reap our child before releasing shared build state.
+                returncode = -9 if timed_out else proc.returncode
+                stdout_file.seek(0)
+                stderr_file.seek(0)
+                stdout = stdout_file.read().decode("utf-8", errors="replace")
+                stderr = stderr_file.read().decode("utf-8", errors="replace")
+
+            # Only this invocation's freshly recreated output tree is eligible.
+            # Keep unrelated input FAPs intact and hash outputs while still
+            # holding the shared build lock. Never follow output symlinks.
+            fap_artifacts: list[dict[str, Any]] = []
+            if output_root.is_dir() and not output_root.is_symlink():
+                for directory, dirs, files in os.walk(output_root, followlinks=False):
+                    base = Path(directory)
+                    dirs[:] = sorted(name for name in dirs if not (base / name).is_symlink())
+                    for name in sorted(files):
+                        fp = base / name
+                        if fp.suffix != '.fap' or fp.is_symlink() or not stat.S_ISREG(fp.stat().st_mode):
+                            continue
+                        raw_fap = fp.read_bytes()
+                        fap_artifacts.append({
+                            "rel_path": str(fp.relative_to(workspace_root)),
+                            "size_bytes": len(raw_fap),
+                            "sha256": _sha256_bytes(raw_fap),
+                        })
+            fap_artifacts.sort(key=lambda artifact: artifact['rel_path'])
         finally:
             fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
 
@@ -473,18 +512,6 @@ def run_isolated_ufbt_build(
         log_path.parent.mkdir(parents=True, exist_ok=True)
         log_path.write_text(combined, encoding="utf-8")
     diagnostics = parse_gcc_diagnostics(combined)
-    faps = sorted(workspace_root.rglob("*.fap"))
-    fap_artifacts: list[dict[str, Any]] = []
-    for fp in faps:
-        raw_fap = fp.read_bytes()
-        fap_artifacts.append(
-            {
-                "rel_path": str(fp.relative_to(workspace_root)),
-                "size_bytes": len(raw_fap),
-                "sha256": _sha256_bytes(raw_fap),
-            }
-        )
-
     success = (not timed_out) and (returncode == 0) and (len(fap_artifacts) > 0)
     return {
         "success": success,
@@ -560,6 +587,10 @@ class HarnessToolExecutor:
             self._lexical.close()
             self._lexical = None
             self._hybrid = None
+
+    def snapshot_source_hashes(self) -> dict[str, str]:
+        """Inputs used to identify this executor's build and verification state."""
+        return self.sandbox.snapshot_source_hashes()
 
     def _get_lexical(self) -> LexicalRetriever:
         if self._lexical is None:

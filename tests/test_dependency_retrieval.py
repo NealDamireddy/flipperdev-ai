@@ -212,6 +212,8 @@ def test_lexical_harness_delivers_bundles_without_embeddings(api, tmp_path, monk
         raise AssertionError("lexical mode must not call embeddings")
 
     monkeypatch.setattr(DenseVectorIndex, "search_scores", forbidden)
+    # Do not let an optional host SDK influence this in-memory retrieval fixture.
+    monkeypatch.setattr('flipperdev.rag.hybrid_index.PROJECT_ROOT', tmp_path)
     executor = HarnessToolExecutor(tmp_path, use_dense_rag=False)
     executor._lexical = retriever(api).lexical
     receipt = executor.execute_tool_call(NormalizedToolCall(

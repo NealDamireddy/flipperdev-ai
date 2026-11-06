@@ -96,11 +96,14 @@ class BuildWorkflowExecutor(WorkbenchToolExecutor):
 
     def build_is_current(self) -> bool:
         build = self.last_build_result or {}
-        if not build.get('success'):
+        if not build.get('success') or build.get('sdk_identity_unchanged') is not True:
             return False
         with tempfile.TemporaryDirectory() as tmp:
             current = self._copy_build_inputs(Path(tmp))
-        return build.get('source_snapshot') == current and build.get('sdk_identity') == self.sdk_identity()
+        artifacts = self.published_artifact_status(build.get('fap_artifacts', []))
+        return (build.get('source_snapshot') == current
+                and bool(build.get('sdk_identity')) and build['sdk_identity'] == self.sdk_identity()
+                and bool(artifacts) and all(a['current_hash_matches'] for a in artifacts))
 
     def request_frontier_help(self, task, reason: str) -> dict:
         if self.frontier is None:
@@ -110,7 +113,7 @@ class BuildWorkflowExecutor(WorkbenchToolExecutor):
         self.frontier_calls += 1  # An attempted request consumes budget; never silently retry.
         sources = []
         remaining = self.frontier_budget.max_packet_chars // 3
-        for name in self.sandbox.snapshot_source_hashes():
+        for name in self.snapshot_source_hashes():
             if not name.endswith(('.c', '.h', '.fam')):
                 continue
             row = self.sandbox.read_file(name)

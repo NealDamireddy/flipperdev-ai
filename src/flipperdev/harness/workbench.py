@@ -181,12 +181,7 @@ class BuildWorkbench:
             except (OSError, ValueError):
                 environment_current = False
             environment_current = environment_current and build.get('sdk_identity_unchanged') is True
-            artifacts = []
-            for artifact in build.get('fap_artifacts', []):
-                path = Path(artifact.get('path', ''))
-                safe = path.is_absolute() and path.resolve().is_relative_to(self.records / 'artifacts')
-                valid = safe and path.is_file() and not path.is_symlink() and file_sha(path) == artifact['sha256']
-                artifacts.append({**artifact, 'current_hash_matches': bool(valid)})
+            artifacts = self.executor.published_artifact_status(build.get('fap_artifacts', []))
             compiled = fresh and environment_current and bool(build.get('success')) and bool(artifacts) and all(a['current_hash_matches'] for a in artifacts)
             resources = output.get('resource_diagnostics_summary', {})
             return {'workspace': str(self.root), 'evidence_directory': str(self.records),

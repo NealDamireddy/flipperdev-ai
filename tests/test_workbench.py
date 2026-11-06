@@ -13,12 +13,12 @@ from flipperdev.harness.workbench_tools import WorkbenchToolExecutor
 
 @pytest.fixture
 def bench(tmp_path, monkeypatch):
-    app = BuildWorkbench(tmp_path / 'app')
+    app = BuildWorkbench(tmp_path / 'app', db_path=tmp_path / 'index.sqlite', ufbt_state_dir=tmp_path / 'sdk')
     monkeypatch.setattr(app, 'readiness', lambda: {'ready': True})
     monkeypatch.setattr(WorkbenchToolExecutor, 'sdk_identity', lambda self: {'test_fixture': 'sdk'}, raising=False)
 
     def compile_fake(root, **kwargs):
-        artifact = app.records / 'artifacts/test/demo.fap'
+        artifact = app.records / 'artifacts/test/dist/demo.fap'
         artifact.parent.mkdir(parents=True, exist_ok=True)
         artifact.write_bytes(b'controlled build fixture')
         return {'success': True, 'returncode': 0, 'diagnostics': [],
@@ -58,7 +58,7 @@ def test_build_is_separate_from_behavior_and_invalidated_by_edit(bench):
 
 def test_binary_tampering_invalidates_verified_artifact(bench):
     bench.call('compile_with_ufbt', {})
-    (bench.records / 'artifacts/test/demo.fap').write_bytes(b'different artifact')
+    (bench.records / 'artifacts/test/dist/demo.fap').write_bytes(b'different artifact')
     status = bench.status()
     assert status['build_evidence_current']
     assert not status['compiled_artifact_verified']
@@ -119,7 +119,8 @@ def test_receipts_persist_across_sessions_outside_workspace(bench):
     entries = [json.loads(line) for line in (bench.records / 'tool_receipts.jsonl').read_text().splitlines()]
     assert len(entries) == 2
     assert entries[-1]['receipt']['tool_name'] == 'compile_with_ufbt'
-    reopened = BuildWorkbench(bench.root)
+    reopened = BuildWorkbench(bench.root, db_path=bench.executor.db_path,
+                              ufbt_state_dir=bench.executor.ufbt_state_dir)
     try:
         assert reopened.status()['compiled_artifact_verified']
         assert reopened.handoff()['frontier_model_required'] is False

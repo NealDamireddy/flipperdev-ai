@@ -1,25 +1,43 @@
 # FlipperDev AI: Master Engineering, Training & Fine-Tuning Execution Plan
 
-**Use this file for the “why” and the acceptance gates.** Start with the [current execution map](#current-execution-map-october-28-2026). Open [§4](#4-detailed-subsystem-specifications) for a subsystem's design, [§6](#6-minimum-viable-product-mvp-proposal) for the A/B/C/D experiment, and [§§7–9](#7-milestone-1-specification--verified-completion-report) for implementation records. Use the [short workflow](BUILD_WORKFLOW.md) for day-to-day work and the [implementation checklist](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) for tickets. Sections 5–6 include estimates and proposed thresholds; verify costs and outcomes before making commitments.
+**Use this file for the “why” and the acceptance gates.** Start with the [current execution map](#current-execution-map). Open [§4](#4-detailed-subsystem-specifications) for a subsystem's design, [§6](#6-minimum-viable-product-mvp-proposal) for the A/B/C/D experiment, and [§§7–9](#7-milestone-1-specification--verified-completion-report) for implementation records. Use the [short workflow](BUILD_WORKFLOW.md) for day-to-day work and the [implementation checklist](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) for tickets. Sections 5–6 include estimates and proposed thresholds; verify costs and outcomes before making commitments.
 
-## Current execution map (October 28, 2026)
+<a id="current-execution-map-october-28-2026"></a>
+
+## Current execution map
+
+Status reconciled on **November 5, 2026** from the retained evidence linked below.
+This map is the current status authority; dated sections and reports retain their
+original scope. Recorded results are not fresh reruns of the current working tree,
+and incomplete work does not imply a job or agent is currently running.
 
 This document is the **source of truth for objectives, subsystem boundaries, and milestone names**. [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) is the ordered execution checklist; its earlier audit, architecture sketch, dataset estimates, and Scout proposal are background. [`MILESTONE_2_REVIEW.md`](MILESTONE_2_REVIEW.md) records the independently reproduced retrieval results and defects. A checked item in an implementation table means the feature exists; it does not override a failed acceptance gate.
 
 | Milestone | Deliverable | Current status | Gate to advance |
 | :--- | :--- | :--- | :--- |
-| **1 — Pinned foundation** | Momentum-first corpus, 15 OFW documentation backfills, `.fam` parser, pinned uFBT build | **Complete**; 2,619 records and reference build verified | Keep corpus and SDK pins consistent |
-| **2 — Firmware knowledge and RAG** | Structural chunks, symbol links, lexical/dense/hybrid retrieval, independent retrieval benchmark | **Complete (`0e01c93`)**; all 11 findings in `MILESTONE_2_REVIEW.md` resolved, indexes rebuilt, and 16 regression tests pass (`make gate-2`) | Keep corpus, SQLite, and dense cache fingerprints aligned with pin |
-| **3 — Baseline coding harness** | Single-agent tool loop, isolated workspace/build, traces, diagnostic feedback | **Implemented; 8 harness tests pass**. The two demonstration apps compile; they are not the independent coding baseline | Freeze task/tool contracts and verify on held-out coding tasks |
-| **4 — Base-model coding baseline** | Held-out tasks evaluated with the same base model and harness, without RAG (A) and with RAG (B) | **Not yet demonstrated** | Record task-family split, compile/function checks, API errors, repair attempts, latency, and costs |
-| **5 — Verified pilot data** | Curriculum, feasibility gate, teacher output, independent build/static review, family split; small dry run followed by up to 300 accepted rows | **Not built** | Every accepted row has provenance and independent verification; no eval-family leakage |
-| **6 — Pilot QLoRA and comparison** | First SFT run, Config C (SFT) and D (SFT + RAG) on the exact Milestone 4 benchmark | **Not started** | Apply the go/no-go criteria in §6 against B, with uncertainty reported |
-| **7 — Scale and optional ablations** | Larger dataset, reranker, model/adapter ablations, optional Configuration E | **Deferred** | Proceed only after the pilot improves held-out coding outcomes |
+| **1 — Pinned foundation** | Momentum-first corpus, OFW documentation backfills, `.fam` parser, pinned uFBT build | **Implemented; historical foundation checks passed**. [Recorded gates](IMPLEMENTATION_PLAN.md#milestone-1--pinned-foundation-complete) cover 2,619 records and a reference build | Reproduce required checks after pin/toolchain changes; provision SDK and checkouts separately |
+| **2 — Firmware knowledge and RAG** | Structural chunks, symbol links, lexical/dense/hybrid retrieval, retrieval benchmark | **Implemented; original Gate 2 passed at `0e01c93`**. [Gate record](IMPLEMENTATION_PLAN.md#milestone-2--firmware-knowledge-and-rag-complete-gate-2-verified) preserves the 16-test result; later [diagnostics](docs/FLIPPERDEV.md#current-checkpoint-rag-diagnostics--october-30-2026) expose context-coverage limits | Keep fingerprints aligned and test SDK dependency coverage; retrieval scores alone do not establish coding effectiveness |
+| **3 — Coding harness and development workflow** | Workbench, controller-owned builds, independent host behavior drivers, traces, optional specialist, browser Studio | **Implemented; bounded engineering validation recorded**. [Three live controller cases](docs/evidence/controller_workflow_20261104.json) passed SDK/host checks; [Studio validation](docs/AGENT_BUILD_WORKFLOW.md#local-browser-studio-2026-11-04) remains local/replayed | Verify current source and failure paths; exercise a fresh live Studio session before claiming that path live-tested; task-specific behavior and hardware remain separate |
+| **4 — Base-model coding baseline** | Same unmodified model and frozen tasks without RAG (A) and with RAG (B) | **Runner and historical scorecard exist; effectiveness unproven**. The [M4 scorecard](data/evaluation/milestone4_ab_scorecard.json) is a diagnostic baseline, not a completed controlled comparison for the tuned checkpoint | Reconcile trace/protocol provenance, use fresh confirmatory families with retrieval/training exclusions, and record independent functional verdicts under identical budgets |
+| **5 — Verified data** | Resumable generation/review, pinned builds, family splits, deterministic export | **Pipeline and selected dataset exist; 1,800 target incomplete**. [Progress](data/luna_dataset_1800/progress.json) records **570 accepted rows: 381 train / 98 validation / 91 test**, 520 unique answers, and 1,230 remaining | Preserve selected release/reviewer provenance and quarantine; confirm evaluation exclusions; distinguish row count from independent programs and device coverage |
+| **6 — Tuning and controlled comparison** | Recorded training checkpoint and base/RAG/adapter/adapter-plus-RAG comparison | **One-epoch managed LoRA control succeeded; improvement unproven**. [Training record](data/google_cloud_tuning/oom_diagnostic_results.md) uses 381/98 rows; [eight-task diagnostics](evidence/four_pillars_20261030_scaffold_v2/comparison_v1_v2.json) do not complete the [four-arm comparison](data/synthetic_pilot_v1/comparison_plan.json) | Freeze model/data/index identities, tasks and scoring; compare A/B/C/D with uncertainty before claiming training benefit or deciding on further training |
+| **7 — Scale and optional ablations** | Larger dataset, reranker, model/adapter ablations, optional Configuration E | **Partial dataset expansion recorded; further quality gains unproven**. The directory name `luna_dataset_1800` is a target, not a completed release | Base further scaling/ablations on the controlled comparison; retain each treatment's own evidence |
 | **8 — Optional inference-agent expansion** | Multiple cooperating agents inside the finished product | **Deferred** | Add only if the single-agent evaluation reveals a specific bottleneck |
 
 Multiple **development** agents may implement and independently verify separate workstreams using isolated worktrees and a shared acceptance checklist. This does not change the initial **single-agent inference harness** in Milestone 3.
 
-For the immediate build, complete the Milestone 2 corrections, validate the Milestone 3 harness against tasks it did not use as demonstrations, and run Milestone 4 before generating training data. The detailed design and earlier estimates below remain proposals until their corresponding gates pass.
+For current development, use the [working checklist](BUILD_WORKFLOW.md): validate
+the local tooling, then close the outstanding evidence gates above. Dataset
+generation and tuning have already occurred; their existence does not satisfy
+the original effectiveness gate. Additional training is not a prerequisite for
+using the local workbench, and local development checks do not certify a model.
+
+The retained reports include historical host paths and hashes. Some raw captures,
+intermediate exports, SDK caches and binaries were pruned or kept local; consult
+each report and the [dataset retention notes](data/luna_dataset_1800/README.md#git-checkpoints)
+before promising replay. FlipperDev targets pinned Momentum. The independently
+installed [hardware verifier](docs/HARDWARE.md) uses its separate Official SDK
+profile; its device acceptance cannot be inferred from these development results.
 
 > [!IMPORTANT]
 > **Scope of this document:** The sections below preserve the architectural specification, data verification design, fine-tuning method, and earlier milestone evidence. Use the execution map above for current status.

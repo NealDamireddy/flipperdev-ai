@@ -216,6 +216,7 @@ def test_ac3_3_workspace_sandbox_blocks_traversal_and_symlinks(tmp_path: Path) -
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.corpus
 def test_ac3_5_rag_tools_return_provenance_and_untrusted_delimiters(tmp_path: Path) -> None:
     executor = HarnessToolExecutor(tmp_path, use_dense_rag=True)
     try:
@@ -297,6 +298,8 @@ int32_t leaky_app(void* p) {
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.corpus
+@pytest.mark.ufbt
 def test_ac3_4_6_8_10_end_to_end_synthesis_and_repair_with_traces(tmp_path: Path) -> None:
     # 1. Run Novel Synthesis Task (`periodic_tick_counter`)
     syn_ws = tmp_path / "syn_ws"
@@ -373,7 +376,10 @@ def test_ac3_9_stopping_conditions_and_premature_completion_rejection(tmp_path: 
     assert res1.verified_success is False
     assert res1.stop_reason == StopReason.MAX_ITERATIONS_REACHED
 
-    # 2. Test REPEATED_FAILURE_DETECTED when 3 consecutive compiles fail with identical state
+
+@pytest.mark.ufbt
+def test_ac3_9_repeated_compiler_failures_stop_at_budget(tmp_path: Path) -> None:
+    # REPEATED_FAILURE_DETECTED when 3 consecutive compiles fail with identical state.
     repeated_fail_turns = [
         ModelTurnResponse(
             provider_name="replay",
@@ -402,6 +408,7 @@ def test_ac3_9_stopping_conditions_and_premature_completion_rejection(tmp_path: 
     assert res2.iterations_used == 3
 
 
+@pytest.mark.artifacts
 def test_ac3_1_10_saved_cross_provider_benchmark_results() -> None:
     """Verify the saved Milestone 3 evaluation artifact proves both Replay and Live Ollama runs succeeded."""
     assert DEFAULT_M3_RESULTS_PATH.is_file()

@@ -26,6 +26,7 @@ def test_arms_change_one_design_choice_at_a_time():
 
 
 @pytest.mark.skipif(not (ROOT/'.ufbt/current/sdk_headers/f7_sdk/furi/furi.h').exists(),reason='Pinned SDK required')
+@pytest.mark.ufbt
 def test_comparison_executor_accepts_verified_gui_control(tmp_path,monkeypatch):
     comparison.prepare(tmp_path)
     calls=[('write_file',{'rel_path':'application.fam','content':(ROOT/'docs/evidence/gui_gauge_application.fam').read_text()}),('write_file',{'rel_path':'main.c','content':(ROOT/'docs/evidence/gui_gauge_after_astra.c').read_text()}),('compile_with_ufbt',{}),('run_behavior_tests',{})]

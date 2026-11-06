@@ -138,11 +138,15 @@ From the repository root, check SDK and fixture readiness without API spending:
 
 Set `FLIPPER_MODEL_BASE_URL` to your cloud serving base URL including `/v1`, and
 `FLIPPER_MODEL_ID` to the server's model alias. Optional authentication uses
-`FLIPPER_MODEL_API_KEY`. Remove `--check` to run. Add `--frontier` after setting
-`FLIPPER_FRONTIER_BASE_URL`, `FLIPPER_FRONTIER_MODEL_ID`, and optionally
-`FLIPPER_FRONTIER_API_KEY` for an explicitly selected Chat Completions-compatible
-frontier service. Credentials are read from the environment, never included in
-source packets or evidence. Other provider protocols can inject existing
+`FLIPPER_MODEL_API_KEY`. Remove `--check` to run. Frontier assistance is optional:
+`--frontier` selects the default `codex-subscription` provider through the existing
+Codex ChatGPT login. To use a Chat Completions-compatible frontier service, add
+`--frontier --frontier-provider chat-endpoint` and set `FLIPPER_FRONTIER_BASE_URL`
+(including `/v1`), `FLIPPER_FRONTIER_MODEL_ID`, and optionally
+`FLIPPER_FRONTIER_API_KEY`. These frontier endpoint variables do not change the
+default provider; the explicit provider flag is required. Credentials are read
+from the environment, never included in source packets or evidence. Other provider
+protocols can inject existing
 `ModelAdapter` implementations directly through the Python executor interface.
 There is no automatic endpoint deployment or default paid provider.
 
@@ -373,7 +377,10 @@ python -m flipperdev.harness.workflow \
 The endpoint is supplied through `FLIPPER_MODEL_BASE_URL` and `FLIPPER_MODEL_ID`.
 Primary inference defaults to a 650-second request timeout, configurable with
 `FLIPPER_MODEL_TIMEOUT_SECONDS`; no service is automatically provisioned by this
-CLI. Astra uses the existing subscription adapter when `--frontier` is enabled.
+CLI. With the default `--frontier-provider codex-subscription`, `--frontier`
+enables Astra through the existing subscription adapter. Select
+`--frontier-provider chat-endpoint` explicitly to use the frontier endpoint
+environment variables described above.
 `--check` prepares the project and validates SDK/context/test configuration without
 calling a model. It does not certify runtime behavior. A remote RPC wrapper around
 uFBT is unnecessary for the current local controller and is not implemented.

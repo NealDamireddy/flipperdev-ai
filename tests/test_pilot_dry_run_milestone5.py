@@ -19,6 +19,9 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import pytest
+
+pytestmark = [pytest.mark.corpus, pytest.mark.artifacts]
 
 from flipperdev.config import PROJECT_ROOT, load_firmware_pin
 from flipperdev.data_pipeline.pilot_dry_run import (
@@ -160,6 +163,7 @@ def test_accepted_candidates_family_isolation_ufbt_and_resource_gates() -> None:
             assert rec.verification.initial_broken_error_count > 0
 
 
+@pytest.mark.ufbt
 def test_rejected_candidates_independent_gates_and_deduplication() -> None:
     rejected = {
         r.candidate_id: r

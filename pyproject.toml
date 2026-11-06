@@ -58,6 +58,7 @@ exclude = ["/hardware"]
 pythonpath = ["."]
 testpaths = ["tests"]
 markers = [
-    "corpus: integration tests that require the local pinned firmware checkouts",
+    "corpus: integration tests requiring pinned firmware checkouts or generated corpus/RAG data",
     "ufbt: tests that require an installed, pinned ufbt SDK + toolchain",
+    "artifacts: integration tests requiring generated benchmark, dataset or verification evidence",
 ]

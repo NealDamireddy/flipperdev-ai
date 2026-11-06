@@ -111,7 +111,7 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
         self.manifest_hash = hashlib.sha256(manifest.read_bytes()).hexdigest()
         if generated_scaffold:
             from flipperdev.harness.agent_loop import compute_workspace_digest
-            self.last_attempt_key = (compute_workspace_digest(self.sandbox.snapshot_source_hashes()), json.dumps(self.sdk_identity(),sort_keys=True))
+            self.last_attempt_key = (compute_workspace_digest(self.snapshot_source_hashes()), json.dumps(self.sdk_identity(),sort_keys=True))
         headers = []
         for path in task.sdk_headers:
             line = 1
@@ -128,7 +128,7 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
         return self.initial_context
 
     def model_messages(self, messages):
-        files = [self.sandbox.read_file(name) for name in sorted(self.sandbox.snapshot_source_hashes()) if name.endswith(('.c','.h','.fam'))]
+        files = [self.sandbox.read_file(name) for name in sorted(self.snapshot_source_hashes()) if name.endswith(('.c','.h','.fam'))]
         if sum(len(f['content']) for f in files) > 48000:
             raise ValueError('Current source exceeds controller context budget; split the task')
         state = {'current_files': files, 'verification': self.latest_verification, 'recent_tool_results': self.latest_observations[-6:], 'retrieved_evidence': list(self.references.values()), 'frontier_advice': self.advice, 'device_verification': 'not_run'}
@@ -203,14 +203,18 @@ class ControllerWorkflowExecutor(BuildWorkflowExecutor):
             else:
                 output = {'log_id':log_id,'reference_key':hashlib.sha256(key.encode()).hexdigest(),'detail':'Reference is supplied once in retrieved_evidence'}
         elif name == 'read_file':
-            output = {k:v for k,v in output.items() if k!='content'}  # current files already supplied
+            # Only strip files that model_messages actually supplies. Notes,
+            # alternate source extensions and excluded output paths remain readable.
+            path = output.get('rel_path', '')
+            if path.endswith(('.c', '.h', '.fam')) and path in self.snapshot_source_hashes():
+                output = {k:v for k,v in output.items() if k!='content'}
         self.latest_observations.append({'tool':name,'success':receipt.tool_result.success,'output':output,'log_id':log_id})
         self.latest_observations = self.latest_observations[-6:]
         return receipt
 
     def controller_verify(self, task, turn):
         from flipperdev.harness.agent_loop import compute_workspace_digest, evaluate_workspace_verification
-        hashes = self.sandbox.snapshot_source_hashes();digest = compute_workspace_digest(hashes)
+        hashes = self.snapshot_source_hashes();digest = compute_workspace_digest(hashes)
         if hashes.get('application.fam') != self.manifest_hash:raise ValueError('Controller-owned manifest changed outside controller')
         key = (digest, json.dumps(self.sdk_identity(),sort_keys=True))
         changed = key != self.last_attempt_key

@@ -47,7 +47,13 @@ def test_fixture_identity_and_workspace_restriction(executor):
 def test_stale_build_and_guarded_writes(executor, tmp_path):
     ex=executor
     ex.sandbox.write_file('main.c','before')
-    ex.last_build_result={'success':True,'source_snapshot':ex._copy_build_inputs(tmp_path/'copy'),'sdk_identity':ex.sdk_identity()}
+    artifact = tmp_path / '.workspace.flipperdev/artifacts/test/dist/demo.fap'
+    artifact.parent.mkdir(parents=True)
+    artifact.write_bytes(b'fixture')
+    ex.last_build_result={'success':True,'source_snapshot':ex._copy_build_inputs(tmp_path/'copy'),
+                         'sdk_identity':ex.sdk_identity(), 'sdk_identity_unchanged': True,
+                         'fap_artifacts': [{'path': str(artifact), 'rel_path': 'dist/demo.fap',
+                                            'sha256': hashlib.sha256(b'fixture').hexdigest()}]}
     assert ex.build_is_current()
     result=ex.execute_tool_call(NormalizedToolCall(call_id='x',tool_name='write_file',arguments={'rel_path':'main.c','content':'after'}))
     assert not result.tool_result.success
@@ -77,6 +83,7 @@ def test_qwen_endpoint_normalizes_hash_argument(monkeypatch):
     assert result.tool_calls[0].arguments['expected_sha256']=='a'*64
     assert captured['chat_template_kwargs']=={'enable_thinking':False}
 
+@pytest.mark.ufbt
 def test_full_loop_real_sdk(tmp_path):
     from functools import partial
     from flipperdev.harness.agent_loop import FlipperCodingAgent
@@ -101,6 +108,7 @@ def test_full_loop_real_sdk(tmp_path):
     assert result.final_verification.device_verification == 'not_run'
     assert (tmp_path/'evidence/sdk_context.json').exists()
 
+@pytest.mark.ufbt
 def test_repeated_behavior_failure_escalates_and_repairs(tmp_path):
     from functools import partial
     from flipperdev.harness.agent_loop import FlipperCodingAgent, AgentBudgetConfig

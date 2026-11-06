@@ -1,4 +1,4 @@
-.PHONY: help setup test-offline check-install quick gate-1 gate-2 gate-3 gate-4 gate-5-dry-run rag-rebuild rag-benchmark status
+.PHONY: help setup test-offline test-integration check-install quick gate-1 gate-2 gate-3 gate-4 gate-5-dry-run rag-rebuild rag-benchmark status
 
 UV := uv run --locked --extra build --extra rag
 PYTHON ?= .venv/bin/python
@@ -6,6 +6,7 @@ PYTHON ?= .venv/bin/python
 help:
 	@echo 'make setup          Install pinned Python dependencies'
 	@echo 'make test-offline   Run CI checks using existing Python (override PYTHON as needed)'
+	@echo 'make test-integration Run checks requiring provisioned corpus, SDK or generated evidence'
 	@echo 'make check-install  Verify an installed FlipperDev wheel outside this checkout'
 	@echo 'make quick          Run lightweight parser/filter checks without firmware builds'
 	@echo 'make gate-1         Rebuild corpus, smoke-build an app, run foundation tests'
@@ -20,18 +21,13 @@ help:
 setup:
 	uv sync --locked --python 3.12 --extra build --extra rag
 
-# Integration modules below need generated corpus/RAG artifacts, pinned firmware,
-# or the SDK. Keep this target usable in a checkout with only .[test] installed.
+# Select by prerequisite, not module: mixed files retain their offline checks.
+# Installed SDKs never change this selection. No provisioning occurs here.
 test-offline:
-	"$(PYTHON)" -m pytest -q \
-		--ignore=tests/test_bloat_filter.py \
-		--ignore=tests/test_dataset_pipeline.py \
-		--ignore=tests/test_evaluation_milestone4.py \
-		--ignore=tests/test_fam_parser.py \
-		--ignore=tests/test_harness_milestone3.py \
-		--ignore=tests/test_luna_batch_queue.py \
-		--ignore=tests/test_pilot_dry_run_milestone5.py \
-		--ignore=tests/test_rag_milestone2.py
+	"$(PYTHON)" -m pytest -q -m 'not corpus and not ufbt and not artifacts'
+
+test-integration:
+	"$(PYTHON)" -m pytest -q -m 'corpus or ufbt or artifacts'
 
 check-install:
 	"$(PYTHON)" tools/check_dev_install.py

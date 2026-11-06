@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.corpus
+
 from flipperdev.data_pipeline import dataset_pipeline as pipeline
 
 ROOT = Path(__file__).resolve().parents[1]

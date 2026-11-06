@@ -273,7 +273,7 @@ def evaluate_workspace_verification(
 ) -> tuple[VerifiedOutcomeSnapshot, dict[str, Any] | None]:
     """Independently verify whether the workspace satisfies all executable & structural criteria."""
     workspace_root = executor.sandbox.workspace_root
-    file_hashes = executor.sandbox.snapshot_source_hashes()
+    file_hashes = executor.snapshot_source_hashes()
     current_digest = compute_workspace_digest(file_hashes)
 
     missing_files = [rf for rf in task.required_files if not (workspace_root / rf).is_file()]
@@ -333,20 +333,27 @@ def evaluate_workspace_verification(
         err_findings = [f.rule_id + ":" + f.acquire_symbol for f in diag_report.findings if f.severity.value == "ERROR"]
         notes.append(f"Resource-lifecycle diagnostic errors remain: {err_findings}")
 
+    # A workbench build must match all copied inputs and its SDK even when a
+    # caller requests build/static acceptance without a behavioral suite.
+    if build_ok and hasattr(executor, "build_is_current") and not executor.build_is_current():
+        build_ok = False
+        notes.append("Build snapshot or pinned SDK identity is stale, or published FAP integrity failed; rebuild before acceptance.")
+
     behavior: dict[str, Any] = {}
     behavior_ok = not task.require_behavior
     if task.require_behavior:
         if not hasattr(executor, "verify_behavior"):
             notes.append("Independent behavior executor is not configured.")
         elif build_ok:
-            if not executor.build_is_current():
+            behavior = executor.verify_behavior()
+            behavior_ok = behavior.get("passed") is True
+            if not behavior_ok:
+                notes.append("Independent host behavior checks failed: " + json.dumps(behavior))
+            # Host tests establish source behavior, not continued availability
+            # of the published deliverable. Recheck after the test process exits.
+            if hasattr(executor, "build_is_current") and not executor.build_is_current():
                 build_ok = False
-                notes.append("Build snapshot or pinned SDK identity is stale; rebuild before acceptance.")
-            else:
-                behavior = executor.verify_behavior()
-                behavior_ok = behavior.get("passed") is True
-                if not behavior_ok:
-                    notes.append("Independent host behavior checks failed: " + json.dumps(behavior))
+                notes.append("Build inputs or published FAP changed during host behavior checks.")
         else:
             notes.append("Behavior acceptance requires a fresh successful SDK build.")
     if task.device_requirements:
@@ -669,7 +676,7 @@ class FlipperCodingAgent:
 
                     # Track compile_with_ufbt repair cycles and repeated failure detection
                     if tc.tool_name == "compile_with_ufbt" and receipt.permission_status == PermissionStatus.PERMITTED:
-                        current_hashes = executor.sandbox.snapshot_source_hashes()
+                        current_hashes = executor.snapshot_source_hashes()
                         current_digest = compute_workspace_digest(current_hashes)
                         last_compiled_digest = current_digest
                         build_info = receipt.tool_result.output_json.get("build") or {}

@@ -37,6 +37,7 @@ def test_browser_api_token_and_path_guards(tmp_path):
     finally:server.shutdown();server.server_close()
 
 @pytest.mark.skipif(not (ROOT/'.ufbt/current/sdk_headers/f7_sdk/furi/furi.h').exists(),reason='SDK required')
+@pytest.mark.ufbt
 def test_studio_worker_builds_replayed_source_and_labels_scope(tmp_path,monkeypatch):
     config={'id':'a'*32,'title':'Replay application','prompt':'Create a minimal app that returns immediately.','profile':'custom','frontier':False}
     save(tmp_path/'config.json',config)

@@ -7,10 +7,10 @@
 
 | Active gate | Jump to it |
 | --- | --- |
-| Correct firmware retrieval | [Milestone 2](#milestone-2--firmware-knowledge-and-rag-implemented-corrections-required) |
+| Maintain firmware retrieval | [Milestone 2](#milestone-2--firmware-knowledge-and-rag-complete-gate-2-verified) |
 | Verify the coding harness | [Milestone 3](#milestone-3--baseline-coding-harness-implemented-independent-evaluation-next) |
 | Establish the model baseline | [Milestone 4](#milestone-4--held-out-base-model-coding-benchmark-next-major-decision) |
-| Prepare data and fine-tune later | [Milestones 5–6](#milestone-5--verified-pilot-dataset-planned) |
+| Audit selected data and compare the tuning checkpoint | [Milestones 5–6](#milestone-5--verified-dataset-pipeline-implemented-target-incomplete) |
 
 ---
 
@@ -234,7 +234,7 @@ To fit within `max_seq_length = 8192` (~6,000 tokens max per ground-truth code p
 
 ## 5. Current execution checklist and verification gates
 
-Milestone names and sequencing follow the [master plan's current execution map](TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map-october-28-2026). An implementation or passing test is evidence for one behavior, not automatic acceptance of an entire milestone. Keep source revisions and benchmark task families fixed across comparisons. Use separate development agents and isolated worktrees when parallel work is useful; the product's first inference harness remains one agent.
+Milestone names and current status follow the [master plan's current execution map](TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map), reconciled November 5, 2026. This section separates recorded implementation from remaining acceptance gates. Dated test counts below are historical results, not fresh runs. Dataset generation and a tuning control have occurred beyond the original sequencing proposal; the controlled effectiveness gate remains open. Keep source revisions and benchmark task families fixed across comparisons. Use separate development agents and isolated worktrees when parallel work is useful; the product's first inference harness remains one agent.
 
 ### Milestone 1 — Pinned foundation (complete)
 
@@ -269,33 +269,37 @@ Milestone names and sequencing follow the [master plan's current execution map](
 
 - [x] Add the provider-neutral model adapter, sandboxed read/write/retrieval/build tools, compiler and resource diagnostics, bounded loop, and execution trace in `src/flipperdev/harness/`.
 - [x] Run `tests/test_harness_milestone3.py` (8 passing tests) and compile the demonstration synthesis and repair applications.
+- [x] Add the local workbench, controller-owned compilation, independent host behavior drivers and optional specialist. The [November 4 ledger](docs/evidence/controller_workflow_20261104.json) records three passing live engineering cases, with no physical-device execution.
 - [ ] Freeze task, tool, trace, and verification schemas for the coding benchmark. Treat deterministic replay as a harness test, not a model-quality result.
+- [ ] Exercise a fresh live browser Studio session before declaring that interface live-tested; its current [validation record](docs/AGENT_BUILD_WORKFLOW.md#local-browser-studio-2026-11-04) covers local/replayed checks.
 - **Gate:** Demonstrate reliable fresh-workspace builds, failure handling, and trace completeness on tasks outside the demonstration fixtures. Do not infer model performance from replayed turns.
 
 ### Milestone 4 — Held-out base-model coding benchmark (next major decision)
 
-- [ ] Create a versioned, family-separated task set with independent acceptance criteria and feasible uFBT verification. Keep all benchmark tasks out of teacher packets and future training data.
+- [x] Implement the historical versioned task set, reference feasibility checks and [M4 A/B scorecard](data/evaluation/milestone4_ab_scorecard.json). `make gate-4` runs feasibility/regression tests, not a new live model comparison.
+- [ ] Freeze fresh confirmatory task families with independent functional criteria and verified exclusions from teacher packets, training and retrieval; reconcile scorecard/trace provenance before relying on a comparison.
 - [ ] Run the same unmodified model, prompt policy, tool budget, and tasks as **A: no RAG** and **B: corrected RAG**. Use one fixed firmware/SDK pin.
 - [ ] Measure first-build success, verified `Pass@8`, compile repairs, unavailable-API suggestions, resource findings, token use, latency, and cost. Publish per-task traces, not only aggregate scores.
-- **Gate:** Establish reproducible A/B baselines before training. Decide from failures which data categories the pilot should target.
+- **Gate:** Establish reproducible A/B baselines before claiming effectiveness or choosing further training. Existing training does not waive this gate.
 
-### Milestone 5 — Verified pilot dataset (planned)
+### Milestone 5 — Verified dataset (pipeline implemented; target incomplete)
 
-- [ ] Implement curriculum and feasibility checks, grounded teacher/reverse-distillation output, an independent verifier, technical review, curation, deduplication, and family-based train/validation splits.
-- [ ] Start with a small dry run across Buckets A/B/C and compiler-repair examples. Inspect complete source provenance, exact prompts, compiler outcomes, and resource checks before growing to **up to 300 accepted rows**.
-- [ ] Reject truncated code, unverified claims, infeasible FAP tasks, and any item sharing a task family with Milestone 4 evaluation.
+- [x] Implement pilot and resumable production pipelines with pinned technical/provenance gates, independent review receipts and deterministic release export; see [pipeline evidence](DATASET_PIPELINE.md). `make gate-5-dry-run` exercises the pilot pipeline and its tests.
+- [x] Retain a selected export of **570 accepted rows** (381 train / 98 validation / 91 test; 520 unique answers) in [progress.json](data/luna_dataset_1800/progress.json). The original 300-row pilot proposal was exceeded; the 1,800 target remains incomplete by 1,230 rows.
+- [ ] Confirm exclusions for the fresh confirmatory evaluation and preserve rejection, quarantine, source/license and independent-review evidence on every new release. Host checks do not establish device/RTOS/full-callchain behavior.
 - **Gate:** A reproducible schema-valid dataset with independently verified accepted rows and zero evaluation-family leakage. The 60/25/15 bucket mix and row count are targets to test, not requirements that justify low-quality rows.
 
-### Milestone 6 — Pilot QLoRA and controlled comparison (planned)
+### Milestone 6 — Tuning control recorded; controlled comparison pending
 
 - [ ] Benchmark candidate base-model sizes with the Milestone 4 harness before choosing the student. Record real memory, throughput, and cost.
-- [ ] Train one pilot adapter with assistant-only loss masking and a verified chat template. Save the exact data/pin/model/config hashes.
+- [x] Record the [successful one-epoch managed LoRA control](data/google_cloud_tuning/oom_diagnostic_results.md) using 381 train / 98 validation examples. The original three-epoch run failed; this control does not prove a three-epoch retry or model-quality improvement.
+- [ ] Freeze and audit the data/pin/model/config and training-format identities for the controlled comparison; a successful managed training job alone does not verify every original QLoRA/masking proposal.
 - [ ] Evaluate **C: SFT without RAG** and **D: SFT with RAG** on the identical Milestone 4 tasks and budgets; compare against A/B, including regressions and uncertainty.
 - **Gate:** Apply the master plan §6 go/no-go criterion to corrected, held-out coding results before scaling. Re-estimate cloud costs at execution time.
 
-### Milestone 7 — Scale and optional experiments (deferred)
+### Milestone 7 — Partial dataset scaling recorded; further experiments gated
 
-- [ ] Expand toward 1,800 accepted rows only if the pilot improves held-out coding results without increasing API errors or resource failures.
+- [ ] Decide further expansion beyond the recorded 570-row selected dataset from controlled coding outcomes; the `luna_dataset_1800` name does not signify 1,800 accepted rows.
 - [ ] Add reranking, larger benchmarks, model/adapter ablations, export, and deployment only when a measured bottleneck warrants them.
 - [ ] Keep post-SFT directional ablation as isolated Configuration E; compare it with the unmodified SFT checkpoint on the same tasks before considering use.
 - **Gate:** Every additional treatment has its own before/after scorecard. Do not count an estimated price, row target, or training run as a quality result.

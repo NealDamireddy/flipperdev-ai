@@ -16,8 +16,8 @@ Commands in this guide run from the repository root. Install this root project i
 
 | When you need… | Open… | Use it for… |
 | --- | --- | --- |
-| Your next task and its pass condition | [Build workflow](../BUILD_WORKFLOW.md) | The short five-step path and commands |
-| The purpose and current status of each milestone | [Training and fine-tuning master plan](../TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map-october-28-2026) | Decisions, architecture, and later experiments |
+| Your next task and its pass condition | [Build workflow](../BUILD_WORKFLOW.md) | Workstreams, remaining gates and commands |
+| The purpose and current status of each milestone | [Current execution map](../TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map) | Evidence-backed status, remaining gates, and later experiments |
 | The full gate checklist | [Implementation plan §5](../IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) | Creating focused tickets and closing milestones |
 | Evidence behind the Milestone 2 corrections | [Dated review](../MILESTONE_2_REVIEW.md) and [benchmark JSON](../MILESTONE_2_BENCHMARK_REVIEW.json) | Reproductions and the original review baseline; recheck against current code |
 | The exact firmware/SDK versions | [Firmware pin](../configs/firmware_pin.yaml) | Reproducible corpus, builds, and evaluations |
@@ -25,17 +25,27 @@ Commands in this guide run from the repository root. Install this root project i
 
 The plans formerly assigned different work to “Milestone 2.” The master plan now defines it as **firmware knowledge and RAG**; verified dataset generation is Milestone 5. Development agents may work in parallel; the initial product harness remains a single agent.
 
-## Current build stage (see the master plan for updates)
+## Current build stage
 
-| Milestone | Status |
-| --- | --- |
-| 1. Pinned corpus and uFBT foundation | Complete |
-| 2. RAG and retrieval benchmark | Complete; `make gate-2` verified at `0e01c93` (16/16 tests pass) |
-| 3. Baseline coding harness | Implemented; 8 harness tests pass (`make gate-3`) |
-| 4. Held-out base-model coding benchmark | Historical A/B scorecard exists; trace mismatches and failed runs prevent effectiveness conclusions |
-| 5. Verified data | Pilot checks complete; resumable native-Luna production dataset in progress |
-| 6. First fine-tuned model comparison | One-epoch managed LoRA checkpoint evaluated on eight diagnostic tasks; full base/RAG/adapter/adapter-plus-RAG ablation remains pending |
-| 7–8. Scaling, optional ablation, optional inference-agent expansion | Dataset scaling in progress; further training, ablation, and inference-agent expansion remain pending |
+The [master plan's current execution map](../TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map)
+is the status authority. Development tooling, a selected 570-row dataset, and a
+successful one-epoch tuning control exist. The 1,800-row dataset target and the
+controlled base/RAG/adapter/adapter-plus-RAG effectiveness comparison remain
+incomplete. Counts and historical checks below describe retained evidence, not
+an active generation job or a fresh verification of the current working tree.
+
+The [controller ledger](evidence/controller_workflow_20261104.json) records three
+live engineering cases with SDK builds and constrained host behavior checks.
+These do not establish a general success rate, physical-device behavior, or a
+live test of the browser Studio. The [agent workflow](AGENT_BUILD_WORKFLOW.md)
+describes each interface's acceptance limits.
+
+Studio requires this source checkout: its cloud supervisor and gauge fixtures
+live under `tools/cloud_workflow/` and `examples/`, outside the installed Python
+package. A wheel installation exposes `flipperdev-studio` and its UI assets, but
+does not provide a standalone cloud/gauge workflow. Follow the checkout launch
+instructions in the agent workflow; SDK and authenticated services are separate
+prerequisites.
 
 Implementation and demonstration builds do not establish model quality. Milestone 4 targets the unmodified model on the same held-out coding tasks **without RAG (A)** and **with corrected RAG (B)**. The current-checkpoint diagnostics below do not complete that base-model comparison.
 
@@ -45,7 +55,7 @@ The [second synthetic batch](../data/synthetic_batch_v2/README.md) adds three ne
 
 The [resumable dataset pipeline](../DATASET_PIPELINE.md) now supports checkpointed replay or local Ollama generation, pinned technical/provenance gates, independent review receipts, and deterministic release export. Its three-program replay pilot passed real-compiler pause/resume and two-run byte-identical dataset checks. The optional Ollama generation interface has mocked-test coverage; current production uses saved outputs from native Luna agents, with no Qwen generation.
 
-The [production dataset](../data/luna_dataset_1800/README.md) targets 1,800 independently accepted examples with fixed train/validation/test families. [Progress](../data/luna_dataset_1800/progress.json) identifies the current accepted snapshot, selected batch revisions, and remaining work. Failed candidates and reviews remain preserved; host checks do not imply device or GUI execution.
+The [production dataset](../data/luna_dataset_1800/README.md) targets 1,800 accepted examples with fixed train/validation/test families. [Progress](../data/luna_dataset_1800/progress.json) selects 570 accepted rows (381 train, 98 validation, 91 test), representing 520 unique answers, with 1,230 rows remaining toward the target. It identifies selected batch revisions and the current export; do not sum historical revisions. Retained candidates, review receipts and build logs record their limits; some historical aggregate copies and binary products are omitted as described in the dataset's retention notes. Host checks do not imply device or GUI execution.
 
 ## Current-checkpoint RAG diagnostics — October 30, 2026
 
@@ -60,7 +70,7 @@ V2 passed response-format and entry-point checks for all 16 generations. The RAG
 
 The [four-pillar audit](../evidence/four_pillars_20261030_v1/results_summary.json) found reproducible indexing, a packed-typedef ingestion defect, development Hit@5 improving from 74% to 88% with hybrid retrieval, and only 31.7% mean required-definition coverage with zero complete bundles across the eight tasks. That coverage is a conservative symbol-definition proxy, not semantic sufficiency. The [manifest audit](../evidence/four_pillars_20261030_v1/manifest_audit.json) verified correct `App(...)` syntax in all 381 training and 98 validation targets; generated JSON/YAML manifests were genuine inference failures. The API-name audit remains prefix-filtered, so a zero count does not prove valid signatures, constants, or absence of hallucinations.
 
-Next work is complete SDK dependency bundles: valid include spellings, signatures, option/error enums, and full struct/union definitions. Add oracle-context and behavioral checks before deciding on further fine-tuning. The [comparison](../evidence/four_pillars_20261030_scaffold_v2/comparison_v1_v2.json), [local checks](../evidence/four_pillars_20261030_scaffold_v2/local_checks.json), [fresh 24-build SDK replay](../evidence/four_pillars_20261030_scaffold_v2/git_replay_checks.json), and [budget ledger](../evidence/four_pillars_20261030_scaffold_v2/budget_ledger.json) retain the evidence. Both GPU jobs finished; the conservative combined compute estimate was $6.76 against the approved $15 total. Final billing and ancillary charges were not reconciled.
+The October 30 recommendation was complete SDK dependency bundles: valid include spellings, signatures, option/error enums, and full struct/union definitions, followed by oracle-context and behavioral checks. Later controller work supplies pinned header packets and host behavior drivers; the [current execution map](../TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map) identifies what remains unproven. The [comparison](../evidence/four_pillars_20261030_scaffold_v2/comparison_v1_v2.json), [local checks](../evidence/four_pillars_20261030_scaffold_v2/local_checks.json), [fresh 24-build SDK replay](../evidence/four_pillars_20261030_scaffold_v2/git_replay_checks.json), and [budget ledger](../evidence/four_pillars_20261030_scaffold_v2/budget_ledger.json) retain the evidence. Both GPU jobs finished; the conservative combined compute estimate was $6.76 against the approved $15 total. Final billing and ancillary charges were not reconciled.
 
 After the SDK setup below, local replay uses no model or cloud calls. Choose a fresh output directory; preparation compiles eight scaffold smoke fixtures and scoring compiles the recorded model C against them:
 
@@ -87,9 +97,13 @@ python -m pip install -e '.[test]'
 make test-offline PYTHON=python
 ```
 
-The offline subset excludes integration modules requiring generated corpus/RAG
-artifacts or firmware/SDKs. The optional `build` extra supplies uFBT and `rag`
-supplies embedding dependencies; neither installs the hardware project.
+The offline subset selects individual tests with
+`-m 'not corpus and not ufbt and not artifacts'`; mixed modules retain their
+offline checks. Installed SDKs do not change that selection. After provisioning
+the required corpus, SDK and generated evidence, `make test-integration` selects
+the complementary `corpus or ufbt or artifacts` checks. It does not provision
+those prerequisites. The optional `build` extra supplies uFBT and `rag` supplies
+embedding dependencies; neither installs the hardware project.
 
 The setup below provisions the full development environment.
 

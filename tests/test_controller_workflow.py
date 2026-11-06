@@ -9,7 +9,7 @@ from flipperdev.harness.controller import ControllerWorkflowExecutor
 from flipperdev.harness.model_contract import DeterministicReplayAdapter, ModelTurnResponse, NormalizedToolCall, TerminationReason
 
 ROOT=Path(__file__).resolve().parents[1]
-pytestmark=pytest.mark.skipif(not (ROOT/'.ufbt/current/sdk_headers/f7_sdk/furi/furi.h').exists(),reason='Pinned SDK required')
+pytestmark=[pytest.mark.ufbt, pytest.mark.skipif(not (ROOT/'.ufbt/current/sdk_headers/f7_sdk/furi/furi.h').exists(),reason='Pinned SDK required')]
 
 
 def suite_at(folder, name='suite.json'):

@@ -15,6 +15,9 @@ not provision a firmware SDK.
 Keep the SDK profiles separate and follow the selected guide's setup commands.
 Compilation, offline tests and physical-device observations establish different
 things; the guides identify the evidence and limits for each.
+Browser Studio additionally requires this source checkout for its cloud service
+script and gauge fixtures. Installing the wheel alone does not provide a standalone
+Studio cloud/gauge workflow; see the [FlipperDev guide](docs/FLIPPERDEV.md#current-build-stage).
 
 ## Main branch and feature guides
 
@@ -59,8 +62,10 @@ make test-offline PYTHON=python
 ```
 
 With each project's existing `.venv`, `make test-offline` uses that environment
-by default. FlipperDev's offline subset excludes integration modules that need
-generated corpus/RAG data or separately provisioned firmware/SDKs. Hardware tests
+by default. FlipperDev selects individual offline tests with
+`not corpus and not ufbt and not artifacts`, retaining offline checks in mixed
+modules. `make test-integration` selects the complementary marked checks after
+their corpus, SDK and generated-evidence prerequisites are provisioned. Hardware tests
 use fake transports and synthetic captures. Live device operations and SDK builds
 are separate; follow the [FlipperDev guide](docs/FLIPPERDEV.md#setup-and-verification)
 or [hardware guide](docs/HARDWARE.md#setup) for those prerequisites.

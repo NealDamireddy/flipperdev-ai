@@ -1,24 +1,43 @@
 # Working checklist: from the current build to a trained model
 
-Use this page for day-to-day work. The [master plan](TRAINING_AND_FINETUNING_MASTER_PLAN.md) explains the design; the [implementation checklist](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) holds the full requirements. Keep **one active gate** at a time. A feature is complete only when its check passes and the evidence is saved.
+Use this page for day-to-day work. The [current execution map](TRAINING_AND_FINETUNING_MASTER_PLAN.md#current-execution-map) is the status authority; the [implementation checklist](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates) holds the full requirements. Keep **one active gate** at a time. A feature is complete only when its check passes and the evidence is saved.
 
 ## Repeatable commands
 
-Run `make setup` once. Use `make quick` during a ticket. Use `make gate-1`, `make gate-2`, or `make gate-3` before closing the corresponding milestone. `make gate-2` rebuilds the corpus and indexes in order, removes the generated dense-vector caches, and regenerates both evaluations, so it takes longer than `make quick`. After changing RAG data or code, run Gate 2 before Gate 3; the harness integration test may otherwise spend minutes initializing/rebuilding embeddings. Run `make help` for the command list. The commands stop on failure; they do not certify that every acceptance criterion is correct. Milestones 4–6 get their own commands when their benchmark, dataset, and training runners exist.
+Run `make setup` for the full Python environment after following the [firmware checkout setup](docs/FLIPPERDEV.md#setup-and-verification). Use `make quick` during a parser/filter ticket. For app creation and controller commands, use the [agent build workflow](docs/AGENT_BUILD_WORKFLOW.md). The commands stop on failure; they do not certify that every acceptance criterion is correct. Run `make help` for the current inventory.
+
+| Command | What it checks or produces | Prerequisites and limits |
+| --- | --- | --- |
+| `make test-offline` | Tests selected by `not corpus and not ufbt and not artifacts` | Existing environment with test dependencies; retains offline tests in mixed modules and does not provision external artifacts |
+| `make test-integration` | Complementary tests selected by `corpus or ufbt or artifacts` | Separately provisioned pinned checkouts/SDK/generated evidence; does not create those prerequisites |
+| `make gate-1` | Corpus audit, uFBT smoke build, foundation tests | Pinned checkouts; may provision the pinned SDK/toolchain |
+| `make gate-2` | Rebuilt corpus/indexes, retrieval evaluations and RAG tests | Full RAG environment; deletes generated dense caches and rebuilds embeddings; historical passing scores do not certify current code |
+| `make gate-3` | Harness regression tests and demonstration builds | Required SDK/RAG artifacts; scripted/demo behavior does not measure general model quality |
+| `make gate-4` | M4 task-feasibility and evaluation regression tests | Pinned SDK/corpus; this target does not run a new live A/B model benchmark |
+| `make gate-5-dry-run` | Pilot dry-run pipeline and its verification tests | Pinned SDK/source prerequisites; not a production dataset completion or training gate |
+
+After changing RAG data or code, rebuild the affected artifacts before dependent
+harness integration checks. No `gate-6` target or automatic training/effectiveness
+gate exists. Live model evaluations and training need their own frozen protocol,
+explicit configuration and saved evidence.
 
 After a gate run, add a short record to the relevant ticket or review: **date; Git revision; firmware pin; exact command; result; generated artifact/digest; reviewer; open limitation.** Keep raw logs and per-task traces with the run when they affect the decision. This lets the next person reproduce the result without relying on a claim in a plan.
 
-## The five steps
+## Workstreams and remaining gates
 
 | Step | Do this | Save this evidence | Move on when… |
 | --- | --- | --- | --- |
-| **1. Make retrieval trustworthy — complete (`0e01c93`)** | Work through the [Milestone 2 findings](MILESTONE_2_REVIEW.md), starting with private APIs, stale revisions/caches, and benchmark scoring. | A small diff and regression test per defect; regenerated corpus/index fingerprints; corrected dev and held-out retrieval results. | Export-only searches exclude private APIs, only approved firmware data loads, ground truth exists, and all retrieval tests pass on rebuilt artifacts. |
-| **2. Freeze the coding harness — active** | Check the already implemented agent tools and traces on fresh workspaces. Keep demo apps separate from evaluation tasks. | Passing harness tests, fresh uFBT build logs, `.fap` hashes, and failure traces. | A new app and a broken app can be built/repaired with an auditable trace; premature success and repeated failure stop correctly. |
-| **3. Measure the base model** | Create the master plan's held-out coding tasks. Run each with the same model and limits as **A: no RAG** and **B: corrected RAG**. | Task specs, frozen task-family split, prompt/model/pin versions, per-task traces, build and functional checks, A/B scorecard. | Every task has an independent verdict; the baseline identifies real failure patterns. |
-| **4. Build a verified pilot** | Generate a small dry run from failures and pinned source, inspect it, then grow toward **up to 300 accepted rows**. | Source links and hashes, exact prompt/answer, build and resource checks, rejection reasons, deduplication and family-split report. | Every accepted row passes independent checks and no evaluation family enters training. |
-| **5. Fine-tune once and compare** | Train one pilot adapter; rerun the same tasks as **C: SFT without RAG** and **D: SFT with RAG**. | Data/model/config hashes, training log, A/B/C/D scorecard, regressions, cost. | D beats B under the master plan's go/no-go gate without unacceptable regressions; otherwise diagnose failures before scaling. |
+| **1. Maintain retrieval correctness** | Preserve the original Gate 2 corrections and verify subsequent SDK/context changes. | Focused regressions, corpus/index fingerprints and regenerated retrieval results. | Current required checks pass against the pinned inputs; historical `0e01c93` evidence remains a baseline. |
+| **2. Verify the implemented development workflow** | Check fresh-workspace creation, follow-up edits, build failure/timeout and evidence freshness; keep demos separate from evaluation. | Tests, fresh uFBT logs, `.fap`/source hashes and independent host behavior receipts. | Each advertised path has current evidence; live Studio and any device behavior remain explicitly untested until exercised. |
+| **3. Establish a controlled coding baseline** | Reconcile the historical M4 scorecard/traces and freeze fresh confirmatory tasks. Run **A: base without RAG** and **B: same base with RAG**. | Task-family and retrieval exclusions, model/pin/budget identities, traces, functional checks and A/B scorecard. | Every task has an independent verdict and the comparison supports its stated claim. |
+| **4. Maintain the selected dataset** | Use the export selected by [progress.json](data/luna_dataset_1800/progress.json): 570 rows toward a 1,800 target, not a completed 1,800-row release. | Source/license/reviewer hashes, build and applicable behavior checks, quarantine, deduplication and family splits. | Selected rows remain reproducible and excluded evaluation groups cannot leak into training/retrieval; untested device behavior stays explicit. |
+| **5. Evaluate the existing tuning checkpoint** | Use the successful one-epoch control as a recorded checkpoint; evaluate **C: adapter without RAG** and **D: adapter with RAG** against matching A/B controls. | Frozen data/model/index/config hashes, A/B/C/D scorecard, uncertainty, regressions and cost. | The controlled comparison meets the master plan's quality gate; training success alone does not establish improvement. |
 
-The 1,800-row dataset, reranker, community Scout, directional ablation, export variants, and extra inference agents stay **parked** until Step 5 shows a reason to build them. Development agents can still work on independent tickets in isolated worktrees.
+Dataset expansion and a tuning control already occurred beyond the original
+300-row pilot proposal. That history does not waive the remaining effectiveness
+gate. Further scaling, reranking, community Scout, directional ablation and extra
+inference agents need evidence of a specific benefit. This checklist does not
+authorize new training, cloud spending or device deployment.
 
 ## A reliable work cycle for each ticket
 
@@ -36,8 +55,8 @@ Give a verifier the same pass condition **without treating the implementer's tes
 
 ## What to do next
 
-1. **Step 1 (Milestone 2 Gate 2) is verified at `0e01c93`:** All 11 findings in [`MILESTONE_2_REVIEW.md`](MILESTONE_2_REVIEW.md) have regression coverage in [`tests/test_rag_milestone2.py`](tests/test_rag_milestone2.py) (`16 passed`), rebuilt artifacts (`chunks_digest = 6841ae1f...`), and recorded scores in [`IMPLEMENTATION_PLAN.md` §5](IMPLEMENTATION_PLAN.md#5-current-execution-checklist-and-verification-gates).
-2. **Active — Step 2 & Step 3 (Freeze harness & measure the base model):** Freeze the task, tool, trace, and verification schemas for Milestone 3, then define the held-out coding task set for Milestone 4 (**Config A: no RAG** vs. **Config B: corrected RAG**).
-3. Do not start dataset generation (Milestone 5) until the A/B coding scorecard exists.
+1. Close current development-layer correctness checks and save their exact revision/results. Keep offline regressions, provisioned integration builds, independent task behavior and device acceptance separate.
+2. Finish the remaining live Studio evidence only when that run is authorized; the [recorded controller trials](docs/evidence/controller_workflow_20261104.json) do not exercise the browser path.
+3. Before claiming model effectiveness or choosing further training/scaling, freeze fresh confirmatory tasks and complete the controlled A/B/C/D comparison. Existing dataset and tuning artifacts remain diagnostic inputs, not proof that this gate passed.
 
 If a check fails, stay on that step. Fix the cause or explicitly narrow the claim; do not advance because a summary table says “complete.”
