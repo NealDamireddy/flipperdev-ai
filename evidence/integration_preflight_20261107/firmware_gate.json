@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "check": "require_pinned_profile",
+  "source": "device/operation.json",
+  "firmware_mismatch": false,
+  "loader": {
+    "application": "Passport"
+  },
+  "serial_released": true,
+  "cleanup_errors": [],
+  "scope": "Read-only CLI identity and diagnostics; no app install, input, firmware update, RPC handshake or behavioral acceptance."
+}

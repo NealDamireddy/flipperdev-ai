@@ -11,6 +11,7 @@ import ast
 import hashlib
 import json
 import os
+import platform
 import re
 import stat
 import tempfile
@@ -36,6 +37,7 @@ from flipperdev.harness.sandbox_tools import (
 )
 from flipperdev.harness.resource_diagnostics import analyze_workspace_resources
 from flipperdev.verification.ufbt_env import ufbt_executable
+from flipperdev.verification.build_profiles import DEFAULT_PROFILE, OFFICIAL_PROFILE, profile_spec, validate_official_sdk, require_artifact_profile, prepare_official_build_state
 
 MAX_SDK_HEADER_BYTES = 2 * 1024 * 1024
 MAX_SDK_SLICE_BYTES = 64 * 1024
@@ -106,7 +108,13 @@ def _sha(data: bytes) -> str:
 
 
 class WorkbenchToolExecutor(HarnessToolExecutor):
-    """Keep every inherited tool and add scaffolding, SDK header reads and guarded patches."""
+    """Keep inherited tools and add scaffolding, SDK reads and guarded patches."""
+
+    def __init__(self, *args, build_profile=DEFAULT_PROFILE, expected_sdk_identity=None, **kwargs):
+        profile_spec(build_profile)
+        self.build_profile = build_profile
+        self.expected_sdk_identity = expected_sdk_identity
+        super().__init__(*args, **kwargs)
 
     @staticmethod
     def get_tool_specs(enable_rag: bool = True) -> list[ToolSpec]:
@@ -197,6 +205,9 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
         state = json.loads(state_path.read_text(encoding="utf-8"))
         pin = load_firmware_pin()
         sdk_pin = pin.momentum.sdk
+        if self.build_profile == OFFICIAL_PROFILE:
+            state = validate_official_sdk(state_dir, state)
+            return state_dir, state_path, state, pin
         if not isinstance(state, dict) or sdk_pin is None or (
             state.get("git_commit") != pin.momentum.git_commit
             or state.get("sdk_sha256") != sdk_pin.sha256
@@ -216,6 +227,9 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
             raise WorkbenchOperationError("COMPILER_NOT_READY", "Installed SDK build scripts are missing")
         ufbt = ufbt_executable()
         compiler = state_dir / "toolchain/current/bin/arm-none-eabi-gcc"
+        if self.build_profile == OFFICIAL_PROFILE:
+            # fbtenv.sh uses the architecture directory, not the convenience current link.
+            compiler = state_dir / "toolchain" / f"{platform.machine()}-{platform.system().lower()}" / "bin/arm-none-eabi-gcc"
         toolchain = (state_dir / "toolchain").resolve()
         if not compiler.is_file() or toolchain not in compiler.resolve().parents:
             raise WorkbenchOperationError("COMPILER_NOT_READY", "Pinned local ARM compiler is missing or outside the configured toolchain")
@@ -235,14 +249,18 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
                     raise SandboxViolationError("SDK header tree contains a non-regular file")
                 fingerprint.update(path.relative_to(root).as_posix().encode() + b"\0" + _sha(path.read_bytes()).encode() + b"\n")
                 count += 1
-        return {
-            "firmware_commit": pin.momentum.git_commit, "sdk_artifact_sha256": state["sdk_sha256"],
+        identity = {
+            **profile_spec(self.build_profile),
+            "retrieval_corpus_commit": pin.momentum.git_commit, "sdk_artifact_sha256": state["sdk_sha256"],
             "hw_target": state["hw_target"], "sdk_state_sha256": _sha(state_path.read_bytes()),
             "sdk_opts_sha256": _sha(opts.read_bytes()), "sdk_header_tree_sha256": fingerprint.hexdigest(),
             "sdk_header_tree_file_count": count, "sdk_header_root": str(root),
             "ufbt_executable": str(ufbt.resolve()), "ufbt_executable_sha256": _sha(ufbt.read_bytes()),
             "arm_compiler": str(compiler.resolve()), "arm_compiler_sha256": _sha(compiler.read_bytes()),
         }
+        if self.expected_sdk_identity is not None and identity != self.expected_sdk_identity:
+            raise WorkbenchOperationError("SDK_IDENTITY_CHANGED", "SDK differs from the identity selected at run start")
+        return identity
 
     def snapshot_source_hashes(self) -> dict[str, str]:
         """Hash the exact input set copied for compilation, including assets."""
@@ -357,7 +375,10 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
             # exact copied manifest bytes, not an earlier mutable source version.
             effects["occurred"] = True
             log_options = {"log_path": self.build_log_path(call_id)} if hasattr(self, "build_log_path") else {}
-            build = run_isolated_ufbt_build(build_root, state_dir=self.ufbt_state_dir, clean=args.clean, **log_options)
+            build_state = self.ufbt_state_dir
+            if self.build_profile == OFFICIAL_PROFILE:
+                build_state = prepare_official_build_state(Path(self.ufbt_state_dir), Path(temporary) / 'sdk')
+            build = run_isolated_ufbt_build(build_root, state_dir=build_state, clean=args.clean, **log_options)
             try:
                 after = self.sdk_identity()
                 same_sdk = after == identity
@@ -377,6 +398,8 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
                     raw = source.read_bytes()
                     if _sha(raw) != artifact["sha256"]:
                         raise WorkbenchOperationError("ARTIFACT_HASH_MISMATCH", "Build artifact changed before publication")
+                    if self.build_profile == OFFICIAL_PROFILE:
+                        artifact = {**artifact, "target": require_artifact_profile(raw, self.build_profile)}
                     candidates.append((artifact, rel, raw))
                 if candidates:
                     output_root = self._artifact_directory(call_id, create=True)
@@ -463,9 +486,8 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
         if (relative.is_absolute() or ".." in relative.parts or "\\" in args.include_path
                 or "\x00" in args.include_path or relative.suffix.lower() not in {".h", ".hpp"}):
             raise SandboxViolationError("SDK header path must be relative, traversal-free, and end in .h or .hpp")
-        state_dir, _, _, pin = self._sdk_metadata()
-        sdk_pin = pin.momentum.sdk
-        assert sdk_pin is not None
+        state_dir, _, _, _ = self._sdk_metadata()
+        profile = profile_spec(self.build_profile)
         sdk_root = state_dir / "current/sdk_headers/f7_sdk"
         if not sdk_root.is_dir():
             raise FileNotFoundError("Pinned SDK header root is not installed")
@@ -492,8 +514,10 @@ class WorkbenchToolExecutor(HarnessToolExecutor):
             "size_bytes": len(raw), "total_lines": len(lines),
             "start_line": args.start_line, "end_line": end,
             "has_more_lines": end < len(lines), "content": snippet,
-            "git_commit": pin.momentum.git_commit, "sdk_artifact_sha256": sdk_pin.sha256,
-        }, f"momentum@{pin.momentum.git_commit}")
+            "git_commit": profile["firmware_commit"],
+            "sdk_artifact_sha256": profile["sdk_artifact_sha256"],
+            "build_profile": self.build_profile,
+        }, f"{self.build_profile}@{profile['firmware_commit']}")
 
     def execute_tool_call(self, call: NormalizedToolCall) -> ToolExecutionReceipt:
         if call.tool_name not in _SCHEMAS:

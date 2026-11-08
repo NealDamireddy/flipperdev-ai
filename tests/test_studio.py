@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import threading
 import urllib.request
@@ -38,8 +39,14 @@ def test_browser_api_token_and_path_guards(tmp_path):
 
 @pytest.mark.skipif(not (ROOT/'.ufbt/current/sdk_headers/f7_sdk/furi/furi.h').exists(),reason='SDK required')
 @pytest.mark.ufbt
-def test_studio_worker_builds_replayed_source_and_labels_scope(tmp_path,monkeypatch):
+@pytest.mark.parametrize('build_profile', ['momentum','official-1.5.1'])
+def test_studio_worker_builds_replayed_source_and_labels_scope(tmp_path,monkeypatch,build_profile):
+    if build_profile == 'official-1.5.1' and not os.environ.get('FLIPPER_OFFICIAL_UFBT_STATE_DIR'):
+        pytest.skip('Explicit provisioned Official SDK required')
+    from flipperdev.verification.build_profiles import configured_target
+
     config={'id':'a'*32,'title':'Replay application','prompt':'Create a minimal app that returns immediately.','profile':'custom','frontier':False}
+    config['build_target']=configured_target(build_profile)
     save(tmp_path/'config.json',config)
     def generate(self,request):
         if not request.tools:return ModelTurnResponse(provider_name='test',model_id='replay',termination_reason=TerminationReason.COMPLETE,assistant_text='Implement the generated entry point.')
@@ -52,3 +59,6 @@ def test_studio_worker_builds_replayed_source_and_labels_scope(tmp_path,monkeypa
     assert status['verified_success'],(tmp_path/'events.jsonl').read_text()
     assert not status['behavior_tested']
     assert list((tmp_path/'workspace').rglob('*.fap'))
+    artifacts=json.loads((tmp_path/'artifacts.json').read_text())
+    assert all(a['build_target']==config['build_target'] for a in artifacts)
+    assert all(a['target']['api_version']==config['build_target']['api_version'] for a in artifacts)

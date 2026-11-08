@@ -2,7 +2,7 @@
 
 This implementation lives entirely in the independently installable `hardware/` Python project. It needs neither the root FlipperDev package nor an interactive coding harness. JSON contracts, the deterministic compiler, the durable job engine, and the replaceable reasoning-provider protocol define the boundaries.
 
-**Physical acceptance is blocked by the firmware mismatch.** This change was tested with simulated devices and scripted reasoning only. The prior device observation was Official 1.5.1-rc, commit `3c1fa458`; the write policy requires Official 1.5.1, commit `9e810dc3`. API 88.2 alone does not establish compatibility. The allowlist has not been relaxed. See [the gate receipt](evidence/capability_framework/hardware_gate.json).
+**The firmware mismatch was resolved as of November 7, 2026; capability physical acceptance remains pending.** A fresh read-only serial probe observed clean Official 1.5.1, commit `9e810dc3`, API 88.2 and protobuf 0.25, matching the unchanged write policy. Passport was running and was left untouched. See [the current preflight review](../evidence/integration_preflight_20261107/review.md). The original capability implementation was tested with simulated devices and scripted reasoning only; its [historical gate receipt](evidence/capability_framework/hardware_gate.json) records the earlier Official 1.5.1-rc mismatch.
 
 ## Responsibilities
 
@@ -55,7 +55,7 @@ A route with `actions: null` is an inference slot. The reasoning provider's `nav
 
 `controller-create` freezes the objective, original contract, normalized contract, selected text, and built or provided artifact. Source inputs require explicit uFBT/SDK paths as before. Hashes bind later steps to those snapshots. The fixed compiler generates the accepted plan; a canonical recomputation rejects altered steps, metadata, app identity or cleanup. Durable jobs rebind contract metadata when staging the artifact. A replacement host implements `ReasoningProvider.complete(phase, context, evidence_dir, timeout)` and returns the same JSON; it does not need direct device access.
 
-Do not run the controller or a hardware verification command against the attached device until the firmware mismatch is resolved. Offline controller creation can build/stage, but controller-run can attempt device access.
+Before physical execution, repeat device preflight and ensure the loader is idle and the selected artifact matches the supported profile. The November 7 probe confirms firmware eligibility only, not application acceptance. Offline controller creation can build/stage, but controller-run can attempt device access.
 
 ## Evidence and limits
 

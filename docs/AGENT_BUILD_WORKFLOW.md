@@ -429,3 +429,42 @@ terminal, and the local gateway/watchdog processes exited. Estimated compute for
 this implementation test was **$3.68**, including the cancelled startup. Combined
 with the previous comparison, the additional allowance is **$12.31 / $20**. These
 are catalog-price estimates including provisioning, not reconciled invoices.
+
+### Studio firmware targets
+
+Studio defaults to the pinned **Momentum API 87.1** development target. For an
+**Official 1.5.1 / API 88.2** device, select that firmware target before creating
+the project. Configure the existing, separately provisioned Official SDK when
+starting the server:
+
+```bash
+FLIPPER_OFFICIAL_UFBT_STATE_DIR=/absolute/path/to/official/ufbt-state \
+  .venv/bin/python -m flipperdev.studio.server --open
+```
+
+This does not install an SDK or change firmware. The configured state must contain
+its original Official 1.5.1 SDK archive, matching the pinned SHA256 in
+`evidence/official_sdk_pin.json`, and matching deployed headers, libraries and
+build scripts. The architecture-specific ARM toolchain must already be present
+inside that state directory. Missing or changed inputs fail before model use.
+
+The selected target is saved with each run, its cloud session ID, SDK identity,
+build receipts and download manifest. Continue preserves its parent's target;
+create a new project to change firmware targets. Downloads verify their bytes,
+FAP target/API and associated SDK receipt. `build_target.json` records the SDK
+identity used at run start. Retrieval remains the pinned Momentum corpus;
+selected SDK headers and compiler are authoritative for the build target.
+A successful Custom app result still covers build/static checks only. Physical
+behavior requires independent device acceptance against the downloaded artifact.
+
+Official builds execute a fresh private SDK deployment reconstructed from the
+SHA-verified archive for each compilation. Existing SDK `__pycache__`, `.pyc` and
+`.pyo` files are never copied into that deployment, so timestamp-valid substituted
+bytecode beside otherwise authentic SDK source cannot run. Launcher/SCons scripts
+and their child Python tools use the private deployment; only the existing ARM
+toolchain is shared. Newly generated caches stay in the temporary deployment and
+are removed after build descendants exit. The original SDK deployment and its
+code caches are not rewritten or deleted.
+This isolation is specific to the Official profile; Momentum retains its existing
+build behavior. The selected composer target is preserved across status polling;
+only explicitly selecting a saved run loads that run's target into the composer.

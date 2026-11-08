@@ -18,6 +18,8 @@ import uuid
 import webbrowser
 from .state import DEFAULT_STATE, ROOT, alive, identifier, read, save
 
+from flipperdev.verification.build_profiles import configured_target, require_artifact_profile
+
 STATIC=Path(__file__).parent/'static'
 LOCK=threading.Lock()
 
@@ -65,9 +67,18 @@ def make_handler(root, token):
                     query=parse_qs(parsed.query);directory=root/'runs'/identifier(query['id'][0]);target=(directory/query['path'][0]).resolve()
                     if not target.is_relative_to((directory/'workspace').resolve()) or target.suffix!='.fap': raise ValueError('Invalid artifact')
                     if not read(directory/'status.json',{}).get('verified_success'): raise ValueError('Only verified builds can be downloaded')
-                    manifest=read(directory/'artifacts.json',[]);expected=next((a['sha256'] for a in manifest if (directory/a['path']).resolve()==target),None)
+                    manifest=read(directory/'artifacts.json',[]);artifact=next((a for a in manifest if (directory/a['path']).resolve()==target),None)
+                    expected=artifact['sha256'] if artifact else None
                     payload=target.read_bytes()
                     if not expected or hashlib.sha256(payload).hexdigest()!=expected: raise ValueError('Artifact integrity check failed')
+                    config=read(directory/'config.json',{})
+                    if config.get('build_target'):
+                        if artifact.get('build_target') != config['build_target']: raise ValueError('Artifact build target mismatch')
+                        receipt=read(directory/'build_target.json',{})
+                        if receipt.get('target') != config['build_target'] or not receipt.get('sdk_identity') or artifact.get('sdk_identity') != receipt['sdk_identity']:
+                            raise ValueError('Artifact SDK receipt mismatch')
+                        actual=require_artifact_profile(payload,config['build_target']['build_profile'])
+                        if artifact.get('target') != actual: raise ValueError('Artifact target metadata mismatch')
                     return self.respond(200,payload,'application/octet-stream')
                 assets={'/':'index.html','/app.js':'app.js','/style.css':'style.css'}
                 if path not in assets: return self.respond(404,{'error':'Not found'})
@@ -105,6 +116,7 @@ def make_handler(root, token):
                         if not prompt or len(prompt)>16000: raise ValueError('Prompt must contain 1–16000 characters')
                         profile=data.get('profile','custom')
                         if profile not in ('custom','gauge'): raise ValueError('Unknown profile')
+                        build_target=None if data.get('parent') else configured_target(data.get('build_profile','momentum'))
                         run=uuid.uuid4().hex;directory=root/'runs'/run;directory.mkdir(parents=True)
                         parent=data.get('parent')
                         if parent:
@@ -113,12 +125,14 @@ def make_handler(root, token):
                             prompt=previous['prompt']+'\nFollow-up request: '+prompt
                             if len(prompt)>24000: raise ValueError('Combined project requirements exceed 24000 characters; start a focused project')
                             profile=previous['profile']
+                            build_target=previous.get('build_target') or configured_target()
+                            if configured_target(build_target['build_profile']) != build_target: raise ValueError('Parent SDK configuration changed')
                             old=root/'runs'/identifier(parent)/'workspace'
                             if not old.is_dir(): raise ValueError('Parent workspace missing')
                             for file in old.rglob('*'):
                                 if file.is_file() and not file.is_symlink() and file.suffix in ('.c','.h','.fam'):
                                     target=directory/'workspace'/file.relative_to(old);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
-                        config={'id':run,'title':title,'prompt':prompt,'profile':profile,'frontier':bool(data.get('frontier',True)),'parent':parent,'created':time.time()}
+                        config={'id':run,'title':title,'prompt':prompt,'profile':profile,'frontier':bool(data.get('frontier',True)),'parent':parent,'created':time.time(),'build_target':build_target,'cloud_session_id':state['cloud']['id']}
                         save(directory/'config.json',config);save(directory/'status.json',{'state':'starting','pid':os.getpid()});launch('flipperdev.studio.worker',directory)
                     elif self.path=='/api/run/stop': (root/'runs'/identifier(data['id'])/'cancel').touch()
                     else: raise ValueError('Unknown action')
