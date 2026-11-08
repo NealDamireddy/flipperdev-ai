@@ -1,0 +1,194 @@
+{
+  "observed_at_utc": "2026-11-08T01:48:29.423339+00:00",
+  "scope": "Read-only local and authenticated cloud inspection; no inference submitted or cloud/device mutations performed.",
+  "endpoint": {
+    "base_url": "http://127.0.0.1:8766/v1",
+    "health": {
+      "state": "ready",
+      "started_unix": 1794101592.4634993,
+      "expires_unix": 1794106273.4634993,
+      "ready_unix": 1794102149.8630457,
+      "checkpoint_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+      "command": [
+        "/usr/bin/python",
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--model",
+        "/tmp/tuned",
+        "--served-model-name",
+        "flipper-tuned",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "32768",
+        "--max-num-seqs",
+        "1",
+        "--gpu-memory-utilization",
+        "0.85",
+        "--enforce-eager",
+        "--generation-config",
+        "auto",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "qwen3_coder",
+        "--limit-mm-per-prompt",
+        "{\"image\":0,\"video\":0}"
+      ]
+    },
+    "models_route_status": 404,
+    "routes_implemented": [
+      "GET /health",
+      "POST /v1/chat/completions"
+    ],
+    "streaming_supported": false,
+    "output_token_limit": 4096
+  },
+  "checkpoint": {
+    "uri": "gs://flipperdev-qwen38-tuning-e1d3332f/oom-diagnostic-full381-1ep/output/postprocess/node-0/checkpoints/final/",
+    "manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+    "manifest_matches_pin": true,
+    "object_count": 29,
+    "total_bytes": 55586037680,
+    "training_manifest": "data/google_cloud_tuning/oom_diagnostic_full381_1ep/manifest.json",
+    "training_description": "One epoch, 381 train/98 validation, LoRA adapter size 4; documented qwen/qwen3.8@qwen3.8-27b",
+    "cloud_config_observed_architecture": "Qwen3_5ForConditionalGeneration",
+    "cloud_config_observed_model_type": "qwen3_5",
+    "abliteration_verified": false,
+    "abliteration_note": "No abliterated checkpoint receipt or implementation found; directional ablation appears only as planned future treatment in master plans.",
+    "accepted_by_user": true,
+    "acceptance_note": "Parent reports user explicitly accepts existing one-epoch SFT checkpoint; directional ablation is no longer an acceptance requirement."
+  },
+  "cloud_job": {
+    "name": "projects/858144719257/locations/us-central1/customJobs/4062488283999895552",
+    "state": "JOB_STATE_RUNNING",
+    "observed_via": "authenticated Vertex GET",
+    "start_time": "2026-11-08T01:33:32Z",
+    "machine": "a2-ultragpu-1g/NVIDIA_A100_80GB",
+    "supervisor_pid": 83820,
+    "gateway_pid": 83879,
+    "session_directory": ".local/integrated-cloud-20261107",
+    "session_cap_usd": 10,
+    "supervisor_deadline_unix": 1794105836.386791,
+    "resource_mutations_by_audit": false,
+    "latest_state": "JOB_STATE_CANCELLED",
+    "session_state": "stopped",
+    "final_estimated_usd": 2.759843920718519,
+    "billing_verified": false
+  },
+  "tool_call_evidence": [
+    {
+      "path": ".local/integrated-cloud-20261107/requests/1a8ad946878d4f30b84410e30c35a176.json",
+      "request_id": "1a8ad946878d4f30b84410e30c35a176",
+      "http_status": 200,
+      "model": "flipper-tuned",
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "tool_names": [
+        "write_source"
+      ],
+      "elapsed_seconds": 122.50644326210022
+    },
+    {
+      "path": ".local/integrated-cloud-20261107/requests/976ccf225b5f466ea3361f6130c6e981.json",
+      "request_id": "976ccf225b5f466ea3361f6130c6e981",
+      "http_status": 200,
+      "model": "flipper-tuned",
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "tool_names": [
+        "write_source"
+      ],
+      "elapsed_seconds": 119.91422176361084
+    },
+    {
+      "path": ".local/integrated-cloud-20261107/requests/aa97b225bef44caca013996b3c881798.json",
+      "request_id": "aa97b225bef44caca013996b3c881798",
+      "http_status": 200,
+      "model": "flipper-tuned",
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "tool_names": [
+        "patch_source"
+      ],
+      "elapsed_seconds": 19.463935136795044
+    },
+    {
+      "path": ".local/integrated-cloud-20261107/requests/bc95e94b76e44921bba0f635b1450d51.json",
+      "request_id": "bc95e94b76e44921bba0f635b1450d51",
+      "http_status": 200,
+      "model": "flipper-tuned",
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "tool_names": [
+        "patch_source",
+        "patch_source"
+      ],
+      "elapsed_seconds": 72.89557957649231
+    }
+  ],
+  "probe": {
+    "submitted": false,
+    "reason": "Active existing integrated --build-only run PID 84441, parent 84030, using max-num-seqs=1 endpoint. Avoided contention/interference. Existing receipts establish actual normalized tool calls.",
+    "current_disposition": "No independent probe: prior run completed and cloud endpoint was shut down before followup inspection."
+  },
+  "limitations": [
+    "Endpoint is temporary, IAM-backed GCS mailbox transport; not a permanent production service.",
+    "Training manifest name differs from served checkpoint config architecture; report identity from pinned bytes/config rather than assuming documented branding.",
+    "Model registry lookup for historical registered model 3003016944107388928 returned 404; pinned GCS checkpoint remains readable.",
+    "No new generation quality or hardware workflow claim follows from health/recorded tool calls."
+  ],
+  "followup_observed_at_utc": "2026-11-08T01:50:00.954152+00:00",
+  "current_endpoint": {
+    "available": false,
+    "health_probe": "TCP connection refused at 127.0.0.1:8766",
+    "active_owner_processes_found": false,
+    "pending_requests": 0,
+    "inference_probe_submitted": false,
+    "new_inference_requires_new_approved_session": true
+  },
+  "completed_existing_run": {
+    "directory": ".local/integrated-live-20261107",
+    "status": {
+      "state": "PASS",
+      "overall_pass": true,
+      "development": "BUILD_STATIC_PASS",
+      "host_behavior": "NOT_RUN",
+      "hardware_test": "PASS",
+      "hardware_acceptance": "PASS",
+      "artifact_sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+      "verification_agent": "PASS",
+      "error": null,
+      "evidence": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107"
+    },
+    "model": "flipper-tuned",
+    "development_stop_reason": "COMPLETED_VERIFIED",
+    "development_verified_success": true,
+    "iterations_used": 4,
+    "tool_calls_used": 5,
+    "controller_builds": 4,
+    "frontier_calls": 0,
+    "frontier_tokens": 0,
+    "final_build_artifact": {
+      "rel_path": "dist/integration_counter.fap",
+      "size_bytes": 2792,
+      "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+      "target": {
+        "api_version": "88.2",
+        "hw_target": "f7"
+      },
+      "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/.workspace.flipperdev/artifacts/build-4/dist/integration_counter.fap",
+      "absolute_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/.workspace.flipperdev/artifacts/build-4/dist/integration_counter.fap"
+    },
+    "verification_scope": "build_and_static_only",
+    "note": "Existing workflow evidence observed after completion; no inference, build, or USB command was executed by this audit agent. Existing hardware verification path uses Codex subscription reviewer, so this pass does not establish frontier-independent hardware runtime."
+  },
+  "task_agent_thread_id": "01a1b8d6-5913-7190-8f30-a24bb68e252d"
+}

@@ -29,6 +29,7 @@ records the November 5 consolidation.
 - [Capability framework](docs/CAPABILITY_FRAMEWORK.md): fixed profiles, contracts and constrained navigation.
 - [Autonomous supervisor](docs/SUPERVISOR.md): contract authoring, review and durable execution.
 - [Build workflow](BUILD_WORKFLOW.md): application development and controller runs.
+- [Integrated harness](docs/INTEGRATED_HARNESS.md): tuned-model builds handed to the hardware verification agent.
 
 ## Repository map
 

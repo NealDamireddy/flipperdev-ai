@@ -13,6 +13,10 @@ import subprocess
 import tempfile
 import time
 from typing import Protocol
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
 
 from .errors import HarnessError
 from .job_store import durable_file, encode, sync_directory
@@ -61,6 +65,11 @@ class ReasoningProvider(Protocol):
     """A provider returns a proposal or interpretation, never a test verdict."""
 
     def complete(self, phase: str, context: dict, evidence_dir: Path, timeout: float) -> dict: ...
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HarnessError("reasoning_redirect", "Inference redirects are not permitted")
 
 
 def _object(**properties):
@@ -484,6 +493,111 @@ class CodexProvider:
         except KeyboardInterrupt:
             audit["error"] = {"code": "reasoning_interrupted", "message": "Reasoning turn was interrupted"}
             raise
+        finally:
+            audit["finished"] = stamp()
+            _save(directory / "audit.json", audit)
+            sync_directory(directory)
+
+
+class ChatEndpointProvider:
+    """One schema-constrained turn against the explicitly selected tuned model.
+
+    Each role gets fresh messages and no tools. Deterministic contract and job
+    validation remains authoritative. No provider fallback or automatic retry.
+    """
+
+    name = "configured_chat_endpoint"
+
+    def __init__(self, base_url, model="flipper-tuned", api_key=None):
+        parsed = urllib.parse.urlsplit(base_url)
+        if (parsed.username or parsed.password or parsed.query or parsed.fragment
+                or not parsed.hostname or parsed.scheme not in ("http", "https")
+                or (parsed.scheme == "http" and parsed.hostname not in ("127.0.0.1", "localhost", "::1"))):
+            raise ValueError("Use an HTTPS endpoint or loopback HTTP without URL credentials")
+        if not isinstance(model, str) or not model or len(model) > 256:
+            raise ValueError("model must be a bounded model identifier")
+        self.url = base_url.rstrip("/") + "/chat/completions"
+        self.model = model
+        self.api_key = api_key
+
+    def complete(self, phase, context, evidence_dir, timeout):
+        if phase not in SCHEMAS or not isinstance(context, dict):
+            raise ValueError("reasoning requires a supported context object")
+        if type(timeout) not in (int, float) or not 0 < timeout <= 600:
+            raise ValueError("reasoning timeout must be greater than zero and at most 600 seconds")
+        prompt = _prompt(phase, context)
+        if len(prompt) > MAX_REQUEST_BYTES:
+            raise HarnessError("reasoning_input_limit", "Reasoning context exceeded the byte limit")
+        directory = Path(evidence_dir).resolve()
+        directory.mkdir(mode=0o700, exist_ok=True)
+        if any(directory.iterdir()):
+            raise HarnessError("reasoning_evidence_exists", "Reasoning evidence directory must be empty")
+        schema = SCHEMAS[phase]
+        body = {"model": self.model, "messages": [{"role": "user", "content": prompt.decode()}],
+                "temperature": 0, "max_tokens": 4096, "stream": False,
+                "chat_template_kwargs": {"enable_thinking": False},
+                "response_format": {"type": "json_schema", "json_schema": {
+                    "name": phase, "strict": True, "schema": schema}}}
+        raw = encode(body).encode("utf-8")
+        if len(raw) > MAX_REQUEST_BYTES * 2:
+            raise HarnessError("reasoning_input_limit", "Encoded reasoning request exceeded the byte limit")
+        _save(directory / "request.json", body)
+        _save(directory / "schema.json", schema)
+        request_id = uuid.uuid4().hex
+        audit = {"provider": self.name, "model": self.model, "phase": phase, "request_id": request_id,
+                 "started": stamp(), "timeout_seconds": timeout, "status": "ERROR"}
+        headers = {"Content-Type": "application/json", "X-Request-ID": request_id}
+        if self.api_key:
+            headers["Authorization"] = "Bearer " + self.api_key
+        try:
+            request = urllib.request.Request(self.url, data=raw, headers=headers)
+            opener = urllib.request.build_opener(_NoRedirect())
+            with opener.open(request, timeout=timeout) as response:
+                payload = response.read(MAX_RESPONSE_BYTES * 2 + 1)
+            if len(payload) > MAX_RESPONSE_BYTES * 2:
+                raise HarnessError("reasoning_output_limit", "Inference response exceeded the byte limit")
+            data = _read_json(payload)
+            if not isinstance(data, dict) or data.get("model") != self.model:
+                raise ValueError("unexpected model")
+            choices = data.get("choices")
+            if not isinstance(choices, list) or len(choices) != 1:
+                raise ValueError("expected one choice")
+            choice = choices[0]
+            if not isinstance(choice, dict) or choice.get("finish_reason") != "stop":
+                raise ValueError("incomplete reasoning response")
+            message = choice.get("message")
+            if (not isinstance(message, dict) or message.get("role") != "assistant"
+                    or message.get("tool_calls") or message.get("function_call")
+                    or not isinstance(message.get("content"), str)):
+                raise ValueError("reasoning response must contain JSON without tools")
+            content = message["content"].encode("utf-8")
+            if len(content) > MAX_RESPONSE_BYTES:
+                raise HarnessError("reasoning_output_limit", "Reasoning JSON exceeded the byte limit")
+            value = _read_json(content)
+            if not _schema_matches(value, schema):
+                raise ValueError("reasoning schema mismatch")
+            _save(directory / "response.json", value)
+            usage = data.get("usage")
+            if isinstance(usage, dict):
+                audit["usage"] = {key: usage[key] for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                                  if type(usage.get(key)) is int and usage[key] >= 0}
+            audit["status"] = "OK"
+            return value
+        except HarnessError as exc:
+            audit["error"] = exc.as_dict()
+            raise
+        except urllib.error.HTTPError as exc:
+            error = HarnessError("reasoning_http", f"Inference endpoint returned HTTP {exc.code}")
+            audit["error"] = error.as_dict()
+            raise error from None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            error = HarnessError("reasoning_endpoint", "Inference endpoint unavailable or timed out")
+            audit["error"] = error.as_dict()
+            raise error from None
+        except (ValueError, TypeError, KeyError, RecursionError):
+            error = HarnessError("reasoning_response", "Inference response violated the reasoning JSON contract")
+            audit["error"] = error.as_dict()
+            raise error from None
         finally:
             audit["finished"] = stamp()
             _save(directory / "audit.json", audit)

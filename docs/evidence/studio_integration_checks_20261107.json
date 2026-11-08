@@ -1,0 +1,30 @@
+{
+  "root_offline": {
+    "passed": 320,
+    "deselected": 75,
+    "seconds": 12.53
+  },
+  "hardware_offline": {
+    "passed": 529,
+    "seconds": 25.21
+  },
+  "real_sdk_replayed_model": {
+    "passed": 3,
+    "deselected": 11,
+    "seconds": 9.46
+  },
+  "real_artifact_handoff": {
+    "state": "AWAITING_AUTHORIZATION",
+    "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+    "source_and_sdk_revalidated": true,
+    "physical_operations": false
+  },
+  "fresh_model_only_studio_e2e": "PENDING_CLOUD_APPROVAL",
+  "ui_visual_inspection": "UNAVAILABLE_BROWSER_HOST",
+  "ui_javascript_regression": "PASS",
+  "limits": [
+    "Prior real-device PASS used Codex hardware review; not model-only Studio E2E",
+    "Cloud approval required before new service session",
+    "No checkpoint retraining or abliteration performed"
+  ]
+}

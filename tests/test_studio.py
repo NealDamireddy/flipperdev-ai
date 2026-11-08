@@ -54,6 +54,7 @@ def test_studio_worker_builds_replayed_source_and_labels_scope(tmp_path,monkeypa
         content=old['content']+'\n/* replay-generated source change */\n'
         return ModelTurnResponse(provider_name='test',model_id='replay',termination_reason=TerminationReason.TOOL_CALL,tool_calls=[NormalizedToolCall(call_id='write',tool_name='write_source',arguments={'rel_path':'main.c','expected_sha256':old['sha256'],'content':content})])
     monkeypatch.setattr(worker.JournalAdapter,'generate_turn',generate)
+    monkeypatch.setattr(worker,'check_ready',lambda config: {'ready':True,'scope':'replay test'})
     worker.run(tmp_path)
     status=json.loads((tmp_path/'status.json').read_text())
     assert status['verified_success'],(tmp_path/'events.jsonl').read_text()

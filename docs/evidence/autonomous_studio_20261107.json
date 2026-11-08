@@ -1,0 +1,72 @@
+{
+  "observed_unix": 1794105750.08411,
+  "status": "LOCAL_IMPLEMENTATION_VERIFIED_LIVE_ACCEPTANCE_PENDING",
+  "development_offline": {
+    "passed": 404,
+    "deselected": 77,
+    "receipt": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/autonomous-studio-20261107/development-tests.txt"
+  },
+  "hardware_offline": {
+    "passed": 529,
+    "note": "Existing hardware package tests; no physical execution"
+  },
+  "installed_sdk_replays_passed": 7,
+  "live_model_called": false,
+  "physical_device_operated": false,
+  "cloud_mutations": false,
+  "cloud_check": {
+    "observed_unix": 1794103074.53596,
+    "operation": "GET existing job only",
+    "name": "projects/858144719257/locations/us-central1/customJobs/4062488283999895552",
+    "state": "JOB_STATE_CANCELLED",
+    "endTime": "2026-11-08T01:49:14.075078Z",
+    "cloud_mutations": false
+  },
+  "checkpoint_check": {
+    "observed_unix": 1794103111.081009,
+    "operation": "GET checkpoint object metadata only",
+    "manifest_sha256": "acacfd82f470ea5e21753175dfbf856efebf3129ef83a3012342a77682feae32",
+    "expected_object_count": 29,
+    "all_pinned_objects_available_unchanged": true,
+    "weights_downloaded": false,
+    "cloud_mutations": false
+  },
+  "http_smoke": {
+    "observed_unix": 1794105587.4915142,
+    "base_url": "http://127.0.0.1:8791",
+    "receipts": {
+      "/": {
+        "http_status": 200,
+        "bytes": 4918,
+        "content_type": "text/html"
+      },
+      "/app.js": {
+        "http_status": 200,
+        "bytes": 7876,
+        "content_type": "text/javascript"
+      },
+      "/api/state": {
+        "http_status": 200,
+        "bytes": 200,
+        "content_type": "application/json"
+      }
+    },
+    "inference_submitted": false,
+    "hardware_executed": false
+  },
+  "replay_artifact": {
+    "validation": "offline replay; real pinned compiler; no physical device test",
+    "source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/studio-feedback-offline-20261107/real-repair/verification/repairs/0001/workspace",
+    "trace": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/studio-feedback-offline-20261107/real-repair/verification/repairs/0001/evidence/trace.jsonl",
+    "artifact": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/studio-feedback-offline-20261107/real-repair/verification/repairs/0001/app.fap",
+    "sha256": "bf3337cc4d3107867ee8ebac01d911a5791a190094d47699e45817d1f7c3b2f7"
+  },
+  "limitations": [
+    "Live tuned-only hardware review and physical feedback repair await approved inference compute.",
+    "Hardware testing requires a matching independent trusted baseline.",
+    "No visual browser acceptance: browser automation host unavailable.",
+    "Static callback check is diagnostic, not complete timing proof.",
+    "Unknown local/tunnel GPU rate does not enforce estimated cost cap.",
+    "Hardware repair phase time excludes initial generation."
+  ]
+}

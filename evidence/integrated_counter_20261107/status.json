@@ -1,0 +1,14 @@
+{
+  "state": "PASS",
+  "overall_pass": true,
+  "development": "BUILD_STATIC_PASS",
+  "host_behavior": "NOT_RUN",
+  "hardware_test": "PASS",
+  "hardware_acceptance": "PASS",
+  "artifact_sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+  "verification_agent": "PASS",
+  "acceptance_scope": "Frozen hardware plan and required interactive policy",
+  "full_request_verification": "NOT_ESTABLISHED",
+  "error": null,
+  "evidence": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107"
+}

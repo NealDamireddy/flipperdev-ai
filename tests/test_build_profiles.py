@@ -104,6 +104,8 @@ def test_studio_target_continue_and_download_binding(tmp_path, monkeypatch):
     targets = {p: {**profiles.profile_spec(p), 'sdk_state_dir': str(tmp_path / p)} for p in ('momentum', 'official-1.5.1')}
     monkeypatch.setattr(studio, 'configured_target', lambda p='momentum': targets[p])
     monkeypatch.setattr(studio, 'launch', lambda *a: None)
+    # Target/download binding is offline; endpoint readiness has its own tests.
+    monkeypatch.setattr(studio, 'check_ready', lambda config: {'ready': True})
     cloud = 'c' * 32
     save(tmp_path/'cloud.json', {'id':cloud, 'cap':5})
     save(tmp_path/'sessions'/cloud/'status.json', {'state':'ready', 'pid':os.getpid()})

@@ -1,0 +1,7 @@
+App(
+    appid="integration_counter",
+    name="Integration Counter",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="integration_counter_app",
+    stack_size=4096,
+)

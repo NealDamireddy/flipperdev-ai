@@ -1,0 +1,18 @@
+{
+  "task_id": "integration_counter",
+  "title": "Integration Counter",
+  "task_kind": "synthesis",
+  "user_prompt": "Create a Flipper GUI counter. On each launch start at zero. A short OK increments once, saturating at eight; short Up leaves the entire screen unchanged; short Back exits. Ignore other event types. Display eight cells: for i=0..7 use x=4+15*i, y=35, width=10, height=10; draw a filled box when i<count, otherwise an outline frame. Clear the canvas first (white background, black ink). Show Count: N above the cells. Use only deterministic text and drawing; no animation or timestamps. Relaunch must show exactly the same screen as initial launch. Synchronize shared count between GUI and input processing, keep input callback nonblocking, handle allocation failures, and release all resources on exit. Preserve the controller-generated manifest entry point. Hardware checks will independently observe zero, one, unchanged Up, each increment to eight, ninth OK remaining eight, exit and relaunch.",
+  "require_behavior": false,
+  "sdk_headers": [
+    "furi/furi.h",
+    "furi/core/base.h",
+    "furi/core/message_queue.h",
+    "furi/core/mutex.h",
+    "applications/services/gui/view_port.h",
+    "applications/services/gui/gui.h",
+    "applications/services/input/input.h",
+    "applications/services/gui/canvas.h",
+    "targets/f7/furi_hal/furi_hal_resources.h"
+  ]
+}

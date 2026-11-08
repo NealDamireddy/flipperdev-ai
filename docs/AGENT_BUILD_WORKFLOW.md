@@ -468,3 +468,11 @@ code caches are not rewritten or deleted.
 This isolation is specific to the Official profile; Momentum retains its existing
 build behavior. The selected composer target is preserved across status polling;
 only explicitly selecting a saved run loads that run's target into the composer.
+
+### Integrated counter test
+
+The [integrated harness](INTEGRATED_HARNESS.md) connects the tuned model's Official
+build to the existing hardware verification supervisor through an exact FAP/hash
+handoff. It keeps build/static results separate from physical acceptance and
+agent review. See that guide for the CLI, staged GPU shutdown, evidence locations
+and current recovery/repair limits.

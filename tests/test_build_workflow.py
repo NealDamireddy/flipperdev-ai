@@ -78,7 +78,7 @@ def test_qwen_endpoint_normalizes_hash_argument(monkeypatch):
         def __exit__(self,*a): pass
         def read(self,*a): return json.dumps({'choices':[{'message':{'tool_calls':[{'id':'1','function':{'name':'patch_file','arguments':json.dumps({'expected_sha256':'a'*64})}}]},'finish_reason':'tool_calls'}]}).encode()
     def send(req,timeout): captured.update(json.loads(req.data));return Response()
-    monkeypatch.setattr('urllib.request.urlopen',send)
+    monkeypatch.setattr('flipperdev.harness.chat_endpoint.open_endpoint',send)
     result=ChatEndpointAdapter('https://example.invalid/v1','tuned',qwen=True).generate_turn(ModelTurnRequest(messages=[ConversationMessage(role=Role.USER,content='fix')]))
     assert result.tool_calls[0].arguments['expected_sha256']=='a'*64
     assert captured['chat_template_kwargs']=={'enable_thinking':False}
@@ -148,10 +148,11 @@ def test_workflow_write_tool_describes_guarded_edit_contract(executor):
 def test_cloud_http_error_preserves_diagnostic_status(monkeypatch):
     import io,urllib.error
     def fail(*args,**kwargs):raise urllib.error.HTTPError('https://example.invalid',503,'unavailable',{},io.BytesIO(b'{"error":"worker stopped"}'))
-    monkeypatch.setattr('urllib.request.urlopen',fail)
+    monkeypatch.setattr('flipperdev.harness.chat_endpoint.open_endpoint',fail)
     response=ChatEndpointAdapter('https://example.invalid/v1','tuned').generate_turn(ModelTurnRequest(messages=[]))
     assert response.termination_reason==TerminationReason.PROVIDER_ERROR
-    assert 'HTTP 503' in response.error_detail and 'worker stopped' in response.error_detail
+    assert response.error_detail == 'HTTP 503'
+    assert 'worker stopped' not in response.model_dump_json()
 
 
 def test_draw_oracle_rejects_unprotected_read_after_unlock(tmp_path):

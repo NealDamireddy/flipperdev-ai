@@ -1,0 +1,8 @@
+{
+  "state": "stopped",
+  "pid": 83820,
+  "cap": 10,
+  "job_state": "JOB_STATE_CANCELLED",
+  "estimated_usd": 2.759843920718519,
+  "job_name": "projects/858144719257/locations/us-central1/customJobs/4062488283999895552"
+}

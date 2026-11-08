@@ -6,11 +6,11 @@ import shutil
 from pathlib import Path
 import uuid
 from .state import ROOT, read, save, event
+from .inference import configured_inference, validate_inference, check_ready, api_key
 from flipperdev.harness.agent_loop import AgentBudgetConfig, CodingTaskSpec, FlipperCodingAgent
 from flipperdev.harness.behavior import BehaviorSuite
 from flipperdev.harness.controller import ControllerWorkflowExecutor
 from flipperdev.harness.chat_endpoint import ChatEndpointAdapter
-from flipperdev.harness.codex_subscription import CodexSubscriptionAdapter
 from flipperdev.harness.model_contract import ModelTurnRequest, ConversationMessage, Role, TerminationReason
 
 from flipperdev.verification.build_profiles import configured_target, require_artifact_profile
@@ -51,10 +51,14 @@ def select_headers(prompt, sdk_state_dir=None):
     return selected or ['furi/furi.h']
 
 def run(directory):
-    config=read(directory/'config.json'); workspace=directory/'workspace';evidence=directory/'evidence'
+    directory=Path(directory)
+    workspace=directory/'workspace';evidence=directory/'evidence'
     save(directory/'status.json',{'state':'running','pid':os.getpid()})
     event(directory,'Preparing controller, pinned SDK and source context')
     try:
+        if (directory/'cancel').exists():
+            save(directory/'status.json',{'state':'stopped','pid':os.getpid()});return
+        config=read(directory/'config.json')
         target=config.get('build_target') or configured_target()
         selected_target=configured_target(target['build_profile'])
         if target != selected_target: raise ValueError('Configured SDK target changed since run creation')
@@ -78,15 +82,26 @@ def run(directory):
             save(directory/'build_target.json',{'target':target,'sdk_identity':sdk_identity})
         finally: probe.close()
         task=task.model_copy(update={'user_prompt':task.user_prompt+'\nBuild target: '+target['build_profile']+' API '+target['api_version']+'. Retrieval examples are Momentum references; selected SDK headers are authoritative.'})
-        model=JournalAdapter('http://127.0.0.1:8766/v1','flipper-tuned',qwen=True,timeout=650);model.directory=directory
+        inference=validate_inference(config.get('inference') or configured_inference())
+        readiness=check_ready(inference)
+        save(directory/'worker_inference_readiness.json',readiness)
+        if not readiness['ready']: raise RuntimeError(readiness['error'])
+        if (directory/'cancel').exists():
+            save(directory/'status.json',{'state':'stopped','pid':os.getpid()});return
+        model=JournalAdapter(inference['base_url'],inference['model_id'],api_key=api_key(inference),qwen=inference['qwen'],timeout=650);model.directory=directory
         event(directory,'Planning application structure')
         plan=model.generate_turn(ModelTurnRequest(messages=[ConversationMessage(role=Role.SYSTEM,content='Write a concise implementation plan for a Flipper C application. No code or tools. Identify required SDK APIs, event semantics, resource cleanup and tests. At most 350 words.'),ConversationMessage(role=Role.USER,content=task.user_prompt)],max_output_tokens=768))
         save(directory/'plan.json',plan.model_dump(mode='json'))
         if (directory/'cancel').exists():
             save(directory/'status.json',{'state':'stopped','pid':os.getpid()});return
         if plan.termination_reason==TerminationReason.PROVIDER_ERROR: raise RuntimeError('Planning endpoint failed: '+str(plan.error_detail))
+        if plan.termination_reason!=TerminationReason.COMPLETE or plan.tool_calls:
+            raise RuntimeError('Planning endpoint returned an incomplete or invalid plan: '+plan.termination_reason.value)
         task=task.model_copy(update={'user_prompt':task.user_prompt+'\nAdvisory implementation plan (verify API names against SDK):\n'+plan.assistant_text[:6000]})
-        frontier=CodexSubscriptionAdapter(executable=os.environ.get('FLIPPER_CODEX_BIN')) if config['frontier'] else None
+        frontier=None
+        if config.get('frontier',False):
+            from flipperdev.harness.codex_subscription import CodexSubscriptionAdapter
+            frontier=CodexSubscriptionAdapter(executable=os.environ.get('FLIPPER_CODEX_BIN'))
         factory=partial(ProgressExecutor,app_id='studio_'+config['id'][:12],behavior_suite=suite,evidence_dir=evidence,frontier=frontier,expected_sdk_identity=sdk_identity,build_profile=target['build_profile'],ufbt_state_dir=Path(target['sdk_state_dir']))
         agent=FlipperCodingAgent(model,budget=AgentBudgetConfig(max_iterations=12,max_total_tokens=128000),executor_factory=factory,enable_rag=True,use_dense_rag=False,should_stop=lambda:(directory/'cancel').exists())
         result=agent.run_task(task,workspace,evidence)
@@ -103,6 +118,21 @@ def run(directory):
         state='passed' if result.verified_success else 'stopped'
         event(directory,'Run '+state+'; behavior '+('tested against gauge contract' if suite else 'not tested'))
         save(directory/'status.json',{'state':state,'pid':os.getpid(),'behavior_tested':bool(suite),'verified_success':result.verified_success})
+        hardware_config = config.get('hardware_verification')
+        if result.verified_success and hardware_config:
+            from .verification import prepare_request, launch_verification, run as run_verification
+            from .repair import validate_policy
+            if hardware_config.get('confirm_hardware') is not True:
+                raise ValueError('Automatic hardware execution requires explicit authorization')
+            if (directory/'cancel').exists():
+                save(directory/'status.json',{'state':'stopped','pid':os.getpid()});return
+            frozen_baseline = Path(hardware_config['baseline_path'])
+            if hardware_config.get('baseline_sha256') and hashlib.sha256(frozen_baseline.read_bytes()).hexdigest() != hardware_config['baseline_sha256']:
+                raise ValueError('Submitted immutable hardware baseline changed')
+            prepare_request(directory, {'baseline_path': hardware_config['baseline_path'],
+                'repair_policy': validate_policy(hardware_config.get('repair_policy'))})
+            launch_verification(directory, {'confirm_hardware': True})
+            run_verification(directory)
     except Exception as exc:
         event(directory,type(exc).__name__+': '+str(exc))
         save(directory/'status.json',{'state':'error','error':str(exc),'pid':os.getpid()})

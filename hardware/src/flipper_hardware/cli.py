@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from .build import build_app
@@ -23,6 +24,14 @@ from .verification import validate_spec, verify
 class JsonParser(argparse.ArgumentParser):
     def error(self, message):
         raise ValueError(message)
+
+
+def _reasoning_provider(args):
+    from .reasoning import ChatEndpointProvider, CodexProvider
+    if args.provider == "chat-endpoint":
+        return ChatEndpointProvider(args.base_url, model=args.model or "flipper-tuned",
+                                    api_key=os.environ.get("FLIPPER_MODEL_API_KEY"))
+    return CodexProvider(executable=args.codex, model=args.model or DEFAULT_MODEL)
 
 
 def _parser():
@@ -105,8 +114,10 @@ def _parser():
     ):
         command = sub.add_parser(name, help=help_text)
         command.add_argument("controller_dir", type=Path)
+        command.add_argument("--provider", choices=("codex", "chat-endpoint"), default="codex")
+        command.add_argument("--base-url", default="http://127.0.0.1:8766/v1")
         command.add_argument("--codex", default="codex", help="Codex CLI executable")
-        command.add_argument("--model", default=DEFAULT_MODEL)
+        command.add_argument("--model", help="Model identifier; defaults to flipper-tuned for chat-endpoint")
         command.add_argument("--port")
         command.add_argument("--timeout", type=float, default=5, help="timeout for individual device operations")
     supervisor_create = sub.add_parser("supervisor-create", help="freeze an objective for autonomous contract authoring and review")
@@ -123,8 +134,10 @@ def _parser():
     ):
         command = sub.add_parser(name, help=help_text)
         command.add_argument("supervisor_dir", type=Path)
+        command.add_argument("--provider", choices=("codex", "chat-endpoint"), default="codex")
+        command.add_argument("--base-url", default="http://127.0.0.1:8766/v1")
         command.add_argument("--codex", default="codex", help="Codex CLI executable")
-        command.add_argument("--model", default=DEFAULT_MODEL)
+        command.add_argument("--model", help="Model identifier; defaults to flipper-tuned for chat-endpoint")
         command.add_argument("--port")
         command.add_argument("--timeout", type=float, default=5)
     return parser
@@ -233,10 +246,8 @@ def main(argv=None):
         elif args.operation == "controller-status":
             result = controller_status(args.controller_dir)
         elif args.operation in ("controller-run", "controller-resume"):
-            from .reasoning import CodexProvider
-
             operation = resume_controller if args.operation == "controller-resume" else run_controller
-            result = operation(args.controller_dir, provider=CodexProvider(executable=args.codex, model=args.model),
+            result = operation(args.controller_dir, provider=_reasoning_provider(args),
                                port=args.port, timeout=args.timeout)
         elif args.operation == "supervisor-create":
             result = create_supervisor(args.objective, args.supervisor_dir, ufbt=args.ufbt, sdk_dir=args.sdk_dir,
@@ -244,10 +255,8 @@ def main(argv=None):
         elif args.operation == "supervisor-status":
             result = supervisor_status(args.supervisor_dir)
         elif args.operation in ("supervisor-run", "supervisor-resume"):
-            from .reasoning import CodexProvider
-
             operation = resume_supervisor if args.operation == "supervisor-resume" else run_supervisor
-            result = operation(args.supervisor_dir, provider=CodexProvider(executable=args.codex, model=args.model),
+            result = operation(args.supervisor_dir, provider=_reasoning_provider(args),
                                port=args.port, timeout=args.timeout)
         elif args.operation == "build":
             result = build_app(args.project, args.ufbt, args.sdk_dir, args.evidence_dir, timeout=args.timeout)

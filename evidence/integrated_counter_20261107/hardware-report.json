@@ -1,0 +1,6096 @@
+{
+  "status": "PASS",
+  "test_verdict": "PASS",
+  "phase": "finished",
+  "started": {
+    "wall": "2026-11-08T01:48:56.932740+00:00",
+    "monotonic_ns": 1091539404239958
+  },
+  "device": {
+    "format.major": "3",
+    "format.minor": "3",
+    "hardware.model": "Flipper Zero",
+    "hardware.uid": "7B99520127E18000",
+    "hardware.otp.ver": "2",
+    "hardware.timestamp": "1698116983",
+    "hardware.ver": "12",
+    "hardware.target": "7",
+    "hardware.body": "9",
+    "hardware.connect": "6",
+    "hardware.display": "1",
+    "hardware.color": "2",
+    "hardware.region.builtin": "4",
+    "hardware.region.provisioned": "US",
+    "hardware.name": "Risamipl",
+    "firmware.commit.hash": "9e810dc3",
+    "firmware.commit.dirty": "false",
+    "firmware.branch.name": "1.5.1",
+    "firmware.branch.num": "0",
+    "firmware.version": "1.5.1",
+    "firmware.build.date": "15-10-2026",
+    "firmware.target": "7",
+    "firmware.api.major": "88",
+    "firmware.api.minor": "2",
+    "firmware.origin.fork": "Official",
+    "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+    "radio.alive": "true",
+    "radio.mode": "Stack",
+    "radio.fus.major": "1",
+    "radio.fus.minor": "2",
+    "radio.fus.sub": "0",
+    "radio.fus.sram2b": "16K",
+    "radio.fus.sram2a": "0K",
+    "radio.fus.flash": "24K",
+    "radio.stack.type": "3",
+    "radio.stack.major": "1",
+    "radio.stack.minor": "20",
+    "radio.stack.sub": "0",
+    "radio.stack.branch": "0",
+    "radio.stack.release": "2",
+    "radio.stack.sram2b": "19K",
+    "radio.stack.sram2a": "14K",
+    "radio.stack.sram1": "0K",
+    "radio.stack.flash": "116K",
+    "radio.ble.mac": "7B995227E180",
+    "enclave.keys.valid": "10",
+    "enclave.valid": "true",
+    "system.debug": "0",
+    "system.lock": "0",
+    "system.orient": "0",
+    "system.sleep.legacy": "0",
+    "system.stealth": "0",
+    "system.heap.track": "0",
+    "system.boot": "0",
+    "system.locale.time": "0",
+    "system.locale.date": "0",
+    "system.locale.unit": "0",
+    "system.log.level": "0",
+    "protobuf.version.major": "0",
+    "protobuf.version.minor": "25"
+  },
+  "setup": {
+    "fixture_roots": [],
+    "loader": {
+      "status": "ok",
+      "command": "loader info",
+      "output": "No application is running",
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0006-cli.bin",
+        "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+        "bytes": 45
+      },
+      "started_at": "2026-11-08T01:48:57.901401+00:00",
+      "elapsed_seconds": 0.007487624883651733,
+      "prompt_seen": true,
+      "parsed": {
+        "application": null
+      }
+    },
+    "remote": {
+      "path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+      "entry": null,
+      "absent": true,
+      "command_id": 3,
+      "rpc_status": 7
+    },
+    "install_intent": {
+      "path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+      "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681"
+    },
+    "install": {
+      "status": "ok",
+      "local_path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/install.fap",
+      "remote_path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+      "bytes": 2792,
+      "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+      "remote_md5": "e0cd4b59eaef6041611bf1700dce6878",
+      "verified": true,
+      "application": "Integration Counter",
+      "command_id": 6,
+      "rpc_status": 0,
+      "at": "2026-11-08T01:48:58.004071+00:00"
+    },
+    "owned_fixture_roots": [],
+    "launch_intents": [
+      {
+        "status": "OK",
+        "remote": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+        "application": "Integration Counter",
+        "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+        "receipt": {
+          "status": "ok",
+          "remote_path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+          "application": "Integration Counter",
+          "remote_md5": "e0cd4b59eaef6041611bf1700dce6878",
+          "installed_this_session": true,
+          "command_id": 4,
+          "rpc_status": 0,
+          "loader_before": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "No application is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0010-cli.bin",
+              "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+              "bytes": 45
+            },
+            "started_at": "2026-11-08T01:48:58.073510+00:00",
+            "elapsed_seconds": 0.007190915988758206,
+            "prompt_seen": true,
+            "parsed": {
+              "application": null
+            }
+          },
+          "loader_after": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "Application \"Integration Counter\" is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0013-cli.bin",
+              "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+              "bytes": 64
+            },
+            "started_at": "2026-11-08T01:48:58.189571+00:00",
+            "elapsed_seconds": 0.005552582908421755,
+            "prompt_seen": true,
+            "parsed": {
+              "application": "Integration Counter"
+            }
+          },
+          "at": "2026-11-08T01:48:58.195382+00:00"
+        }
+      },
+      {
+        "status": "OK",
+        "remote": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+        "application": "Integration Counter",
+        "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+        "receipt": {
+          "status": "ok",
+          "remote_path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+          "application": "Integration Counter",
+          "remote_md5": "e0cd4b59eaef6041611bf1700dce6878",
+          "installed_this_session": true,
+          "command_id": 4,
+          "rpc_status": 0,
+          "loader_before": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "No application is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0109-cli.bin",
+              "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+              "bytes": 45
+            },
+            "started_at": "2026-11-08T01:49:03.710367+00:00",
+            "elapsed_seconds": 0.005155124934390187,
+            "prompt_seen": true,
+            "parsed": {
+              "application": null
+            }
+          },
+          "loader_after": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "Application \"Integration Counter\" is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0112-cli.bin",
+              "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+              "bytes": 64
+            },
+            "started_at": "2026-11-08T01:49:03.835824+00:00",
+            "elapsed_seconds": 0.0066630421206355095,
+            "prompt_seen": true,
+            "parsed": {
+              "application": "Integration Counter"
+            }
+          },
+          "at": "2026-11-08T01:49:03.842522+00:00"
+        },
+        "closed": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "args": {
+        "remote": "/ext/apps/Tools/hw_verify_integration_counter.fap"
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:58.010357+00:00",
+        "monotonic_ns": 1091540481869166
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+        "application": "Integration Counter",
+        "remote_md5": "e0cd4b59eaef6041611bf1700dce6878",
+        "installed_this_session": true,
+        "command_id": 4,
+        "rpc_status": 0,
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0010-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-08T01:48:58.073510+00:00",
+          "elapsed_seconds": 0.007190915988758206,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0013-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:48:58.189571+00:00",
+          "elapsed_seconds": 0.005552582908421755,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        },
+        "at": "2026-11-08T01:48:58.195382+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:58.199251+00:00",
+        "monotonic_ns": 1091540670758875
+      },
+      "artifacts": [
+        {
+          "path": "0008-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0009-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        },
+        {
+          "path": "0010-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        },
+        {
+          "path": "0011-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0012-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0013-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:58.206120+00:00",
+        "monotonic_ns": 1091540677638291
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:58.462124+00:00",
+        "monotonic_ns": 1091540933634791
+      },
+      "artifacts": []
+    },
+    {
+      "id": "zero",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:48:58.465759+00:00",
+        "monotonic_ns": 1091540937254833
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/zero.png",
+        "sha256": "612f7db8dde2d626e68ec0c8a838599932bf1aa5a9e12f891df04766522de32c",
+        "bytes": 257,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0015-framebuffer.bin",
+          "sha256": "c3da855538fd1e3aa1806fb0a936e21009eaffd7e7cd885c6d1e68545dda9c51",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:48:58.514675+00:00",
+        "command_id": 4,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:58.602588+00:00",
+        "monotonic_ns": 1091541074086000
+      },
+      "artifacts": [
+        {
+          "path": "0014-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0015-framebuffer.bin",
+          "sha256": "c3da855538fd1e3aa1806fb0a936e21009eaffd7e7cd885c6d1e68545dda9c51",
+          "size": 1024
+        },
+        {
+          "path": "0016-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0017-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0018-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0019-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0020-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "zero.png",
+          "sha256": "612f7db8dde2d626e68ec0c8a838599932bf1aa5a9e12f891df04766522de32c",
+          "size": 257
+        }
+      ]
+    },
+    {
+      "id": "increment",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:58.606141+00:00",
+        "monotonic_ns": 1091541077635958
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:48:58.712596+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:58.712609+00:00",
+        "monotonic_ns": 1091541184102416
+      },
+      "artifacts": [
+        {
+          "path": "0021-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0022-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0023-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0024-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0025-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "settle_one",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:58.716613+00:00",
+        "monotonic_ns": 1091541188110208
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:58.973501+00:00",
+        "monotonic_ns": 1091541445011375
+      },
+      "artifacts": []
+    },
+    {
+      "id": "one",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:48:58.979575+00:00",
+        "monotonic_ns": 1091541451072125
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/one.png",
+        "sha256": "6ecbb1c7e1b133e815517a2cc345fcf6dd901a0f60385dfd122a7c8040210206",
+        "bytes": 260,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0026-framebuffer.bin",
+          "sha256": "09c12591fb470fb8d0f87a8e270914faffc97abaf9df6cf280d08355c0c9f62e",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:48:59.003254+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.091795+00:00",
+        "monotonic_ns": 1091541563296791
+      },
+      "artifacts": [
+        {
+          "path": "0026-framebuffer.bin",
+          "sha256": "09c12591fb470fb8d0f87a8e270914faffc97abaf9df6cf280d08355c0c9f62e",
+          "size": 1024
+        },
+        {
+          "path": "0027-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0028-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0029-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0030-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0031-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "one.png",
+          "sha256": "6ecbb1c7e1b133e815517a2cc345fcf6dd901a0f60385dfd122a7c8040210206",
+          "size": 260
+        }
+      ]
+    },
+    {
+      "id": "unrelated_key",
+      "action": "press",
+      "args": {
+        "key": "up",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:59.101168+00:00",
+        "monotonic_ns": 1091541572662958
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "up",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:48:59.204595+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.204615+00:00",
+        "monotonic_ns": 1091541676108125
+      },
+      "artifacts": [
+        {
+          "path": "0032-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0033-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0034-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0035-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0036-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "settle_unchanged",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:59.213890+00:00",
+        "monotonic_ns": 1091541685394083
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.477328+00:00",
+        "monotonic_ns": 1091541948842291
+      },
+      "artifacts": []
+    },
+    {
+      "id": "unchanged",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:48:59.484938+00:00",
+        "monotonic_ns": 1091541956435875
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/unchanged.png",
+        "sha256": "6ecbb1c7e1b133e815517a2cc345fcf6dd901a0f60385dfd122a7c8040210206",
+        "bytes": 260,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0037-framebuffer.bin",
+          "sha256": "09c12591fb470fb8d0f87a8e270914faffc97abaf9df6cf280d08355c0c9f62e",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:48:59.506863+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.509245+00:00",
+        "monotonic_ns": 1091541980743750
+      },
+      "artifacts": [
+        {
+          "path": "0037-framebuffer.bin",
+          "sha256": "09c12591fb470fb8d0f87a8e270914faffc97abaf9df6cf280d08355c0c9f62e",
+          "size": 1024
+        },
+        {
+          "path": "unchanged.png",
+          "sha256": "6ecbb1c7e1b133e815517a2cc345fcf6dd901a0f60385dfd122a7c8040210206",
+          "size": 260
+        }
+      ]
+    },
+    {
+      "id": "count_2_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:59.513890+00:00",
+        "monotonic_ns": 1091541985381916
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:48:59.632577+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.632591+00:00",
+        "monotonic_ns": 1091542104082875
+      },
+      "artifacts": [
+        {
+          "path": "0038-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0039-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0040-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0041-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0042-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0043-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_2_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:59.636939+00:00",
+        "monotonic_ns": 1091542108432625
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.898567+00:00",
+        "monotonic_ns": 1091542370087916
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_2",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:48:59.903096+00:00",
+        "monotonic_ns": 1091542374589291
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_2.png",
+        "sha256": "d1204747bccb0d7444ffc2609e3d764158db53fa87b363f9196c405ce5ed8c1b",
+        "bytes": 267,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0044-framebuffer.bin",
+          "sha256": "89ed970600317898c8ef6c6093b3909af9edf66f86fff1f362d1b717dc4f826b",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:48:59.925285+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:48:59.927251+00:00",
+        "monotonic_ns": 1091542398745041
+      },
+      "artifacts": [
+        {
+          "path": "0044-framebuffer.bin",
+          "sha256": "89ed970600317898c8ef6c6093b3909af9edf66f86fff1f362d1b717dc4f826b",
+          "size": 1024
+        },
+        {
+          "path": "count_2.png",
+          "sha256": "d1204747bccb0d7444ffc2609e3d764158db53fa87b363f9196c405ce5ed8c1b",
+          "size": 267
+        }
+      ]
+    },
+    {
+      "id": "count_3_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:48:59.931479+00:00",
+        "monotonic_ns": 1091542402970958
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:00.048722+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.048762+00:00",
+        "monotonic_ns": 1091542520253875
+      },
+      "artifacts": [
+        {
+          "path": "0045-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0046-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0047-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0048-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0049-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0050-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_3_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:00.055298+00:00",
+        "monotonic_ns": 1091542526791125
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.310174+00:00",
+        "monotonic_ns": 1091542781688458
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_3",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:00.322332+00:00",
+        "monotonic_ns": 1091542793838875
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_3.png",
+        "sha256": "60a93b12010de66459d2095f6aebc02484e239d1d616f34969fc5564a8b60958",
+        "bytes": 267,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0051-framebuffer.bin",
+          "sha256": "30e1047bfb72e9a0e7729ec602207696185e41e5108f27e7df46447f077536d5",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:00.350965+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.354026+00:00",
+        "monotonic_ns": 1091542825523500
+      },
+      "artifacts": [
+        {
+          "path": "0051-framebuffer.bin",
+          "sha256": "30e1047bfb72e9a0e7729ec602207696185e41e5108f27e7df46447f077536d5",
+          "size": 1024
+        },
+        {
+          "path": "count_3.png",
+          "sha256": "60a93b12010de66459d2095f6aebc02484e239d1d616f34969fc5564a8b60958",
+          "size": 267
+        }
+      ]
+    },
+    {
+      "id": "count_4_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:00.364575+00:00",
+        "monotonic_ns": 1091542836065333
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:00.484618+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.484654+00:00",
+        "monotonic_ns": 1091542956145666
+      },
+      "artifacts": [
+        {
+          "path": "0052-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0053-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0054-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0055-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0056-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0057-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_4_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:00.495021+00:00",
+        "monotonic_ns": 1091542966512916
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.756123+00:00",
+        "monotonic_ns": 1091543227648250
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_4",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:00.763827+00:00",
+        "monotonic_ns": 1091543235321250
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_4.png",
+        "sha256": "c59f63d92e6a140c1586e807d33373c4db63b46b83ca37cdd6a824cb68f18a71",
+        "bytes": 270,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0058-framebuffer.bin",
+          "sha256": "0750a62bab3e05ce5c149c2a2598762a39863935fd839d426836dd48ac8fcfa0",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:00.785931+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.789246+00:00",
+        "monotonic_ns": 1091543260739875
+      },
+      "artifacts": [
+        {
+          "path": "0058-framebuffer.bin",
+          "sha256": "0750a62bab3e05ce5c149c2a2598762a39863935fd839d426836dd48ac8fcfa0",
+          "size": 1024
+        },
+        {
+          "path": "count_4.png",
+          "sha256": "c59f63d92e6a140c1586e807d33373c4db63b46b83ca37cdd6a824cb68f18a71",
+          "size": 270
+        }
+      ]
+    },
+    {
+      "id": "count_5_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:00.796844+00:00",
+        "monotonic_ns": 1091543268334500
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:00.930552+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:00.930571+00:00",
+        "monotonic_ns": 1091543402060041
+      },
+      "artifacts": [
+        {
+          "path": "0059-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0060-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0061-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0062-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0063-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0064-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_5_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:00.937520+00:00",
+        "monotonic_ns": 1091543409012750
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:01.198785+00:00",
+        "monotonic_ns": 1091543670313958
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_5",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:01.216122+00:00",
+        "monotonic_ns": 1091543687628166
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_5.png",
+        "sha256": "3764c501fc48aa545925d466d917d6459d85615a3f512e0132810e624fae1968",
+        "bytes": 268,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0065-framebuffer.bin",
+          "sha256": "3cd248fbb083793fecf2d2a14a37c5092efeded78a928255a5f8a271b9e3bc42",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:01.245269+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:01.249875+00:00",
+        "monotonic_ns": 1091543721370875
+      },
+      "artifacts": [
+        {
+          "path": "0065-framebuffer.bin",
+          "sha256": "3cd248fbb083793fecf2d2a14a37c5092efeded78a928255a5f8a271b9e3bc42",
+          "size": 1024
+        },
+        {
+          "path": "count_5.png",
+          "sha256": "3764c501fc48aa545925d466d917d6459d85615a3f512e0132810e624fae1968",
+          "size": 268
+        }
+      ]
+    },
+    {
+      "id": "count_6_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:01.258273+00:00",
+        "monotonic_ns": 1091543729761083
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:01.375601+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:01.375625+00:00",
+        "monotonic_ns": 1091543847114166
+      },
+      "artifacts": [
+        {
+          "path": "0066-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0067-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0068-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0069-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0070-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0071-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_6_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:01.386969+00:00",
+        "monotonic_ns": 1091543858458291
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:01.648564+00:00",
+        "monotonic_ns": 1091544120075083
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_6",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:01.657155+00:00",
+        "monotonic_ns": 1091544128644375
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_6.png",
+        "sha256": "8136f2fc59e6bb6aebd6f7dd5edc93383aae5435b0fc1a9998e77866258733bc",
+        "bytes": 266,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0072-framebuffer.bin",
+          "sha256": "9685d77a0e4cc2f9c4b13fdd954a70609eff811ab2ac9ff1eb3eb8282aefcfc6",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:01.682915+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:01.687910+00:00",
+        "monotonic_ns": 1091544159400500
+      },
+      "artifacts": [
+        {
+          "path": "0072-framebuffer.bin",
+          "sha256": "9685d77a0e4cc2f9c4b13fdd954a70609eff811ab2ac9ff1eb3eb8282aefcfc6",
+          "size": 1024
+        },
+        {
+          "path": "count_6.png",
+          "sha256": "8136f2fc59e6bb6aebd6f7dd5edc93383aae5435b0fc1a9998e77866258733bc",
+          "size": 266
+        }
+      ]
+    },
+    {
+      "id": "count_7_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:01.698282+00:00",
+        "monotonic_ns": 1091544169769958
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:01.830590+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:01.830628+00:00",
+        "monotonic_ns": 1091544302116708
+      },
+      "artifacts": [
+        {
+          "path": "0073-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0074-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0075-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0076-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0077-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0078-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_7_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:01.845187+00:00",
+        "monotonic_ns": 1091544316682666
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:02.106286+00:00",
+        "monotonic_ns": 1091544577785833
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_7",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:02.114615+00:00",
+        "monotonic_ns": 1091544586103291
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_7.png",
+        "sha256": "1d363f7b4aaea5e9b793310111f08c3831d5fee1f83b5f59712a678eda406384",
+        "bytes": 264,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0079-framebuffer.bin",
+          "sha256": "946ead0934c2f43a0b70928e1f93df5fd03e3da06f70bb69caef52362ecc99d8",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:02.137649+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:02.142086+00:00",
+        "monotonic_ns": 1091544613574166
+      },
+      "artifacts": [
+        {
+          "path": "0079-framebuffer.bin",
+          "sha256": "946ead0934c2f43a0b70928e1f93df5fd03e3da06f70bb69caef52362ecc99d8",
+          "size": 1024
+        },
+        {
+          "path": "count_7.png",
+          "sha256": "1d363f7b4aaea5e9b793310111f08c3831d5fee1f83b5f59712a678eda406384",
+          "size": 264
+        }
+      ]
+    },
+    {
+      "id": "count_8_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:02.150861+00:00",
+        "monotonic_ns": 1091544622347250
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:02.277600+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:02.277630+00:00",
+        "monotonic_ns": 1091544749118083
+      },
+      "artifacts": [
+        {
+          "path": "0080-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0081-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0082-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0083-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0084-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0085-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_8_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:02.293114+00:00",
+        "monotonic_ns": 1091544764602000
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:02.555969+00:00",
+        "monotonic_ns": 1091545027470416
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_8",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:02.570674+00:00",
+        "monotonic_ns": 1091545042169625
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_8.png",
+        "sha256": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c",
+        "bytes": 242,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0086-framebuffer.bin",
+          "sha256": "3187013a69284f656c30fd0d91e7953ab732f3d4a82dc0b0aeab555effe89dc5",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:02.598879+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:02.605421+00:00",
+        "monotonic_ns": 1091545076909333
+      },
+      "artifacts": [
+        {
+          "path": "0086-framebuffer.bin",
+          "sha256": "3187013a69284f656c30fd0d91e7953ab732f3d4a82dc0b0aeab555effe89dc5",
+          "size": 1024
+        },
+        {
+          "path": "count_8.png",
+          "sha256": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c",
+          "size": 242
+        }
+      ]
+    },
+    {
+      "id": "count_9_press",
+      "action": "press",
+      "args": {
+        "key": "ok",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:02.615378+00:00",
+        "monotonic_ns": 1091545086863416
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "ok",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:02.735909+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:02.735934+00:00",
+        "monotonic_ns": 1091545207419083
+      },
+      "artifacts": [
+        {
+          "path": "0087-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0088-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0089-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0090-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0091-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0092-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "count_9_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:02.748120+00:00",
+        "monotonic_ns": 1091545219606208
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:03.013111+00:00",
+        "monotonic_ns": 1091545484617333
+      },
+      "artifacts": []
+    },
+    {
+      "id": "count_9",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:03.027729+00:00",
+        "monotonic_ns": 1091545499217916
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/count_9.png",
+        "sha256": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c",
+        "bytes": 242,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0093-framebuffer.bin",
+          "sha256": "3187013a69284f656c30fd0d91e7953ab732f3d4a82dc0b0aeab555effe89dc5",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:03.056096+00:00",
+        "command_id": 7,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:03.062409+00:00",
+        "monotonic_ns": 1091545533898083
+      },
+      "artifacts": [
+        {
+          "path": "0093-framebuffer.bin",
+          "sha256": "3187013a69284f656c30fd0d91e7953ab732f3d4a82dc0b0aeab555effe89dc5",
+          "size": 1024
+        },
+        {
+          "path": "count_9.png",
+          "sha256": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c",
+          "size": 242
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "action": "press",
+      "args": {
+        "key": "back",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:03.072579+00:00",
+        "monotonic_ns": 1091545544063041
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:03.264655+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:03.264685+00:00",
+        "monotonic_ns": 1091545736169375
+      },
+      "artifacts": [
+        {
+          "path": "0094-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0095-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0096-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0097-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0098-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0099-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0100-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0101-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0102-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0103-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "settle_exit",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:03.281940+00:00",
+        "monotonic_ns": 1091545753427750
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:03.548530+00:00",
+        "monotonic_ns": 1091546020044458
+      },
+      "artifacts": []
+    },
+    {
+      "id": "idle",
+      "action": "command",
+      "args": {
+        "name": "loader_info"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:03.571024+00:00",
+        "monotonic_ns": 1091546042515833
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0105-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-08T01:49:03.601696+00:00",
+        "elapsed_seconds": 0.004867332987487316,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:03.606574+00:00",
+        "monotonic_ns": 1091546078060541
+      },
+      "artifacts": [
+        {
+          "path": "0104-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0105-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        }
+      ]
+    },
+    {
+      "id": "relaunch",
+      "action": "launch",
+      "args": {
+        "remote": "/ext/apps/Tools/hw_verify_integration_counter.fap"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:03.618214+00:00",
+        "monotonic_ns": 1091546089695958
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "remote_path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+        "application": "Integration Counter",
+        "remote_md5": "e0cd4b59eaef6041611bf1700dce6878",
+        "installed_this_session": true,
+        "command_id": 4,
+        "rpc_status": 0,
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0109-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-08T01:49:03.710367+00:00",
+          "elapsed_seconds": 0.005155124934390187,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0112-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:49:03.835824+00:00",
+          "elapsed_seconds": 0.0066630421206355095,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        },
+        "at": "2026-11-08T01:49:03.842522+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:03.856221+00:00",
+        "monotonic_ns": 1091546327757125
+      },
+      "artifacts": [
+        {
+          "path": "0106-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0107-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0108-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        },
+        {
+          "path": "0109-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        },
+        {
+          "path": "0110-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0111-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0112-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        }
+      ]
+    },
+    {
+      "id": "settle_relaunch",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:03.873074+00:00",
+        "monotonic_ns": 1091546344562333
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:04.139536+00:00",
+        "monotonic_ns": 1091546611051375
+      },
+      "artifacts": []
+    },
+    {
+      "id": "reset",
+      "action": "screenshot",
+      "args": {},
+      "started": {
+        "wall": "2026-11-08T01:49:04.162764+00:00",
+        "monotonic_ns": 1091546634248833
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/reset.png",
+        "sha256": "612f7db8dde2d626e68ec0c8a838599932bf1aa5a9e12f891df04766522de32c",
+        "bytes": 257,
+        "width": 128,
+        "height": 64,
+        "orientation": 0,
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0114-framebuffer.bin",
+          "sha256": "c3da855538fd1e3aa1806fb0a936e21009eaffd7e7cd885c6d1e68545dda9c51",
+          "bytes": 1024
+        },
+        "at": "2026-11-08T01:49:04.206823+00:00",
+        "command_id": 4,
+        "rpc_status": 0
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:04.214776+00:00",
+        "monotonic_ns": 1091546686259083
+      },
+      "artifacts": [
+        {
+          "path": "0113-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0114-framebuffer.bin",
+          "sha256": "c3da855538fd1e3aa1806fb0a936e21009eaffd7e7cd885c6d1e68545dda9c51",
+          "size": 1024
+        },
+        {
+          "path": "reset.png",
+          "sha256": "612f7db8dde2d626e68ec0c8a838599932bf1aa5a9e12f891df04766522de32c",
+          "size": 257
+        }
+      ]
+    },
+    {
+      "id": "final_exit",
+      "action": "press",
+      "args": {
+        "key": "back",
+        "kind": "short"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:04.227181+00:00",
+        "monotonic_ns": 1091546698662875
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "key": "back",
+        "kind": "short",
+        "events": [
+          {
+            "event": "press",
+            "command_id": 3,
+            "rpc_status": 0
+          },
+          {
+            "event": "short",
+            "command_id": 4,
+            "rpc_status": 0
+          },
+          {
+            "event": "release",
+            "command_id": 5,
+            "rpc_status": 0
+          }
+        ],
+        "at": "2026-11-08T01:49:04.344330+00:00"
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:04.344353+00:00",
+        "monotonic_ns": 1091546815836166
+      },
+      "artifacts": [
+        {
+          "path": "0115-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0116-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0117-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        },
+        {
+          "path": "0118-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0119-cli.bin",
+          "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+          "size": 64
+        },
+        {
+          "path": "0120-rpc-echo.bin",
+          "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+          "size": 19
+        }
+      ]
+    },
+    {
+      "id": "final_settle",
+      "action": "wait",
+      "args": {
+        "seconds": 0.25
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:04.360794+00:00",
+        "monotonic_ns": 1091546832277708
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "seconds": 0.25
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:04.627288+00:00",
+        "monotonic_ns": 1091547098805416
+      },
+      "artifacts": []
+    },
+    {
+      "id": "final_idle",
+      "action": "command",
+      "args": {
+        "name": "loader_info"
+      },
+      "started": {
+        "wall": "2026-11-08T01:49:04.651493+00:00",
+        "monotonic_ns": 1091547122977333
+      },
+      "status": "OK",
+      "result": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0122-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-08T01:49:04.681582+00:00",
+        "elapsed_seconds": 0.004775207955390215,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      },
+      "finished": {
+        "wall": "2026-11-08T01:49:04.686365+00:00",
+        "monotonic_ns": 1091547157846041
+      },
+      "artifacts": [
+        {
+          "path": "0121-rpc-return.bin",
+          "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+          "size": 5
+        },
+        {
+          "path": "0122-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "size": 45
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "step": "zero",
+      "check": "pixels",
+      "expected": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 255
+        },
+        {
+          "x": 4,
+          "y": 35,
+          "value": 0
+        }
+      ],
+      "checked": {
+        "wall": "2026-11-08T01:48:58.605484+00:00",
+        "monotonic_ns": 1091541076983416
+      },
+      "status": "PASS",
+      "observed": [
+        {
+          "x": 9,
+          "y": 40,
+          "rgb": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 4,
+          "y": 35,
+          "rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "step": "zero",
+      "check": "counter_count",
+      "expected": 0,
+      "checked": {
+        "wall": "2026-11-08T01:48:58.605959+00:00",
+        "monotonic_ns": 1091541077455791
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "one",
+      "check": "pixels",
+      "expected": [
+        {
+          "x": 9,
+          "y": 40,
+          "value": 0
+        },
+        {
+          "x": 24,
+          "y": 40,
+          "value": 255
+        }
+      ],
+      "checked": {
+        "wall": "2026-11-08T01:48:59.100664+00:00",
+        "monotonic_ns": 1091541572176500
+      },
+      "status": "PASS",
+      "observed": [
+        {
+          "x": 9,
+          "y": 40,
+          "rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 24,
+          "y": 40,
+          "rgb": [
+            255,
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "step": "one",
+      "check": "counter_count",
+      "expected": 1,
+      "checked": {
+        "wall": "2026-11-08T01:48:59.101006+00:00",
+        "monotonic_ns": 1091541572502625
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "unchanged",
+      "check": "screen_region_equals",
+      "expected": {
+        "step": "one",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 64
+      },
+      "checked": {
+        "wall": "2026-11-08T01:48:59.513269+00:00",
+        "monotonic_ns": 1091541984761458
+      },
+      "status": "PASS",
+      "observed": {
+        "sha256": "4a493cc7ca8c9d1ca6a3171400d93c28f1e06834177d22d1b68d28fd4fc3a04c",
+        "reference_sha256": "4a493cc7ca8c9d1ca6a3171400d93c28f1e06834177d22d1b68d28fd4fc3a04c"
+      }
+    },
+    {
+      "step": "count_2",
+      "check": "counter_count",
+      "expected": 2,
+      "checked": {
+        "wall": "2026-11-08T01:48:59.931333+00:00",
+        "monotonic_ns": 1091542402824291
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_3",
+      "check": "counter_count",
+      "expected": 3,
+      "checked": {
+        "wall": "2026-11-08T01:49:00.364332+00:00",
+        "monotonic_ns": 1091542835830500
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_4",
+      "check": "counter_count",
+      "expected": 4,
+      "checked": {
+        "wall": "2026-11-08T01:49:00.796611+00:00",
+        "monotonic_ns": 1091543268104750
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_5",
+      "check": "counter_count",
+      "expected": 5,
+      "checked": {
+        "wall": "2026-11-08T01:49:01.258093+00:00",
+        "monotonic_ns": 1091543729583208
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_6",
+      "check": "counter_count",
+      "expected": 6,
+      "checked": {
+        "wall": "2026-11-08T01:49:01.698055+00:00",
+        "monotonic_ns": 1091544169543958
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_7",
+      "check": "counter_count",
+      "expected": 7,
+      "checked": {
+        "wall": "2026-11-08T01:49:02.150670+00:00",
+        "monotonic_ns": 1091544622157958
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_8",
+      "check": "counter_count",
+      "expected": 8,
+      "checked": {
+        "wall": "2026-11-08T01:49:02.615185+00:00",
+        "monotonic_ns": 1091545086673291
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "step": "count_9",
+      "check": "counter_count",
+      "expected": 8,
+      "checked": {
+        "wall": "2026-11-08T01:49:03.072387+00:00",
+        "monotonic_ns": 1091545543872791
+      },
+      "status": "PASS",
+      "observed": {
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "foreground": [
+          0,
+          0,
+          0
+        ],
+        "borders": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "centers": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "step": "idle",
+      "check": "output_equals",
+      "expected": "No application is running",
+      "checked": {
+        "wall": "2026-11-08T01:49:03.618204+00:00",
+        "monotonic_ns": 1091546089687541
+      },
+      "status": "PASS",
+      "observed": "No application is running"
+    },
+    {
+      "step": "reset",
+      "check": "screen_region_equals",
+      "expected": {
+        "step": "zero",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 64
+      },
+      "checked": {
+        "wall": "2026-11-08T01:49:04.226803+00:00",
+        "monotonic_ns": 1091546698287750
+      },
+      "status": "PASS",
+      "observed": {
+        "sha256": "bd39ab017801e0826cd4008392bd2e1a9c87b46f7180a4bf0a2047e8535835eb",
+        "reference_sha256": "bd39ab017801e0826cd4008392bd2e1a9c87b46f7180a4bf0a2047e8535835eb"
+      }
+    },
+    {
+      "step": "final_idle",
+      "check": "output_equals",
+      "expected": "No application is running",
+      "checked": {
+        "wall": "2026-11-08T01:49:04.699143+00:00",
+        "monotonic_ns": 1091547170623875
+      },
+      "status": "PASS",
+      "observed": "No application is running"
+    }
+  ],
+  "cleanup": {
+    "actions": [
+      {
+        "action": "close_app",
+        "back_events": [],
+        "loader_before": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0123-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-08T01:49:04.703665+00:00",
+          "elapsed_seconds": 0.004817875102162361,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "status": "OK"
+      },
+      {
+        "action": "uninstall",
+        "path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+        "status": "OK",
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "No application is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0124-cli.bin",
+            "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+            "bytes": 45
+          },
+          "started_at": "2026-11-08T01:49:04.716897+00:00",
+          "elapsed_seconds": 0.005656291963532567,
+          "prompt_seen": true,
+          "parsed": {
+            "application": null
+          }
+        },
+        "result": {
+          "status": "ok",
+          "remote_path": "/ext/apps/Tools/hw_verify_integration_counter.fap",
+          "removed": true,
+          "verified_absent": true,
+          "observed_before": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0127-uninstall-fap.bin",
+            "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+            "bytes": 2792
+          },
+          "command_id": 5,
+          "rpc_status": 0,
+          "at": "2026-11-08T01:49:04.799229+00:00"
+        }
+      }
+    ]
+  },
+  "cleanup_errors": [],
+  "connection": {
+    "before": "unclaimed",
+    "after": "released"
+  },
+  "session_events": [
+    {
+      "event": "claimed",
+      "at": "2026-11-08T01:48:57.665530+00:00",
+      "monotonic": 1091540.137049541,
+      "port": "/dev/cu.usbmodemflip_Risamipl1",
+      "owner_check": "lsof_clear"
+    },
+    {
+      "event": "cli_ready",
+      "at": "2026-11-08T01:48:57.832957+00:00",
+      "monotonic": 1091540.304476958,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0001-handshake.bin",
+        "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+        "bytes": 950
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:57.929848+00:00",
+      "monotonic": 1091540.40136425,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0007-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:58.064560+00:00",
+      "monotonic": 1091540.53607675,
+      "command_id": 10,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0008-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:58.101667+00:00",
+      "monotonic": 1091540.573179208,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0011-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:58.189542+00:00",
+      "monotonic": 1091540.661055458,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0012-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:58.484105+00:00",
+      "monotonic": 1091540.955610041,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0014-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:58.528966+00:00",
+      "monotonic": 1091541.000467541,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0016-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:58.550617+00:00",
+      "monotonic": 1091541.022117583,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0018-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:58.597832+00:00",
+      "monotonic": 1091541.069330541,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0019-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:58.630982+00:00",
+      "monotonic": 1091541.102484333,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0022-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:58.675962+00:00",
+      "monotonic": 1091541.147464666,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0023-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:58.698306+00:00",
+      "monotonic": 1091541.169807166,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0025-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:59.019839+00:00",
+      "monotonic": 1091541.491340291,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0027-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:59.041553+00:00",
+      "monotonic": 1091541.51306975,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0029-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:59.086837+00:00",
+      "monotonic": 1091541.558338916,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0030-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:59.128965+00:00",
+      "monotonic": 1091541.600466166,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0033-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:59.174034+00:00",
+      "monotonic": 1091541.645538458,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0034-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:59.195799+00:00",
+      "monotonic": 1091541.667298291,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0036-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:59.531732+00:00",
+      "monotonic": 1091542.003232375,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0038-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:59.552748+00:00",
+      "monotonic": 1091542.024244041,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0040-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:59.599825+00:00",
+      "monotonic": 1091542.071323583,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0041-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:59.620616+00:00",
+      "monotonic": 1091542.092112458,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0043-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:48:59.949691+00:00",
+      "monotonic": 1091542.421186958,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0045-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:48:59.970506+00:00",
+      "monotonic": 1091542.442002416,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0047-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:00.015026+00:00",
+      "monotonic": 1091542.486522875,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0048-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:00.036548+00:00",
+      "monotonic": 1091542.508046041,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0050-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:00.383717+00:00",
+      "monotonic": 1091542.855212,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0052-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:00.404793+00:00",
+      "monotonic": 1091542.876287458,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0054-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:00.448887+00:00",
+      "monotonic": 1091542.920384666,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0055-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:00.472091+00:00",
+      "monotonic": 1091542.943591958,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0057-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:00.827839+00:00",
+      "monotonic": 1091543.299335541,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0059-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:00.849064+00:00",
+      "monotonic": 1091543.320560875,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0061-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:00.894984+00:00",
+      "monotonic": 1091543.366480666,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0062-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:00.918881+00:00",
+      "monotonic": 1091543.390377791,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0064-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:01.277537+00:00",
+      "monotonic": 1091543.749025333,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0066-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:01.297736+00:00",
+      "monotonic": 1091543.769224833,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0068-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:01.342843+00:00",
+      "monotonic": 1091543.814337041,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0069-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:01.363820+00:00",
+      "monotonic": 1091543.835319166,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0071-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:01.719665+00:00",
+      "monotonic": 1091544.191155833,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0073-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:01.740934+00:00",
+      "monotonic": 1091544.212426041,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0075-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:01.784856+00:00",
+      "monotonic": 1091544.256350625,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0076-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:01.810210+00:00",
+      "monotonic": 1091544.281710958,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0078-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:02.173736+00:00",
+      "monotonic": 1091544.645227583,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0080-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:02.194717+00:00",
+      "monotonic": 1091544.66620875,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0082-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:02.243777+00:00",
+      "monotonic": 1091544.715269583,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0083-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:02.265055+00:00",
+      "monotonic": 1091544.7365555,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0085-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:02.637679+00:00",
+      "monotonic": 1091545.109168333,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0087-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:02.658676+00:00",
+      "monotonic": 1091545.1301655,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0089-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:02.702675+00:00",
+      "monotonic": 1091545.174164375,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0090-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:02.724000+00:00",
+      "monotonic": 1091545.195495166,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0092-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:03.094711+00:00",
+      "monotonic": 1091545.566198875,
+      "command_id": 8,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0094-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:03.115565+00:00",
+      "monotonic": 1091545.587050875,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0096-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:03.159783+00:00",
+      "monotonic": 1091545.631274166,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0097-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:03.185756+00:00",
+      "monotonic": 1091545.65724675,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0100-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:03.230069+00:00",
+      "monotonic": 1091545.701563166,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0101-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:03.255750+00:00",
+      "monotonic": 1091545.727243625,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0103-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:03.601683+00:00",
+      "monotonic": 1091546.073172,
+      "command_id": 6,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0104-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:03.649833+00:00",
+      "monotonic": 1091546.121320583,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0106-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:03.698838+00:00",
+      "monotonic": 1091546.170330041,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0107-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:03.735879+00:00",
+      "monotonic": 1091546.207368041,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0110-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:03.835787+00:00",
+      "monotonic": 1091546.30729325,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0111-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:04.190743+00:00",
+      "monotonic": 1091546.662228166,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0113-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:04.249568+00:00",
+      "monotonic": 1091546.721053625,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0115-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:04.269687+00:00",
+      "monotonic": 1091546.741170666,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0117-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:04.314774+00:00",
+      "monotonic": 1091546.786261083,
+      "command_id": 5,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0118-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:04.335353+00:00",
+      "monotonic": 1091546.806837625,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0120-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:04.681576+00:00",
+      "monotonic": 1091547.153057625,
+      "command_id": 6,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0121-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "cli_to_rpc",
+      "at": "2026-11-08T01:49:04.747913+00:00",
+      "monotonic": 1091547.219394666,
+      "protocol": [
+        0,
+        25
+      ],
+      "protocol_pin": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "ping_command_id": 1,
+      "version_command_id": 2,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0126-rpc-echo.bin",
+        "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+        "bytes": 19
+      },
+      "capture_gap": "CLI logs unavailable in RPC mode."
+    },
+    {
+      "event": "rpc_to_cli",
+      "at": "2026-11-08T01:49:04.835880+00:00",
+      "monotonic": 1091547.307366291,
+      "command_id": 7,
+      "nul_wake_retries": 0,
+      "discarded_upload_replies": 0,
+      "raw": {
+        "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0128-rpc-return.bin",
+        "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+        "bytes": 5
+      }
+    },
+    {
+      "event": "released",
+      "at": "2026-11-08T01:49:04.918755+00:00",
+      "monotonic": 1091547.390254208,
+      "previous_mode": "cli",
+      "wire": {
+        "rx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0134-serial-rx.bin",
+          "sha256": "a288d8730893fb69cc85e50fb069916f903b67ea4678be789cdb68811868b340",
+          "bytes": 78244,
+          "dropped_bytes": 0
+        },
+        "tx": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0135-serial-tx.bin",
+          "sha256": "992889d231ead2ae5c36c01ae39b84074a045bd5c1ea38b4185c67a92879a9de",
+          "bytes": 9482,
+          "dropped_bytes": 0
+        }
+      }
+    }
+  ],
+  "acceptance": {
+    "policy": "interactive_app_v1",
+    "verdict": "PASS",
+    "checks": [
+      {
+        "id": "device_readiness",
+        "status": "PASS",
+        "reason": "Device profile, idle loader and target absence verified",
+        "evidence": [
+          "probe",
+          "setup"
+        ]
+      },
+      {
+        "id": "artifact_compatibility",
+        "status": "PASS",
+        "reason": "FAP matches the pinned target/API profile",
+        "evidence": [
+          "acceptance_evidence.artifact"
+        ]
+      },
+      {
+        "id": "installation_integrity",
+        "status": "PASS",
+        "reason": "Installed bytes match the frozen artifact",
+        "evidence": [
+          "setup.install"
+        ]
+      },
+      {
+        "id": "launch_readiness",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.launch",
+          "steps.zero",
+          "assertions.0",
+          "assertions.14"
+        ]
+      },
+      {
+        "id": "responsiveness",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.increment",
+          "steps.one",
+          "steps.zero",
+          "assertions.1",
+          "assertions.15"
+        ]
+      },
+      {
+        "id": "controlled_exit",
+        "status": "PASS",
+        "reason": "Required behavior and deadline verified",
+        "evidence": [
+          "steps.exit",
+          "steps.idle",
+          "assertions.3"
+        ]
+      },
+      {
+        "id": "cleanup",
+        "status": "PASS",
+        "reason": "Declared cleanup and app absence verified",
+        "evidence": [
+          "cleanup",
+          "cleanup_errors"
+        ]
+      },
+      {
+        "id": "final_device_health",
+        "status": "PASS",
+        "reason": "Same device responds idle after cleanup and lease is released",
+        "evidence": [
+          "acceptance_evidence.final_health",
+          "connection"
+        ]
+      }
+    ]
+  },
+  "acceptance_evidence": {
+    "artifact": {
+      "status": "PASS",
+      "metadata": {
+        "application": "Integration Counter",
+        "api_major": 88,
+        "api_minor": 2,
+        "hardware_target": 7,
+        "stack_size": 4096,
+        "app_version": 1
+      },
+      "expected": {
+        "api_major": 88,
+        "api_minor": 2,
+        "hardware_target": 7
+      },
+      "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+      "md5": "e0cd4b59eaef6041611bf1700dce6878"
+    },
+    "app_liveness": {
+      "zero": {
+        "status": "OK",
+        "at": {
+          "wall": "2026-11-08T01:48:58.516030+00:00",
+          "monotonic_ns": 1091540987529166
+        },
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0017-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:48:58.528979+00:00",
+          "elapsed_seconds": 0.005651375045999885,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        },
+        "application": "Integration Counter",
+        "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0020-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:48:58.597841+00:00",
+          "elapsed_seconds": 0.004735957831144333,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        }
+      },
+      "one": {
+        "status": "OK",
+        "at": {
+          "wall": "2026-11-08T01:48:59.006277+00:00",
+          "monotonic_ns": 1091541477777333
+        },
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0028-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:48:59.019853+00:00",
+          "elapsed_seconds": 0.005030791042372584,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        },
+        "application": "Integration Counter",
+        "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0031-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:48:59.086852+00:00",
+          "elapsed_seconds": 0.0049262079410254955,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        }
+      },
+      "exit": {
+        "status": "OK",
+        "at": {
+          "wall": "2026-11-08T01:49:03.082585+00:00",
+          "monotonic_ns": 1091545554076375
+        },
+        "loader": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0095-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:49:03.094721+00:00",
+          "elapsed_seconds": 0.00479924981482327,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        },
+        "application": "Integration Counter",
+        "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+        "loader_after": {
+          "status": "ok",
+          "command": "loader info",
+          "output": "Application \"Integration Counter\" is running",
+          "raw": {
+            "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0098-cli.bin",
+            "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+            "bytes": 64
+          },
+          "started_at": "2026-11-08T01:49:03.159797+00:00",
+          "elapsed_seconds": 0.004805915988981724,
+          "prompt_seen": true,
+          "parsed": {
+            "application": "Integration Counter"
+          }
+        }
+      }
+    },
+    "final_health": {
+      "status": "OK",
+      "probe": {
+        "status": "ok",
+        "port": "/dev/cu.usbmodemflip_Risamipl1",
+        "identity": {
+          "format.major": "3",
+          "format.minor": "3",
+          "hardware.model": "Flipper Zero",
+          "hardware.uid": "7B99520127E18000",
+          "hardware.otp.ver": "2",
+          "hardware.timestamp": "1698116983",
+          "hardware.ver": "12",
+          "hardware.target": "7",
+          "hardware.body": "9",
+          "hardware.connect": "6",
+          "hardware.display": "1",
+          "hardware.color": "2",
+          "hardware.region.builtin": "4",
+          "hardware.region.provisioned": "US",
+          "hardware.name": "Risamipl",
+          "firmware.commit.hash": "9e810dc3",
+          "firmware.commit.dirty": "false",
+          "firmware.branch.name": "1.5.1",
+          "firmware.branch.num": "0",
+          "firmware.version": "1.5.1",
+          "firmware.build.date": "15-10-2026",
+          "firmware.target": "7",
+          "firmware.api.major": "88",
+          "firmware.api.minor": "2",
+          "firmware.origin.fork": "Official",
+          "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+          "radio.alive": "true",
+          "radio.mode": "Stack",
+          "radio.fus.major": "1",
+          "radio.fus.minor": "2",
+          "radio.fus.sub": "0",
+          "radio.fus.sram2b": "16K",
+          "radio.fus.sram2a": "0K",
+          "radio.fus.flash": "24K",
+          "radio.stack.type": "3",
+          "radio.stack.major": "1",
+          "radio.stack.minor": "20",
+          "radio.stack.sub": "0",
+          "radio.stack.branch": "0",
+          "radio.stack.release": "2",
+          "radio.stack.sram2b": "19K",
+          "radio.stack.sram2a": "14K",
+          "radio.stack.sram1": "0K",
+          "radio.stack.flash": "116K",
+          "radio.ble.mac": "7B995227E180",
+          "enclave.keys.valid": "10",
+          "enclave.valid": "true",
+          "system.debug": "0",
+          "system.lock": "0",
+          "system.orient": "0",
+          "system.sleep.legacy": "0",
+          "system.stealth": "0",
+          "system.heap.track": "0",
+          "system.boot": "0",
+          "system.locale.time": "0",
+          "system.locale.date": "0",
+          "system.locale.unit": "0",
+          "system.log.level": "0",
+          "protobuf.version.major": "0",
+          "protobuf.version.minor": "25"
+        },
+        "diagnostics": {
+          "help": {
+            "status": "ok",
+            "command": "help",
+            "output": "Available commands:\nbt                            crypto                        loader                        \njs                            nfc                           exit                          \nbuzzer                        input                         neofetch                      \nlog                           echo                          onewire                       \ndevice_info                   free_blocks                   top                           \nfactory_reset                 uptime                        ?                             \nvibro                         storage                       ikey                          \n!                             start_rpc_session             power                         \nsubshell_demo                 i2c                           subghz                        \nir                            update                        reload_ext_cmds               \nhello_world                   rfid                          sleep                         \nhelp                          info                          sysctl                        \ngpio                          date                          led                           \nfree                          \nIf you added a new external command and can't see it above, run `reload_ext_cmds`\nFind out more: https://docs.flipper.net/zero/development/cli",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0129-cli.bin",
+              "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+              "bytes": 1416
+            },
+            "started_at": "2026-11-08T01:49:04.835894+00:00",
+            "elapsed_seconds": 0.011477499967440963,
+            "prompt_seen": true
+          },
+          "info device": {
+            "status": "ok",
+            "command": "info device",
+            "output": "format.major                  : 3\nformat.minor                  : 3\nhardware.model                : Flipper Zero\nhardware.uid                  : 7B99520127E18000\nhardware.otp.ver              : 2\nhardware.timestamp            : 1698116983\nhardware.ver                  : 12\nhardware.target               : 7\nhardware.body                 : 9\nhardware.connect              : 6\nhardware.display              : 1\nhardware.color                : 2\nhardware.region.builtin       : 4\nhardware.region.provisioned   : US\nhardware.name                 : Risamipl\nfirmware.commit.hash          : 9e810dc3\nfirmware.commit.dirty         : false\nfirmware.branch.name          : 1.5.1\nfirmware.branch.num           : 0\nfirmware.version              : 1.5.1\nfirmware.build.date           : 15-10-2026\nfirmware.target               : 7\nfirmware.api.major            : 88\nfirmware.api.minor            : 2\nfirmware.origin.fork          : Official\nfirmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware\nradio.alive                   : true\nradio.mode                    : Stack\nradio.fus.major               : 1\nradio.fus.minor               : 2\nradio.fus.sub                 : 0\nradio.fus.sram2b              : 16K\nradio.fus.sram2a              : 0K\nradio.fus.flash               : 24K\nradio.stack.type              : 3\nradio.stack.major             : 1\nradio.stack.minor             : 20\nradio.stack.sub               : 0\nradio.stack.branch            : 0\nradio.stack.release           : 2\nradio.stack.sram2b            : 19K\nradio.stack.sram2a            : 14K\nradio.stack.sram1             : 0K\nradio.stack.flash             : 116K\nradio.ble.mac                 : 7B995227E180\nenclave.keys.valid            : 10\nenclave.valid                 : true\nsystem.debug                  : 0\nsystem.lock                   : 0\nsystem.orient                 : 0\nsystem.sleep.legacy           : 0\nsystem.stealth                : 0\nsystem.heap.track             : 0\nsystem.boot                   : 0\nsystem.locale.time            : 0\nsystem.locale.date            : 0\nsystem.locale.unit            : 0\nsystem.log.level              : 0\nprotobuf.version.major        : 0\nprotobuf.version.minor        : 25",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0130-cli.bin",
+              "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+              "bytes": 2288
+            },
+            "started_at": "2026-11-08T01:49:04.847381+00:00",
+            "elapsed_seconds": 0.03175641689449549,
+            "prompt_seen": true,
+            "parsed": {
+              "format.major": "3",
+              "format.minor": "3",
+              "hardware.model": "Flipper Zero",
+              "hardware.uid": "7B99520127E18000",
+              "hardware.otp.ver": "2",
+              "hardware.timestamp": "1698116983",
+              "hardware.ver": "12",
+              "hardware.target": "7",
+              "hardware.body": "9",
+              "hardware.connect": "6",
+              "hardware.display": "1",
+              "hardware.color": "2",
+              "hardware.region.builtin": "4",
+              "hardware.region.provisioned": "US",
+              "hardware.name": "Risamipl",
+              "firmware.commit.hash": "9e810dc3",
+              "firmware.commit.dirty": "false",
+              "firmware.branch.name": "1.5.1",
+              "firmware.branch.num": "0",
+              "firmware.version": "1.5.1",
+              "firmware.build.date": "15-10-2026",
+              "firmware.target": "7",
+              "firmware.api.major": "88",
+              "firmware.api.minor": "2",
+              "firmware.origin.fork": "Official",
+              "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+              "radio.alive": "true",
+              "radio.mode": "Stack",
+              "radio.fus.major": "1",
+              "radio.fus.minor": "2",
+              "radio.fus.sub": "0",
+              "radio.fus.sram2b": "16K",
+              "radio.fus.sram2a": "0K",
+              "radio.fus.flash": "24K",
+              "radio.stack.type": "3",
+              "radio.stack.major": "1",
+              "radio.stack.minor": "20",
+              "radio.stack.sub": "0",
+              "radio.stack.branch": "0",
+              "radio.stack.release": "2",
+              "radio.stack.sram2b": "19K",
+              "radio.stack.sram2a": "14K",
+              "radio.stack.sram1": "0K",
+              "radio.stack.flash": "116K",
+              "radio.ble.mac": "7B995227E180",
+              "enclave.keys.valid": "10",
+              "enclave.valid": "true",
+              "system.debug": "0",
+              "system.lock": "0",
+              "system.orient": "0",
+              "system.sleep.legacy": "0",
+              "system.stealth": "0",
+              "system.heap.track": "0",
+              "system.boot": "0",
+              "system.locale.time": "0",
+              "system.locale.date": "0",
+              "system.locale.unit": "0",
+              "system.log.level": "0",
+              "protobuf.version.major": "0",
+              "protobuf.version.minor": "25"
+            }
+          },
+          "free": {
+            "status": "ok",
+            "command": "free",
+            "output": "Free heap size: 126800\nTotal heap size: 190208\nMinimum heap size: 46928\nMaximum heap block: 113520\nPool free: 4200\nMaximum pool block: 3584",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0131-cli.bin",
+              "sha256": "acf710e7050ab36e1984dc397d9430128fc488646c8da90b9d3a00accdd8705f",
+              "bytes": 157
+            },
+            "started_at": "2026-11-08T01:49:04.879221+00:00",
+            "elapsed_seconds": 0.006604125024750829,
+            "prompt_seen": true
+          },
+          "loader info": {
+            "status": "ok",
+            "command": "loader info",
+            "output": "No application is running",
+            "raw": {
+              "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0132-cli.bin",
+              "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+              "bytes": 45
+            },
+            "started_at": "2026-11-08T01:49:04.885831+00:00",
+            "elapsed_seconds": 0.00648833392187953,
+            "prompt_seen": true,
+            "parsed": {
+              "application": null
+            }
+          }
+        },
+        "mode": "cli"
+      },
+      "identity": {
+        "format.major": "3",
+        "format.minor": "3",
+        "hardware.model": "Flipper Zero",
+        "hardware.uid": "7B99520127E18000",
+        "hardware.otp.ver": "2",
+        "hardware.timestamp": "1698116983",
+        "hardware.ver": "12",
+        "hardware.target": "7",
+        "hardware.body": "9",
+        "hardware.connect": "6",
+        "hardware.display": "1",
+        "hardware.color": "2",
+        "hardware.region.builtin": "4",
+        "hardware.region.provisioned": "US",
+        "hardware.name": "Risamipl",
+        "firmware.commit.hash": "9e810dc3",
+        "firmware.commit.dirty": "false",
+        "firmware.branch.name": "1.5.1",
+        "firmware.branch.num": "0",
+        "firmware.version": "1.5.1",
+        "firmware.build.date": "15-10-2026",
+        "firmware.target": "7",
+        "firmware.api.major": "88",
+        "firmware.api.minor": "2",
+        "firmware.origin.fork": "Official",
+        "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+        "radio.alive": "true",
+        "radio.mode": "Stack",
+        "radio.fus.major": "1",
+        "radio.fus.minor": "2",
+        "radio.fus.sub": "0",
+        "radio.fus.sram2b": "16K",
+        "radio.fus.sram2a": "0K",
+        "radio.fus.flash": "24K",
+        "radio.stack.type": "3",
+        "radio.stack.major": "1",
+        "radio.stack.minor": "20",
+        "radio.stack.sub": "0",
+        "radio.stack.branch": "0",
+        "radio.stack.release": "2",
+        "radio.stack.sram2b": "19K",
+        "radio.stack.sram2a": "14K",
+        "radio.stack.sram1": "0K",
+        "radio.stack.flash": "116K",
+        "radio.ble.mac": "7B995227E180",
+        "enclave.keys.valid": "10",
+        "enclave.valid": "true",
+        "system.debug": "0",
+        "system.lock": "0",
+        "system.orient": "0",
+        "system.sleep.legacy": "0",
+        "system.stealth": "0",
+        "system.heap.track": "0",
+        "system.boot": "0",
+        "system.locale.time": "0",
+        "system.locale.date": "0",
+        "system.locale.unit": "0",
+        "system.log.level": "0",
+        "protobuf.version.major": "0",
+        "protobuf.version.minor": "25"
+      },
+      "loader": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0133-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-08T01:49:04.892394+00:00",
+        "elapsed_seconds": 0.011701500043272972,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    }
+  },
+  "spec": {
+    "source": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/spec.json",
+    "path": "spec.json",
+    "sha256": "0c7e106f9420ef248168d78073ffa9fbc3cd4071a8df2c4bad722e830b33e33a",
+    "size": 4919,
+    "name": "Generated counter: fixed full-range hardware verification"
+  },
+  "install_input": {
+    "application": "Integration Counter",
+    "path": "install.fap",
+    "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+    "size": 2792
+  },
+  "probe": {
+    "status": "ok",
+    "port": "/dev/cu.usbmodemflip_Risamipl1",
+    "identity": {
+      "format.major": "3",
+      "format.minor": "3",
+      "hardware.model": "Flipper Zero",
+      "hardware.uid": "7B99520127E18000",
+      "hardware.otp.ver": "2",
+      "hardware.timestamp": "1698116983",
+      "hardware.ver": "12",
+      "hardware.target": "7",
+      "hardware.body": "9",
+      "hardware.connect": "6",
+      "hardware.display": "1",
+      "hardware.color": "2",
+      "hardware.region.builtin": "4",
+      "hardware.region.provisioned": "US",
+      "hardware.name": "Risamipl",
+      "firmware.commit.hash": "9e810dc3",
+      "firmware.commit.dirty": "false",
+      "firmware.branch.name": "1.5.1",
+      "firmware.branch.num": "0",
+      "firmware.version": "1.5.1",
+      "firmware.build.date": "15-10-2026",
+      "firmware.target": "7",
+      "firmware.api.major": "88",
+      "firmware.api.minor": "2",
+      "firmware.origin.fork": "Official",
+      "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+      "radio.alive": "true",
+      "radio.mode": "Stack",
+      "radio.fus.major": "1",
+      "radio.fus.minor": "2",
+      "radio.fus.sub": "0",
+      "radio.fus.sram2b": "16K",
+      "radio.fus.sram2a": "0K",
+      "radio.fus.flash": "24K",
+      "radio.stack.type": "3",
+      "radio.stack.major": "1",
+      "radio.stack.minor": "20",
+      "radio.stack.sub": "0",
+      "radio.stack.branch": "0",
+      "radio.stack.release": "2",
+      "radio.stack.sram2b": "19K",
+      "radio.stack.sram2a": "14K",
+      "radio.stack.sram1": "0K",
+      "radio.stack.flash": "116K",
+      "radio.ble.mac": "7B995227E180",
+      "enclave.keys.valid": "10",
+      "enclave.valid": "true",
+      "system.debug": "0",
+      "system.lock": "0",
+      "system.orient": "0",
+      "system.sleep.legacy": "0",
+      "system.stealth": "0",
+      "system.heap.track": "0",
+      "system.boot": "0",
+      "system.locale.time": "0",
+      "system.locale.date": "0",
+      "system.locale.unit": "0",
+      "system.log.level": "0",
+      "protobuf.version.major": "0",
+      "protobuf.version.minor": "25"
+    },
+    "diagnostics": {
+      "help": {
+        "status": "ok",
+        "command": "help",
+        "output": "Available commands:\nbt                            crypto                        loader                        \njs                            nfc                           exit                          \nbuzzer                        input                         neofetch                      \nlog                           echo                          onewire                       \ndevice_info                   free_blocks                   top                           \nfactory_reset                 uptime                        ?                             \nvibro                         storage                       ikey                          \n!                             start_rpc_session             power                         \nsubshell_demo                 i2c                           subghz                        \nir                            update                        reload_ext_cmds               \nhello_world                   rfid                          sleep                         \nhelp                          info                          sysctl                        \ngpio                          date                          led                           \nfree                          \nIf you added a new external command and can't see it above, run `reload_ext_cmds`\nFind out more: https://docs.flipper.net/zero/development/cli",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0002-cli.bin",
+          "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+          "bytes": 1416
+        },
+        "started_at": "2026-11-08T01:48:57.833143+00:00",
+        "elapsed_seconds": 0.011571499984711409,
+        "prompt_seen": true
+      },
+      "info device": {
+        "status": "ok",
+        "command": "info device",
+        "output": "format.major                  : 3\nformat.minor                  : 3\nhardware.model                : Flipper Zero\nhardware.uid                  : 7B99520127E18000\nhardware.otp.ver              : 2\nhardware.timestamp            : 1698116983\nhardware.ver                  : 12\nhardware.target               : 7\nhardware.body                 : 9\nhardware.connect              : 6\nhardware.display              : 1\nhardware.color                : 2\nhardware.region.builtin       : 4\nhardware.region.provisioned   : US\nhardware.name                 : Risamipl\nfirmware.commit.hash          : 9e810dc3\nfirmware.commit.dirty         : false\nfirmware.branch.name          : 1.5.1\nfirmware.branch.num           : 0\nfirmware.version              : 1.5.1\nfirmware.build.date           : 15-10-2026\nfirmware.target               : 7\nfirmware.api.major            : 88\nfirmware.api.minor            : 2\nfirmware.origin.fork          : Official\nfirmware.origin.git           : https://github.com/flipperdevices/flipperzero-firmware\nradio.alive                   : true\nradio.mode                    : Stack\nradio.fus.major               : 1\nradio.fus.minor               : 2\nradio.fus.sub                 : 0\nradio.fus.sram2b              : 16K\nradio.fus.sram2a              : 0K\nradio.fus.flash               : 24K\nradio.stack.type              : 3\nradio.stack.major             : 1\nradio.stack.minor             : 20\nradio.stack.sub               : 0\nradio.stack.branch            : 0\nradio.stack.release           : 2\nradio.stack.sram2b            : 19K\nradio.stack.sram2a            : 14K\nradio.stack.sram1             : 0K\nradio.stack.flash             : 116K\nradio.ble.mac                 : 7B995227E180\nenclave.keys.valid            : 10\nenclave.valid                 : true\nsystem.debug                  : 0\nsystem.lock                   : 0\nsystem.orient                 : 0\nsystem.sleep.legacy           : 0\nsystem.stealth                : 0\nsystem.heap.track             : 0\nsystem.boot                   : 0\nsystem.locale.time            : 0\nsystem.locale.date            : 0\nsystem.locale.unit            : 0\nsystem.log.level              : 0\nprotobuf.version.major        : 0\nprotobuf.version.minor        : 25",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0003-cli.bin",
+          "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+          "bytes": 2288
+        },
+        "started_at": "2026-11-08T01:48:57.844740+00:00",
+        "elapsed_seconds": 0.03178799990564585,
+        "prompt_seen": true,
+        "parsed": {
+          "format.major": "3",
+          "format.minor": "3",
+          "hardware.model": "Flipper Zero",
+          "hardware.uid": "7B99520127E18000",
+          "hardware.otp.ver": "2",
+          "hardware.timestamp": "1698116983",
+          "hardware.ver": "12",
+          "hardware.target": "7",
+          "hardware.body": "9",
+          "hardware.connect": "6",
+          "hardware.display": "1",
+          "hardware.color": "2",
+          "hardware.region.builtin": "4",
+          "hardware.region.provisioned": "US",
+          "hardware.name": "Risamipl",
+          "firmware.commit.hash": "9e810dc3",
+          "firmware.commit.dirty": "false",
+          "firmware.branch.name": "1.5.1",
+          "firmware.branch.num": "0",
+          "firmware.version": "1.5.1",
+          "firmware.build.date": "15-10-2026",
+          "firmware.target": "7",
+          "firmware.api.major": "88",
+          "firmware.api.minor": "2",
+          "firmware.origin.fork": "Official",
+          "firmware.origin.git": "https://github.com/flipperdevices/flipperzero-firmware",
+          "radio.alive": "true",
+          "radio.mode": "Stack",
+          "radio.fus.major": "1",
+          "radio.fus.minor": "2",
+          "radio.fus.sub": "0",
+          "radio.fus.sram2b": "16K",
+          "radio.fus.sram2a": "0K",
+          "radio.fus.flash": "24K",
+          "radio.stack.type": "3",
+          "radio.stack.major": "1",
+          "radio.stack.minor": "20",
+          "radio.stack.sub": "0",
+          "radio.stack.branch": "0",
+          "radio.stack.release": "2",
+          "radio.stack.sram2b": "19K",
+          "radio.stack.sram2a": "14K",
+          "radio.stack.sram1": "0K",
+          "radio.stack.flash": "116K",
+          "radio.ble.mac": "7B995227E180",
+          "enclave.keys.valid": "10",
+          "enclave.valid": "true",
+          "system.debug": "0",
+          "system.lock": "0",
+          "system.orient": "0",
+          "system.sleep.legacy": "0",
+          "system.stealth": "0",
+          "system.heap.track": "0",
+          "system.boot": "0",
+          "system.locale.time": "0",
+          "system.locale.date": "0",
+          "system.locale.unit": "0",
+          "system.log.level": "0",
+          "protobuf.version.major": "0",
+          "protobuf.version.minor": "25"
+        }
+      },
+      "free": {
+        "status": "ok",
+        "command": "free",
+        "output": "Free heap size: 126944\nTotal heap size: 190208\nMinimum heap size: 46928\nMaximum heap block: 121880\nPool free: 4200\nMaximum pool block: 3584",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0004-cli.bin",
+          "sha256": "eb40d67603822c75bf620e8c7d4ccf12058d1a3091da46a43206f9700a85908e",
+          "bytes": 157
+        },
+        "started_at": "2026-11-08T01:48:57.876596+00:00",
+        "elapsed_seconds": 0.012670374941080809,
+        "prompt_seen": true
+      },
+      "loader info": {
+        "status": "ok",
+        "command": "loader info",
+        "output": "No application is running",
+        "raw": {
+          "path": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107/supervisor/job/attempts/0001/0005-cli.bin",
+          "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+          "bytes": 45
+        },
+        "started_at": "2026-11-08T01:48:57.889275+00:00",
+        "elapsed_seconds": 0.0065547500271350145,
+        "prompt_seen": true,
+        "parsed": {
+          "application": null
+        }
+      }
+    },
+    "mode": "cli"
+  },
+  "capabilities": [
+    {
+      "id": "lifecycle",
+      "capability": "interactive.lifecycle",
+      "version": 1,
+      "bindings": {
+        "launch": "launch",
+        "screen": "zero",
+        "exit": "exit",
+        "idle": "idle"
+      },
+      "assertion_indices": [
+        0,
+        3
+      ],
+      "status": "PASS",
+      "behavior": "PASS",
+      "execution": "COMPLETED",
+      "coverage": "DECLARED_OPTIONAL",
+      "reason": null
+    },
+    {
+      "id": "increment_response",
+      "capability": "interactive.response",
+      "version": 1,
+      "bindings": {
+        "before": "zero",
+        "input": "increment",
+        "after": "one"
+      },
+      "assertion_indices": [
+        0,
+        1
+      ],
+      "status": "PASS",
+      "behavior": "PASS",
+      "execution": "COMPLETED",
+      "coverage": "DECLARED_OPTIONAL",
+      "reason": null
+    }
+  ],
+  "capability_summary": {
+    "execution": "COMPLETED",
+    "behavior": "PASS",
+    "cleanup": "CLEAN",
+    "coverage": "DECLARED_OPTIONAL",
+    "required_check_ids": [],
+    "complete": false
+  },
+  "acceptance_verdict": "PASS",
+  "finished": {
+    "wall": "2026-11-08T01:49:04.926725+00:00",
+    "monotonic_ns": 1091547398207125
+  },
+  "artifacts": [
+    {
+      "path": "0001-handshake.bin",
+      "sha256": "a93867f124ce9cb2b03a10801222370141a085bdd63c67bfc532606512088d7e",
+      "size": 950
+    },
+    {
+      "path": "0002-cli.bin",
+      "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+      "size": 1416
+    },
+    {
+      "path": "0003-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0004-cli.bin",
+      "sha256": "eb40d67603822c75bf620e8c7d4ccf12058d1a3091da46a43206f9700a85908e",
+      "size": 157
+    },
+    {
+      "path": "0005-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0006-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0007-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0008-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0009-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0010-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0011-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0012-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0013-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0014-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0015-framebuffer.bin",
+      "sha256": "c3da855538fd1e3aa1806fb0a936e21009eaffd7e7cd885c6d1e68545dda9c51",
+      "size": 1024
+    },
+    {
+      "path": "0016-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0017-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0018-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0019-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0020-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0021-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0022-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0023-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0024-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0025-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0026-framebuffer.bin",
+      "sha256": "09c12591fb470fb8d0f87a8e270914faffc97abaf9df6cf280d08355c0c9f62e",
+      "size": 1024
+    },
+    {
+      "path": "0027-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0028-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0029-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0030-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0031-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0032-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0033-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0034-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0035-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0036-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0037-framebuffer.bin",
+      "sha256": "09c12591fb470fb8d0f87a8e270914faffc97abaf9df6cf280d08355c0c9f62e",
+      "size": 1024
+    },
+    {
+      "path": "0038-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0039-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0040-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0041-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0042-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0043-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0044-framebuffer.bin",
+      "sha256": "89ed970600317898c8ef6c6093b3909af9edf66f86fff1f362d1b717dc4f826b",
+      "size": 1024
+    },
+    {
+      "path": "0045-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0046-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0047-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0048-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0049-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0050-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0051-framebuffer.bin",
+      "sha256": "30e1047bfb72e9a0e7729ec602207696185e41e5108f27e7df46447f077536d5",
+      "size": 1024
+    },
+    {
+      "path": "0052-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0053-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0054-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0055-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0056-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0057-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0058-framebuffer.bin",
+      "sha256": "0750a62bab3e05ce5c149c2a2598762a39863935fd839d426836dd48ac8fcfa0",
+      "size": 1024
+    },
+    {
+      "path": "0059-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0060-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0061-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0062-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0063-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0064-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0065-framebuffer.bin",
+      "sha256": "3cd248fbb083793fecf2d2a14a37c5092efeded78a928255a5f8a271b9e3bc42",
+      "size": 1024
+    },
+    {
+      "path": "0066-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0067-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0068-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0069-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0070-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0071-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0072-framebuffer.bin",
+      "sha256": "9685d77a0e4cc2f9c4b13fdd954a70609eff811ab2ac9ff1eb3eb8282aefcfc6",
+      "size": 1024
+    },
+    {
+      "path": "0073-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0074-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0075-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0076-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0077-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0078-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0079-framebuffer.bin",
+      "sha256": "946ead0934c2f43a0b70928e1f93df5fd03e3da06f70bb69caef52362ecc99d8",
+      "size": 1024
+    },
+    {
+      "path": "0080-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0081-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0082-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0083-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0084-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0085-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0086-framebuffer.bin",
+      "sha256": "3187013a69284f656c30fd0d91e7953ab732f3d4a82dc0b0aeab555effe89dc5",
+      "size": 1024
+    },
+    {
+      "path": "0087-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0088-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0089-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0090-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0091-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0092-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0093-framebuffer.bin",
+      "sha256": "3187013a69284f656c30fd0d91e7953ab732f3d4a82dc0b0aeab555effe89dc5",
+      "size": 1024
+    },
+    {
+      "path": "0094-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0095-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0096-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0097-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0098-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0099-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0100-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0101-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0102-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0103-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0104-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0105-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0106-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0107-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0108-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0109-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0110-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0111-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0112-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0113-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0114-framebuffer.bin",
+      "sha256": "c3da855538fd1e3aa1806fb0a936e21009eaffd7e7cd885c6d1e68545dda9c51",
+      "size": 1024
+    },
+    {
+      "path": "0115-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0116-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0117-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0118-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0119-cli.bin",
+      "sha256": "eb2ba410942553f13412cd6e642e1b86cf23dac75a23e0571ca8dcfd2f34b65b",
+      "size": 64
+    },
+    {
+      "path": "0120-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0121-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0122-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0123-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0124-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0125-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0126-rpc-echo.bin",
+      "sha256": "8ceaa682461683216da98ff9b9f331afb09aecd7cfc095e480407547de758e1a",
+      "size": 19
+    },
+    {
+      "path": "0127-uninstall-fap.bin",
+      "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+      "size": 2792
+    },
+    {
+      "path": "0128-rpc-return.bin",
+      "sha256": "b380b877f7ba01604f88110e3159205e803f091852d8c9cea44d5d9ffc443187",
+      "size": 5
+    },
+    {
+      "path": "0129-cli.bin",
+      "sha256": "df76342dab918e683a4aafffc17d410a436271e65a3e252b749eac189284bbde",
+      "size": 1416
+    },
+    {
+      "path": "0130-cli.bin",
+      "sha256": "85c5031e6fee4c73a5282777bf0fb0700a6c9abe2ded07802975f700c6c77fe0",
+      "size": 2288
+    },
+    {
+      "path": "0131-cli.bin",
+      "sha256": "acf710e7050ab36e1984dc397d9430128fc488646c8da90b9d3a00accdd8705f",
+      "size": 157
+    },
+    {
+      "path": "0132-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0133-cli.bin",
+      "sha256": "51412f24e4bb38e6f44468d211b972d9baf76d05a9116d263d18682e4f78ba17",
+      "size": 45
+    },
+    {
+      "path": "0134-serial-rx.bin",
+      "sha256": "a288d8730893fb69cc85e50fb069916f903b67ea4678be789cdb68811868b340",
+      "size": 78244
+    },
+    {
+      "path": "0135-serial-tx.bin",
+      "sha256": "992889d231ead2ae5c36c01ae39b84074a045bd5c1ea38b4185c67a92879a9de",
+      "size": 9482
+    },
+    {
+      "path": "count_2.png",
+      "sha256": "d1204747bccb0d7444ffc2609e3d764158db53fa87b363f9196c405ce5ed8c1b",
+      "size": 267
+    },
+    {
+      "path": "count_3.png",
+      "sha256": "60a93b12010de66459d2095f6aebc02484e239d1d616f34969fc5564a8b60958",
+      "size": 267
+    },
+    {
+      "path": "count_4.png",
+      "sha256": "c59f63d92e6a140c1586e807d33373c4db63b46b83ca37cdd6a824cb68f18a71",
+      "size": 270
+    },
+    {
+      "path": "count_5.png",
+      "sha256": "3764c501fc48aa545925d466d917d6459d85615a3f512e0132810e624fae1968",
+      "size": 268
+    },
+    {
+      "path": "count_6.png",
+      "sha256": "8136f2fc59e6bb6aebd6f7dd5edc93383aae5435b0fc1a9998e77866258733bc",
+      "size": 266
+    },
+    {
+      "path": "count_7.png",
+      "sha256": "1d363f7b4aaea5e9b793310111f08c3831d5fee1f83b5f59712a678eda406384",
+      "size": 264
+    },
+    {
+      "path": "count_8.png",
+      "sha256": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c",
+      "size": 242
+    },
+    {
+      "path": "count_9.png",
+      "sha256": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c",
+      "size": 242
+    },
+    {
+      "path": "install.fap",
+      "sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+      "size": 2792
+    },
+    {
+      "path": "one.png",
+      "sha256": "6ecbb1c7e1b133e815517a2cc345fcf6dd901a0f60385dfd122a7c8040210206",
+      "size": 260
+    },
+    {
+      "path": "reset.png",
+      "sha256": "612f7db8dde2d626e68ec0c8a838599932bf1aa5a9e12f891df04766522de32c",
+      "size": 257
+    },
+    {
+      "path": "spec.json",
+      "sha256": "0c7e106f9420ef248168d78073ffa9fbc3cd4071a8df2c4bad722e830b33e33a",
+      "size": 4919
+    },
+    {
+      "path": "summary.md",
+      "sha256": "92361553a5dc03e103bdf70c655ff93e34d638f950bee1c76b80ec7fb931251a",
+      "size": 1162
+    },
+    {
+      "path": "unchanged.png",
+      "sha256": "6ecbb1c7e1b133e815517a2cc345fcf6dd901a0f60385dfd122a7c8040210206",
+      "size": 260
+    },
+    {
+      "path": "zero.png",
+      "sha256": "612f7db8dde2d626e68ec0c8a838599932bf1aa5a9e12f891df04766522de32c",
+      "size": 257
+    }
+  ]
+}

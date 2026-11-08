@@ -13,6 +13,17 @@ from flipperdev.harness.model_contract import (
 )
 
 
+class _RejectRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Inference requests can contain both credentials and private source.
+        # Redirect targets have not been configured or authorized by the caller.
+        return None
+
+
+def open_endpoint(request, timeout):
+    return urllib.request.build_opener(_RejectRedirects()).open(request, timeout=timeout)
+
+
 class ChatEndpointAdapter(ModelAdapter):
     def __init__(self, base_url, model_id, api_key=None, qwen=False, timeout=120):
         if not base_url.startswith(('https://', 'http://localhost:', 'http://127.0.0.1:')):
@@ -53,7 +64,7 @@ class ChatEndpointAdapter(ModelAdapter):
             headers['Authorization'] = 'Bearer ' + self.api_key
         try:
             req = urllib.request.Request(self.url, data=json.dumps(body).encode(), headers=headers)
-            with urllib.request.urlopen(req, timeout=self.timeout) as stream:
+            with open_endpoint(req, timeout=self.timeout) as stream:
                 data = json.loads(stream.read(8 * 1024 * 1024))
             choice = data['choices'][0]
             msg = choice['message']
@@ -80,7 +91,8 @@ class ChatEndpointAdapter(ModelAdapter):
             usage = data.get('usage') or {}
             return ModelTurnResponse(provider_name=self.capabilities.provider_name, model_id=self.model_id, assistant_text=content, tool_calls=calls, termination_reason=reason, usage=TokenUsage(prompt_tokens=usage.get('prompt_tokens', 0), completion_tokens=usage.get('completion_tokens', 0)), latency_ms=(time.perf_counter()-started)*1000)
         except urllib.error.HTTPError as exc:
-            detail = exc.read(2000).decode(errors='replace')
-            return ModelTurnResponse(provider_name=self.capabilities.provider_name, model_id=self.model_id, termination_reason=TerminationReason.PROVIDER_ERROR, error_detail=f'HTTP {exc.code}: {detail}')
+            # Error bodies are untrusted and may echo the Authorization header.
+            exc.close()
+            return ModelTurnResponse(provider_name=self.capabilities.provider_name, model_id=self.model_id, termination_reason=TerminationReason.PROVIDER_ERROR, error_detail=f'HTTP {exc.code}')
         except Exception as exc:
             return ModelTurnResponse(provider_name=self.capabilities.provider_name, model_id=self.model_id, termination_reason=TerminationReason.PROVIDER_ERROR, error_detail=type(exc).__name__)

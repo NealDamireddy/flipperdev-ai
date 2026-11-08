@@ -1,0 +1,25 @@
+{
+  "artifact_sha256": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+  "artifact_metadata": {
+    "api_version": "88.2",
+    "hw_target": "f7"
+  },
+  "build_target": {
+    "build_profile": "official-1.5.1",
+    "firmware_commit": "9e810dc399e027e48ce07751df72168abbb19065",
+    "sdk_artifact_sha256": "dfde39df32ba8a9789b26afc1d702579ad8399a1c285770637cfe3287b2e2ffe",
+    "api_version": "88.2",
+    "hw_target": "f7",
+    "sdk_state_dir": "/Users/nealdamireddy/Documents/ChatGPT/flipper-hardware-harness/.local/ufbt"
+  },
+  "source_digest": "9c57d6e7701f3057c24e5554dfc2326729af2bcc8a6480c06dfa5b01c51539e1",
+  "host_behavior": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "files": {
+    "app.fap": "5157fa88248d061e6016f596c56ab2c3fcb7a256439f0c344f2e997c89129681",
+    "objective.json": "a773d32bef210d79ca5d398ac2ee43e0bdb86bd079d218646d7808d2e0c2688a",
+    "requirements.txt": "7b7f5cb751fc758f91367f3d4a580eabbd1dff28299ab0f18afab57f6c621cb5",
+    "source.txt": "29c6adaca734c88ac7320fab5153bb60d6226068f20987ef676586e7b3f61c05",
+    "baseline.json": "6f4e1e0a815c2bfdcc0c6e6d7cee4462801fbbadca58f538fd1cecb88ee76817"
+  }
+}

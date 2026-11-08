@@ -18,11 +18,14 @@ supporting source locations, and remediation guidance across four targeted hazar
    freezes the Flipper ``Gui`` service thread.
 4. ``FZ_RES_004`` (MEDIUM confidence): Asymmetric acquisition/release call count for paired
    Flipper APIs within the translation unit.
+5. ``FZ_CB_001``: Known blocking waits, delays, or waits whose zero timeout cannot be
+   established in an input callback or a reachable workspace helper.
 """
 
 from __future__ import annotations
 
 import os
+import re
 from enum import Enum
 from pathlib import Path
 
@@ -61,6 +64,19 @@ DRAW_CALLBACK_BLOCKING_FUNCS: frozenset[str] = frozenset(
     {"furi_delay_ms", "furi_delay_us", "furi_delay_tick"}
 )
 
+# Zero is the SDK's nonblocking timeout. Expressions/macros are deliberately not
+# evaluated: an unknown timeout is unverified, even if it might expand to zero.
+INPUT_WAIT_TIMEOUT_ARGUMENT = {
+    "furi_mutex_acquire": 1,
+    "furi_semaphore_acquire": 1,
+    "furi_message_queue_put": 2,
+    "furi_message_queue_get": 2,
+    "furi_stream_buffer_send": 3,
+    "furi_stream_buffer_receive": 3,
+    "furi_thread_flags_wait": 2,
+    "furi_event_flag_wait": 3,
+}
+
 
 class DiagnosticConfidence(str, Enum):
     HIGH = "HIGH"
@@ -98,11 +114,13 @@ class ResourceDiagnosticReport(BaseModel):
     analyzed_files: list[str]
     findings: list[ResourceFinding] = Field(default_factory=list)
     passed_under_assumptions: bool
+    input_callback_check: str = "NOT_ESTABLISHED"
     documented_assumptions: list[str] = Field(
         default_factory=lambda: [
             "Every Flipper SDK resource acquired within the application workspace is released within the same application workspace.",
             "Single-function acquisition/release pairs without cleanup labels should not execute early return statements before releasing acquired resources.",
             "Functions accepting a 'Canvas*' parameter execute on the Flipper GUI render thread and must not block via furi_delay_*.",
+            "InputEvent pointer parameters and direct view_port_input_callback_set/view_set_input_callback registrations identify input callbacks; reachable workspace helpers share their nonblocking requirement.",
         ]
     )
     documented_limitations: list[str] = Field(
@@ -110,12 +128,13 @@ class ResourceDiagnosticReport(BaseModel):
             "This is a static AST diagnostic analyzer, not a full interprocedural control-flow or separation-logic verifier.",
             "It cannot prove absence of leaks across dynamic function pointers, complex state machines, or cross-module ownership transfers.",
             "Call-site presence of *_free() does not guarantee execution on all runtime branches if conditional guards are malformed.",
+            "Input callback checks cover known SDK waits/delays and direct workspace calls only. They do not prove timing, absence of busy loops, macro expansion, external helper behavior, or dynamic function-pointer targets. NO_KNOWN_BLOCKING_CALLS is not proof of nonblocking compliance.",
         ]
     )
 
 
 class _CallSite:
-    __slots__ = ("func_name", "first_arg", "line", "end_line", "enclosing_fn", "raw_text")
+    __slots__ = ("func_name", "first_arg", "arguments", "line", "end_line", "enclosing_fn", "raw_text")
 
     def __init__(
         self,
@@ -125,6 +144,7 @@ class _CallSite:
         end_line: int,
         enclosing_fn: str | None,
         raw_text: str,
+        arguments: tuple[str, ...] = (),
     ):
         self.func_name = func_name
         self.first_arg = first_arg
@@ -132,6 +152,7 @@ class _CallSite:
         self.end_line = end_line
         self.enclosing_fn = enclosing_fn
         self.raw_text = raw_text
+        self.arguments = arguments
 
 
 def _node_text(node: Node, src: bytes) -> str:
@@ -195,8 +216,10 @@ def _collect_ast_facts(
             if fn_expr is not None:
                 callee = _node_text(fn_expr, src).strip()
                 first_arg = ""
+                arguments = ()
                 if args_node is not None:
                     named_args = [c for c in args_node.named_children if c.type != "comment"]
+                    arguments = tuple(_node_text(arg, src).strip() for arg in named_args)
                     if named_args:
                         first_arg = _node_text(named_args[0], src).strip()
                 calls.append(
@@ -207,6 +230,7 @@ def _collect_ast_facts(
                         end_line=node.end_point[0] + 1,
                         enclosing_fn=current_fn,
                         raw_text=_node_text(node, src).strip(),
+                        arguments=arguments,
                     )
                 )
 
@@ -215,6 +239,61 @@ def _collect_ast_facts(
 
     walk(root, None)
     return calls, functions
+
+
+def _input_parameter_functions(root: Node, src: bytes) -> set[str]:
+    names = set()
+    def walk(node):
+        if node.type == "function_definition":
+            declaration = node.child_by_field_name("declarator")
+            if declaration is not None and re.search(r"\bInputEvent\s*\*", _node_text(declaration, src)):
+                names.add(_extract_function_name(node, src))
+        for child in node.children:
+            walk(child)
+    walk(root)
+    return names
+
+
+def _zero_timeout(expression: str) -> bool:
+    # Parentheses and C integer suffixes do not change a literal zero.
+    return bool(re.fullmatch(r"\(*\s*(?:0[xX]0+|0+)\s*[uUlL]*\s*\)*", expression))
+
+
+def _input_findings(workspace_calls, input_functions):
+    """Follow direct calls conservatively; never infer safety from model claims."""
+    by_function = {}
+    for rel, call in workspace_calls:
+        if call.enclosing_fn:
+            by_function.setdefault(call.enclosing_fn, []).append((rel, call))
+    pending = list(input_functions)
+    visited = set()
+    findings = []
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        for rel, call in by_function.get(name, []):
+            if call.func_name in by_function:
+                pending.append(call.func_name)
+            timeout_index = INPUT_WAIT_TIMEOUT_ARGUMENT.get(call.func_name)
+            blocking = call.func_name in DRAW_CALLBACK_BLOCKING_FUNCS or call.func_name in {"furi_thread_join", "osDelay"}
+            unknown = False
+            if timeout_index is not None:
+                timeout = call.arguments[timeout_index] if len(call.arguments) > timeout_index else ""
+                blocking = not _zero_timeout(timeout)
+                unknown = blocking and timeout != "FuriWaitForever" and not re.fullmatch(r"\d+[uUlL]*", timeout)
+            if blocking:
+                findings.append(ResourceFinding(
+                    rule_id="FZ_CB_001", severity=DiagnosticSeverity.ERROR,
+                    confidence=DiagnosticConfidence.MEDIUM if unknown else DiagnosticConfidence.HIGH,
+                    source_path=rel, function_name=name, start_line=call.line, end_line=call.end_line,
+                    acquire_symbol=call.func_name,
+                    evidence=f"Input callback or reachable helper {name} invokes {call.raw_text}; " +
+                        ("zero timeout cannot be established." if unknown else "this call may block the input thread."),
+                    remediation="Queue input with a literal zero timeout and handle queue-full without waiting; process state and blocking work in the application loop. A zero-timeout mutex must also handle acquisition failure before accessing shared state.",
+                ))
+    return findings
 
 
 def analyze_workspace_resources(
@@ -234,13 +313,14 @@ def analyze_workspace_resources(
             for p in workspace_root.rglob("*")
             if p.is_file()
             and not p.is_symlink()
-            and p.suffix.lower() in (".c", ".cpp")
+            and p.suffix.lower() in (".c", ".cpp", ".h")
             and not any(part in ("build", "dist", ".ufbt") for part in p.relative_to(workspace_root).parts)
         )
 
     analyzed_rels = [str(p.relative_to(workspace_root)) for p in c_files]
     all_calls_by_file: dict[str, list[_CallSite]] = {}
     all_fns_by_file: dict[str, dict[str, tuple[int, int, bool, list[int]]]] = {}
+    input_functions: set[str] = set()
 
     for cf in c_files:
         rel = str(cf.relative_to(workspace_root))
@@ -249,6 +329,7 @@ def analyze_workspace_resources(
         calls, fns = _collect_ast_facts(tree.root_node, src_bytes)
         all_calls_by_file[rel] = calls
         all_fns_by_file[rel] = fns
+        input_functions.update(_input_parameter_functions(tree.root_node, src_bytes))
 
     # Aggregate workspace-wide calls for cross-function alloc/free pairing
     workspace_calls: list[tuple[str, _CallSite]] = [
@@ -256,6 +337,21 @@ def analyze_workspace_resources(
     ]
 
     findings: list[ResourceFinding] = []
+    for rel, call in workspace_calls:
+        if call.func_name in {"view_port_input_callback_set", "view_set_input_callback"} and len(call.arguments) > 1:
+            callback = call.arguments[1].strip("&() ")
+            if callback in {"NULL", "0"}:
+                continue
+            if re.fullmatch(r"[A-Za-z_]\w*", callback) and callback in {name for fns in all_fns_by_file.values() for name in fns}:
+                input_functions.add(callback)
+            else:
+                findings.append(ResourceFinding(
+                    rule_id="FZ_CB_002", severity=DiagnosticSeverity.ERROR, confidence=DiagnosticConfidence.MEDIUM,
+                    source_path=rel, function_name=call.enclosing_fn, start_line=call.line, end_line=call.end_line,
+                    acquire_symbol=call.func_name, evidence=f"Input callback target {callback} cannot be resolved to workspace source.",
+                    remediation="Provide a direct workspace callback implementation for inspection; dynamic or external callback nonblocking behavior remains unverified.",
+                ))
+    findings.extend(_input_findings(workspace_calls, input_functions))
 
     # 1. Check furi_record_open(RECORD_*) <-> furi_record_close(RECORD_*) per record key
     opens_by_record: dict[str, list[tuple[str, _CallSite]]] = {}
@@ -420,4 +516,6 @@ def analyze_workspace_resources(
         analyzed_files=analyzed_rels,
         findings=findings,
         passed_under_assumptions=not has_blocking_errors,
+        input_callback_check=("BLOCKED_OR_UNVERIFIED" if any(f.rule_id.startswith("FZ_CB_") for f in findings)
+                              else "NO_KNOWN_BLOCKING_CALLS" if input_functions else "NOT_ESTABLISHED"),
     )

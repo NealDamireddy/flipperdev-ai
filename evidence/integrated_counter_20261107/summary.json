@@ -1,0 +1,28 @@
+{
+  "date_local": "2026-11-07",
+  "base_commit": "16d33fb8",
+  "run_directory": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-live-20261107",
+  "cloud_directory": "/Users/nealdamireddy/Documents/ChatGPT/flipper zero/.local/integrated-cloud-20261107",
+  "model_turns": 4,
+  "hardware_assertions_passed": 16,
+  "required_checks_passed": 8,
+  "manual_source_edits": false,
+  "hardware_feedback_repair_implemented": false,
+  "full_request_verified": false,
+  "known_source_issue": "Input callback uses FuriWaitForever mutex acquisition despite the requested nonblocking callback. The independent contract reviewer identified this limitation.",
+  "raw_evidence_location": "Complete raw captures, model requests/responses, frozen inputs and durable job journals remain in the local run directory; only selected receipts are copied here.",
+  "harness_sha256": "f2482a482b6470adab40731398a054597f6a33fd01f90bf1f7b51a766d5e78e0",
+  "copied_files": {
+    "status.json": "d43fde1a630b2726c12d680e8fd530f315bcfe98ec83dd86b898c2ffd78f6b7f",
+    "development-result.json": "a611d5c5ee1366dbcde273643202f2e114ffe21064b47d8372da6bb05187ee48",
+    "handoff.json": "17172edbf80a61cae8a12cde7fcdff3cbf6ef9d98504f5f7f08a380d53c803c2",
+    "contract-review.json": "0b43823528de12266ecff5616eda6c77e03ef3cc2d2d115ae0d9af49b2e6d4cf",
+    "evidence-review.json": "c9ce22e1bea5fbacf9345c9dc90b9041d2324eef967916ec8d08f37a0ff02d25",
+    "hardware-report.json": "c62e29478c69232ed6d6dcee3ad35ed1e98b57526fd426185f219c209b7d1a6f",
+    "cloud-status.json": "ce92b55a7211ca4d13a6c8c89141fa420913a8edfd87b9e32c6af2acbafda911",
+    "cloud-budget.json": "009b4ad7787186cea7515066a22bc50afb5ef3f52e1efada4d5bc4f9ae1cc9ed",
+    "main.c": "5f3a7bd7d6306c6473c9ba95e640987c774083d7c0d1056a2347ba6fa2263d77",
+    "application.fam": "363c553885622b6a771c359b12bb8896cb84bd1d96bf963e0e89ae45d593d7e9",
+    "count-eight.png": "98d3612794e0db129f956fe6e30867b1de61beaff8a27d990135538df537643c"
+  }
+}
